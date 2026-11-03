@@ -1,0 +1,217 @@
+import { Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
+import {
+  LayoutDashboard,
+  FileText,
+  Users,
+  MapPin,
+  ClipboardCheck,
+  BarChart3,
+  Settings,
+  Bell,
+  LogOut,
+  Menu,
+  Sun,
+  Moon,
+  Search,
+  Tractor,
+} from "lucide-react";
+import { useAuth } from "@/lib/auth";
+import { useTheme } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+} from "@/components/ui/sheet";
+
+const NAV = [
+  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["*"] },
+  { to: "/proposals", label: "Proposals", icon: FileText, roles: ["*"] },
+  { to: "/implementation", label: "Implementation", icon: Tractor, roles: ["*"] },
+  { to: "/monitoring", label: "Monitoring & Evaluation", icon: BarChart3, roles: ["*"] },
+  { to: "/reports", label: "Reports", icon: ClipboardCheck, roles: ["*"] },
+  { to: "/communities", label: "Communities", icon: MapPin, roles: ["*"] },
+  { to: "/users", label: "Users", icon: Users, roles: ["Superadmin", "System Administrator"] },
+  { to: "/settings", label: "Settings", icon: Settings, roles: ["Superadmin", "System Administrator"] },
+];
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+function canAccess(roles: string[], userRole: string) {
+  return roles.includes("*") || roles.includes(userRole);
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const { user, signOut } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  if (!user) return <>{children}</>;
+
+  const SidebarContent = (
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+      <div className="flex items-center gap-3 border-b border-sidebar-border px-6 py-5">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg brand-gradient text-white">
+          <Tractor className="h-6 w-6" />
+        </div>
+        <div className="min-w-0">
+          <p className="truncate font-display text-lg font-bold leading-tight">
+            FARM STEW
+          </p>
+          <p className="truncate text-xs text-sidebar-foreground/60">
+            Program Management
+          </p>
+        </div>
+      </div>
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+        {NAV.filter((n) => canAccess(n.roles, user.role)).map((item) => {
+          const Icon = item.icon;
+          const active = pathname.startsWith(item.to);
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={cn(
+                "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                active
+                  ? "bg-sidebar-primary text-sidebar-primary-foreground"
+                  : "text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+              )}
+            >
+              <Icon className="h-5 w-5 shrink-0" />
+              <span className="truncate">{item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+      <div className="border-t border-sidebar-border p-4">
+        <div className="flex items-center gap-3 rounded-lg px-2 py-2">
+          <Avatar>
+            <AvatarFallback style={{ backgroundColor: user.avatarColor }}>
+              {initials(user.name)}
+            </AvatarFallback>
+          </Avatar>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium">{user.name}</p>
+            <p className="truncate text-xs text-sidebar-foreground/60">
+              {user.role}
+            </p>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => {
+              signOut();
+              window.location.assign("/login");
+            }}
+            className="text-sidebar-foreground/60 hover:text-sidebar-foreground"
+            aria-label="Sign out"
+          >
+            <LogOut className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex h-screen overflow-hidden bg-background">
+      {/* Desktop sidebar */}
+      <aside className="hidden w-64 shrink-0 lg:block">{SidebarContent}</aside>
+
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <header className="flex h-16 items-center gap-4 border-b border-border bg-card px-4 lg:px-6">
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label="Open menu"
+              >
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-64 p-0">
+              <SheetTitle className="sr-only">Navigation</SheetTitle>
+              {SidebarContent}
+            </SheetContent>
+          </Sheet>
+          <div className="relative hidden flex-1 max-w-md md:block">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder="Search proposals, communities, households..."
+              className="pl-9"
+            />
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-5 w-5" />
+              ) : (
+                <Moon className="h-5 w-5" />
+              )}
+            </Button>
+            <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
+              <Bell className="h-5 w-5" />
+              <Badge className="absolute -right-1 -top-1 h-4 min-w-4 px-1 text-[10px]">
+                2
+              </Badge>
+            </Button>
+          </div>
+        </header>
+        <main className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</main>
+      </div>
+    </div>
+  );
+}
+
+export function AuthenticatedLayout({ children }: { children: ReactNode }) {
+  const { user, loading } = useAuth();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
+  }
+
+  if (!user && pathname !== "/login") {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Button onClick={() => window.location.assign("/login")}>
+          Go to login
+        </Button>
+      </div>
+    );
+  }
+
+  if (!user) return <>{children}</>;
+
+  return <AppShell>{children}</AppShell>;
+}

@@ -10,33 +10,188 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CommunitiesRouteImport } from './routes/communities'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ImplementationRouteImport } from './routes/implementation'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MonitoringRouteImport } from './routes/monitoring'
+import { Route as ProposalsRouteImport } from './routes/proposals'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as UsersRouteImport } from './routes/users'
+import { Route as ProposalsIndexRouteImport } from './routes/proposals.index'
+import { Route as ProposalsIdRouteImport } from './routes/proposals.$id'
+import { Route as ProposalsNewRouteImport } from './routes/proposals.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunitiesRoute = CommunitiesRouteImport.update({
+  id: '/communities',
+  path: '/communities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImplementationRoute = ImplementationRouteImport.update({
+  id: '/implementation',
+  path: '/implementation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonitoringRoute = MonitoringRouteImport.update({
+  id: '/monitoring',
+  path: '/monitoring',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProposalsRoute = ProposalsRouteImport.update({
+  id: '/proposals',
+  path: '/proposals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersRoute = UsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProposalsIndexRoute = ProposalsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProposalsRoute,
+} as any)
+const ProposalsIdRoute = ProposalsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ProposalsRoute,
+} as any)
+const ProposalsNewRoute = ProposalsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => ProposalsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/communities': typeof CommunitiesRoute
+  '/dashboard': typeof DashboardRoute
+  '/implementation': typeof ImplementationRoute
+  '/login': typeof LoginRoute
+  '/monitoring': typeof MonitoringRoute
+  '/proposals': typeof ProposalsRouteWithChildren
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/users': typeof UsersRoute
+  '/proposals/$id': typeof ProposalsIdRoute
+  '/proposals/new': typeof ProposalsNewRoute
+  '/proposals/': typeof ProposalsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/communities': typeof CommunitiesRoute
+  '/dashboard': typeof DashboardRoute
+  '/implementation': typeof ImplementationRoute
+  '/login': typeof LoginRoute
+  '/monitoring': typeof MonitoringRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/users': typeof UsersRoute
+  '/proposals/$id': typeof ProposalsIdRoute
+  '/proposals/new': typeof ProposalsNewRoute
+  '/proposals': typeof ProposalsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/communities': typeof CommunitiesRoute
+  '/dashboard': typeof DashboardRoute
+  '/implementation': typeof ImplementationRoute
+  '/login': typeof LoginRoute
+  '/monitoring': typeof MonitoringRoute
+  '/proposals': typeof ProposalsRouteWithChildren
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/users': typeof UsersRoute
+  '/proposals/$id': typeof ProposalsIdRoute
+  '/proposals/new': typeof ProposalsNewRoute
+  '/proposals/': typeof ProposalsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/communities'
+    | '/dashboard'
+    | '/implementation'
+    | '/login'
+    | '/monitoring'
+    | '/proposals'
+    | '/reports'
+    | '/settings'
+    | '/users'
+    | '/proposals/$id'
+    | '/proposals/new'
+    | '/proposals/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/communities'
+    | '/dashboard'
+    | '/implementation'
+    | '/login'
+    | '/monitoring'
+    | '/reports'
+    | '/settings'
+    | '/users'
+    | '/proposals/$id'
+    | '/proposals/new'
+    | '/proposals'
+  id:
+    | '__root__'
+    | '/'
+    | '/communities'
+    | '/dashboard'
+    | '/implementation'
+    | '/login'
+    | '/monitoring'
+    | '/proposals'
+    | '/reports'
+    | '/settings'
+    | '/users'
+    | '/proposals/$id'
+    | '/proposals/new'
+    | '/proposals/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CommunitiesRoute: typeof CommunitiesRoute
+  DashboardRoute: typeof DashboardRoute
+  ImplementationRoute: typeof ImplementationRoute
+  LoginRoute: typeof LoginRoute
+  MonitoringRoute: typeof MonitoringRoute
+  ProposalsRoute: typeof ProposalsRouteWithChildren
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  UsersRoute: typeof UsersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +203,120 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/communities': {
+      id: '/communities'
+      path: '/communities'
+      fullPath: '/communities'
+      preLoaderRoute: typeof CommunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/implementation': {
+      id: '/implementation'
+      path: '/implementation'
+      fullPath: '/implementation'
+      preLoaderRoute: typeof ImplementationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monitoring': {
+      id: '/monitoring'
+      path: '/monitoring'
+      fullPath: '/monitoring'
+      preLoaderRoute: typeof MonitoringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proposals': {
+      id: '/proposals'
+      path: '/proposals'
+      fullPath: '/proposals'
+      preLoaderRoute: typeof ProposalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users': {
+      id: '/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof UsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proposals/': {
+      id: '/proposals/'
+      path: '/'
+      fullPath: '/proposals/'
+      preLoaderRoute: typeof ProposalsIndexRouteImport
+      parentRoute: typeof ProposalsRoute
+    }
+    '/proposals/$id': {
+      id: '/proposals/$id'
+      path: '/$id'
+      fullPath: '/proposals/$id'
+      preLoaderRoute: typeof ProposalsIdRouteImport
+      parentRoute: typeof ProposalsRoute
+    }
+    '/proposals/new': {
+      id: '/proposals/new'
+      path: '/new'
+      fullPath: '/proposals/new'
+      preLoaderRoute: typeof ProposalsNewRouteImport
+      parentRoute: typeof ProposalsRoute
+    }
   }
 }
 
+interface ProposalsRouteChildren {
+  ProposalsIdRoute: typeof ProposalsIdRoute
+  ProposalsNewRoute: typeof ProposalsNewRoute
+  ProposalsIndexRoute: typeof ProposalsIndexRoute
+}
+
+const ProposalsRouteChildren: ProposalsRouteChildren = {
+  ProposalsIdRoute: ProposalsIdRoute,
+  ProposalsNewRoute: ProposalsNewRoute,
+  ProposalsIndexRoute: ProposalsIndexRoute,
+}
+
+const ProposalsRouteWithChildren = ProposalsRoute._addFileChildren(
+  ProposalsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CommunitiesRoute: CommunitiesRoute,
+  DashboardRoute: DashboardRoute,
+  ImplementationRoute: ImplementationRoute,
+  LoginRoute: LoginRoute,
+  MonitoringRoute: MonitoringRoute,
+  ProposalsRoute: ProposalsRouteWithChildren,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  UsersRoute: UsersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

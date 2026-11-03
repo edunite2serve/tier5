@@ -1,0 +1,71 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
+import { getAppData } from "@/lib/store.functions";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { BarChart3 } from "lucide-react";
+
+export const Route = createFileRoute("/monitoring")({
+  head: () => ({
+    meta: [
+      { title: "Monitoring & Evaluation — FARM STEW" },
+      { name: "description", content: "Track programme indicators, targets, baselines and certification metrics." },
+    ],
+  }),
+  component: MonitoringPage,
+});
+
+function MonitoringPage() {
+  const fetchData = useServerFn(getAppData);
+
+  const { data: appData, isLoading } = useQuery({
+    queryKey: ["appData"],
+    queryFn: () => fetchData(),
+  });
+
+  if (isLoading || !appData) {
+    return (
+      <div className="flex h-96 items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
+          Monitoring & Evaluation
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Target indicators, baselines, achievements and outcome tracking.
+        </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {appData.indicators.map((ind) => {
+          const pct = Math.min(100, Math.round((ind.actual / (ind.target || 1)) * 100));
+          return (
+            <Card key={ind.id} className="card-elevated">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-base">{ind.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex justify-between text-xs text-muted-foreground">
+                  <span>Baseline: {ind.baseline}</span>
+                  <span>Target: {ind.target}</span>
+                </div>
+                <div className="flex items-baseline justify-between">
+                  <span className="font-display text-2xl font-bold">{ind.actual}</span>
+                  <span className="text-xs font-semibold text-primary">{pct}% achieved</span>
+                </div>
+                <Progress value={pct} />
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

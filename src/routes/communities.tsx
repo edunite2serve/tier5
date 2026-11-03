@@ -1,0 +1,71 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { useQuery } from "@tanstack/react-query";
+import { getAppData } from "@/lib/store.functions";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { MapPin, Award } from "lucide-react";
+
+export const Route = createFileRoute("/communities")({
+  head: () => ({
+    meta: [
+      { title: "Communities — FARM STEW" },
+      { name: "description", content: "Target communities, household registrations and certification status." },
+    ],
+  }),
+  component: CommunitiesPage,
+});
+
+function CommunitiesPage() {
+  const fetchData = useServerFn(getAppData);
+
+  const { data: appData, isLoading } = useQuery({
+    queryKey: ["appData"],
+    queryFn: () => fetchData(),
+  });
+
+  if (isLoading || !appData) {
+    return (
+      <div className="flex h-96 items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
+          Communities & Households
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Register, track and certify partner communities and households.
+        </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {appData.communities.map((c) => (
+          <Card key={c.id} className="card-elevated">
+            <CardHeader className="pb-2">
+              <div className="flex items-center justify-between">
+                <Badge variant={c.certified ? "default" : "outline"}>
+                  {c.certified ? "Certified" : "In Progress"}
+                </Badge>
+                <MapPin className="h-4 w-4 text-muted-foreground" />
+              </div>
+              <CardTitle className="text-lg mt-2">{c.name}</CardTitle>
+              <CardDescription>{c.district}, {c.country}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-1 text-xs text-muted-foreground">
+                <p>Households: <strong className="text-foreground">{c.households}</strong></p>
+                <p>Trainer: <strong className="text-foreground">{c.trainer}</strong></p>
+                <p>Implementation Year: <strong className="text-foreground">Year {c.year}</strong></p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}

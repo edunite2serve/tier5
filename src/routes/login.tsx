@@ -1,0 +1,232 @@
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { Eye, EyeOff, Lock, Mail, Tractor, Loader2 } from "lucide-react";
+import { useAuth } from "@/lib/auth";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent } from "@/components/ui/card";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/login")({
+  beforeLoad: () => {
+    // public route; no redirect
+  },
+  head: () => ({
+    meta: [
+      { title: "Sign in — FARM STEW Program Management" },
+      {
+        name: "description",
+        content: "Secure sign in to the FARM STEW Program Management System.",
+      },
+      { property: "og:title", content: "Sign in — FARM STEW Program Management" },
+      {
+        property: "og:description",
+        content: "Secure sign in to the FARM STEW Program Management System.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: LoginPage,
+});
+
+function LoginPage() {
+  const { signIn, resetPassword } = useAuth();
+  const [email, setEmail] = useState("yohanechepe@gmail.com");
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [remember, setRemember] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [resetMode, setResetMode] = useState(false);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      if (resetMode) {
+        await resetPassword(email);
+        toast.success("Password reset instructions sent", {
+          description: "Check your inbox for the secure reset link.",
+        });
+        setResetMode(false);
+      } else {
+        await signIn(email, password);
+        toast.success("Welcome back");
+        window.location.assign("/dashboard");
+      }
+    } catch (err) {
+      toast.error("Sign in failed", {
+        description: err instanceof Error ? err.message : "Please try again.",
+      });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="grid min-h-screen lg:grid-cols-2">
+      {/* Brand panel */}
+      <div className="relative hidden flex-col justify-between brand-gradient p-12 text-white lg:flex">
+        <div className="flex items-center gap-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
+            <Tractor className="h-7 w-7" />
+          </div>
+          <div>
+            <p className="font-display text-2xl font-bold leading-tight">FARM STEW</p>
+            <p className="text-sm text-white/70">Program Management System</p>
+          </div>
+        </div>
+        <div className="max-w-md space-y-6">
+          <h1 className="font-display text-4xl font-bold leading-tight">
+            Fighting Hunger.<br />Saving Lives.<br />Restoring Hope.
+          </h1>
+          <p className="text-white/80">
+            Manage three-year programme proposals, community engagement, household
+            certification, monitoring, budgets and reporting — across countries,
+            districts and communities.
+          </p>
+          <div className="grid grid-cols-3 gap-4 pt-6">
+            {[
+              ["5", "Countries"],
+              ["24", "Communities"],
+              ["1,200", "Households"],
+            ].map(([n, l]) => (
+              <div key={l} className="rounded-xl bg-white/10 p-4 backdrop-blur">
+                <p className="font-display text-2xl font-bold">{n}</p>
+                <p className="text-xs text-white/70">{l}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="text-xs text-white/60">
+          Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote
+          Self-reliance
+        </p>
+      </div>
+
+      {/* Form panel */}
+      <div className="flex items-center justify-center bg-surface p-6">
+        <div className="w-full max-w-sm">
+          <div className="mb-8 lg:hidden">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg brand-gradient text-white">
+                <Tractor className="h-6 w-6" />
+              </div>
+              <div>
+                <p className="font-display text-lg font-bold text-foreground">
+                  FARM STEW
+                </p>
+                <p className="text-xs text-muted-foreground">Program Management</p>
+              </div>
+            </div>
+          </div>
+
+          <h2 className="font-display text-2xl font-bold text-foreground">
+            {resetMode ? "Reset your password" : "Sign in to your account"}
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {resetMode
+              ? "Enter your email and we'll send a secure reset link."
+              : "Enter your credentials to access the management system."}
+          </p>
+
+          <Card className="mt-6 card-elevated">
+            <CardContent className="p-6">
+              <form onSubmit={onSubmit} className="space-y-4">
+                <div className="space-y-2">
+                  <label htmlFor="email" className="text-sm font-medium text-foreground">
+                    Email address
+                  </label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      id="email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="pl-9"
+                      placeholder="you@farmstew.org"
+                    />
+                  </div>
+                </div>
+
+                {!resetMode && (
+                  <>
+                    <div className="space-y-2">
+                      <label htmlFor="password" className="text-sm font-medium text-foreground">
+                        Password
+                      </label>
+                      <div className="relative">
+                        <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                        <Input
+                          id="password"
+                          type={show ? "text" : "password"}
+                          required
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          className="pl-9 pr-9"
+                          placeholder="••••••••"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShow((s) => !s)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                          aria-label={show ? "Hide password" : "Show password"}
+                        >
+                          {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Checkbox
+                          id="remember"
+                          checked={remember}
+                          onCheckedChange={(v) => setRemember(Boolean(v))}
+                        />
+                        <label htmlFor="remember" className="text-sm text-muted-foreground">
+                          Remember me
+                        </label>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setResetMode(true)}
+                        className="text-sm font-medium text-primary hover:underline"
+                      >
+                        Forgot password?
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                <Button type="submit" className="w-full" disabled={loading}>
+                  {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                  {resetMode ? "Send reset link" : "Sign in"}
+                </Button>
+
+                {resetMode && (
+                  <button
+                    type="button"
+                    onClick={() => setResetMode(false)}
+                    className="w-full text-center text-sm text-muted-foreground hover:text-foreground"
+                  >
+                    Back to sign in
+                  </button>
+                )}
+              </form>
+            </CardContent>
+          </Card>
+
+          <p className="mt-6 text-center text-xs text-muted-foreground">
+            Demo: any non-empty password signs in an active account. The
+            Superadmin account is pre-provisioned.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+void redirect;
