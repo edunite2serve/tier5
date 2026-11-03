@@ -33,14 +33,14 @@ export interface User {
   active: boolean;
   lastLogin?: string;
   createdAt: string;
-  avatarColor: string;
+  avatarColor?: string;
 }
 
 export type ProposalStatus =
   | "Draft"
-  | "Submitted"
-  | "Under Review"
-  | "Revision Requested"
+  | "Submitted for review"
+  | "Under review"
+  | "Revision requested"
   | "Approved"
   | "Rejected"
   | "Archived";
@@ -49,7 +49,7 @@ export interface ApprovalEvent {
   id: string;
   status: ProposalStatus;
   by: string;
-  comment: string;
+  comment?: string;
   at: string;
 }
 
@@ -61,7 +61,8 @@ export interface ProjectLocation {
   community: string;
   lat: number;
   lng: number;
-  year: number;
+  year: number; // 1, 2, or 3
+  jurisdiction?: string;
 }
 
 export interface AnnualTarget {
@@ -74,13 +75,14 @@ export interface AnnualTarget {
 export interface ProgrammeOutput {
   id: string;
   name: string;
+  pillar?: "Fight Hunger" | "Prevent Disease" | "Alleviate Poverty" | "Restore Hope" | "Promote Self-reliance";
   description: string;
   targetBeneficiaries: number;
   annualTargets: [number, number, number];
   indicators: string;
   activities: string;
   responsible: string;
-  progress: number; // 0-100
+  progress: number; // 0 - 100
 }
 
 export interface ProgrammeOutcome {
@@ -100,7 +102,7 @@ export interface Activity {
   endDate: string;
   budget: number;
   expectedResults: string;
-  status: "Not Started" | "In Progress" | "Completed" | "Delayed";
+  status: "Planned" | "In Progress" | "Completed" | "Delayed";
   year: number;
 }
 
@@ -124,56 +126,77 @@ export interface Appendix {
 export interface Proposal {
   id: string;
   reference: string;
-  // Section 1
-  organisation: string;
-  contactPerson: string;
-  contactPosition: string;
-  contactPhone: string;
-  contactEmail: string;
-  // Section 2
+  tier: string; // e.g. "TIER 5 - Boots on the Ground"
+  country: string;
   title: string;
+  // Section 1: Organisation Information & Contacts (with backwards compatibility aliases)
+  implementingOrg: string;
+  organisation?: string;
+  mainContact: string;
+  contactPerson?: string;
+  position: string;
+  contactPosition?: string;
+  phone: string;
+  contactPhone?: string;
+  email: string;
+  contactEmail?: string;
+  // Section 2: Project Information
   description: string;
   objectives: string;
-  startYear: number;
-  endYear: number;
-  // Section 3
-  currency: string;
+  startYear?: number;
+  endYear?: number;
+  // Section 3: Summary of funds requested
   totalCost: number;
   year1Budget: number;
   year2Budget: number;
   year3Budget: number;
+  currency: string;
   fundingRequirements: string;
-  // Section 4
+  // Section 4: Time Period for the Project
+  startDate: string;
+  endDate: string;
+  // Section 5: Project Location
   locations: ProjectLocation[];
-  // Section 5
+  // Section 6: Summary of Estimated Communities and Households
   targets: [AnnualTarget, AnnualTarget, AnnualTarget];
-  // Section 6
+  // Section 7: Context
   targetPopulation: string;
   demographics: string;
   locationDescription: string;
   povertySituation: string;
   justification: string;
-  // Section 7
+  // Section 8: Program Cycle
   cycleYear1: string;
   cycleYear2: string;
   cycleYear3: string;
-  // Section 8
+  // Section 9: General objective
   generalObjective: string;
-  // Section 9
+  // Section 10: Program Outcomes
   outcomes: ProgrammeOutcome[];
-  // Section 10
+  // Section 11: Program Outputs
   outputs: ProgrammeOutput[];
-  // Section 11
+  // Section 12: Activities & Implementation Plan
   activities: Activity[];
-  // Section 12
+  implementationPlanLink?: string;
+  // Section 13: Methodology
   methodology: string[];
-  // Section 13
+  methodologyDetails?: {
+    tot?: string;
+    behaviorChange?: string;
+    volunteerParticipation?: string;
+    totalCommunityEngagement?: string;
+    partnerOrganization?: string;
+    monitoringEvaluation?: string;
+    certifiedIncentives?: string;
+    sketchMap?: string;
+  };
+  // Section 14: Organizational Structure
   orgStructure: string;
-  // Section 14
+  // Section 15: Budget
   budget: BudgetItem[];
-  // Section 15
+  // Section 16: Appendices
   appendices: Appendix[];
-  // workflow
+  // Workflow
   status: ProposalStatus;
   approvalHistory: ApprovalEvent[];
   createdBy: string;
@@ -186,53 +209,90 @@ export interface Community {
   name: string;
   country: string;
   district: string;
-  households: number;
-  certified: boolean;
-  year: number;
-  trainer: string;
+  traditionalAuthority: string;
+  proposalId?: string;
+  proposalTitle?: string;
+  registeredAt: string;
+  status: "Registered" | "Engaged" | "Assessed" | "Certified";
+  trainerName: string;
+  trainer?: string; // alias
+  householdsCount: number;
+  households?: number; // alias
+  certifiedHouseholdsCount: number;
+  certified?: boolean;
+  year?: number;
+  lat: number;
+  lng: number;
 }
 
 export interface Household {
   id: string;
-  head: string;
-  community: string;
+  headName: string;
+  head?: string; // alias
+  communityId: string;
+  communityName: string;
+  district: string;
   country: string;
+  membersCount: number;
   registeredAt: string;
-  certified: boolean;
-  certifiedAt?: string;
+  baselineScore: number; // 0 - 100
+  currentScore: number;
+  status: "Registered" | "In Training" | "Assessed" | "Certified";
+  certified?: boolean;
+  certifications: string[]; // e.g. ["Garden", "Sanitation", "Water"]
 }
 
 export interface Trainer {
   id: string;
   name: string;
   country: string;
-  communities: number;
-  active: boolean;
+  assignedCommunities: number;
+  communities?: number; // alias
+  activeHouseholds: number;
+  performanceScore: number; // 0 - 100
+  phone: string;
+  email: string;
+  active?: boolean;
 }
 
 export interface Notification {
   id: string;
   title: string;
-  body: string;
-  type: "proposal" | "approval" | "activity" | "report" | "certification";
+  body?: string;
+  message?: string;
+  type: "proposal" | "activity" | "certification" | "system" | "approval" | "report";
+  link?: string;
   read: boolean;
-  at: string;
+  at?: string;
+  createdAt?: string;
 }
 
 export interface MEIndicator {
   id: string;
-  name: string;
+  name?: string; // alias
+  outputName: string;
+  indicator: string;
   baseline: number;
   target: number;
   actual: number;
+  status: "On track" | "Needs attention" | "Delayed" | "Completed";
   unit: string;
 }
 
 export interface AuditLog {
   id: string;
-  user: string;
   action: string;
-  at: string;
+  user: string;
+  details?: string;
+  at?: string;
+  timestamp?: string;
+}
+
+export interface SystemSettings {
+  organisation: string;
+  tagline: string;
+  currencies: string[];
+  countries: string[];
 }
 
 export interface AppData {
@@ -244,10 +304,5 @@ export interface AppData {
   notifications: Notification[];
   indicators: MEIndicator[];
   auditLogs: AuditLog[];
-  settings: {
-    organisation: string;
-    tagline: string;
-    currencies: string[];
-    countries: string[];
-  };
+  settings: SystemSettings;
 }

@@ -117,11 +117,14 @@ function DashboardPage() {
   }));
 
   // Chart 3: Households vs Certification by Community
-  const communityData = appData.communities.map((c) => ({
-    name: c.name,
-    Registered: c.households,
-    Certified: c.certified ? c.households : Math.round(c.households * 0.4),
-  }));
+  const communityData = appData.communities.map((c) => {
+    const hh = c.householdsCount ?? c.households ?? 50;
+    return {
+      name: c.name,
+      Registered: hh,
+      Certified: c.certified ? hh : Math.round(hh * 0.4),
+    };
+  });
 
   return (
     <div className="space-y-6">

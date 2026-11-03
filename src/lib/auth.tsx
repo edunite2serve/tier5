@@ -9,7 +9,7 @@ export interface SessionUser {
   email: string;
   role: Role;
   country: string;
-  avatarColor: string;
+  avatarColor?: string | undefined;
 }
 
 interface AuthContextValue {

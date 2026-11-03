@@ -108,7 +108,7 @@ export const getDashboardStats = createServerFn({ method: "GET" }).handler(async
     ).length,
     upcomingActivities: store.proposals
       .flatMap((p) => p.activities)
-      .filter((a) => a.status === "In Progress" || a.status === "Not Started").length,
+      .filter((a) => a.status === "In Progress" || a.status === "Planned").length,
   };
 });
 
