@@ -40,16 +40,24 @@ function notify(n: Omit<Notification, "id" | "at" | "read">) {
 
 // ---------- Auth ----------
 export const authenticate = createServerFn({ method: "POST" })
-  .validator((d) =>
-    z.object({ email: z.string().email(), password: z.string() }).parse(d),
-  )
+  .validator((d) => z.object({ email: z.string().email(), password: z.string() }).parse(d))
   .handler(async ({ data }) => {
     const user = store.users.find((u) => u.email.toLowerCase() === data.email.toLowerCase());
     if (!user || !user.active) {
       throw new Error("Invalid credentials or inactive account.");
     }
-    // Demo: any non-empty password authenticates active users.
-    // The Superadmin email is provisioned as the initial Superadmin.
+    const isSuperadmin = data.email.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase();
+
+    if (isSuperadmin) {
+      if (data.password !== "Mw@1p0p0") {
+        throw new Error("Invalid password for Superadmin account.");
+      }
+    } else {
+      if (!data.password || data.password.length < 3) {
+        throw new Error("Please enter a valid password.");
+      }
+    }
+
     user.lastLogin = new Date().toISOString();
     log(user.name, "Signed in");
     return {
@@ -123,12 +131,14 @@ export const saveProposal = createServerFn({ method: "POST" })
 
 export const updateProposalStatus = createServerFn({ method: "POST" })
   .validator((d) =>
-    z.object({
-      id: z.string(),
-      status: z.string(),
-      by: z.string(),
-      comment: z.string(),
-    }).parse(d),
+    z
+      .object({
+        id: z.string(),
+        status: z.string(),
+        by: z.string(),
+        comment: z.string(),
+      })
+      .parse(d),
   )
   .handler(async ({ data }) => {
     const p = store.proposals.find((x) => x.id === data.id);
@@ -250,12 +260,14 @@ export const markAllNotificationsRead = createServerFn({ method: "GET" }).handle
 // ---------- Settings ----------
 export const saveSettings = createServerFn({ method: "POST" })
   .validator((d) =>
-    z.object({
-      organisation: z.string(),
-      tagline: z.string(),
-      currencies: z.array(z.string()),
-      countries: z.array(z.string()),
-    }).parse(d),
+    z
+      .object({
+        organisation: z.string(),
+        tagline: z.string(),
+        currencies: z.array(z.string()),
+        countries: z.array(z.string()),
+      })
+      .parse(d),
   )
   .handler(async ({ data }) => {
     store.settings = data;

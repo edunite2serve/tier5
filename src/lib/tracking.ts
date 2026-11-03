@@ -84,9 +84,7 @@ export const postTrackingEvent = (
 // unreadable (document.cookie throws in a sandboxed iframe).
 export const getTrackingSessionId = () => {
   try {
-    const sid = document.cookie.match(
-      /(?:^|;\s*)__vibe_sid=([0-9a-f-]{36})(?:;|$)/,
-    )?.[1];
+    const sid = document.cookie.match(/(?:^|;\s*)__vibe_sid=([0-9a-f-]{36})(?:;|$)/)?.[1];
     if (sid) return sid;
   } catch {
     /* ignore */
@@ -110,9 +108,7 @@ export function buildTrackingPayload(formId: string, formName: string) {
     projectId: TRACKING_CONFIG.projectId,
     sessionId: getTrackingSessionId(),
     properties: {
-      deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
-        ? "mobile"
-        : "desktop",
+      deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
       source: "ai_studio",
       projectId: TRACKING_CONFIG.projectId,
       formName,

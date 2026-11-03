@@ -61,7 +61,9 @@ function UsersPage() {
                   </Avatar>
                   <div>
                     <p className="font-bold text-sm">{u.name}</p>
-                    <p className="text-xs text-muted-foreground">{u.email} · {u.country}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {u.email} · {u.country}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">

@@ -40,12 +40,14 @@ export const Route = createFileRoute("/dashboard")({
       { title: "Dashboard — FARM STEW Program Management" },
       {
         name: "description",
-        content: "Overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
+        content:
+          "Overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
       },
       { property: "og:title", content: "Dashboard — FARM STEW Program Management" },
       {
         property: "og:description",
-        content: "Overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
+        content:
+          "Overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -93,10 +95,13 @@ function DashboardPage() {
   }
 
   // Chart 1: Proposals by Status
-  const statusCounts = appData.proposals.reduce((acc, p) => {
-    acc[p.status] = (acc[p.status] || 0) + 1;
-    return acc;
-  }, {} as Record<string, number>);
+  const statusCounts = appData.proposals.reduce(
+    (acc, p) => {
+      acc[p.status] = (acc[p.status] || 0) + 1;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
 
   const proposalStatusData = Object.entries(statusCounts).map(([name, value]) => ({
     name,
@@ -185,9 +190,7 @@ function DashboardPage() {
                   </div>
                 </div>
                 <div className="mt-2">
-                  <p className="font-display text-3xl font-bold text-foreground">
-                    {item.value}
-                  </p>
+                  <p className="font-display text-3xl font-bold text-foreground">{item.value}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{item.sub}</p>
                 </div>
                 <div className="mt-3">
@@ -305,11 +308,19 @@ function DashboardPage() {
                 <BarChart data={budgetData}>
                   <XAxis dataKey="name" stroke="currentColor" fontSize={12} />
                   <YAxis stroke="currentColor" fontSize={12} />
-                  <Tooltip
-                    formatter={(value) => [`$${Number(value).toLocaleString()}`, ""]}
+                  <Tooltip formatter={(value) => [`$${Number(value).toLocaleString()}`, ""]} />
+                  <Bar
+                    dataKey="ApprovedBudget"
+                    fill="var(--color-primary)"
+                    name="Approved Budget"
+                    radius={[4, 4, 0, 0]}
                   />
-                  <Bar dataKey="ApprovedBudget" fill="var(--color-primary)" name="Approved Budget" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Expenditure" fill="var(--color-success)" name="Expenditure" radius={[4, 4, 0, 0]} />
+                  <Bar
+                    dataKey="Expenditure"
+                    fill="var(--color-success)"
+                    name="Expenditure"
+                    radius={[4, 4, 0, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>

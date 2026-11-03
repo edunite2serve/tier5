@@ -10,7 +10,10 @@ export const Route = createFileRoute("/monitoring")({
   head: () => ({
     meta: [
       { title: "Monitoring & Evaluation — FARM STEW" },
-      { name: "description", content: "Track programme indicators, targets, baselines and certification metrics." },
+      {
+        name: "description",
+        content: "Track programme indicators, targets, baselines and certification metrics.",
+      },
     ],
   }),
   component: MonitoringPage,

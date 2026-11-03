@@ -11,7 +11,10 @@ export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
       { title: "System Settings — FARM STEW" },
-      { name: "description", content: "Configure organisation info, currencies and system preferences." },
+      {
+        name: "description",
+        content: "Configure organisation info, currencies and system preferences.",
+      },
     ],
   }),
   component: SettingsPage,
@@ -60,7 +63,9 @@ function SettingsPage() {
           </div>
           <div>
             <label className="text-sm font-medium">Supported Currencies</label>
-            <p className="text-xs text-muted-foreground">{appData.settings.currencies.join(", ")}</p>
+            <p className="text-xs text-muted-foreground">
+              {appData.settings.currencies.join(", ")}
+            </p>
           </div>
           <Button>Save Settings</Button>
         </CardContent>

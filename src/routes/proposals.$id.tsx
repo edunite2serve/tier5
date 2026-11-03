@@ -6,7 +6,15 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { ArrowLeft, CheckCircle2, FileText, Globe2, DollarSign, Calendar, Download } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  FileText,
+  Globe2,
+  DollarSign,
+  Calendar,
+  Download,
+} from "lucide-react";
 
 export const Route = createFileRoute("/proposals/$id")({
   head: () => ({
@@ -65,9 +73,7 @@ function ProposalDetailPage() {
               </Badge>
               <Badge>{proposal.status}</Badge>
             </div>
-            <h1 className="font-display text-2xl font-bold text-foreground">
-              {proposal.title}
-            </h1>
+            <h1 className="font-display text-2xl font-bold text-foreground">{proposal.title}</h1>
           </div>
         </div>
         <Button variant="outline" className="gap-2" onClick={() => window.print()}>
@@ -96,9 +102,7 @@ function ProposalDetailPage() {
         <Card>
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground">Target Communities</p>
-            <p className="font-display text-2xl font-bold">
-              {proposal.locations.length} Locations
-            </p>
+            <p className="font-display text-2xl font-bold">{proposal.locations.length} Locations</p>
           </CardContent>
         </Card>
       </div>
@@ -126,11 +130,15 @@ function ProposalDetailPage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Contact Person</p>
-                  <p className="font-semibold">{proposal.contactPerson} ({proposal.contactPosition})</p>
+                  <p className="font-semibold">
+                    {proposal.contactPerson} ({proposal.contactPosition})
+                  </p>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Email / Phone</p>
-                  <p className="font-semibold">{proposal.contactEmail} · {proposal.contactPhone}</p>
+                  <p className="font-semibold">
+                    {proposal.contactEmail} · {proposal.contactPhone}
+                  </p>
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Funding Requirements</p>
@@ -151,8 +159,12 @@ function ProposalDetailPage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 {proposal.locations.map((loc) => (
                   <div key={loc.id} className="p-3 border rounded-lg">
-                    <p className="font-bold">{loc.community}, {loc.district}</p>
-                    <p className="text-xs text-muted-foreground">{loc.country} · TA: {loc.traditionalAuthority}</p>
+                    <p className="font-bold">
+                      {loc.community}, {loc.district}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {loc.country} · TA: {loc.traditionalAuthority}
+                    </p>
                   </div>
                 ))}
               </div>

@@ -53,12 +53,36 @@ function ReportsPage() {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {[
-          { title: "Monthly Programme Progress Report", desc: "Household visits, training sessions and community events.", type: "Operational" },
-          { title: "Quarterly M&E Performance Report", desc: "Progress against target indicators across 5 outcomes.", type: "M&E" },
-          { title: "Annual Programme Impact Report", desc: "Full year achievements, household certifications and impact.", type: "Annual" },
-          { title: "Three-Year Proposal Budget vs Actuals", desc: "Financial summary, expenditure and budget variances.", type: "Financial" },
-          { title: "Household & Community Certification Summary", desc: "Certified households, communities and badges.", type: "Certification" },
-          { title: "Field Trainer Performance Report", desc: "Trainer engagement, community visits and activity metrics.", type: "HR" },
+          {
+            title: "Monthly Programme Progress Report",
+            desc: "Household visits, training sessions and community events.",
+            type: "Operational",
+          },
+          {
+            title: "Quarterly M&E Performance Report",
+            desc: "Progress against target indicators across 5 outcomes.",
+            type: "M&E",
+          },
+          {
+            title: "Annual Programme Impact Report",
+            desc: "Full year achievements, household certifications and impact.",
+            type: "Annual",
+          },
+          {
+            title: "Three-Year Proposal Budget vs Actuals",
+            desc: "Financial summary, expenditure and budget variances.",
+            type: "Financial",
+          },
+          {
+            title: "Household & Community Certification Summary",
+            desc: "Certified households, communities and badges.",
+            type: "Certification",
+          },
+          {
+            title: "Field Trainer Performance Report",
+            desc: "Trainer engagement, community visits and activity metrics.",
+            type: "HR",
+          },
         ].map((report) => (
           <Card key={report.title} className="card-elevated flex flex-col justify-between">
             <CardHeader>
@@ -71,11 +95,21 @@ function ReportsPage() {
             </CardHeader>
             <CardContent className="pt-0">
               <div className="flex items-center gap-2">
-                <Button size="sm" variant="outline" className="flex-1" onClick={() => exportReport(report.title, "PDF")}>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="flex-1"
+                  onClick={() => exportReport(report.title, "PDF")}
+                >
                   <Download className="mr-1 h-3.5 w-3.5" /> PDF
                 </Button>
 
-                <Button size="sm" variant="outline" className="flex-1" onClick={() => exportReport(report.title, "Excel")}>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="flex-1"
+                  onClick={() => exportReport(report.title, "Excel")}
+                >
                   <Download className="mr-1 h-3.5 w-3.5" /> Excel
                 </Button>
               </div>

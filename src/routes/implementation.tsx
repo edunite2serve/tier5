@@ -10,7 +10,11 @@ export const Route = createFileRoute("/implementation")({
   head: () => ({
     meta: [
       { title: "Programme Implementation — FARM STEW" },
-      { name: "description", content: "Operational tracking of field training, community engagement and household visits." },
+      {
+        name: "description",
+        content:
+          "Operational tracking of field training, community engagement and household visits.",
+      },
     ],
   }),
   component: ImplementationPage,
@@ -71,19 +75,21 @@ function ImplementationPage() {
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
-            {appData.proposals.flatMap((p) => p.activities).map((a) => (
-              <div key={a.id} className="flex items-center justify-between p-3 border rounded-lg">
-                <div>
-                  <p className="font-bold text-sm">{a.title}</p>
-                  <p className="text-xs text-muted-foreground">
-                    Responsible: {a.responsible} · Start: {a.startDate} · End: {a.endDate}
-                  </p>
+            {appData.proposals
+              .flatMap((p) => p.activities)
+              .map((a) => (
+                <div key={a.id} className="flex items-center justify-between p-3 border rounded-lg">
+                  <div>
+                    <p className="font-bold text-sm">{a.title}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Responsible: {a.responsible} · Start: {a.startDate} · End: {a.endDate}
+                    </p>
+                  </div>
+                  <Badge variant={a.status === "Completed" ? "default" : "outline"}>
+                    {a.status}
+                  </Badge>
                 </div>
-                <Badge variant={a.status === "Completed" ? "default" : "outline"}>
-                  {a.status}
-                </Badge>
-              </div>
-            ))}
+              ))}
           </div>
         </CardContent>
       </Card>

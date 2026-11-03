@@ -66,7 +66,10 @@ const STATUS_BADGES: Record<ProposalStatus, { bg: string; text: string }> = {
   Draft: { bg: "bg-muted text-muted-foreground", text: "Draft" },
   Submitted: { bg: "bg-warning/20 text-warning-foreground border-warning", text: "Submitted" },
   "Under Review": { bg: "bg-info/20 text-info border-info", text: "Under Review" },
-  "Revision Requested": { bg: "bg-destructive/20 text-destructive border-destructive", text: "Revision Requested" },
+  "Revision Requested": {
+    bg: "bg-destructive/20 text-destructive border-destructive",
+    text: "Revision Requested",
+  },
   Approved: { bg: "bg-success/20 text-success border-success", text: "Approved" },
   Rejected: { bg: "bg-destructive text-destructive-foreground", text: "Rejected" },
   Archived: { bg: "bg-muted text-muted-foreground", text: "Archived" },
@@ -229,12 +232,8 @@ function ProposalsIndexPage() {
                           {p.startYear} – {p.endYear} (3 Years)
                         </span>
                       </div>
-                      <h3 className="font-display text-xl font-bold text-foreground">
-                        {p.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2">
-                        {p.description}
-                      </p>
+                      <h3 className="font-display text-xl font-bold text-foreground">{p.title}</h3>
+                      <p className="text-sm text-muted-foreground line-clamp-2">{p.description}</p>
                       <div className="flex flex-wrap gap-4 text-xs text-muted-foreground pt-1">
                         <span className="flex items-center gap-1">
                           <Globe2 className="h-3.5 w-3.5" />
@@ -245,8 +244,8 @@ function ProposalsIndexPage() {
                           {p.contactPerson} ({p.contactPosition})
                         </span>
                         <span className="flex items-center gap-1">
-                          <DollarSign className="h-3.5 w-3.5" />
-                          ${p.totalCost.toLocaleString()} {p.currency}
+                          <DollarSign className="h-3.5 w-3.5" />${p.totalCost.toLocaleString()}{" "}
+                          {p.currency}
                         </span>
                       </div>
                     </div>

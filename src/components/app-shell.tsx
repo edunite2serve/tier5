@@ -23,12 +23,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["*"] },
@@ -38,7 +33,12 @@ const NAV = [
   { to: "/reports", label: "Reports", icon: ClipboardCheck, roles: ["*"] },
   { to: "/communities", label: "Communities", icon: MapPin, roles: ["*"] },
   { to: "/users", label: "Users", icon: Users, roles: ["Superadmin", "System Administrator"] },
-  { to: "/settings", label: "Settings", icon: Settings, roles: ["Superadmin", "System Administrator"] },
+  {
+    to: "/settings",
+    label: "Settings",
+    icon: Settings,
+    roles: ["Superadmin", "System Administrator"],
+  },
 ];
 
 function initials(name: string) {
@@ -68,17 +68,15 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const SidebarContent = (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
-      <div className="flex items-center gap-3 border-b border-sidebar-border px-6 py-5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg brand-gradient text-white">
-          <Tractor className="h-6 w-6" />
-        </div>
+      <div className="flex items-center gap-3 border-b border-sidebar-border px-6 py-4">
+        <img
+          src="https://vibe.filesafe.space/1793728712642148316/attachments/1a139a3a-6346-40a5-9217-eff9cf95c6fb.png"
+          alt="FARM STEW Logo"
+          className="h-10 w-auto object-contain bg-white rounded p-1"
+        />
         <div className="min-w-0">
-          <p className="truncate font-display text-lg font-bold leading-tight">
-            FARM STEW
-          </p>
-          <p className="truncate text-xs text-sidebar-foreground/60">
-            Program Management
-          </p>
+          <p className="truncate font-display text-base font-bold leading-tight">FARM STEW</p>
+          <p className="truncate text-xs text-sidebar-foreground/70">Program Management</p>
         </div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
@@ -111,9 +109,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Avatar>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">{user.name}</p>
-            <p className="truncate text-xs text-sidebar-foreground/60">
-              {user.role}
-            </p>
+            <p className="truncate text-xs text-sidebar-foreground/60">{user.role}</p>
           </div>
           <Button
             variant="ghost"
@@ -141,12 +137,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="flex h-16 items-center gap-4 border-b border-border bg-card px-4 lg:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="lg:hidden"
-                aria-label="Open menu"
-              >
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
@@ -157,29 +148,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Sheet>
           <div className="relative hidden flex-1 max-w-md md:block">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              placeholder="Search proposals, communities, households..."
-              className="pl-9"
-            />
+            <Input placeholder="Search proposals, communities, households..." className="pl-9" />
           </div>
           <div className="ml-auto flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
+            <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
+              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
             <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
               <Bell className="h-5 w-5" />
-              <Badge className="absolute -right-1 -top-1 h-4 min-w-4 px-1 text-[10px]">
-                2
-              </Badge>
+              <Badge className="absolute -right-1 -top-1 h-4 min-w-4 px-1 text-[10px]">2</Badge>
             </Button>
           </div>
         </header>
@@ -204,9 +181,7 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
   if (!user && pathname !== "/login") {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Button onClick={() => window.location.assign("/login")}>
-          Go to login
-        </Button>
+        <Button onClick={() => window.location.assign("/login")}>Go to login</Button>
       </div>
     );
   }

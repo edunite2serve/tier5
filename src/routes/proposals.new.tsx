@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { saveProposal, getAppData } from "@/lib/store.functions";
+import { postTrackingEvent, buildTrackingPayload } from "@/lib/tracking";
 import type { Proposal, ProjectLocation, AnnualTarget, BudgetItem } from "@/lib/types";
 import { useAuth } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -42,10 +43,14 @@ function NewProposalPage() {
 
   // Form State
   const [title, setTitle] = useState("Malawi Community Resilience & Nutrition Programme");
-  const [reference, setReference] = useState(`FS-MW-${new Date().getFullYear()}-00${Math.floor(Math.random() * 90 + 10)}`);
+  const [reference, setReference] = useState(
+    `FS-MW-${new Date().getFullYear()}-00${Math.floor(Math.random() * 90 + 10)}`,
+  );
   const [organisation, setOrganisation] = useState("FARM STEW International");
   const [contactPerson, setContactPerson] = useState(user?.name ?? "Joyce Banda");
-  const [contactPosition, setContactPosition] = useState<string>(user?.role ?? "Country Coordinator");
+  const [contactPosition, setContactPosition] = useState<string>(
+    user?.role ?? "Country Coordinator",
+  );
   const [contactPhone, setContactPhone] = useState("+265 999 12 34 56");
   const [contactEmail, setContactEmail] = useState(user?.email ?? "joyce@farmstew.org");
 
@@ -63,7 +68,9 @@ function NewProposalPage() {
   const [year1Budget, setYear1Budget] = useState(180000);
   const [year2Budget, setYear2Budget] = useState(160000);
   const [year3Budget, setYear3Budget] = useState(140000);
-  const [fundingRequirements, setFundingRequirements] = useState("Grant funding for programme implementation.");
+  const [fundingRequirements, setFundingRequirements] = useState(
+    "Grant funding for programme implementation.",
+  );
 
   const [locations, setLocations] = useState<ProjectLocation[]>([
     {
@@ -78,8 +85,12 @@ function NewProposalPage() {
     },
   ]);
 
-  const [targetPopulation, setTargetPopulation] = useState("Rural smallholder households, women and vulnerable children.");
-  const [generalObjective, setGeneralObjective] = useState("To transform 1,200 households into self-reliant farming families.");
+  const [targetPopulation, setTargetPopulation] = useState(
+    "Rural smallholder households, women and vulnerable children.",
+  );
+  const [generalObjective, setGeneralObjective] = useState(
+    "To transform 1,200 households into self-reliant farming families.",
+  );
 
   async function onSave() {
     if (!title || !reference) {
@@ -109,9 +120,24 @@ function NewProposalPage() {
         fundingRequirements,
         locations,
         targets: [
-          { registeredHouseholds: 400, certifiedHouseholds: 200, registeredCommunities: 8, certifiedCommunities: 4 },
-          { registeredHouseholds: 400, certifiedHouseholds: 300, registeredCommunities: 8, certifiedCommunities: 6 },
-          { registeredHouseholds: 400, certifiedHouseholds: 400, registeredCommunities: 8, certifiedCommunities: 8 },
+          {
+            registeredHouseholds: 400,
+            certifiedHouseholds: 200,
+            registeredCommunities: 8,
+            certifiedCommunities: 4,
+          },
+          {
+            registeredHouseholds: 400,
+            certifiedHouseholds: 300,
+            registeredCommunities: 8,
+            certifiedCommunities: 6,
+          },
+          {
+            registeredHouseholds: 400,
+            certifiedHouseholds: 400,
+            registeredCommunities: 8,
+            certifiedCommunities: 8,
+          },
         ],
         targetPopulation,
         demographics: "60% female-headed households, average household size 5.",
@@ -123,18 +149,83 @@ function NewProposalPage() {
         cycleYear3: "Sustainability assessment and final certification.",
         generalObjective,
         outcomes: [
-          { id: "o1", name: "Fight Hunger", problem: "Low crop yields", intervention: "Organic gardening training", expectedOutcome: "Year-round food supply", indicators: "% households with gardens" },
-          { id: "o2", name: "Save Lives", problem: "Malnutrition", intervention: "Child nutrition & hygiene", expectedOutcome: "Healthier weight in children", indicators: "Child weight metrics" },
-          { id: "o3", name: "Alleviate Poverty", problem: "Low income", intervention: "VSLA & enterprise support", expectedOutcome: "Increased savings & business", indicators: "$ saved per household" },
-          { id: "o4", name: "Restore Hope", problem: "Social isolation", intervention: "Community engagement", expectedOutcome: "Stronger community cohesion", indicators: "Volunteer participation" },
-          { id: "o5", name: "Promote Self-reliance", problem: "Dependence on aid", intervention: "Sustainable farming skills", expectedOutcome: "Independent households", indicators: "% certified households" },
+          {
+            id: "o1",
+            name: "Fight Hunger",
+            problem: "Low crop yields",
+            intervention: "Organic gardening training",
+            expectedOutcome: "Year-round food supply",
+            indicators: "% households with gardens",
+          },
+          {
+            id: "o2",
+            name: "Save Lives",
+            problem: "Malnutrition",
+            intervention: "Child nutrition & hygiene",
+            expectedOutcome: "Healthier weight in children",
+            indicators: "Child weight metrics",
+          },
+          {
+            id: "o3",
+            name: "Alleviate Poverty",
+            problem: "Low income",
+            intervention: "VSLA & enterprise support",
+            expectedOutcome: "Increased savings & business",
+            indicators: "$ saved per household",
+          },
+          {
+            id: "o4",
+            name: "Restore Hope",
+            problem: "Social isolation",
+            intervention: "Community engagement",
+            expectedOutcome: "Stronger community cohesion",
+            indicators: "Volunteer participation",
+          },
+          {
+            id: "o5",
+            name: "Promote Self-reliance",
+            problem: "Dependence on aid",
+            intervention: "Sustainable farming skills",
+            expectedOutcome: "Independent households",
+            indicators: "% certified households",
+          },
         ],
         outputs: [
-          { id: "op1", name: "Productive gardens and farms", description: "Vegetable garden setup", targetBeneficiaries: 1200, annualTargets: [400, 400, 400], indicators: "% with gardens", activities: "Garden training", responsible: "Field Trainer", progress: 0 },
-          { id: "op2", name: "Child nutrition and healthy weight", description: "Recipe demonstrations", targetBeneficiaries: 1200, annualTargets: [400, 400, 400], indicators: "Nutritional score", activities: "Nutrition workshops", responsible: "Field Trainer", progress: 0 },
+          {
+            id: "op1",
+            name: "Productive gardens and farms",
+            description: "Vegetable garden setup",
+            targetBeneficiaries: 1200,
+            annualTargets: [400, 400, 400],
+            indicators: "% with gardens",
+            activities: "Garden training",
+            responsible: "Field Trainer",
+            progress: 0,
+          },
+          {
+            id: "op2",
+            name: "Child nutrition and healthy weight",
+            description: "Recipe demonstrations",
+            targetBeneficiaries: 1200,
+            annualTargets: [400, 400, 400],
+            indicators: "Nutritional score",
+            activities: "Nutrition workshops",
+            responsible: "Field Trainer",
+            progress: 0,
+          },
         ],
         activities: [
-          { id: "a1", title: "Community launch meeting", responsible: contactPerson, startDate: "2025-01-15", endDate: "2025-02-15", budget: 3000, expectedResults: "Community buy-in", status: "Not Started", year: 1 },
+          {
+            id: "a1",
+            title: "Community launch meeting",
+            responsible: contactPerson,
+            startDate: "2025-01-15",
+            endDate: "2025-02-15",
+            budget: 3000,
+            expectedResults: "Community buy-in",
+            status: "Not Started",
+            year: 1,
+          },
         ],
         methodology: [
           "Training of Trainers (TOT)",
@@ -143,8 +234,24 @@ function NewProposalPage() {
         ],
         orgStructure: "Country Coordinator → Field Trainers → Volunteers",
         budget: [
-          { id: "b1", category: "Personnel", description: "Staff salaries", year1: 60000, year2: 55000, year3: 50000, expenditure: 0 },
-          { id: "b2", category: "Operations", description: "Field logistics", year1: 30000, year2: 25000, year3: 20000, expenditure: 0 },
+          {
+            id: "b1",
+            category: "Personnel",
+            description: "Staff salaries",
+            year1: 60000,
+            year2: 55000,
+            year3: 50000,
+            expenditure: 0,
+          },
+          {
+            id: "b2",
+            category: "Operations",
+            description: "Field logistics",
+            year1: 30000,
+            year2: 25000,
+            year3: 20000,
+            expenditure: 0,
+          },
         ],
         appendices: [],
         status: "Draft",
@@ -163,6 +270,31 @@ function NewProposalPage() {
       };
 
       await saveFn({ data: newProp });
+
+      // Track proposal submission in CRM via form tracking integration
+      const nameParts = contactPerson.trim().split(/\s+/);
+      const firstName = nameParts[0] || "";
+      const lastName = nameParts.slice(1).join(" ") || "";
+
+      const trackingPayload = buildTrackingPayload("new-proposal-form", "New Proposal Submission");
+      trackingPayload.formData = {
+        email: contactEmail,
+        phone: contactPhone,
+        first_name: firstName,
+        last_name: lastName,
+        company_name: organisation,
+        title,
+      };
+      trackingPayload.formLabels = {
+        email: "Email",
+        phone: "Phone",
+        first_name: "First Name",
+        last_name: "Last Name",
+        company_name: "Organisation",
+        title: "Project Title",
+      };
+      postTrackingEvent(trackingPayload);
+
       toast.success("Proposal created successfully");
       navigate({ to: "/proposals" });
     } catch (err) {
@@ -207,7 +339,9 @@ function NewProposalPage() {
           <Card className="card-elevated">
             <CardHeader>
               <CardTitle>Section 1: Organisation Information</CardTitle>
-              <CardDescription>Details of the implementing organisation and contact person</CardDescription>
+              <CardDescription>
+                Details of the implementing organisation and contact person
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
@@ -225,7 +359,10 @@ function NewProposalPage() {
                 </div>
                 <div>
                   <label className="text-sm font-medium">Position</label>
-                  <Input value={contactPosition} onChange={(e) => setContactPosition(e.target.value)} />
+                  <Input
+                    value={contactPosition}
+                    onChange={(e) => setContactPosition(e.target.value)}
+                  />
                 </div>
                 <div>
                   <label className="text-sm font-medium">Telephone Number</label>
@@ -253,20 +390,36 @@ function NewProposalPage() {
               </div>
               <div>
                 <label className="text-sm font-medium">Project Description</label>
-                <Textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={3} />
+                <Textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  rows={3}
+                />
               </div>
               <div>
                 <label className="text-sm font-medium">Programme Objectives</label>
-                <Textarea value={objectives} onChange={(e) => setObjectives(e.target.value)} rows={3} />
+                <Textarea
+                  value={objectives}
+                  onChange={(e) => setObjectives(e.target.value)}
+                  rows={3}
+                />
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="text-sm font-medium">Start Year</label>
-                  <Input type="number" value={startYear} onChange={(e) => setStartYear(Number(e.target.value))} />
+                  <Input
+                    type="number"
+                    value={startYear}
+                    onChange={(e) => setStartYear(Number(e.target.value))}
+                  />
                 </div>
                 <div>
                   <label className="text-sm font-medium">End Year</label>
-                  <Input type="number" value={endYear} onChange={(e) => setEndYear(Number(e.target.value))} />
+                  <Input
+                    type="number"
+                    value={endYear}
+                    onChange={(e) => setEndYear(Number(e.target.value))}
+                  />
                 </div>
               </div>
             </CardContent>
@@ -287,24 +440,44 @@ function NewProposalPage() {
                 </div>
                 <div>
                   <label className="text-sm font-medium">Total Programme Cost</label>
-                  <Input type="number" value={totalCost} onChange={(e) => setTotalCost(Number(e.target.value))} />
+                  <Input
+                    type="number"
+                    value={totalCost}
+                    onChange={(e) => setTotalCost(Number(e.target.value))}
+                  />
                 </div>
                 <div>
                   <label className="text-sm font-medium">Year 1 Budget</label>
-                  <Input type="number" value={year1Budget} onChange={(e) => setYear1Budget(Number(e.target.value))} />
+                  <Input
+                    type="number"
+                    value={year1Budget}
+                    onChange={(e) => setYear1Budget(Number(e.target.value))}
+                  />
                 </div>
                 <div>
                   <label className="text-sm font-medium">Year 2 Budget</label>
-                  <Input type="number" value={year2Budget} onChange={(e) => setYear2Budget(Number(e.target.value))} />
+                  <Input
+                    type="number"
+                    value={year2Budget}
+                    onChange={(e) => setYear2Budget(Number(e.target.value))}
+                  />
                 </div>
                 <div>
                   <label className="text-sm font-medium">Year 3 Budget</label>
-                  <Input type="number" value={year3Budget} onChange={(e) => setYear3Budget(Number(e.target.value))} />
+                  <Input
+                    type="number"
+                    value={year3Budget}
+                    onChange={(e) => setYear3Budget(Number(e.target.value))}
+                  />
                 </div>
               </div>
               <div>
                 <label className="text-sm font-medium">Funding Requirements</label>
-                <Textarea value={fundingRequirements} onChange={(e) => setFundingRequirements(e.target.value)} rows={2} />
+                <Textarea
+                  value={fundingRequirements}
+                  onChange={(e) => setFundingRequirements(e.target.value)}
+                  rows={2}
+                />
               </div>
             </CardContent>
           </Card>
@@ -315,7 +488,9 @@ function NewProposalPage() {
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
                 <CardTitle>Section 4: Project Locations</CardTitle>
-                <CardDescription>Register target countries, districts and communities</CardDescription>
+                <CardDescription>
+                  Register target countries, districts and communities
+                </CardDescription>
               </div>
               <Button
                 size="sm"
@@ -341,7 +516,10 @@ function NewProposalPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               {locations.map((loc, idx) => (
-                <div key={loc.id} className="grid gap-3 p-4 rounded-lg border border-border sm:grid-cols-3">
+                <div
+                  key={loc.id}
+                  className="grid gap-3 p-4 rounded-lg border border-border sm:grid-cols-3"
+                >
                   <div>
                     <label className="text-xs font-medium">Country</label>
                     <Input
@@ -390,11 +568,19 @@ function NewProposalPage() {
             <CardContent className="space-y-4">
               <div>
                 <label className="text-sm font-medium">General Programme Objective</label>
-                <Textarea value={generalObjective} onChange={(e) => setGeneralObjective(e.target.value)} rows={3} />
+                <Textarea
+                  value={generalObjective}
+                  onChange={(e) => setGeneralObjective(e.target.value)}
+                  rows={3}
+                />
               </div>
               <div>
                 <label className="text-sm font-medium">Target Population Description</label>
-                <Textarea value={targetPopulation} onChange={(e) => setTargetPopulation(e.target.value)} rows={3} />
+                <Textarea
+                  value={targetPopulation}
+                  onChange={(e) => setTargetPopulation(e.target.value)}
+                  rows={3}
+                />
               </div>
             </CardContent>
           </Card>

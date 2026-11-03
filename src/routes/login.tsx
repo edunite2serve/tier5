@@ -69,22 +69,29 @@ function LoginPage() {
       {/* Brand panel */}
       <div className="relative hidden flex-col justify-between brand-gradient p-12 text-white lg:flex">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 backdrop-blur">
-            <Tractor className="h-7 w-7" />
+          <div className="rounded-xl bg-white p-2 shadow-md">
+            <img
+              src="https://vibe.filesafe.space/1793728712642148316/attachments/1a139a3a-6346-40a5-9217-eff9cf95c6fb.png"
+              alt="FARM STEW"
+              className="h-12 w-auto object-contain"
+            />
           </div>
           <div>
             <p className="font-display text-2xl font-bold leading-tight">FARM STEW</p>
-            <p className="text-sm text-white/70">Program Management System</p>
+            <p className="text-sm text-white/80">Program Management System</p>
           </div>
         </div>
         <div className="max-w-md space-y-6">
           <h1 className="font-display text-4xl font-bold leading-tight">
-            Fighting Hunger.<br />Saving Lives.<br />Restoring Hope.
+            Fighting Hunger.
+            <br />
+            Saving Lives.
+            <br />
+            Restoring Hope.
           </h1>
           <p className="text-white/80">
-            Manage three-year programme proposals, community engagement, household
-            certification, monitoring, budgets and reporting — across countries,
-            districts and communities.
+            Manage three-year programme proposals, community engagement, household certification,
+            monitoring, budgets and reporting — across countries, districts and communities.
           </p>
           <div className="grid grid-cols-3 gap-4 pt-6">
             {[
@@ -100,8 +107,7 @@ function LoginPage() {
           </div>
         </div>
         <p className="text-xs text-white/60">
-          Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote
-          Self-reliance
+          Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance
         </p>
       </div>
 
@@ -110,13 +116,15 @@ function LoginPage() {
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg brand-gradient text-white">
-                <Tractor className="h-6 w-6" />
+              <div className="rounded-lg bg-white p-1.5 shadow-sm border">
+                <img
+                  src="https://vibe.filesafe.space/1793728712642148316/attachments/1a139a3a-6346-40a5-9217-eff9cf95c6fb.png"
+                  alt="FARM STEW"
+                  className="h-10 w-auto object-contain"
+                />
               </div>
               <div>
-                <p className="font-display text-lg font-bold text-foreground">
-                  FARM STEW
-                </p>
+                <p className="font-display text-lg font-bold text-foreground">FARM STEW</p>
                 <p className="text-xs text-muted-foreground">Program Management</p>
               </div>
             </div>
@@ -220,8 +228,9 @@ function LoginPage() {
           </Card>
 
           <p className="mt-6 text-center text-xs text-muted-foreground">
-            Demo: any non-empty password signs in an active account. The
-            Superadmin account is pre-provisioned.
+            Superadmin account:{" "}
+            <span className="font-semibold text-foreground">yohanechepe@gmail.com</span> · Password:{" "}
+            <span className="font-mono font-semibold text-foreground">Mw@1p0p0</span>
           </p>
         </div>
       </div>

@@ -10,7 +10,10 @@ export const Route = createFileRoute("/communities")({
   head: () => ({
     meta: [
       { title: "Communities — FARM STEW" },
-      { name: "description", content: "Target communities, household registrations and certification status." },
+      {
+        name: "description",
+        content: "Target communities, household registrations and certification status.",
+      },
     ],
   }),
   component: CommunitiesPage,
@@ -54,13 +57,21 @@ function CommunitiesPage() {
                 <MapPin className="h-4 w-4 text-muted-foreground" />
               </div>
               <CardTitle className="text-lg mt-2">{c.name}</CardTitle>
-              <CardDescription>{c.district}, {c.country}</CardDescription>
+              <CardDescription>
+                {c.district}, {c.country}
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-1 text-xs text-muted-foreground">
-                <p>Households: <strong className="text-foreground">{c.households}</strong></p>
-                <p>Trainer: <strong className="text-foreground">{c.trainer}</strong></p>
-                <p>Implementation Year: <strong className="text-foreground">Year {c.year}</strong></p>
+                <p>
+                  Households: <strong className="text-foreground">{c.households}</strong>
+                </p>
+                <p>
+                  Trainer: <strong className="text-foreground">{c.trainer}</strong>
+                </p>
+                <p>
+                  Implementation Year: <strong className="text-foreground">Year {c.year}</strong>
+                </p>
               </div>
             </CardContent>
           </Card>
