@@ -104,7 +104,7 @@ export const getDashboardStats = createServerFn({ method: "GET" }).handler(async
     totalBudget,
     totalExpenditure,
     pendingApprovals: store.proposals.filter((p) =>
-      ["Submitted", "Under Review", "Revision Requested"].includes(p.status),
+      ["Submitted for review", "Under review", "Revision requested"].includes(p.status),
     ).length,
     upcomingActivities: store.proposals
       .flatMap((p) => p.activities)

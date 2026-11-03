@@ -64,9 +64,12 @@ export const Route = createFileRoute("/proposals/")({
 
 const STATUS_BADGES: Record<ProposalStatus, { bg: string; text: string }> = {
   Draft: { bg: "bg-muted text-muted-foreground", text: "Draft" },
-  Submitted: { bg: "bg-warning/20 text-warning-foreground border-warning", text: "Submitted" },
-  "Under Review": { bg: "bg-info/20 text-info border-info", text: "Under Review" },
-  "Revision Requested": {
+  "Submitted for review": {
+    bg: "bg-warning/20 text-warning-foreground border-warning",
+    text: "Submitted",
+  },
+  "Under review": { bg: "bg-info/20 text-info border-info", text: "Under Review" },
+  "Revision requested": {
     bg: "bg-destructive/20 text-destructive border-destructive",
     text: "Revision Requested",
   },
@@ -117,10 +120,11 @@ function ProposalsIndexPage() {
   }
 
   const proposals = appData.proposals.filter((p) => {
+    const contactPerson = p.contactPerson ?? p.mainContact ?? "";
     const matchesSearch =
       p.title.toLowerCase().includes(search.toLowerCase()) ||
       p.reference.toLowerCase().includes(search.toLowerCase()) ||
-      p.contactPerson.toLowerCase().includes(search.toLowerCase());
+      contactPerson.toLowerCase().includes(search.toLowerCase());
     const matchesStatus = statusFilter === "all" || p.status === statusFilter;
     const matchesCountry =
       countryFilter === "all" ||
@@ -175,9 +179,9 @@ function ProposalsIndexPage() {
                 <SelectContent>
                   <SelectItem value="all">All Status</SelectItem>
                   <SelectItem value="Draft">Draft</SelectItem>
-                  <SelectItem value="Submitted">Submitted</SelectItem>
-                  <SelectItem value="Under Review">Under Review</SelectItem>
-                  <SelectItem value="Revision Requested">Revision Requested</SelectItem>
+                  <SelectItem value="Submitted for review">Submitted</SelectItem>
+                  <SelectItem value="Under review">Under Review</SelectItem>
+                  <SelectItem value="Revision requested">Revision Requested</SelectItem>
                   <SelectItem value="Approved">Approved</SelectItem>
                   <SelectItem value="Rejected">Rejected</SelectItem>
                 </SelectContent>
@@ -241,7 +245,7 @@ function ProposalsIndexPage() {
                         </span>
                         <span className="flex items-center gap-1">
                           <Building className="h-3.5 w-3.5" />
-                          {p.contactPerson} ({p.contactPosition})
+                          {p.contactPerson ?? p.mainContact} ({p.contactPosition ?? p.position})
                         </span>
                         <span className="flex items-center gap-1">
                           <DollarSign className="h-3.5 w-3.5" />${p.totalCost.toLocaleString()}{" "}
@@ -270,13 +274,13 @@ function ProposalsIndexPage() {
                         </Button>
                       )}
 
-                      {canApprove && p.status === "Submitted" && (
+                      {canApprove && p.status === "Submitted for review" && (
                         <Button
                           size="sm"
                           variant="outline"
                           onClick={() => {
                             setSelectedProposal(p);
-                            setActionStatus("Revision Requested");
+                            setActionStatus("Revision requested");
                           }}
                         >
                           <Clock className="mr-1 h-4 w-4" /> Request Revision

@@ -75,7 +75,12 @@ export interface AnnualTarget {
 export interface ProgrammeOutput {
   id: string;
   name: string;
-  pillar?: "Fight Hunger" | "Prevent Disease" | "Alleviate Poverty" | "Restore Hope" | "Promote Self-reliance";
+  pillar?:
+    | "Fight Hunger"
+    | "Prevent Disease"
+    | "Alleviate Poverty"
+    | "Restore Hope"
+    | "Promote Self-reliance";
   description: string;
   targetBeneficiaries: number;
   annualTargets: [number, number, number];
