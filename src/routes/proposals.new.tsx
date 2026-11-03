@@ -11,7 +11,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { ArrowLeft, Save, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, Save, Plus, Trash2, MapPin } from "lucide-react";
+import React from "react";
+import { ClientOnly } from "@tanstack/react-router";
+
+const LocationPickerMap = React.lazy(() => import("@/components/location-picker-map"));
 
 export const Route = createFileRoute("/proposals/new")({
   head: () => ({
@@ -561,6 +565,26 @@ function NewProposalPage() {
                         )
                       }
                     />
+                  </div>
+                  <div className="sm:col-span-3">
+                    <label className="text-xs font-semibold flex items-center justify-between mb-1">
+                      <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-primary" /> GPS Map Picker</span>
+                      <span className="font-mono text-muted-foreground">{loc.lat}, {loc.lng}</span>
+                    </label>
+                    <ClientOnly fallback={<div className="h-48 bg-muted animate-pulse rounded flex items-center justify-center text-xs">Loading Map...</div>}>
+                      <React.Suspense fallback={<div className="h-48 bg-muted animate-pulse rounded flex items-center justify-center text-xs">Loading Map...</div>}>
+                        <LocationPickerMap
+                          lat={loc.lat}
+                          lng={loc.lng}
+                          communityName={loc.community}
+                          onChange={(lat, lng) =>
+                            setLocations((prev) =>
+                              prev.map((l, i) => (i === idx ? { ...l, lat, lng } : l)),
+                            )
+                          }
+                        />
+                      </React.Suspense>
+                    </ClientOnly>
                   </div>
                 </div>
               ))}

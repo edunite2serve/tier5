@@ -15,6 +15,7 @@ import {
   Calendar,
   Download,
 } from "lucide-react";
+import { exportProposalToPdf, exportProposalToWord } from "@/lib/export-document";
 
 export const Route = createFileRoute("/proposals/$id")({
   head: () => ({
@@ -76,9 +77,14 @@ function ProposalDetailPage() {
             <h1 className="font-display text-2xl font-bold text-foreground">{proposal.title}</h1>
           </div>
         </div>
-        <Button variant="outline" className="gap-2" onClick={() => window.print()}>
-          <Download className="h-4 w-4" /> Export Document
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" size="sm" onClick={() => exportProposalToWord(proposal)} className="gap-1.5">
+            <Download className="h-4 w-4" /> Word (.doc)
+          </Button>
+          <Button variant="default" size="sm" onClick={() => exportProposalToPdf(proposal)} className="gap-1.5">
+            <Download className="h-4 w-4" /> Official PDF
+          </Button>
+        </div>
       </div>
 
       {/* Overview Cards */}
