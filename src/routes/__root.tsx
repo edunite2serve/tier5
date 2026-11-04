@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportVibeError } from "../lib/vibe-error-reporting";
 import { AuthProvider } from "@/lib/auth";
 import { ThemeProvider } from "@/lib/theme";
+import { I18nProvider } from "@/lib/i18n-provider";
 import { AuthenticatedLayout } from "@/components/app-shell";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -146,12 +147,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <AuthProvider>
-          <AuthenticatedLayout>
-            <Outlet />
-          </AuthenticatedLayout>
-          <Toaster position="top-right" />
-        </AuthProvider>
+        <I18nProvider>
+          <AuthProvider>
+            <AuthenticatedLayout>
+              <Outlet />
+            </AuthenticatedLayout>
+            <Toaster position="top-right" />
+          </AuthProvider>
+        </I18nProvider>
       </ThemeProvider>
     </QueryClientProvider>
   );

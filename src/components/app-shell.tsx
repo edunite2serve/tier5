@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useTheme } from "@/lib/theme";
+import { useTranslation } from "@/lib/i18n-provider";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -29,18 +31,18 @@ import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 
 const NAV = [
-  { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["*"] },
-  { to: "/proposals", label: "Proposals", icon: FileText, roles: ["*"] },
-  { to: "/implementation", label: "Implementation", icon: Tractor, roles: ["*"] },
-  { to: "/monitoring", label: "Monitoring & Evaluation", icon: BarChart3, roles: ["*"] },
-  { to: "/reports", label: "Reports", icon: ClipboardCheck, roles: ["*"] },
-  { to: "/communities", label: "Communities", icon: MapPin, roles: ["*"] },
-  { to: "/surveys", label: "Field Surveys", icon: ClipboardList, roles: ["*"] },
-  { to: "/reminders", label: "Reminders", icon: MessageSquare, roles: ["*"] },
-  { to: "/users", label: "Users", icon: Users, roles: ["Superadmin", "System Administrator"] },
+  { to: "/dashboard", label: "nav.dashboard", icon: LayoutDashboard, roles: ["*"] },
+  { to: "/proposals", label: "nav.proposals", icon: FileText, roles: ["*"] },
+  { to: "/implementation", label: "nav.implementation", icon: Tractor, roles: ["*"] },
+  { to: "/monitoring", label: "nav.monitoring", icon: BarChart3, roles: ["*"] },
+  { to: "/reports", label: "nav.reports", icon: ClipboardCheck, roles: ["*"] },
+  { to: "/communities", label: "nav.communities", icon: MapPin, roles: ["*"] },
+  { to: "/surveys", label: "nav.surveys", icon: ClipboardList, roles: ["*"] },
+  { to: "/reminders", label: "nav.reminders", icon: MessageSquare, roles: ["*"] },
+  { to: "/users", label: "nav.users", icon: Users, roles: ["Superadmin", "System Administrator"] },
   {
     to: "/settings",
-    label: "Settings",
+    label: "nav.settings",
     icon: Settings,
     roles: ["Superadmin", "System Administrator"],
   },
@@ -62,6 +64,7 @@ function canAccess(roles: string[], userRole: string) {
 export function AppShell({ children }: { children: ReactNode }) {
   const { user, signOut } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
@@ -109,7 +112,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               )}
             >
               <Icon className="h-5 w-5 shrink-0" />
-              <span className="truncate">{item.label}</span>
+              <span className="truncate">{t(item.label)}</span>
             </Link>
           );
         })}
@@ -133,7 +136,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               window.location.assign("/login");
             }}
             className="text-sidebar-foreground/60 hover:text-sidebar-foreground"
-            aria-label="Sign out"
+            aria-label={t("auth.signOut")}
           >
             <LogOut className="h-4 w-4" />
           </Button>
@@ -156,15 +159,16 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-64 p-0">
-              <SheetTitle className="sr-only">Navigation</SheetTitle>
+              <SheetTitle className="sr-only">{t("nav.dashboard")}</SheetTitle>
               {SidebarContent}
             </SheetContent>
           </Sheet>
           <div className="relative hidden flex-1 max-w-md md:block">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input placeholder="Search proposals, communities, households..." className="pl-9" />
+            <Input placeholder={t("nav.search")} className="pl-9" />
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <LanguageSwitcher />
             <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
