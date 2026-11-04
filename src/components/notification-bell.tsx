@@ -138,7 +138,9 @@ export function NotificationBell() {
                 <div
                   key={n.id}
                   className={`p-3 transition-colors ${
-                    n.read ? "bg-card hover:bg-muted/30" : "bg-emerald-500/5 hover:bg-emerald-500/10"
+                    n.read
+                      ? "bg-card hover:bg-muted/30"
+                      : "bg-emerald-500/5 hover:bg-emerald-500/10"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">

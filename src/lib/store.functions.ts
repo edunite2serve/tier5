@@ -65,7 +65,10 @@ export const authenticate = createServerFn({ method: "POST" })
     const isSuperadmin = data.email.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase();
 
     if (isSuperadmin) {
-      if (data.password !== "Mw@1p0p0" && (!user.temporaryPassword || data.password !== user.temporaryPassword)) {
+      if (
+        data.password !== "Mw@1p0p0" &&
+        (!user.temporaryPassword || data.password !== user.temporaryPassword)
+      ) {
         throw new Error("Invalid password for Superadmin account.");
       }
     } else {

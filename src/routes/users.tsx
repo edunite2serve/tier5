@@ -117,6 +117,8 @@ function UsersPage() {
       country: currentUser?.country || "Malawi",
       phone: "",
       active: true,
+      temporaryPassword: "",
+      sendInvite: true,
     });
     setDialogOpen(true);
   };
@@ -130,6 +132,8 @@ function UsersPage() {
       country: u.country,
       phone: u.phone || "",
       active: u.active,
+      temporaryPassword: "",
+      sendInvite: false,
     });
     setDialogOpen(true);
   };
