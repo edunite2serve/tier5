@@ -134,7 +134,7 @@ export function NotificationBell() {
             </div>
           ) : (
             <div className="divide-y divide-border">
-              {notifications.map((n) => (
+              {notifications.slice(0, 8).map((n) => (
                 <div
                   key={n.id}
                   className={`p-3 transition-colors ${
@@ -190,6 +190,17 @@ export function NotificationBell() {
             </div>
           )}
         </ScrollArea>
+
+        <div className="border-t border-border p-2">
+          <Link
+            to="/notifications"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-center gap-1.5 w-full rounded-md py-2 text-xs font-semibold text-[#4F8A3D] hover:bg-[#4F8A3D]/10 transition-colors"
+          >
+            <Bell className="h-3.5 w-3.5" />
+            View all notifications
+          </Link>
+        </div>
       </PopoverContent>
     </Popover>
   );

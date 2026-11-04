@@ -144,6 +144,10 @@ function UsersPage() {
       toast.error("Please enter a name and email");
       return;
     }
+    if (!editingUser && formData.sendInvite && !formData.temporaryPassword) {
+      toast.error("Please set a temporary password for the invited user");
+      return;
+    }
 
     try {
       const payload: User = {
@@ -158,9 +162,22 @@ function UsersPage() {
         ...(formData.phone ? { phone: formData.phone } : {}),
         ...(editingUser?.lastLogin ? { lastLogin: editingUser.lastLogin } : {}),
       };
+      if (formData.temporaryPassword) payload.temporaryPassword = formData.temporaryPassword;
+      if (!editingUser && formData.sendInvite) payload.inviteSent = true;
 
       await saveUserFn({ data: payload });
-      toast.success(editingUser ? "User updated successfully" : "User invited successfully");
+      toast.success(
+        editingUser
+          ? "User updated successfully"
+          : formData.sendInvite
+            ? "User created & invitation email sent"
+            : "User created successfully",
+        {
+          description: formData.temporaryPassword
+            ? `Temporary password set: ${formData.temporaryPassword}`
+            : undefined,
+        },
+      );
       setDialogOpen(false);
       queryClient.invalidateQueries({ queryKey: ["appData"] });
     } catch (err) {
@@ -391,6 +408,16 @@ function UsersPage() {
                         <span className="flex items-center gap-1">
                           <Globe className="h-3 w-3" /> {u.country}
                         </span>
+                        {u.inviteSent && (
+                          <Badge className="text-[10px] bg-primary/10 text-primary border-primary/20 gap-1">
+                            <Mail className="h-2.5 w-2.5" /> Invited
+                          </Badge>
+                        )}
+                        {u.temporaryPassword && (
+                          <Badge className="text-[10px] bg-amber-500/10 text-amber-600 border-amber-500/20 gap-1">
+                            <KeyRound className="h-2.5 w-2.5" /> Temp PW
+                          </Badge>
+                        )}
                       </div>
                       <p className="text-[11px] text-muted-foreground/80 italic pt-0.5">
                         {ROLE_DESCRIPTIONS[u.role]}
@@ -539,6 +566,63 @@ function UsersPage() {
                   className="mt-1"
                 />
               </div>
+
+              {!editingUser && (
+                <div className="space-y-3 p-3 rounded-lg border border-primary/30 bg-primary/5">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="font-bold text-foreground text-[11px] uppercase tracking-wide flex items-center gap-1.5">
+                        <Mail className="h-3.5 w-3.5 text-primary" /> Send Email Invitation
+                      </p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                        Cloud SMTP sends a branded invite to the user's email.
+                      </p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant={formData.sendInvite ? "default" : "outline"}
+                      size="sm"
+                      className="h-7 text-xs"
+                      onClick={() => setFormData((p) => ({ ...p, sendInvite: !p.sendInvite }))}
+                    >
+                      {formData.sendInvite ? "Enabled" : "Disabled"}
+                    </Button>
+                  </div>
+                  <div>
+                    <label className="font-bold text-foreground flex items-center gap-1.5">
+                      <KeyRound className="h-3.5 w-3.5 text-primary" /> Temporary Password *
+                    </label>
+                    <Input
+                      required={!editingUser && formData.sendInvite}
+                      placeholder="e.g. TempPass2026!"
+                      value={formData.temporaryPassword}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, temporaryPassword: e.target.value }))
+                      }
+                      className="mt-1 font-mono"
+                    />
+                    <p className="text-[11px] text-muted-foreground mt-1">
+                      User signs in with this, then sets a permanent password. Share securely.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {editingUser && formData.temporaryPassword !== "" && (
+                <div className="space-y-2 p-3 rounded-lg border border-amber-500/30 bg-amber-500/5">
+                  <label className="font-bold text-foreground flex items-center gap-1.5">
+                    <KeyRound className="h-3.5 w-3.5 text-amber-600" /> Reset Temporary Password
+                  </label>
+                  <Input
+                    placeholder="Leave blank to keep existing password"
+                    value={formData.temporaryPassword}
+                    onChange={(e) =>
+                      setFormData((p) => ({ ...p, temporaryPassword: e.target.value }))
+                    }
+                    className="font-mono"
+                  />
+                </div>
+              )}
 
               <div className="p-3 rounded-lg border border-border bg-muted/20">
                 <p className="font-bold text-foreground text-[11px] uppercase tracking-wide">

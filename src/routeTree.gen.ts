@@ -15,6 +15,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ImplementationRouteImport } from './routes/implementation'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MonitoringRouteImport } from './routes/monitoring'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ProposalsRouteImport } from './routes/proposals'
 import { Route as RemindersRouteImport } from './routes/reminders'
 import { Route as ReportsRouteImport } from './routes/reports'
@@ -53,6 +54,11 @@ const LoginRoute = LoginRouteImport.update({
 const MonitoringRoute = MonitoringRouteImport.update({
   id: '/monitoring',
   path: '/monitoring',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProposalsRoute = ProposalsRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/implementation': typeof ImplementationRoute
   '/login': typeof LoginRoute
   '/monitoring': typeof MonitoringRoute
+  '/notifications': typeof NotificationsRoute
   '/proposals': typeof ProposalsRouteWithChildren
   '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/implementation': typeof ImplementationRoute
   '/login': typeof LoginRoute
   '/monitoring': typeof MonitoringRoute
+  '/notifications': typeof NotificationsRoute
   '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/implementation': typeof ImplementationRoute
   '/login': typeof LoginRoute
   '/monitoring': typeof MonitoringRoute
+  '/notifications': typeof NotificationsRoute
   '/proposals': typeof ProposalsRouteWithChildren
   '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/implementation'
     | '/login'
     | '/monitoring'
+    | '/notifications'
     | '/proposals'
     | '/reminders'
     | '/reports'
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/implementation'
     | '/login'
     | '/monitoring'
+    | '/notifications'
     | '/reminders'
     | '/reports'
     | '/settings'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/implementation'
     | '/login'
     | '/monitoring'
+    | '/notifications'
     | '/proposals'
     | '/reminders'
     | '/reports'
@@ -212,6 +224,7 @@ export interface RootRouteChildren {
   ImplementationRoute: typeof ImplementationRoute
   LoginRoute: typeof LoginRoute
   MonitoringRoute: typeof MonitoringRoute
+  NotificationsRoute: typeof NotificationsRoute
   ProposalsRoute: typeof ProposalsRouteWithChildren
   RemindersRoute: typeof RemindersRoute
   ReportsRoute: typeof ReportsRoute
@@ -262,6 +275,13 @@ declare module '@tanstack/react-router' {
       path: '/monitoring'
       fullPath: '/monitoring'
       preLoaderRoute: typeof MonitoringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proposals': {
@@ -353,6 +373,7 @@ const rootRouteChildren: RootRouteChildren = {
   ImplementationRoute: ImplementationRoute,
   LoginRoute: LoginRoute,
   MonitoringRoute: MonitoringRoute,
+  NotificationsRoute: NotificationsRoute,
   ProposalsRoute: ProposalsRouteWithChildren,
   RemindersRoute: RemindersRoute,
   ReportsRoute: ReportsRoute,

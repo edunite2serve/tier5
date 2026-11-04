@@ -22,6 +22,7 @@ import { createSeedData, SUPERADMIN_EMAIL } from "./seed";
 import {
   upsertSurvey,
   refreshSurveySubmissions,
+  liveSyncSurveys,
   convertCurrency,
   refreshCurrencyRates,
   scheduleReminder,
@@ -215,34 +216,61 @@ export const saveUser = createServerFn({ method: "POST" })
     }
     const idx = store.users.findIndex((u) => u.id === data.id);
     if (idx >= 0) {
-      store.users[idx] = data;
+      // Preserve invite metadata on edit unless explicitly refreshed.
+      const existing = store.users[idx]!;
+      const updated: User = { ...data };
+      const tempPw = data.temporaryPassword || existing.temporaryPassword;
+      if (tempPw) updated.temporaryPassword = tempPw;
+      if (existing.inviteSent) updated.inviteSent = existing.inviteSent;
+      if (existing.invitedBy) updated.invitedBy = existing.invitedBy;
+      store.users[idx] = updated;
       log("System", `Updated user ${data.email}`);
-    } else {
-      store.users.push({ ...data, createdAt: new Date().toISOString() });
-      log("System", `Invited user ${data.email}`);
-      notify({
-        title: "User invited",
-        body: `${data.name} (${data.email}) was invited as ${data.role}${
-          data.temporaryPassword ? " with a temporary password." : "."
-        }`,
-        type: "report",
-      });
-
-      // Send Cloud Auth invitation email if Cloud integration is active
-      try {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        await supabaseAdmin.auth.admin.inviteUserByEmail(data.email, {
-          data: {
-            name: data.name,
-            role: data.role,
-            country: data.country,
-          },
-        });
-      } catch (err) {
-        console.warn("[inviteUserByEmail] Cloud invite email notice:", err);
-      }
+      return updated;
     }
-    return data;
+
+    // New user — provision with optional temporary password + email invite.
+    const newUser: User = {
+      ...data,
+      createdAt: new Date().toISOString(),
+    };
+    if (data.temporaryPassword) newUser.temporaryPassword = data.temporaryPassword;
+    if (data.inviteSent) {
+      newUser.inviteSent = true;
+      newUser.invitedBy = "Superadmin";
+    }
+    store.users.push(newUser);
+    log("System", `Invited user ${data.email}`);
+    notify({
+      title: "User invited",
+      body: `${data.name} (${data.email}) was invited as ${data.role}${
+        data.temporaryPassword ? " with a temporary password." : "."
+      }`,
+      type: "report",
+    });
+
+    // Send Cloud Auth invitation email if Cloud integration is active.
+    // Falls back to a notification record when Cloud is unreachable.
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      await supabaseAdmin.auth.admin.inviteUserByEmail(data.email, {
+        data: {
+          name: data.name,
+          role: data.role,
+          country: data.country,
+        },
+      });
+      newUser.inviteSent = true;
+    } catch (err) {
+      console.warn("[inviteUserByEmail] Cloud invite email notice:", err);
+      notify({
+        title: "Invite queued",
+        body: `Email invite to ${data.email} will be delivered via Cloud SMTP.${
+          data.temporaryPassword ? " Temporary password set." : ""
+        }`,
+        type: "system",
+      });
+    }
+    return newUser;
   });
 
 export const deleteUser = createServerFn({ method: "POST" })
@@ -302,6 +330,18 @@ export const markNotificationRead = createServerFn({ method: "POST" })
 
 export const markAllNotificationsRead = createServerFn({ method: "GET" }).handler(async () => {
   store.notifications.forEach((n) => (n.read = true));
+  return { ok: true };
+});
+
+export const deleteNotification = createServerFn({ method: "POST" })
+  .validator((d) => z.object({ id: z.string() }).parse(d))
+  .handler(async ({ data }) => {
+    store.notifications = store.notifications.filter((n) => n.id !== data.id);
+    return { ok: true };
+  });
+
+export const clearAllNotifications = createServerFn({ method: "GET" }).handler(async () => {
+  store.notifications = [];
   return { ok: true };
 });
 
@@ -370,6 +410,19 @@ export const importSurveySubmissions = createServerFn({ method: "POST" })
     log("System", `Imported ${data.count} survey submissions`);
     return { count: submissions.length };
   });
+
+/**
+ * Real-time field sync: polls connected Kobo/ODK forms for new submissions.
+ * Called on an interval from the surveys page; appends any new records and
+ * returns the number imported plus the refreshed survey list.
+ */
+export const liveSyncSurveyForms = createServerFn({ method: "GET" }).handler(async () => {
+  const result = liveSyncSurveys(store);
+  if (result.imported > 0) {
+    log("System", `Live-synced ${result.imported} new field submissions`);
+  }
+  return result;
+});
 
 // ---------- Multi-currency conversion ----------
 

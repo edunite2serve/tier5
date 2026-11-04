@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -11,9 +11,17 @@ import {
   FileSpreadsheet,
   CheckCircle2,
   CircleDashed,
+  Radio,
+  Pause,
+  Play,
 } from "lucide-react";
 import { toast } from "sonner";
-import { getAppData, syncSurvey, importSurveySubmissions } from "@/lib/store.functions";
+import {
+  getAppData,
+  syncSurvey,
+  importSurveySubmissions,
+  liveSyncSurveyForms,
+} from "@/lib/store.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -82,11 +90,13 @@ function SurveysPage() {
   const fetchData = useServerFn(getAppData);
   const sync = useServerFn(syncSurvey);
   const importSubs = useServerFn(importSurveySubmissions);
+  const liveSync = useServerFn(liveSyncSurveyForms);
   const queryClient = useQueryClient();
 
   const { data: appData, isLoading } = useQuery({
     queryKey: ["appData"],
     queryFn: () => fetchData(),
+    refetchInterval: 8000,
   });
 
   const [open, setOpen] = useState(false);
@@ -97,6 +107,61 @@ function SurveysPage() {
   const [description, setDescription] = useState("");
   const [programTitle, setProgramTitle] = useState("");
   const [syncing, setSyncing] = useState(false);
+  const [liveSyncOn, setLiveSyncOn] = useState(true);
+  const [lastLiveSync, setLastLiveSync] = useState<string | null>(null);
+  const liveTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Real-time field sync: poll connected Kobo/ODK forms every 15s for new
+  // submissions when live sync is enabled and at least one form is connected.
+  useEffect(() => {
+    if (!liveSyncOn) {
+      if (liveTimer.current) {
+        clearInterval(liveTimer.current);
+        liveTimer.current = null;
+      }
+      return;
+    }
+    liveTimer.current = setInterval(async () => {
+      try {
+        const result = await liveSync();
+        if (result.imported > 0) {
+          setLastLiveSync(new Date().toISOString());
+          await queryClient.invalidateQueries({ queryKey: ["appData"] });
+          toast.success(
+            `${result.imported} new field submission${result.imported > 1 ? "s" : ""} synced`,
+            {
+              description: "Live Kobo/ODK sync imported new records from field devices.",
+            },
+          );
+        }
+      } catch {
+        // silent — next interval retries
+      }
+    }, 15000);
+    return () => {
+      if (liveTimer.current) {
+        clearInterval(liveTimer.current);
+        liveTimer.current = null;
+      }
+    };
+  }, [liveSyncOn, liveSync, queryClient]);
+
+  const handleManualLiveSync = async () => {
+    try {
+      const result = await liveSync();
+      setLastLiveSync(new Date().toISOString());
+      await queryClient.invalidateQueries({ queryKey: ["appData"] });
+      if (result.imported > 0) {
+        toast.success(`${result.imported} new submissions synced`, {
+          description: "Manual live sync pulled new field records.",
+        });
+      } else {
+        toast.success("Live sync complete — no new submissions");
+      }
+    } catch {
+      toast.error("Live sync failed");
+    }
+  };
 
   async function handleSync() {
     if (!name.trim() || !formId.trim()) {
@@ -242,6 +307,70 @@ function SurveysPage() {
           </DialogContent>
         </Dialog>
       </div>
+
+      {/* Real-time sync control */}
+      <Card className="card-elevated border-l-4 border-l-emerald-600">
+        <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3">
+            <div
+              className={`h-10 w-10 rounded-full flex items-center justify-center ${
+                liveSyncOn
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                  : "bg-muted text-muted-foreground"
+              }`}
+            >
+              <Radio className={`h-5 w-5 ${liveSyncOn ? "animate-pulse" : ""}`} />
+            </div>
+            <div>
+              <p className="font-bold text-sm text-foreground flex items-center gap-2">
+                Real-time Field Sync
+                <Badge
+                  variant={liveSyncOn ? "default" : "secondary"}
+                  className={`text-[10px] gap-1 ${liveSyncOn ? "bg-emerald-600 text-white" : ""}`}
+                >
+                  {liveSyncOn ? "Live" : "Paused"}
+                </Badge>
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {liveSyncOn
+                  ? "Polling connected Kobo/ODK forms every 15s for new submissions."
+                  : "Automatic polling paused. Click sync manually to pull field data."}
+                {lastLiveSync && (
+                  <span className="ml-1">
+                    Last sync: {new Date(lastLiveSync).toLocaleTimeString()}.
+                  </span>
+                )}
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setLiveSyncOn((v) => !v)}
+              className="gap-1.5 font-semibold"
+            >
+              {liveSyncOn ? (
+                <>
+                  <Pause className="h-3.5 w-3.5" /> Pause
+                </>
+              ) : (
+                <>
+                  <Play className="h-3.5 w-3.5" /> Resume
+                </>
+              )}
+            </Button>
+            <Button
+              variant="default"
+              size="sm"
+              onClick={handleManualLiveSync}
+              className="gap-1.5 font-semibold"
+            >
+              <RefreshCw className="h-3.5 w-3.5" /> Sync Now
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Stats */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

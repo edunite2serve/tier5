@@ -138,6 +138,7 @@ export const en: Dict = {
   "nav.communities": "Communities",
   "nav.surveys": "Field Surveys",
   "nav.reminders": "Reminders",
+  "nav.notifications": "Notifications",
   "nav.users": "Users",
   "nav.settings": "Settings",
   "nav.search": "Search proposals, communities, households...",

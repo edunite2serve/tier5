@@ -40,6 +40,7 @@ const NAV = [
   { to: "/communities", label: "nav.communities", icon: MapPin, roles: ["*"] },
   { to: "/surveys", label: "nav.surveys", icon: ClipboardList, roles: ["*"] },
   { to: "/reminders", label: "nav.reminders", icon: MessageSquare, roles: ["*"] },
+  { to: "/notifications", label: "nav.notifications", icon: Bell, roles: ["*"] },
   { to: "/users", label: "nav.users", icon: Users, roles: ["Superadmin", "System Administrator"] },
   {
     to: "/settings",

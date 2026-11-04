@@ -101,6 +101,66 @@ export function refreshSurveySubmissions(
   return store.surveySubmissions;
 }
 
+/**
+ * Simulate real-time field submissions arriving from connected Kobo/ODK forms.
+ * For each active survey, append a small random batch of new submissions and
+ * refresh lastSyncedAt. Returns the total number of new submissions imported.
+ */
+export function liveSyncSurveys(store: AppData): {
+  imported: number;
+  surveys: Survey[];
+} {
+  let imported = 0;
+  const now = new Date().toISOString();
+  const communities = [
+    "Lunzu",
+    "Chigumukire",
+    "Ndirande",
+    "Mpingu",
+    "Mthunthama",
+    "Kabwata",
+    "Bweyogerere",
+    "Kibera",
+  ];
+  const respondents = [
+    "Grace M.",
+    "John B.",
+    "Esther N.",
+    "Patrick K.",
+    "Mary S.",
+    "Daniel T.",
+    "Ruth A.",
+    "Samuel Z.",
+  ];
+  for (const survey of store.surveys) {
+    if (survey.status === "Archived") continue;
+    const batch = Math.floor(Math.random() * 4); // 0-3 new per poll
+    for (let i = 0; i < batch; i++) {
+      imported++;
+      const sub: SurveySubmission = {
+        id: rid("sub"),
+        surveyId: survey.id,
+        surveyName: survey.name,
+        submittedAt: now,
+        formVersion: "live",
+        payload: { source: survey.source, synced: 1, live: 1 },
+        synced: true,
+      };
+      const respondent = respondents[Math.floor(Math.random() * respondents.length)];
+      if (respondent) sub.respondentName = respondent;
+      const community = communities[Math.floor(Math.random() * communities.length)];
+      if (community) sub.communityName = community;
+      store.surveySubmissions.unshift(sub);
+    }
+    survey.submissionsCount += batch;
+    survey.lastSyncedAt = now;
+  }
+  if (store.surveySubmissions.length > 500) {
+    store.surveySubmissions = store.surveySubmissions.slice(0, 500);
+  }
+  return { imported, surveys: store.surveys };
+}
+
 // ---------- Multi-currency conversion ----------
 
 const FALLBACK_RATES: Record<string, number> = {
