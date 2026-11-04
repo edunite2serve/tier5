@@ -66,22 +66,18 @@ function LandingPage() {
         </div>
       </header>
 
-      <section className="bg-gradient-to-b from-primary/10 via-background to-background py-10 md:py-14 border-b border-border text-center px-4">
-        <div className="container max-w-5xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-primary">
-            <Sparkles className="h-4 w-4" /> Official FARM STEW IMPACT360 Proposal Portal
+      <section className="border-b border-border bg-gradient-to-b from-primary/5 via-background to-background py-8 text-center px-4">
+        <div className="container max-w-4xl mx-auto space-y-2">
+          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
+            <Sparkles className="h-3.5 w-3.5" /> Three-Year Program Proposal Application
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-            FARM STEW IMPACT360
-            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
-              Three-Year Program Proposal & Community Management
-            </span>
+          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+            FARM STEW Program Application
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-3xl mx-auto">
-            Interactive multi-step application for Tier 5 Boots on the Ground programs. Plan
-            locations with interactive GPS mapping, auto-calculate 3-year household and community
-            targets, auto-save drafts, and export certified PDF & Word documents with official FARM
-            STEW branding.
+          <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
+            Digitised proposal entry for Boots on the Ground interventions. Submit programme
+            details, ping GPS coordinates for target communities, and generate certified PDF & Word
+            documents.
           </p>
         </div>
       </section>

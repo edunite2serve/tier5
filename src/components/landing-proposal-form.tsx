@@ -29,52 +29,37 @@ export function LandingProposalForm() {
   const [autoSaveNotice, setAutoSaveNotice] = useState<string | null>(null);
 
   const [form, setForm] = useState<ProposalFormState>({
-    title: "Malawi Community Resilience & Nutrition Programme",
-    reference: `FS-MW-${new Date().getFullYear()}-00${Math.floor(Math.random() * 90 + 10)}`,
-    organisation: "FARM STEW International",
-    contactPerson: "Yohane Chepe",
-    contactPosition: "Superadmin",
-    contactPhone: "+265 999 12 34 56",
-    contactEmail: "yohanechepe@gmail.com",
-    description:
-      "A comprehensive three-year programme building household resilience through sustainable organic agriculture, sanitation, clean water, savings and enterprise.",
-    objectives:
-      "To improve household food security, health, enterprise and self-reliance in 1,200 households across 24 target communities over three years.",
-    startYear: 2025,
-    endYear: 2027,
+    title: "",
+    reference: `FS-${new Date().getFullYear()}-${Math.floor(Math.random() * 900 + 100)}`,
+    organisation: "",
+    contactPerson: "",
+    contactPosition: "",
+    contactPhone: "",
+    contactEmail: "",
+    description: "",
+    objectives: "",
+    startYear: new Date().getFullYear(),
+    endYear: new Date().getFullYear() + 2,
     currency: "USD",
-    totalCost: 480000,
-    year1Budget: 180000,
-    year2Budget: 160000,
-    year3Budget: 140000,
-    fundingRequirements:
-      "Grant funding for training materials, staff logistics, baseline/endline surveys and household certification assessments.",
+    totalCost: 0,
+    year1Budget: 0,
+    year2Budget: 0,
+    year3Budget: 0,
+    fundingRequirements: "",
     locations: [
       {
         id: "loc_1",
-        country: "Malawi",
-        district: "Lilongwe",
-        traditionalAuthority: "Tsabango",
-        community: "Chinsapo",
-        lat: -13.98,
-        lng: 33.78,
+        country: "",
+        district: "",
+        traditionalAuthority: "",
+        community: "",
+        lat: 0,
+        lng: 0,
         year: 1,
       },
-      {
-        id: "loc_2",
-        country: "Malawi",
-        district: "Dedza",
-        traditionalAuthority: "Kaphuka",
-        community: "Kaphuka Central",
-        lat: -14.2,
-        lng: 34.3,
-        year: 2,
-      },
     ],
-    targetPopulation:
-      "Rural smallholder households, women-led families, vulnerable children, and youth in rural communities.",
-    generalObjective:
-      "To transform 1,200 households across 24 communities into self-reliant farming families.",
+    targetPopulation: "",
+    generalObjective: "",
   });
 
   const [submittedProposal, setSubmittedProposal] = useState<Proposal | null>(null);

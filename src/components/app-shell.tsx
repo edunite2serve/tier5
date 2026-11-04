@@ -17,6 +17,7 @@ import {
   Tractor,
   ClipboardList,
   MessageSquare,
+  Lock,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useTheme } from "@/lib/theme";
@@ -183,6 +184,9 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
+  // Public routes that do NOT require login
+  const isPublicRoute = pathname === "/" || pathname === "/login";
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
@@ -191,15 +195,40 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  if (!user && pathname !== "/login") {
+  // If user is on a public page, render without sidebar portal shell
+  if (isPublicRoute) {
+    return <>{children}</>;
+  }
+
+  // If accessing portal routes while not logged in, show access barrier with clean login redirect
+  if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Button onClick={() => window.location.assign("/login")}>Go to login</Button>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-muted/20 px-4 text-center">
+        <div className="max-w-md space-y-4 p-8 rounded-2xl border border-border bg-card shadow-lg">
+          <div className="mx-auto h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+            <Lock className="h-6 w-6" />
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-bold text-foreground">
+              FARM STEW Portal Login Required
+            </h2>
+            <p className="text-xs text-muted-foreground mt-1">
+              Dashboard, operational modules, and user controls are protected. Sign in with your
+              authorized credentials.
+            </p>
+          </div>
+          <Button asChild className="w-full font-bold">
+            <Link to="/login">Proceed to Login</Link>
+          </Button>
+          <div>
+            <Link to="/" className="text-xs text-muted-foreground hover:underline">
+              ← Return to Public Proposal Application
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
-
-  if (!user) return <>{children}</>;
 
   return <AppShell>{children}</AppShell>;
 }

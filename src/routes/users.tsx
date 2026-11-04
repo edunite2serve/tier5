@@ -1,26 +1,60 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useQuery } from "@tanstack/react-query";
-import { getAppData } from "@/lib/store.functions";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { getAppData, saveUser, deleteUser } from "@/lib/store.functions";
+import { useAuth } from "@/lib/auth";
+import { ALL_ROLES, type Role, type User } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Users } from "lucide-react";
+import {
+  Users,
+  UserPlus,
+  ShieldCheck,
+  Globe,
+  Trash2,
+  Mail,
+  Phone,
+  CheckCircle2,
+  XCircle,
+  KeyRound,
+  Filter,
+} from "lucide-react";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/users")({
   head: () => ({
     meta: [
-      { title: "User Management — FARM STEW IMPACT360" },
+      { title: "User Management & Role Permissions — FARM STEW IMPACT360" },
       {
         name: "description",
         content:
-          "Manage system users, 9 role tiers and country permissions in FARM STEW IMPACT360.",
+          "Manage system users, assign the 9 organizational roles and configure permissions in FARM STEW IMPACT360.",
       },
       { property: "og:title", content: "User Management — FARM STEW IMPACT360" },
       {
         property: "og:description",
         content:
-          "Manage system users, 9 role tiers and country permissions in FARM STEW IMPACT360.",
+          "Manage system users, assign the 9 organizational roles and configure permissions in FARM STEW IMPACT360.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,13 +63,134 @@ export const Route = createFileRoute("/users")({
   component: UsersPage,
 });
 
+const ROLE_DESCRIPTIONS: Record<Role, string> = {
+  Superadmin: "Complete system authority, manage all users, global settings & approvals",
+  "System Administrator": "Technical administration, configuration, user accounts & audits",
+  "Country Coordinator": "National program oversight, community proposals & approvals",
+  "Project Coordinator": "Project execution, operational targets & trainer oversight",
+  "Programme Officer": "Field activity tracking, community engagement & training delivery",
+  "Monitoring and Evaluation Officer": "Indicator baselines/targets, surveys & impact analytics",
+  "Finance Officer": "Budget allocations, multi-currency conversion & expenditure tracking",
+  "Field Trainer": "Direct community trainer, household coaching & attendance tracking",
+  "Read-only Viewer": "Read-only access to proposals, indicators, dashboards & reports",
+};
+
+const COUNTRIES = ["Malawi", "Uganda", "Kenya", "Tanzania", "Zambia", "Zimbabwe", "Global"];
+
 function UsersPage() {
+  const { user: currentUser } = useAuth();
+  const queryClient = useQueryClient();
   const fetchData = useServerFn(getAppData);
+  const saveUserFn = useServerFn(saveUser);
+  const deleteUserFn = useServerFn(deleteUser);
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingUser, setEditingUser] = useState<User | null>(null);
+  const [roleFilter, setRoleFilter] = useState<string>("ALL");
+  const [search, setSearch] = useState("");
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    role: "Programme Officer" as Role,
+    country: "Malawi",
+    phone: "",
+    active: true,
+  });
 
   const { data: appData, isLoading } = useQuery({
     queryKey: ["appData"],
     queryFn: () => fetchData(),
   });
+
+  const isSuperadmin = currentUser?.role === "Superadmin";
+  const canManage = isSuperadmin || currentUser?.role === "System Administrator";
+
+  const handleOpenCreate = () => {
+    setEditingUser(null);
+    setFormData({
+      name: "",
+      email: "",
+      role: "Programme Officer",
+      country: currentUser?.country || "Malawi",
+      phone: "",
+      active: true,
+    });
+    setDialogOpen(true);
+  };
+
+  const handleOpenEdit = (u: User) => {
+    setEditingUser(u);
+    setFormData({
+      name: u.name,
+      email: u.email,
+      role: u.role,
+      country: u.country,
+      phone: u.phone || "",
+      active: u.active,
+    });
+    setDialogOpen(true);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email) {
+      toast.error("Please enter a name and email");
+      return;
+    }
+
+    try {
+      const payload: User = {
+        id: editingUser ? editingUser.id : `usr_${Date.now()}`,
+        name: formData.name,
+        email: formData.email,
+        role: formData.role,
+        country: formData.country,
+        active: formData.active,
+        createdAt: editingUser?.createdAt || new Date().toISOString(),
+        avatarColor: editingUser?.avatarColor || "#14532D",
+        ...(formData.phone ? { phone: formData.phone } : {}),
+        ...(editingUser?.lastLogin ? { lastLogin: editingUser.lastLogin } : {}),
+      };
+
+      await saveUserFn({ data: payload });
+      toast.success(editingUser ? "User updated successfully" : "User invited successfully");
+      setDialogOpen(false);
+      queryClient.invalidateQueries({ queryKey: ["appData"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to save user");
+    }
+  };
+
+  const handleDelete = async (u: User) => {
+    if (u.role === "Superadmin") {
+      toast.error("The Superadmin account cannot be deleted");
+      return;
+    }
+    if (!confirm(`Are you sure you want to remove ${u.name}?`)) return;
+
+    try {
+      await deleteUserFn({ data: { id: u.id } });
+      toast.success("User removed");
+      queryClient.invalidateQueries({ queryKey: ["appData"] });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to remove user");
+    }
+  };
+
+  const handleToggleActive = async (u: User) => {
+    if (u.role === "Superadmin") {
+      toast.error("Superadmin status cannot be toggled");
+      return;
+    }
+    try {
+      await saveUserFn({ data: { ...u, active: !u.active } });
+      toast.success(`User ${!u.active ? "activated" : "deactivated"}`);
+      queryClient.invalidateQueries({ queryKey: ["appData"] });
+    } catch (err) {
+      toast.error("Failed to update status");
+    }
+  };
 
   if (isLoading || !appData) {
     return (
@@ -45,50 +200,361 @@ function UsersPage() {
     );
   }
 
+  const users = appData.users.filter((u) => {
+    const matchesRole = roleFilter === "ALL" || u.role === roleFilter;
+    const matchesSearch =
+      u.name.toLowerCase().includes(search.toLowerCase()) ||
+      u.email.toLowerCase().includes(search.toLowerCase()) ||
+      u.country.toLowerCase().includes(search.toLowerCase());
+    return matchesRole && matchesSearch;
+  });
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          User Management
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          System administration, role assignments and access permissions.
-        </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
+              User & Role Management
+            </h1>
+            <Badge className="bg-primary/10 text-primary border-primary/20 font-bold uppercase text-[11px]">
+              9 System Roles
+            </Badge>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Manage system access, assign international operational roles and control country
+            assignments.
+          </p>
+        </div>
+
+        {canManage && (
+          <Button onClick={handleOpenCreate} className="gap-2 font-bold shadow-md">
+            <UserPlus className="h-4 w-4" /> Add / Invite User
+          </Button>
+        )}
       </div>
 
+      {/* Role Summary Cards */}
+      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <Card className="card-elevated border-l-4 border-l-primary">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              Total Users
+            </p>
+            <p className="font-display text-2xl font-bold mt-1 text-foreground">
+              {appData.users.length}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              {appData.users.filter((u) => u.active).length} active accounts
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="card-elevated border-l-4 border-l-emerald-600">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              Superadmin
+            </p>
+            <p className="font-display text-2xl font-bold mt-1 text-foreground">
+              {appData.users.filter((u) => u.role === "Superadmin").length}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">yohanechepe@gmail.com</p>
+          </CardContent>
+        </Card>
+        <Card className="card-elevated border-l-4 border-l-blue-600">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              Coordinators
+            </p>
+            <p className="font-display text-2xl font-bold mt-1 text-foreground">
+              {appData.users.filter((u) => u.role.includes("Coordinator")).length}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">Country & Project leads</p>
+          </CardContent>
+        </Card>
+        <Card className="card-elevated border-l-4 border-l-amber-600">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              Officers & M&E
+            </p>
+            <p className="font-display text-2xl font-bold mt-1 text-foreground">
+              {appData.users.filter((u) => u.role.includes("Officer")).length}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">Programme, M&E, Finance</p>
+          </CardContent>
+        </Card>
+        <Card className="card-elevated border-l-4 border-l-indigo-600">
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
+              Field Trainers
+            </p>
+            <p className="font-display text-2xl font-bold mt-1 text-foreground">
+              {appData.users.filter((u) => u.role === "Field Trainer").length}
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">Community coaches</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Filter / Search Bar */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-card p-3 rounded-xl border border-border">
+        <div className="flex-1 max-w-sm">
+          <Input
+            placeholder="Search by name, email or country..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="h-9"
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <Filter className="h-4 w-4 text-muted-foreground" />
+          <span className="text-xs font-semibold text-muted-foreground">Filter by Role:</span>
+          <Select value={roleFilter} onValueChange={setRoleFilter}>
+            <SelectTrigger className="w-[200px] h-9 text-xs">
+              <SelectValue placeholder="All Roles" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="ALL">All Roles ({appData.users.length})</SelectItem>
+              {ALL_ROLES.map((r) => (
+                <SelectItem key={r} value={r}>
+                  {r} ({appData.users.filter((u) => u.role === r).length})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* Users Table / Card List */}
       <Card className="card-elevated">
-        <CardHeader>
-          <CardTitle>System Accounts</CardTitle>
-          <CardDescription>Registered users and assigned permissions</CardDescription>
+        <CardHeader className="pb-3 border-b border-border">
+          <CardTitle className="text-lg">System Users ({users.length})</CardTitle>
+          <CardDescription>
+            {isSuperadmin
+              ? "You have full Superadmin privileges to add, update, activate or remove any user account."
+              : "Showing authorized team members registered across FARM STEW countries."}
+          </CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="space-y-3">
-            {appData.users.map((u) => (
-              <div key={u.id} className="flex items-center justify-between p-3 border rounded-lg">
-                <div className="flex items-center gap-3">
-                  <Avatar>
-                    <AvatarFallback style={{ backgroundColor: u.avatarColor }}>
-                      {u.name.slice(0, 2).toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-bold text-sm">{u.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {u.email} · {u.country}
-                    </p>
+        <CardContent className="p-0">
+          <div className="divide-y divide-border">
+            {users.map((u) => {
+              const isSuper = u.role === "Superadmin";
+              return (
+                <div
+                  key={u.id}
+                  className="p-4 sm:p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between hover:bg-muted/30 transition-colors"
+                >
+                  <div className="flex items-start sm:items-center gap-3 min-w-0">
+                    <Avatar className="h-11 w-11 border border-border">
+                      <AvatarFallback
+                        style={{ backgroundColor: u.avatarColor || "#14532D" }}
+                        className="text-white font-bold text-sm"
+                      >
+                        {u.name.slice(0, 2).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="font-bold text-sm text-foreground">{u.name}</p>
+                        {isSuper && (
+                          <Badge className="bg-emerald-600 text-white text-[10px] gap-1 font-bold">
+                            <ShieldCheck className="h-3 w-3" /> Initial Superadmin
+                          </Badge>
+                        )}
+                        <Badge
+                          variant="outline"
+                          className="text-[11px] font-semibold border-primary/40"
+                        >
+                          {u.role}
+                        </Badge>
+                        <Badge
+                          variant={u.active ? "default" : "secondary"}
+                          className={`text-[10px] ${u.active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}
+                        >
+                          {u.active ? "Active" : "Inactive"}
+                        </Badge>
+                      </div>
+                      <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
+                        <span className="flex items-center gap-1">
+                          <Mail className="h-3 w-3" /> {u.email}
+                        </span>
+                        {u.phone && (
+                          <span className="flex items-center gap-1">
+                            <Phone className="h-3 w-3" /> {u.phone}
+                          </span>
+                        )}
+                        <span className="flex items-center gap-1">
+                          <Globe className="h-3 w-3" /> {u.country}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground/80 italic pt-0.5">
+                        {ROLE_DESCRIPTIONS[u.role]}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 self-end sm:self-center">
+                    {canManage && (
+                      <>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleOpenEdit(u)}
+                          className="h-8 text-xs font-semibold"
+                        >
+                          Edit Role
+                        </Button>
+                        {!isSuper && (
+                          <>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleToggleActive(u)}
+                              className="h-8 text-xs"
+                            >
+                              {u.active ? "Deactivate" : "Activate"}
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => handleDelete(u)}
+                              className="h-8 text-xs text-destructive hover:bg-destructive/10"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </Button>
+                          </>
+                        )}
+                      </>
+                    )}
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant="outline">{u.role}</Badge>
-                  <Badge variant={u.active ? "default" : "secondary"}>
-                    {u.active ? "Active" : "Inactive"}
-                  </Badge>
-                </div>
+              );
+            })}
+
+            {users.length === 0 && (
+              <div className="p-8 text-center text-sm text-muted-foreground">
+                No users matched your search criteria.
               </div>
-            ))}
+            )}
           </div>
         </CardContent>
       </Card>
+
+      {/* Create / Edit Dialog */}
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <form onSubmit={handleSubmit}>
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <UserPlus className="h-5 w-5 text-primary" />
+                {editingUser ? "Edit User & Role" : "Add New System User"}
+              </DialogTitle>
+              <DialogDescription>
+                Configure user account details, assign one of the 9 FARM STEW roles and assign
+                country jurisdiction.
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-4 py-4 text-xs">
+              <div>
+                <label className="font-bold text-foreground">Full Name *</label>
+                <Input
+                  required
+                  placeholder="e.g. Grace Mwale"
+                  value={formData.name}
+                  onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+
+              <div>
+                <label className="font-bold text-foreground">Email Address *</label>
+                <Input
+                  required
+                  type="email"
+                  disabled={editingUser?.role === "Superadmin"}
+                  placeholder="e.g. user@farmstew.org"
+                  value={formData.email}
+                  onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="font-bold text-foreground">System Role *</label>
+                  <Select
+                    disabled={editingUser?.role === "Superadmin"}
+                    value={formData.role}
+                    onValueChange={(val) => setFormData((p) => ({ ...p, role: val as Role }))}
+                  >
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {ALL_ROLES.map((r) => {
+                        // Ordinary non-superadmins cannot assign Superadmin role
+                        if (r === "Superadmin" && !isSuperadmin) return null;
+                        return (
+                          <SelectItem key={r} value={r}>
+                            {r}
+                          </SelectItem>
+                        );
+                      })}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                <div>
+                  <label className="font-bold text-foreground">Country Jurisdiction *</label>
+                  <Select
+                    value={formData.country}
+                    onValueChange={(val) => setFormData((p) => ({ ...p, country: val }))}
+                  >
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {COUNTRIES.map((c) => (
+                        <SelectItem key={c} value={c}>
+                          {c}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div>
+                <label className="font-bold text-foreground">Phone Number</label>
+                <Input
+                  placeholder="e.g. +265 999 000 000"
+                  value={formData.phone}
+                  onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
+                  className="mt-1"
+                />
+              </div>
+
+              <div className="p-3 rounded-lg border border-border bg-muted/20">
+                <p className="font-bold text-foreground text-[11px] uppercase tracking-wide">
+                  Role Description & Permissions
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  {ROLE_DESCRIPTIONS[formData.role]}
+                </p>
+              </div>
+            </div>
+
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+                Cancel
+              </Button>
+              <Button type="submit" className="font-bold">
+                {editingUser ? "Save Changes" : "Create & Provision User"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

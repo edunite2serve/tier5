@@ -41,6 +41,7 @@ export function StepTargets({
           <label className="text-xs font-bold">General Programme Objective</label>
           <Textarea
             rows={3}
+            placeholder="State the overall high-level programme purpose..."
             value={form.generalObjective}
             onChange={(e) => setForm((p) => ({ ...p, generalObjective: e.target.value }))}
           />
@@ -49,6 +50,7 @@ export function StepTargets({
           <label className="text-xs font-bold">Target Population Description</label>
           <Textarea
             rows={3}
+            placeholder="Describe beneficiary demographics, smallholder farming families, women and youth..."
             value={form.targetPopulation}
             onChange={(e) => setForm((p) => ({ ...p, targetPopulation: e.target.value }))}
           />

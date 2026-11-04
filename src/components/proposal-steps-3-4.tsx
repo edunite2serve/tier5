@@ -3,8 +3,18 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { DollarSign, MapPin, Plus, Trash2, ArrowRight, ArrowLeft } from "lucide-react";
+import {
+  DollarSign,
+  MapPin,
+  Plus,
+  Trash2,
+  ArrowRight,
+  ArrowLeft,
+  Navigation,
+  Loader2,
+} from "lucide-react";
 import { ClientOnly } from "@tanstack/react-router";
+import { toast } from "sonner";
 import type { ProposalFormState } from "@/lib/proposal-form-helpers";
 
 const LocationPickerMap = React.lazy(() => import("@/components/location-picker-map"));
@@ -102,6 +112,35 @@ export function StepLocations({
   onPrev: () => void;
   onNext: () => void;
 }) {
+  const [pingingIndex, setPingingIndex] = React.useState<number | null>(null);
+
+  const handlePingLocation = (idx: number) => {
+    if (typeof window === "undefined" || !navigator.geolocation) {
+      toast.error("Geolocation is not supported by your browser");
+      return;
+    }
+    setPingingIndex(idx);
+    toast.info("Requesting live GPS coordinates...");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Math.round(pos.coords.latitude * 10000) / 10000;
+        const lng = Math.round(pos.coords.longitude * 10000) / 10000;
+        setForm((prev) => ({
+          ...prev,
+          locations: prev.locations.map((l, i) => (i === idx ? { ...l, lat, lng } : l)),
+        }));
+        setPingingIndex(null);
+        toast.success(
+          `GPS coordinates captured: ${lat}, ${lng} (accuracy ~${Math.round(pos.coords.accuracy)}m)`,
+        );
+      },
+      (err) => {
+        setPingingIndex(null);
+        toast.error(`GPS Error: ${err.message || "Failed to retrieve location"}`);
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
+    );
+  };
   return (
     <Card className="card-elevated">
       <CardHeader className="border-b border-border bg-muted/20 flex flex-row items-center justify-between">
@@ -146,22 +185,39 @@ export function StepLocations({
                 <MapPin className="h-4 w-4 text-primary" /> Community #{idx + 1}:{" "}
                 {loc.community || "Unnamed"}
               </span>
-              {form.locations.length > 1 && (
+              <div className="flex items-center gap-2">
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
-                  onClick={() =>
-                    setForm((prev) => ({
-                      ...prev,
-                      locations: prev.locations.filter((_, i) => i !== idx),
-                    }))
-                  }
-                  className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                  disabled={pingingIndex === idx}
+                  onClick={() => handlePingLocation(idx)}
+                  className="gap-1.5 border-primary/40 text-primary hover:bg-primary/10 hover:text-primary font-semibold"
                 >
-                  <Trash2 className="h-4 w-4" />
+                  {pingingIndex === idx ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Navigation className="h-3.5 w-3.5" />
+                  )}
+                  {pingingIndex === idx ? "Pinging GPS..." : "Ping GPS"}
                 </Button>
-              )}
+                {form.locations.length > 1 && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() =>
+                      setForm((prev) => ({
+                        ...prev,
+                        locations: prev.locations.filter((_, i) => i !== idx),
+                      }))
+                    }
+                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4 text-xs">

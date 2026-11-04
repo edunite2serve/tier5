@@ -46,55 +46,43 @@ function NewProposalPage() {
   const [tab, setTab] = useState("s1");
 
   // Form State
-  const [title, setTitle] = useState("Malawi Community Resilience & Nutrition Programme");
+  const [title, setTitle] = useState("");
   const [reference, setReference] = useState(
-    `FS-MW-${new Date().getFullYear()}-00${Math.floor(Math.random() * 90 + 10)}`,
+    `FS-${new Date().getFullYear()}-${Math.floor(Math.random() * 900 + 100)}`,
   );
-  const [organisation, setOrganisation] = useState("FARM STEW International");
-  const [contactPerson, setContactPerson] = useState(user?.name ?? "Joyce Banda");
-  const [contactPosition, setContactPosition] = useState<string>(
-    user?.role ?? "Country Coordinator",
-  );
-  const [contactPhone, setContactPhone] = useState("+265 999 12 34 56");
-  const [contactEmail, setContactEmail] = useState(user?.email ?? "joyce@farmstew.org");
+  const [organisation, setOrganisation] = useState("");
+  const [contactPerson, setContactPerson] = useState(user?.name ?? "");
+  const [contactPosition, setContactPosition] = useState<string>(user?.role ?? "");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactEmail, setContactEmail] = useState(user?.email ?? "");
 
-  const [description, setDescription] = useState(
-    "A three-year programme building resilient, healthy farming households across target communities.",
-  );
-  const [objectives, setObjectives] = useState(
-    "To improve food security, health, enterprise and self-reliance in 1,200 households.",
-  );
-  const [startYear, setStartYear] = useState(2025);
-  const [endYear, setEndYear] = useState(2027);
+  const [description, setDescription] = useState("");
+  const [objectives, setObjectives] = useState("");
+  const [startYear, setStartYear] = useState(new Date().getFullYear());
+  const [endYear, setEndYear] = useState(new Date().getFullYear() + 2);
 
   const [currency, setCurrency] = useState("USD");
-  const [totalCost, setTotalCost] = useState(480000);
-  const [year1Budget, setYear1Budget] = useState(180000);
-  const [year2Budget, setYear2Budget] = useState(160000);
-  const [year3Budget, setYear3Budget] = useState(140000);
-  const [fundingRequirements, setFundingRequirements] = useState(
-    "Grant funding for programme implementation.",
-  );
+  const [totalCost, setTotalCost] = useState(0);
+  const [year1Budget, setYear1Budget] = useState(0);
+  const [year2Budget, setYear2Budget] = useState(0);
+  const [year3Budget, setYear3Budget] = useState(0);
+  const [fundingRequirements, setFundingRequirements] = useState("");
 
   const [locations, setLocations] = useState<ProjectLocation[]>([
     {
       id: `loc_1`,
-      country: user?.country ?? "Malawi",
-      district: "Lilongwe",
-      traditionalAuthority: "Tsabango",
-      community: "Chinsapo",
-      lat: -13.98,
-      lng: 33.78,
+      country: user?.country ?? "",
+      district: "",
+      traditionalAuthority: "",
+      community: "",
+      lat: 0,
+      lng: 0,
       year: 1,
     },
   ]);
 
-  const [targetPopulation, setTargetPopulation] = useState(
-    "Rural smallholder households, women and vulnerable children.",
-  );
-  const [generalObjective, setGeneralObjective] = useState(
-    "To transform 1,200 households into self-reliant farming families.",
-  );
+  const [targetPopulation, setTargetPopulation] = useState("");
+  const [generalObjective, setGeneralObjective] = useState("");
 
   async function onSave() {
     if (!title || !reference) {

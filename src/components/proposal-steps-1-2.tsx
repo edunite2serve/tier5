@@ -29,6 +29,7 @@ export function StepOrganisation({
             <label className="text-xs font-bold">Implementing Organisation *</label>
             <Input
               required
+              placeholder="e.g. FARM STEW Malawi"
               value={form.organisation}
               onChange={(e) => setForm((p) => ({ ...p, organisation: e.target.value }))}
             />
@@ -37,6 +38,7 @@ export function StepOrganisation({
             <label className="text-xs font-bold">Proposal Reference Code *</label>
             <Input
               required
+              placeholder="e.g. FS-MW-2026-001"
               value={form.reference}
               onChange={(e) => setForm((p) => ({ ...p, reference: e.target.value }))}
             />
@@ -45,6 +47,7 @@ export function StepOrganisation({
             <label className="text-xs font-bold">Main Contact Person *</label>
             <Input
               required
+              placeholder="Full name"
               value={form.contactPerson}
               onChange={(e) => setForm((p) => ({ ...p, contactPerson: e.target.value }))}
             />
@@ -53,6 +56,7 @@ export function StepOrganisation({
             <label className="text-xs font-bold">Position / Title *</label>
             <Input
               required
+              placeholder="e.g. Country Coordinator"
               value={form.contactPosition}
               onChange={(e) => setForm((p) => ({ ...p, contactPosition: e.target.value }))}
             />
@@ -61,6 +65,7 @@ export function StepOrganisation({
             <label className="text-xs font-bold">Telephone Number *</label>
             <Input
               required
+              placeholder="+265 999 000 000"
               value={form.contactPhone}
               onChange={(e) => setForm((p) => ({ ...p, contactPhone: e.target.value }))}
             />
@@ -70,6 +75,7 @@ export function StepOrganisation({
             <Input
               type="email"
               required
+              placeholder="contact@farmstew.org"
               value={form.contactEmail}
               onChange={(e) => setForm((p) => ({ ...p, contactEmail: e.target.value }))}
             />
@@ -109,6 +115,7 @@ export function StepProjectInfo({
           <label className="text-xs font-bold">Project Title *</label>
           <Input
             required
+            placeholder="e.g. Three-Year Boots on the Ground Community Resilience Programme"
             value={form.title}
             onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
           />
@@ -118,6 +125,7 @@ export function StepProjectInfo({
           <Textarea
             required
             rows={3}
+            placeholder="Describe the programme context, target communities and overall intervention..."
             value={form.description}
             onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
           />
@@ -127,6 +135,7 @@ export function StepProjectInfo({
           <Textarea
             required
             rows={3}
+            placeholder="State specific, measurable programme objectives..."
             value={form.objectives}
             onChange={(e) => setForm((p) => ({ ...p, objectives: e.target.value }))}
           />
