@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState, useRef } from "react";
 import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 import { LandingProposalForm } from "@/components/landing-proposal-form";
+import { Tier5ProposalShowcase } from "@/components/tier5-proposal-showcase";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Globe, LogIn, Sun, Moon } from "lucide-react";
+import { Globe, LogIn, Sun, Moon, FileText, LayoutGrid, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n-provider";
 import { useTheme } from "@/lib/theme";
 
@@ -31,6 +33,15 @@ export const Route = createFileRoute("/")({
 function LandingPage() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
+  const [showApplicationForm, setShowApplicationForm] = useState(false);
+  const formSectionRef = useRef<HTMLDivElement>(null);
+
+  const handleApplyClick = () => {
+    setShowApplicationForm(true);
+    setTimeout(() => {
+      formSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    }, 100);
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
@@ -56,8 +67,10 @@ function LandingPage() {
               </span>
             </div>
           </div>
+
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageSwitcher />
+
             <Button
               variant="ghost"
               size="icon"
@@ -68,43 +81,93 @@ function LandingPage() {
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </Button>
+
             <Badge
               variant="outline"
               className="hidden md:flex gap-1.5 py-1 px-3 border-primary/30 text-primary"
             >
               <Globe className="h-3.5 w-3.5" /> {t("brand.internationalNgo")}
             </Badge>
-            <Link to="/login">
-              <Button size="sm" variant="default" className="gap-2 font-semibold">
-                <LogIn className="h-4 w-4" /> {t("auth.portalLogin")}
+
+            {/* Apply Now button in header */}
+            <Button
+              size="sm"
+              variant={showApplicationForm ? "outline" : "default"}
+              onClick={handleApplyClick}
+              className="gap-2 font-bold"
+            >
+              <FileText className="h-4 w-4" /> Apply Now
+            </Button>
+
+            {/* System portal login: icon only with accessible label & tooltip */}
+            <Link to="/login" title="Login to System Portal" aria-label="Login to System Portal">
+              <Button
+                size="icon"
+                variant="ghost"
+                className="h-9 w-9 text-muted-foreground hover:text-foreground hover:bg-muted"
+                aria-label="Login to System Portal"
+              >
+                <LogIn className="h-4 w-4" />
               </Button>
             </Link>
           </div>
         </div>
       </header>
 
-      <section className="border-b border-border bg-gradient-to-b from-primary/5 via-background to-background py-8 text-center px-4">
-        <div className="container max-w-4xl mx-auto space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
-            <Sparkles className="h-3.5 w-3.5" /> {t("landing.subtitle")}
-          </div>
-          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
-            {t("landing.title")}
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
-            {t("landing.description")}
-          </p>
-        </div>
-      </section>
+      <main className="flex-1 container max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+        {/* Toggleable Application Form Container */}
+        {showApplicationForm ? (
+          <div
+            ref={formSectionRef}
+            className="rounded-3xl border-2 border-primary/30 bg-card p-6 sm:p-10 shadow-2xl space-y-6 relative"
+          >
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div>
+                <Badge className="bg-primary text-primary-foreground font-bold mb-1">
+                  Interactive Proposal Wizard
+                </Badge>
+                <h2 className="font-display text-2xl sm:text-3xl font-black text-foreground">
+                  FARM STEW Program Application Form
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Complete all sections, ping GPS coordinates for target communities, and download
+                  certified PDF/Word exports.
+                </p>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowApplicationForm(false)}
+                className="gap-1 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4" /> Close Form
+              </Button>
+            </div>
 
-      <main className="flex-1 container max-w-5xl mx-auto px-4 sm:px-6 py-8">
-        <LandingProposalForm />
+            <LandingProposalForm />
+          </div>
+        ) : null}
+
+        {/* Website Landing & Document Visualizer */}
+        <Tier5ProposalShowcase onApplyClick={handleApplyClick} />
       </main>
 
-      <footer className="border-t border-border bg-muted/30 py-6 text-center text-xs text-muted-foreground">
-        <div className="container max-w-7xl mx-auto px-4 space-y-1">
+      <footer className="border-t border-border bg-muted/30 py-8 text-center text-xs text-muted-foreground">
+        <div className="container max-w-7xl mx-auto px-4 space-y-2">
           <p className="font-semibold text-foreground">{t("landing.footerOrg")}</p>
           <p>{t("brand.acronym")}</p>
+          <div className="pt-2 flex justify-center gap-4 text-xs font-medium">
+            <button
+              onClick={handleApplyClick}
+              className="text-primary hover:underline font-semibold"
+            >
+              Submit Program Proposal
+            </button>
+            <span>•</span>
+            <Link to="/login" className="text-muted-foreground hover:text-foreground">
+              Staff Portal Access
+            </Link>
+          </div>
         </div>
       </footer>
     </div>
