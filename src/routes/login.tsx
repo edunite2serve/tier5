@@ -33,7 +33,7 @@ export const Route = createFileRoute("/login")({
 
 function LoginPage() {
   const { signIn, resetPassword } = useAuth();
-  const [email, setEmail] = useState("yohanechepe@gmail.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [remember, setRemember] = useState(true);
@@ -231,12 +231,6 @@ function LoginPage() {
               </form>
             </CardContent>
           </Card>
-
-          <p className="mt-6 text-center text-xs text-muted-foreground">
-            Superadmin account:{" "}
-            <span className="font-semibold text-foreground">yohanechepe@gmail.com</span> · Password:{" "}
-            <span className="font-mono font-semibold text-foreground">Mw@1p0p0</span>
-          </p>
         </div>
       </div>
     </div>
