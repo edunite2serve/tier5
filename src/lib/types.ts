@@ -346,6 +346,8 @@ export interface CurrencyRate {
   name: string;
   rateToUSD: number; // 1 USD == rateToUSD of this currency
   lastUpdated: string;
+  symbol?: string;
+  isBase?: boolean;
 }
 
 // ---------- SMS / WhatsApp reminders ----------
