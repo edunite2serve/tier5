@@ -23,8 +23,10 @@ export interface SurveySyncInput {
   source: Survey["source"];
   sourceFormId?: string;
   sourceUrl?: string;
+  apiToken?: string;
   description?: string;
   programTitle?: string;
+  autoSyncInterval?: number;
 }
 
 /** Build a Survey without ever assigning `undefined` to an optional prop. */
@@ -41,6 +43,8 @@ function buildSurvey(base: Survey, input: SurveySyncInput, now: string): Survey 
   if (input.sourceUrl) survey.sourceUrl = input.sourceUrl;
   if (input.description) survey.description = input.description;
   if (input.programTitle) survey.programTitle = input.programTitle;
+  if (input.apiToken !== undefined) survey.apiToken = input.apiToken;
+  if (input.autoSyncInterval !== undefined) survey.autoSyncInterval = input.autoSyncInterval;
   return survey;
 }
 
@@ -66,6 +70,8 @@ export function upsertSurvey(store: AppData, input: SurveySyncInput): Survey {
   if (input.sourceUrl) survey.sourceUrl = input.sourceUrl;
   if (input.description) survey.description = input.description;
   if (input.programTitle) survey.programTitle = input.programTitle;
+  if (input.apiToken) survey.apiToken = input.apiToken;
+  if (input.autoSyncInterval !== undefined) survey.autoSyncInterval = input.autoSyncInterval;
   store.surveys.unshift(survey);
   return survey;
 }

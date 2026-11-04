@@ -34,6 +34,9 @@ export interface User {
   lastLogin?: string;
   createdAt: string;
   avatarColor?: string;
+  temporaryPassword?: string;
+  inviteSent?: boolean;
+  invitedBy?: string;
 }
 
 export type ProposalStatus =
@@ -319,6 +322,8 @@ export interface Survey {
   lastSyncedAt?: string;
   createdAt: string;
   updatedAt: string;
+  apiToken?: string;
+  autoSyncInterval?: number; // minutes (0 = manual)
 }
 
 export type SurveySubmissionPayloadValue =

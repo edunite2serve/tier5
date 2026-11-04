@@ -96,6 +96,8 @@ function UsersPage() {
     country: "Malawi",
     phone: "",
     active: true,
+    temporaryPassword: "",
+    sendInvite: true,
   });
 
   const { data: appData, isLoading } = useQuery({

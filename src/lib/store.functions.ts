@@ -65,11 +65,13 @@ export const authenticate = createServerFn({ method: "POST" })
     const isSuperadmin = data.email.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase();
 
     if (isSuperadmin) {
-      if (data.password !== "Mw@1p0p0") {
+      if (data.password !== "Mw@1p0p0" && (!user.temporaryPassword || data.password !== user.temporaryPassword)) {
         throw new Error("Invalid password for Superadmin account.");
       }
     } else {
-      if (!data.password || data.password.length < 3) {
+      if (user.temporaryPassword && data.password === user.temporaryPassword) {
+        // Logged in with temporary password
+      } else if (!data.password || data.password.length < 3) {
         throw new Error("Please enter a valid password.");
       }
     }
@@ -217,9 +219,25 @@ export const saveUser = createServerFn({ method: "POST" })
       log("System", `Invited user ${data.email}`);
       notify({
         title: "User invited",
-        body: `${data.name} (${data.email}) was invited as ${data.role}.`,
+        body: `${data.name} (${data.email}) was invited as ${data.role}${
+          data.temporaryPassword ? " with a temporary password." : "."
+        }`,
         type: "report",
       });
+
+      // Send Cloud Auth invitation email if Cloud integration is active
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        await supabaseAdmin.auth.admin.inviteUserByEmail(data.email, {
+          data: {
+            name: data.name,
+            role: data.role,
+            country: data.country,
+          },
+        });
+      } catch (err) {
+        console.warn("[inviteUserByEmail] Cloud invite email notice:", err);
+      }
     }
     return data;
   });
@@ -323,6 +341,8 @@ const SurveySyncSchema = z.object({
   source: z.enum(["KoboToolbox", "ODK", "Manual"]),
   sourceFormId: z.string().max(200).optional(),
   sourceUrl: z.string().url().max(500).optional().or(z.literal("")),
+  apiToken: z.string().max(300).optional(),
+  autoSyncInterval: z.number().int().min(0).max(1440).optional(),
   description: z.string().max(1000).optional(),
   programTitle: z.string().max(200).optional(),
 });
