@@ -46,29 +46,29 @@ function LandingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur">
-        <div className="container max-w-7xl mx-auto flex h-20 items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="container max-w-7xl mx-auto flex h-16 sm:h-20 items-center justify-between gap-2 px-3 sm:px-6">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <img
               src={FARM_STEW_LOGO_URL}
               alt="FARM STEW Logo"
-              className="h-12 w-auto object-contain"
+              className="h-9 sm:h-12 w-auto object-contain shrink-0"
             />
-            <div>
+            <div className="min-w-0 hidden sm:block">
               <div className="flex items-center gap-2">
-                <span className="font-display text-xl font-black tracking-tight text-primary uppercase block leading-tight">
+                <span className="font-display text-base sm:text-xl font-black tracking-tight text-primary uppercase block leading-tight">
                   {t("brand.farmstew")}
                 </span>
-                <span className="rounded bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary uppercase tracking-wide">
+                <span className="rounded bg-primary/10 px-2 py-0.5 text-[10px] sm:text-xs font-bold text-primary uppercase tracking-wide">
                   {t("brand.impact360")}
                 </span>
               </div>
-              <span className="text-xs text-muted-foreground font-medium hidden sm:inline">
+              <span className="text-[11px] sm:text-xs text-muted-foreground font-medium hidden md:inline">
                 {t("brand.tagline")}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <LanguageSwitcher />
 
             <Button
@@ -84,7 +84,7 @@ function LandingPage() {
 
             <Badge
               variant="outline"
-              className="hidden md:flex gap-1.5 py-1 px-3 border-primary/30 text-primary"
+              className="hidden lg:flex gap-1.5 py-1 px-3 border-primary/30 text-primary"
             >
               <Globe className="h-3.5 w-3.5" /> {t("brand.internationalNgo")}
             </Badge>
@@ -94,9 +94,11 @@ function LandingPage() {
               size="sm"
               variant={showApplicationForm ? "outline" : "default"}
               onClick={handleApplyClick}
-              className="gap-2 font-bold"
+              className="gap-1.5 sm:gap-2 font-bold text-xs sm:text-sm px-2.5 sm:px-4"
             >
-              <FileText className="h-4 w-4" /> Apply Now
+              <FileText className="h-4 w-4" />
+              <span className="hidden xs:inline">Apply Now</span>
+              <span className="xs:hidden">Apply</span>
             </Button>
 
             {/* System portal login: icon only with accessible label & tooltip */}
@@ -114,22 +116,22 @@ function LandingPage() {
         </div>
       </header>
 
-      <main className="flex-1 container max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+      <main className="flex-1 container max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-12 space-y-8 sm:space-y-12 w-full min-w-0">
         {/* Toggleable Application Form Container */}
         {showApplicationForm ? (
           <div
             ref={formSectionRef}
-            className="rounded-3xl border-2 border-primary/30 bg-card p-6 sm:p-10 shadow-2xl space-y-6 relative"
+            className="rounded-2xl sm:rounded-3xl border-2 border-primary/30 bg-card p-4 sm:p-8 lg:p-10 shadow-xl space-y-4 sm:space-y-6 relative"
           >
-            <div className="flex items-center justify-between border-b border-border pb-4">
-              <div>
-                <Badge className="bg-primary text-primary-foreground font-bold mb-1">
+            <div className="flex items-center justify-between border-b border-border pb-3 sm:pb-4 gap-3">
+              <div className="min-w-0">
+                <Badge className="bg-primary text-primary-foreground font-bold mb-1 text-[10px] sm:text-xs">
                   Interactive Proposal Wizard
                 </Badge>
-                <h2 className="font-display text-2xl sm:text-3xl font-black text-foreground">
+                <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-black text-foreground">
                   FARM STEW Program Application Form
                 </h2>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="text-[11px] sm:text-xs lg:text-sm text-muted-foreground">
                   Complete all sections, ping GPS coordinates for target communities, and download
                   certified PDF/Word exports.
                 </p>
@@ -138,9 +140,9 @@ function LandingPage() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowApplicationForm(false)}
-                className="gap-1 text-muted-foreground hover:text-foreground"
+                className="gap-1 text-muted-foreground hover:text-foreground shrink-0"
               >
-                <X className="h-4 w-4" /> Close Form
+                <X className="h-4 w-4" /> <span className="hidden sm:inline">Close</span>
               </Button>
             </div>
 
@@ -152,18 +154,18 @@ function LandingPage() {
         <Tier5ProposalShowcase onApplyClick={handleApplyClick} />
       </main>
 
-      <footer className="border-t border-border bg-muted/30 py-8 text-center text-xs text-muted-foreground">
+      <footer className="border-t border-border bg-muted/30 py-6 sm:py-8 text-center text-[11px] sm:text-xs text-muted-foreground">
         <div className="container max-w-7xl mx-auto px-4 space-y-2">
           <p className="font-semibold text-foreground">{t("landing.footerOrg")}</p>
           <p>{t("brand.acronym")}</p>
-          <div className="pt-2 flex justify-center gap-4 text-xs font-medium">
+          <div className="pt-2 flex flex-col sm:flex-row justify-center gap-2 sm:gap-4 text-xs font-medium">
             <button
               onClick={handleApplyClick}
               className="text-primary hover:underline font-semibold"
             >
               Submit Program Proposal
             </button>
-            <span>•</span>
+            <span className="hidden sm:inline">•</span>
             <Link to="/login" className="text-muted-foreground hover:text-foreground">
               Staff Portal Access
             </Link>

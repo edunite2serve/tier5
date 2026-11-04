@@ -152,15 +152,15 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 lg:block">{SidebarContent}</aside>
 
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-16 items-center gap-4 border-b border-border bg-card px-4 lg:px-6">
+      <div className="flex flex-1 flex-col overflow-hidden min-w-0">
+        <header className="flex h-14 items-center gap-2 sm:gap-4 border-b border-border bg-card px-3 lg:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-64 p-0">
+            <SheetContent side="left" className="w-72 sm:w-80 p-0">
               <SheetTitle className="sr-only">{t("nav.dashboard")}</SheetTitle>
               {SidebarContent}
             </SheetContent>
@@ -171,13 +171,19 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <LanguageSwitcher />
-            <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              aria-label={t("auth.signOut") === "auth.signOut" ? "Toggle theme" : "Toggle theme"}
+              title="Toggle theme"
+            >
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
             <NotificationBell />
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</main>
+        <main className="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6 min-w-0">{children}</main>
       </div>
     </div>
   );

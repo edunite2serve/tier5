@@ -33,75 +33,92 @@ export function Tier5ProposalShowcase({ onApplyClick }: Tier5ProposalShowcasePro
   const { t } = useTranslation();
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-10 sm:space-y-16">
       {/* Hero Visual Section */}
-      <section className="relative overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-emerald-500/5 p-8 sm:p-12 shadow-xl">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-80 h-80 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
-        <div className="max-w-3xl space-y-6 relative z-10">
+      <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-emerald-500/5 p-5 sm:p-8 md:p-12 shadow-xl">
+        <div className="absolute top-0 right-0 -mr-12 -mt-12 sm:-mr-16 sm:-mt-16 w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
+        <div className="max-w-3xl space-y-4 sm:space-y-6 relative z-10">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="border-primary/40 text-primary font-bold px-3 py-1">
+            <Badge
+              variant="outline"
+              className="border-primary/40 text-primary font-bold px-2.5 py-1 text-[10px] sm:text-xs"
+            >
               TIER 5 — Boots on the Ground
             </Badge>
-            <Badge className="bg-emerald-600 text-white font-semibold">
+            <Badge className="bg-emerald-600 text-white font-semibold text-[10px] sm:text-xs">
               3-Year Cycle Framework
             </Badge>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground leading-[1.15]">
+          <h1 className="font-display text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground leading-[1.15]">
             FARM STEW Three-Year Program Proposal
           </h1>
 
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+          <p className="text-sm sm:text-lg text-muted-foreground leading-relaxed">
             Equipping rural and vulnerable households with the recipe for abundant life: hands-on
             training in organic farming, plant-based nutrition, sanitation, enterprise, and water
             purification to achieve sustainable community certification.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
             <Button
               size="lg"
               onClick={onApplyClick}
-              className="gap-2 font-bold shadow-md shadow-primary/20 text-base"
+              className="gap-2 font-bold shadow-md shadow-primary/20 text-sm sm:text-base h-10 sm:h-11"
             >
               Apply Now <ArrowRight className="h-4 w-4" />
             </Button>
-            <a href="#framework" className="text-sm font-semibold text-primary hover:underline">
+            <a
+              href="#framework"
+              className="text-xs sm:text-sm font-semibold text-primary hover:underline"
+            >
               Explore 3-Year Model & Outcomes ↓
             </a>
           </div>
 
           {/* Quick Stats Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-border/60">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-4 sm:pt-6 border-t border-border/60">
             <div className="space-y-1">
-              <span className="text-2xl font-black text-primary">50</span>
-              <p className="text-xs text-muted-foreground font-medium">Households / Community</p>
+              <span className="text-xl sm:text-2xl font-black text-primary">50</span>
+              <p className="text-[10px] sm:text-xs text-muted-foreground font-medium">
+                Households / Community
+              </p>
             </div>
             <div className="space-y-1">
-              <span className="text-2xl font-black text-primary">48</span>
-              <p className="text-xs text-muted-foreground font-medium">Weeks of Coaching / Year</p>
+              <span className="text-xl sm:text-2xl font-black text-primary">48</span>
+              <p className="text-[10px] sm:text-xs text-muted-foreground font-medium">
+                Weeks of Coaching / Year
+              </p>
             </div>
             <div className="space-y-1">
-              <span className="text-2xl font-black text-primary">&ge; 80%</span>
-              <p className="text-xs text-muted-foreground font-medium">Certification Target</p>
+              <span className="text-xl sm:text-2xl font-black text-primary">&ge; 80%</span>
+              <p className="text-[10px] sm:text-xs text-muted-foreground font-medium">
+                Certification Target
+              </p>
             </div>
             <div className="space-y-1">
-              <span className="text-2xl font-black text-primary">10</span>
-              <p className="text-xs text-muted-foreground font-medium">Communities / 3 Years</p>
+              <span className="text-xl sm:text-2xl font-black text-primary">10</span>
+              <p className="text-[10px] sm:text-xs text-muted-foreground font-medium">
+                Communities / 3 Years
+              </p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 5 Core Program Outcomes from Image 2 */}
-      <section id="framework" className="space-y-6">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <Badge variant="outline" className="border-primary/30 text-primary">
+      <section id="framework" className="space-y-4 sm:space-y-6">
+        <div className="text-center max-w-2xl mx-auto space-y-2 px-2">
+          <Badge
+            variant="outline"
+            className="border-primary/30 text-primary text-[10px] sm:text-xs"
+          >
             Section 10: Program Outcomes
           </Badge>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-foreground">
+          <h2 className="font-display text-xl sm:text-3xl font-extrabold text-foreground">
             5 Core Pillars of Sustainable Transformation
           </h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             Measured through rigorous baseline and endline assessments across every enrolled
             household.
           </p>
@@ -204,26 +221,29 @@ export function Tier5ProposalShowcase({ onApplyClick }: Tier5ProposalShowcasePro
       </section>
 
       {/* 3-Year Implementation Lifecycle & Trainer Schedule (Image 1 & 2) */}
-      <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
-          <div>
-            <Badge variant="outline" className="border-primary/30 text-primary mb-1">
+      <section className="rounded-2xl border border-border bg-card p-4 sm:p-6 md:p-8 space-y-6 sm:space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-border pb-4 sm:pb-6">
+          <div className="min-w-0">
+            <Badge
+              variant="outline"
+              className="border-primary/30 text-primary mb-1 text-[10px] sm:text-xs"
+            >
               Section 8: Program Cycle
             </Badge>
-            <h2 className="font-display text-2xl font-extrabold text-foreground">
+            <h2 className="font-display text-lg sm:text-2xl font-extrabold text-foreground">
               3-Year Cycle Trainer Deployment Schedule
             </h2>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-[11px] sm:text-xs text-muted-foreground mt-1">
               Structured progressive coaching model enabling 1 trainer to impact 10 communities (500
               households) over 3 years.
             </p>
           </div>
-          <Button onClick={onApplyClick} size="sm" className="font-bold shrink-0">
+          <Button onClick={onApplyClick} size="sm" className="font-bold shrink-0 w-full sm:w-auto">
             Submit Proposal for Your Country
           </Button>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           <div className="rounded-xl border border-border bg-muted/20 p-5 space-y-4">
             <div className="flex items-center justify-between">
               <span className="font-display text-lg font-black text-primary">Year 1 (Y1)</span>
@@ -320,21 +340,24 @@ export function Tier5ProposalShowcase({ onApplyClick }: Tier5ProposalShowcasePro
       </section>
 
       {/* 9 Project Outputs from Image 2 & 3 */}
-      <section className="space-y-6">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <Badge variant="outline" className="border-primary/30 text-primary">
+      <section className="space-y-4 sm:space-y-6">
+        <div className="text-center max-w-2xl mx-auto space-y-2 px-2">
+          <Badge
+            variant="outline"
+            className="border-primary/30 text-primary text-[10px] sm:text-xs"
+          >
             Section 11: Project Outputs
           </Badge>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-foreground">
+          <h2 className="font-display text-xl sm:text-3xl font-extrabold text-foreground">
             9 Core Outputs for Certified Homes & Communities
           </h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             Clear, verifiable milestones collected through training records and certification
             audits.
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
               id: 1,
@@ -409,13 +432,16 @@ export function Tier5ProposalShowcase({ onApplyClick }: Tier5ProposalShowcasePro
       </section>
 
       {/* Methodology & Certified Community Incentives from Image 3 & 4 */}
-      <section className="grid gap-6 md:grid-cols-2">
+      <section className="grid gap-4 sm:gap-6 md:grid-cols-2">
         <Card className="border-border">
-          <CardContent className="p-6 space-y-4">
-            <Badge variant="outline" className="border-primary/30 text-primary">
+          <CardContent className="p-4 sm:p-6 space-y-3 sm:space-y-4">
+            <Badge
+              variant="outline"
+              className="border-primary/30 text-primary text-[10px] sm:text-xs"
+            >
               Section 13: Methodology
             </Badge>
-            <h3 className="font-display text-xl font-bold text-foreground">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
               Behavior Change & Community Engagement
             </h3>
             <ul className="text-xs space-y-3 text-muted-foreground">
@@ -448,11 +474,14 @@ export function Tier5ProposalShowcase({ onApplyClick }: Tier5ProposalShowcasePro
         </Card>
 
         <Card className="border-border">
-          <CardContent className="p-6 space-y-4">
-            <Badge variant="outline" className="border-primary/30 text-primary">
+          <CardContent className="p-4 sm:p-6 space-y-3 sm:space-y-4">
+            <Badge
+              variant="outline"
+              className="border-primary/30 text-primary text-[10px] sm:text-xs"
+            >
               Section 13.7: Certified Community Incentives
             </Badge>
-            <h3 className="font-display text-xl font-bold text-foreground">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
               80% Certification Threshold & Rewards
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -460,21 +489,21 @@ export function Tier5ProposalShowcase({ onApplyClick }: Tier5ProposalShowcasePro
               a cluster of 50 homes become Certified FARM STEW Homes, the community earns official
               recognition and qualifies for capital development incentives:
             </p>
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
-              <div className="p-2.5 rounded-lg bg-muted/40 border border-border text-xs font-medium flex items-center gap-2">
-                <Droplets className="h-4 w-4 text-blue-500" />
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-1">
+              <div className="p-2 sm:p-2.5 rounded-lg bg-muted/40 border border-border text-xs font-medium flex items-center gap-2">
+                <Droplets className="h-4 w-4 text-blue-500 shrink-0" />
                 <span>Protected Boreholes</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-muted/40 border border-border text-xs font-medium flex items-center gap-2">
-                <Sprout className="h-4 w-4 text-emerald-500" />
+              <div className="p-2 sm:p-2.5 rounded-lg bg-muted/40 border border-border text-xs font-medium flex items-center gap-2">
+                <Sprout className="h-4 w-4 text-emerald-500 shrink-0" />
                 <span>Seedlings & Nurseries</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-muted/40 border border-border text-xs font-medium flex items-center gap-2">
-                <Sun className="h-4 w-4 text-amber-500" />
+              <div className="p-2 sm:p-2.5 rounded-lg bg-muted/40 border border-border text-xs font-medium flex items-center gap-2">
+                <Sun className="h-4 w-4 text-amber-500 shrink-0" />
                 <span>Threshing Floors</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-muted/40 border border-border text-xs font-medium flex items-center gap-2">
-                <Coins className="h-4 w-4 text-primary" />
+              <div className="p-2 sm:p-2.5 rounded-lg bg-muted/40 border border-border text-xs font-medium flex items-center gap-2">
+                <Coins className="h-4 w-4 text-primary shrink-0" />
                 <span>Small Enterprises</span>
               </div>
             </div>
@@ -483,8 +512,8 @@ export function Tier5ProposalShowcase({ onApplyClick }: Tier5ProposalShowcasePro
       </section>
 
       {/* Call to action at bottom */}
-      <section className="rounded-2xl bg-primary text-primary-foreground p-8 text-center space-y-4 shadow-lg">
-        <h3 className="font-display text-2xl font-black">
+      <section className="rounded-2xl bg-primary text-primary-foreground p-6 sm:p-8 text-center space-y-3 sm:space-y-4 shadow-lg">
+        <h3 className="font-display text-xl sm:text-2xl font-black">
           Ready to Submit a Boots on the Ground Program Proposal?
         </h3>
         <p className="text-xs sm:text-sm text-primary-foreground/90 max-w-xl mx-auto">
@@ -495,7 +524,7 @@ export function Tier5ProposalShowcase({ onApplyClick }: Tier5ProposalShowcasePro
           size="lg"
           variant="secondary"
           onClick={onApplyClick}
-          className="font-bold text-primary gap-2"
+          className="font-bold text-primary gap-2 h-11"
         >
           Open Application Form <ArrowRight className="h-4 w-4" />
         </Button>

@@ -70,8 +70,8 @@ function LoginPage() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      {/* Brand panel */}
-      <div className="relative hidden flex-col justify-between brand-gradient p-12 text-white lg:flex">
+      {/* Brand panel — hidden on mobile, shown on large screens */}
+      <div className="relative hidden flex-col justify-between brand-gradient p-8 lg:flex lg:p-12">
         <div className="flex items-center gap-3">
           <div className="rounded-xl bg-white p-2 shadow-md">
             <img
@@ -91,18 +91,18 @@ function LoginPage() {
           </div>
         </div>
         <div className="max-w-md space-y-6">
-          <h1 className="font-display text-4xl font-bold leading-tight">
+          <h1 className="font-display text-3xl lg:text-4xl font-bold leading-tight">
             Fighting Hunger.
             <br />
             Saving Lives.
             <br />
             Restoring Hope.
           </h1>
-          <p className="text-white/80">
+          <p className="text-sm text-white/80">
             Manage three-year programme proposals, community engagement, household certification,
             monitoring, budgets and reporting — across countries, districts and communities.
           </p>
-          <div className="grid grid-cols-3 gap-4 pt-6">
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-6">
             {[
               ["5", "Countries"],
               ["24", "Communities"],
@@ -121,9 +121,9 @@ function LoginPage() {
       </div>
 
       {/* Form panel */}
-      <div className="flex items-center justify-center bg-surface p-6">
+      <div className="flex items-center justify-center bg-surface p-4 sm:p-6">
         <div className="w-full max-w-sm">
-          <div className="mb-8 lg:hidden">
+          <div className="mb-6 lg:hidden">
             <div className="flex items-center gap-3">
               <div className="rounded-lg bg-white p-1.5 shadow-sm border">
                 <img
