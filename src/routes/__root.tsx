@@ -81,18 +81,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FARM STEW Program Management System" },
+      { title: "FARM STEW IMPACT360 — Integrated Program Management System" },
       {
         name: "description",
         content:
-          "Digital programme management platform for FARM STEW proposals, community engagement, certification and reporting.",
+          "FARM STEW IMPACT360: Integrated Program Management, Monitoring, Evaluation and Community Impact System.",
       },
       { name: "author", content: "FARM STEW International" },
-      { property: "og:title", content: "FARM STEW Program Management System" },
+      {
+        property: "og:title",
+        content: "FARM STEW IMPACT360 — Integrated Program Management System",
+      },
       {
         property: "og:description",
         content:
-          "Digital programme management platform for FARM STEW proposals, community engagement, certification and reporting.",
+          "FARM STEW IMPACT360: Integrated Program Management, Monitoring, Evaluation and Community Impact System.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

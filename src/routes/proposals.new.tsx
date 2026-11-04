@@ -568,11 +568,27 @@ function NewProposalPage() {
                   </div>
                   <div className="sm:col-span-3">
                     <label className="text-xs font-semibold flex items-center justify-between mb-1">
-                      <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5 text-primary" /> GPS Map Picker</span>
-                      <span className="font-mono text-muted-foreground">{loc.lat}, {loc.lng}</span>
+                      <span className="flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5 text-primary" /> GPS Map Picker
+                      </span>
+                      <span className="font-mono text-muted-foreground">
+                        {loc.lat}, {loc.lng}
+                      </span>
                     </label>
-                    <ClientOnly fallback={<div className="h-48 bg-muted animate-pulse rounded flex items-center justify-center text-xs">Loading Map...</div>}>
-                      <React.Suspense fallback={<div className="h-48 bg-muted animate-pulse rounded flex items-center justify-center text-xs">Loading Map...</div>}>
+                    <ClientOnly
+                      fallback={
+                        <div className="h-48 bg-muted animate-pulse rounded flex items-center justify-center text-xs">
+                          Loading Map...
+                        </div>
+                      }
+                    >
+                      <React.Suspense
+                        fallback={
+                          <div className="h-48 bg-muted animate-pulse rounded flex items-center justify-center text-xs">
+                            Loading Map...
+                          </div>
+                        }
+                      >
                         <LocationPickerMap
                           lat={loc.lat}
                           lng={loc.lng}

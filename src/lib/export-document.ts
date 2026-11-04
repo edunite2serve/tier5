@@ -1,7 +1,7 @@
 import type { Proposal } from "./types";
 
 export const FARM_STEW_LOGO_URL =
-  "https://vibe.filesafe.space/1793728712642148316/attachments/8618382a-6805-4e1a-916e-8113ee04b9b0.png";
+  "https://vibe.filesafe.space/1793728712642148316/attachments/a0c0c51e-7876-4a39-93bb-046ac67307b2.png";
 
 export function exportProposalToPdf(proposal: Proposal) {
   const printWindow = window.open("", "_blank");

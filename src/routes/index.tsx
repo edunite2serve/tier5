@@ -37,11 +37,16 @@ function LandingPage() {
               className="h-12 w-auto object-contain"
             />
             <div>
-              <span className="font-display text-lg font-extrabold tracking-tight text-primary uppercase block leading-tight">
-                FARM STEW
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="font-display text-xl font-black tracking-tight text-primary uppercase block leading-tight">
+                  FARM STEW
+                </span>
+                <span className="rounded bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary uppercase tracking-wide">
+                  IMPACT360
+                </span>
+              </div>
               <span className="text-xs text-muted-foreground font-medium hidden sm:inline">
-                Program Management & Proposal System
+                Integrated Program Management & Community Impact System
               </span>
             </div>
           </div>
@@ -64,14 +69,19 @@ function LandingPage() {
       <section className="bg-gradient-to-b from-primary/10 via-background to-background py-10 md:py-14 border-b border-border text-center px-4">
         <div className="container max-w-5xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-primary">
-            <Sparkles className="h-4 w-4" /> Official Digitised 3-Year Proposal Portal
+            <Sparkles className="h-4 w-4" /> Official FARM STEW IMPACT360 Proposal Portal
           </div>
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
-            FARM STEW Three-Year Programme Proposal System
+            FARM STEW IMPACT360
+            <span className="block text-xl sm:text-2xl md:text-3xl text-primary font-bold mt-1">
+              Three-Year Program Proposal & Community Management
+            </span>
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-3xl mx-auto">
-            Submit and manage structured 3-year programme proposals for community transformation,
-            organic agriculture, sanitation, clean water, savings and enterprise.
+            Interactive multi-step application for Tier 5 Boots on the Ground programs. Plan
+            locations with interactive GPS mapping, auto-calculate 3-year household and community
+            targets, auto-save drafts, and export certified PDF & Word documents with official FARM
+            STEW branding.
           </p>
         </div>
       </section>

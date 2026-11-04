@@ -41,7 +41,9 @@ export default function LocationPickerMap({
       }).addTo(map);
 
       const marker = L.marker([initialLat, initialLng], { draggable: true }).addTo(map);
-      marker.bindPopup(`<b>${communityName || "Selected Location"}</b><br/>Drag or click map to move`).openPopup();
+      marker
+        .bindPopup(`<b>${communityName || "Selected Location"}</b><br/>Drag or click map to move`)
+        .openPopup();
 
       marker.on("dragend", () => {
         const pos = marker.getLatLng();
@@ -50,7 +52,9 @@ export default function LocationPickerMap({
 
       map.on("click", (e: L.LeafletMouseEvent) => {
         marker.setLatLng(e.latlng);
-        marker.setPopupContent(`<b>${communityName || "Selected Location"}</b><br/>${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`);
+        marker.setPopupContent(
+          `<b>${communityName || "Selected Location"}</b><br/>${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}`,
+        );
         onChange(Number(e.latlng.lat.toFixed(5)), Number(e.latlng.lng.toFixed(5)));
       });
 
@@ -81,7 +85,10 @@ export default function LocationPickerMap({
     <div className="relative overflow-hidden rounded-lg border border-border shadow-sm">
       <div ref={containerRef} className="h-64 w-full z-0" />
       <div className="absolute bottom-2 left-2 z-10 bg-background/90 px-2 py-1 rounded text-xs text-foreground backdrop-blur border border-border">
-        Click map or drag pin to update GPS: <span className="font-mono font-semibold text-primary">{lat}, {lng}</span>
+        Click map or drag pin to update GPS:{" "}
+        <span className="font-mono font-semibold text-primary">
+          {lat}, {lng}
+        </span>
       </div>
     </div>
   );

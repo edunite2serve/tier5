@@ -37,17 +37,17 @@ import {
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — FARM STEW Program Management" },
+      { title: "Dashboard — FARM STEW IMPACT360" },
       {
         name: "description",
         content:
-          "Overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
+          "Executive overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
       },
-      { property: "og:title", content: "Dashboard — FARM STEW Program Management" },
+      { property: "og:title", content: "Dashboard — FARM STEW IMPACT360" },
       {
         property: "og:description",
         content:
-          "Overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
+          "Executive overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -131,11 +131,17 @@ function DashboardPage() {
       {/* Page Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-            Program Overview
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
+              Executive Dashboard
+            </h1>
+            <Badge className="bg-primary/10 text-primary border-primary/20 font-bold uppercase text-[11px]">
+              IMPACT360
+            </Badge>
+          </div>
           <p className="text-sm text-muted-foreground">
-            FARM STEW International — Real-time programme performance and metrics.
+            FARM STEW International — Integrated Program Management & Community Impact System across
+            6 Countries.
           </p>
         </div>
         <div className="flex items-center gap-2">

@@ -10,11 +10,20 @@ import { Settings } from "lucide-react";
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "System Settings — FARM STEW" },
+      { title: "System Settings — FARM STEW IMPACT360" },
       {
         name: "description",
-        content: "Configure organisation info, currencies and system preferences.",
+        content:
+          "Configure organisation info, currencies and system preferences in FARM STEW IMPACT360.",
       },
+      { property: "og:title", content: "System Settings — FARM STEW IMPACT360" },
+      {
+        property: "og:description",
+        content:
+          "Configure organisation info, currencies and system preferences in FARM STEW IMPACT360.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SettingsPage,

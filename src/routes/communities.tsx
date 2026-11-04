@@ -9,11 +9,20 @@ import { MapPin, Award } from "lucide-react";
 export const Route = createFileRoute("/communities")({
   head: () => ({
     meta: [
-      { title: "Communities — FARM STEW" },
+      { title: "Communities — FARM STEW IMPACT360" },
       {
         name: "description",
-        content: "Target communities, household registrations and certification status.",
+        content:
+          "Target communities, GPS mapping, household registrations and 80% certification status.",
       },
+      { property: "og:title", content: "Communities — FARM STEW IMPACT360" },
+      {
+        property: "og:description",
+        content:
+          "Target communities, GPS mapping, household registrations and 80% certification status.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CommunitiesPage,

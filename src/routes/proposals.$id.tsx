@@ -78,10 +78,20 @@ function ProposalDetailPage() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => exportProposalToWord(proposal)} className="gap-1.5">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => exportProposalToWord(proposal)}
+            className="gap-1.5"
+          >
             <Download className="h-4 w-4" /> Word (.doc)
           </Button>
-          <Button variant="default" size="sm" onClick={() => exportProposalToPdf(proposal)} className="gap-1.5">
+          <Button
+            variant="default"
+            size="sm"
+            onClick={() => exportProposalToPdf(proposal)}
+            className="gap-1.5"
+          >
             <Download className="h-4 w-4" /> Official PDF
           </Button>
         </div>

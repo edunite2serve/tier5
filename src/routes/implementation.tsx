@@ -9,12 +9,20 @@ import { Tractor, MapPin, Users, CheckCircle2 } from "lucide-react";
 export const Route = createFileRoute("/implementation")({
   head: () => ({
     meta: [
-      { title: "Programme Implementation — FARM STEW" },
+      { title: "Programme Implementation — FARM STEW IMPACT360" },
       {
         name: "description",
         content:
-          "Operational tracking of field training, community engagement and household visits.",
+          "Operational tracking of field training, community engagement and household visits in FARM STEW IMPACT360.",
       },
+      { property: "og:title", content: "Programme Implementation — FARM STEW IMPACT360" },
+      {
+        property: "og:description",
+        content:
+          "Operational tracking of field training, community engagement and household visits in FARM STEW IMPACT360.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ImplementationPage,

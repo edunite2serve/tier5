@@ -180,8 +180,8 @@ export function LandingProposalForm() {
                   isCurrent
                     ? "bg-primary text-primary-foreground border-primary shadow"
                     : isPassed
-                    ? "bg-primary/10 text-primary border-primary/30"
-                    : "bg-muted/40 text-muted-foreground border-border hover:bg-muted"
+                      ? "bg-primary/10 text-primary border-primary/30"
+                      : "bg-muted/40 text-muted-foreground border-border hover:bg-muted"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />

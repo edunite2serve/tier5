@@ -14,15 +14,15 @@ export const Route = createFileRoute("/login")({
   },
   head: () => ({
     meta: [
-      { title: "Sign in — FARM STEW Program Management" },
+      { title: "Sign in — FARM STEW IMPACT360" },
       {
         name: "description",
-        content: "Secure sign in to the FARM STEW Program Management System.",
+        content: "Secure sign in to FARM STEW IMPACT360 — Integrated Program Management System.",
       },
-      { property: "og:title", content: "Sign in — FARM STEW Program Management" },
+      { property: "og:title", content: "Sign in — FARM STEW IMPACT360" },
       {
         property: "og:description",
-        content: "Secure sign in to the FARM STEW Program Management System.",
+        content: "Secure sign in to FARM STEW IMPACT360 — Integrated Program Management System.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -71,14 +71,19 @@ function LoginPage() {
         <div className="flex items-center gap-3">
           <div className="rounded-xl bg-white p-2 shadow-md">
             <img
-              src="https://vibe.filesafe.space/1793728712642148316/attachments/1a139a3a-6346-40a5-9217-eff9cf95c6fb.png"
+              src="https://vibe.filesafe.space/1793728712642148316/attachments/a0c0c51e-7876-4a39-93bb-046ac67307b2.png"
               alt="FARM STEW"
               className="h-12 w-auto object-contain"
             />
           </div>
           <div>
-            <p className="font-display text-2xl font-bold leading-tight">FARM STEW</p>
-            <p className="text-sm text-white/80">Program Management System</p>
+            <div className="flex items-center gap-2">
+              <p className="font-display text-2xl font-black leading-tight text-white">FARM STEW</p>
+              <span className="rounded bg-white/20 px-1.5 py-0.5 text-xs font-bold text-white tracking-wide">
+                IMPACT360
+              </span>
+            </div>
+            <p className="text-xs text-white/90">Integrated Program Management</p>
           </div>
         </div>
         <div className="max-w-md space-y-6">

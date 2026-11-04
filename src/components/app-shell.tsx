@@ -70,13 +70,22 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex items-center gap-3 border-b border-sidebar-border px-6 py-4">
         <img
-          src="https://vibe.filesafe.space/1793728712642148316/attachments/1a139a3a-6346-40a5-9217-eff9cf95c6fb.png"
+          src="https://vibe.filesafe.space/1793728712642148316/attachments/a0c0c51e-7876-4a39-93bb-046ac67307b2.png"
           alt="FARM STEW Logo"
           className="h-10 w-auto object-contain bg-white rounded p-1"
         />
         <div className="min-w-0">
-          <p className="truncate font-display text-base font-bold leading-tight">FARM STEW</p>
-          <p className="truncate text-xs text-sidebar-foreground/70">Program Management</p>
+          <div className="flex items-center gap-1.5">
+            <span className="truncate font-display text-base font-bold leading-tight">
+              FARM STEW
+            </span>
+            <span className="rounded bg-emerald-500/20 px-1 py-0.2 text-[10px] font-bold text-emerald-400">
+              IMPACT360
+            </span>
+          </div>
+          <p className="truncate text-xs text-sidebar-foreground/70">
+            Integrated Program Management
+          </p>
         </div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">

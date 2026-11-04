@@ -11,8 +11,18 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/reports")({
   head: () => ({
     meta: [
-      { title: "Reporting Centre — FARM STEW" },
-      { name: "description", content: "Generate and export programme, financial and M&E reports." },
+      { title: "Reporting Centre — FARM STEW IMPACT360" },
+      {
+        name: "description",
+        content: "Generate and export programme, financial and M&E reports in FARM STEW IMPACT360.",
+      },
+      { property: "og:title", content: "Reporting Centre — FARM STEW IMPACT360" },
+      {
+        property: "og:description",
+        content: "Generate and export programme, financial and M&E reports in FARM STEW IMPACT360.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ReportsPage,

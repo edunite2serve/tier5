@@ -9,11 +9,20 @@ import { BarChart3 } from "lucide-react";
 export const Route = createFileRoute("/monitoring")({
   head: () => ({
     meta: [
-      { title: "Monitoring & Evaluation — FARM STEW" },
+      { title: "Monitoring & Evaluation — FARM STEW IMPACT360" },
       {
         name: "description",
-        content: "Track programme indicators, targets, baselines and certification metrics.",
+        content:
+          "Track 5 outcomes, 9 outputs, targets, baselines and certification metrics in FARM STEW IMPACT360.",
       },
+      { property: "og:title", content: "Monitoring & Evaluation — FARM STEW IMPACT360" },
+      {
+        property: "og:description",
+        content:
+          "Track 5 outcomes, 9 outputs, targets, baselines and certification metrics in FARM STEW IMPACT360.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: MonitoringPage,

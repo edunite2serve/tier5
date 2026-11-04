@@ -143,7 +143,8 @@ export function StepLocations({
           <div key={loc.id} className="p-4 rounded-xl border border-border bg-card space-y-3">
             <div className="flex items-center justify-between">
               <span className="font-bold text-sm text-foreground flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-primary" /> Community #{idx + 1}: {loc.community || "Unnamed"}
+                <MapPin className="h-4 w-4 text-primary" /> Community #{idx + 1}:{" "}
+                {loc.community || "Unnamed"}
               </span>
               {form.locations.length > 1 && (
                 <Button
@@ -172,7 +173,9 @@ export function StepLocations({
                     const val = e.target.value;
                     setForm((prev) => ({
                       ...prev,
-                      locations: prev.locations.map((l, i) => (i === idx ? { ...l, country: val } : l)),
+                      locations: prev.locations.map((l, i) =>
+                        i === idx ? { ...l, country: val } : l,
+                      ),
                     }));
                   }}
                 />
@@ -185,7 +188,9 @@ export function StepLocations({
                     const val = e.target.value;
                     setForm((prev) => ({
                       ...prev,
-                      locations: prev.locations.map((l, i) => (i === idx ? { ...l, district: val } : l)),
+                      locations: prev.locations.map((l, i) =>
+                        i === idx ? { ...l, district: val } : l,
+                      ),
                     }));
                   }}
                 />
@@ -213,7 +218,9 @@ export function StepLocations({
                     const val = e.target.value;
                     setForm((prev) => ({
                       ...prev,
-                      locations: prev.locations.map((l, i) => (i === idx ? { ...l, community: val } : l)),
+                      locations: prev.locations.map((l, i) =>
+                        i === idx ? { ...l, community: val } : l,
+                      ),
                     }));
                   }}
                 />
@@ -229,7 +236,9 @@ export function StepLocations({
                     const val = Number(e.target.value);
                     setForm((prev) => ({
                       ...prev,
-                      locations: prev.locations.map((l, i) => (i === idx ? { ...l, year: val } : l)),
+                      locations: prev.locations.map((l, i) =>
+                        i === idx ? { ...l, year: val } : l,
+                      ),
                     }));
                   }}
                 />
@@ -266,8 +275,20 @@ export function StepLocations({
               </div>
             </div>
 
-            <ClientOnly fallback={<div className="h-64 bg-muted animate-pulse rounded-lg flex items-center justify-center text-xs text-muted-foreground">Loading Map...</div>}>
-              <React.Suspense fallback={<div className="h-64 bg-muted animate-pulse rounded-lg flex items-center justify-center text-xs text-muted-foreground">Loading Map...</div>}>
+            <ClientOnly
+              fallback={
+                <div className="h-64 bg-muted animate-pulse rounded-lg flex items-center justify-center text-xs text-muted-foreground">
+                  Loading Map...
+                </div>
+              }
+            >
+              <React.Suspense
+                fallback={
+                  <div className="h-64 bg-muted animate-pulse rounded-lg flex items-center justify-center text-xs text-muted-foreground">
+                    Loading Map...
+                  </div>
+                }
+              >
                 <LocationPickerMap
                   lat={loc.lat}
                   lng={loc.lng}

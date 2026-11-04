@@ -5,8 +5,14 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * FARM STEW Program Management System — Design System
- * Navy Trust palette: deep navy + trust blue on a light, institutional surface.
+ * FARM STEW IMPACT360 — Official Color System
+ * Primary: FARM STEW Green #4F8A3D ~ oklch(0.56 0.16 138)
+ * Forest Green: #14532D ~ oklch(0.35 0.11 148)
+ * Emerald: #10B981 ~ oklch(0.69 0.17 160)
+ * Light Green: #EAF5E5 ~ oklch(0.96 0.03 138)
+ * Dark Navy: #0F172A ~ oklch(0.2 0.04 258)
+ * Gray: #64748B ~ oklch(0.55 0.04 250)
+ * Gold accent: #D4A843 ~ oklch(0.74 0.14 85)
  */
 
 @theme inline {
@@ -46,14 +52,21 @@
   --color-ring-offset-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
-  --color-brand: var(--brand);
-  --color-brand-deep: var(--brand-deep);
-  --color-brand-soft: var(--brand-soft);
+
+  /* Specific FARM STEW tokens */
+  --color-farmstew-green: var(--farmstew-green);
+  --color-forest-green: var(--forest-green);
+  --color-emerald-accent: var(--emerald-accent);
+  --color-light-green: var(--light-green);
+  --color-dark-navy: var(--dark-navy);
+  --color-gold-accent: var(--gold-accent);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -66,119 +79,142 @@
 
 :root {
   --radius: 0.625rem;
+
   /* Surfaces */
-  --background: oklch(0.98 0.005 100);
-  --foreground: oklch(0.2 0.03 250);
+  --background: oklch(0.985 0.005 138);
+  --foreground: oklch(0.2 0.04 258); /* #0F172A Dark Navy feel */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.03 250);
+  --card-foreground: oklch(0.2 0.04 258);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.03 250);
-  --surface: oklch(0.95 0.01 130);
-  --surface-foreground: oklch(0.2 0.03 250);
-  /* FARM STEW Brand Palette from Logo */
-  /* Green leaf/pot: #6dbd34 ~ oklch(0.68 0.2 135) */
-  --brand: oklch(0.64 0.19 135);
-  --brand-deep: oklch(0.35 0.12 145);
-  --brand-soft: oklch(0.72 0.18 135);
-  --primary: oklch(0.6 0.19 135);
-  --primary-foreground: oklch(0.99 0.01 135);
-  --secondary: oklch(0.94 0.03 135);
-  --secondary-foreground: oklch(0.28 0.12 140);
-  --muted: oklch(0.95 0.01 130);
-  --muted-foreground: oklch(0.48 0.03 250);
-  --accent: oklch(0.65 0.17 235);
-  --accent-foreground: oklch(0.99 0.01 235);
+  --popover-foreground: oklch(0.2 0.04 258);
+  --surface: oklch(0.96 0.02 138); /* #EAF5E5 tint */
+  --surface-foreground: oklch(0.2 0.04 258);
+
+  /* Official Brand Colors */
+  --farmstew-green: oklch(0.56 0.16 138); /* #4F8A3D */
+  --forest-green: oklch(0.35 0.11 148); /* #14532D */
+  --emerald-accent: oklch(0.69 0.17 160); /* #10B981 */
+  --light-green: oklch(0.96 0.03 138); /* #EAF5E5 */
+  --dark-navy: oklch(0.2 0.04 258); /* #0F172A */
+  --gold-accent: oklch(0.74 0.14 85); /* #D4A843 */
+
+  --primary: oklch(0.56 0.16 138); /* FARM STEW Green #4F8A3D */
+  --primary-foreground: oklch(0.99 0.01 138);
+  --secondary: oklch(0.96 0.03 138); /* Light Green #EAF5E5 */
+  --secondary-foreground: oklch(0.35 0.11 148); /* Forest Green */
+  --muted: oklch(0.95 0.01 138);
+  --muted-foreground: oklch(0.52 0.03 250); /* #64748B */
+  --accent: oklch(0.69 0.17 160); /* Emerald #10B981 */
+  --accent-foreground: oklch(0.99 0.01 160);
+
   /* Status */
-  --success: oklch(0.64 0.19 135);
-  --success-foreground: oklch(0.99 0.01 135);
-  --warning: oklch(0.78 0.17 75);
-  --warning-foreground: oklch(0.25 0.08 75);
-  --info: oklch(0.65 0.17 235);
-  --info-foreground: oklch(0.99 0.01 235);
-  --destructive: oklch(0.62 0.21 24);
-  --destructive-foreground: oklch(0.99 0.01 24);
-  --border: oklch(0.89 0.015 130);
-  --input: oklch(0.89 0.015 130);
-  --ring: oklch(0.64 0.19 135);
-  --chart-1: oklch(0.64 0.19 135);
-  --chart-2: oklch(0.65 0.17 235);
-  --chart-3: oklch(0.78 0.17 75);
-  --chart-4: oklch(0.62 0.21 24);
-  --chart-5: oklch(0.55 0.18 310);
-  /* Sidebar styled with deep organic stew tone */
-  --sidebar: oklch(0.22 0.06 145);
-  --sidebar-foreground: oklch(0.96 0.02 135);
-  --sidebar-primary: oklch(0.68 0.2 135);
-  --sidebar-primary-foreground: oklch(0.99 0.01 135);
-  --sidebar-accent: oklch(0.28 0.07 145);
-  --sidebar-accent-foreground: oklch(0.99 0.01 135);
-  --sidebar-border: oklch(0.3 0.06 145);
-  --sidebar-ring: oklch(0.68 0.2 135);
+  --success: oklch(0.56 0.16 138);
+  --success-foreground: oklch(0.99 0.01 138);
+  --warning: oklch(0.74 0.14 85); /* Gold #D4A843 */
+  --warning-foreground: oklch(0.25 0.06 85);
+  --info: oklch(0.62 0.16 230);
+  --info-foreground: oklch(0.99 0.01 230);
+  --destructive: oklch(0.58 0.22 26);
+  --destructive-foreground: oklch(0.99 0.01 26);
+
+  --border: oklch(0.9 0.015 138);
+  --input: oklch(0.9 0.015 138);
+  --ring: oklch(0.56 0.16 138);
+
+  /* Chart palette aligned to FARM STEW and outputs */
+  --chart-1: oklch(0.56 0.16 138); /* FARM STEW Green */
+  --chart-2: oklch(0.69 0.17 160); /* Emerald */
+  --chart-3: oklch(0.74 0.14 85); /* Gold */
+  --chart-4: oklch(0.62 0.16 230); /* Sky / Water */
+  --chart-5: oklch(0.35 0.11 148); /* Forest Green */
+
+  /* Sidebar styled with Dark Navy & Forest Green */
+  --sidebar: oklch(0.18 0.04 150);
+  --sidebar-foreground: oklch(0.96 0.02 138);
+  --sidebar-primary: oklch(0.69 0.17 160);
+  --sidebar-primary-foreground: oklch(0.99 0.01 160);
+  --sidebar-accent: oklch(0.24 0.05 150);
+  --sidebar-accent-foreground: oklch(0.99 0.01 138);
+  --sidebar-border: oklch(0.28 0.04 150);
+  --sidebar-ring: oklch(0.69 0.17 160);
 }
 
 .dark {
-  --background: oklch(0.2 0.04 258);
-  --foreground: oklch(0.95 0.01 248);
-  --card: oklch(0.24 0.045 258);
-  --card-foreground: oklch(0.95 0.01 248);
-  --popover: oklch(0.24 0.045 258);
-  --popover-foreground: oklch(0.95 0.01 248);
-  --surface: oklch(0.26 0.04 258);
-  --surface-foreground: oklch(0.9 0.02 248);
-  --brand: oklch(0.5 0.09 245);
-  --brand-deep: oklch(0.18 0.05 260);
-  --brand-soft: oklch(0.6 0.1 245);
-  --primary: oklch(0.5 0.09 245);
-  --primary-foreground: oklch(0.99 0.01 248);
-  --secondary: oklch(0.3 0.04 258);
-  --secondary-foreground: oklch(0.95 0.01 248);
-  --muted: oklch(0.28 0.04 258);
-  --muted-foreground: oklch(0.7 0.03 248);
-  --accent: oklch(0.5 0.09 245);
-  --accent-foreground: oklch(0.99 0.01 248);
-  --success: oklch(0.6 0.13 155);
-  --success-foreground: oklch(0.12 0.04 155);
-  --warning: oklch(0.75 0.15 75);
-  --warning-foreground: oklch(0.2 0.04 75);
-  --info: oklch(0.5 0.09 245);
-  --info-foreground: oklch(0.12 0.03 245);
-  --destructive: oklch(0.6 0.2 27);
-  --destructive-foreground: oklch(0.99 0.01 248);
-  --border: oklch(0.3 0.04 258);
-  --input: oklch(0.3 0.04 258);
-  --ring: oklch(0.5 0.09 245);
-  --chart-1: oklch(0.6 0.1 245);
-  --chart-2: oklch(0.55 0.12 155);
-  --chart-3: oklch(0.7 0.15 75);
-  --chart-4: oklch(0.62 0.2 300);
-  --chart-5: oklch(0.5 0.09 256);
-  --sidebar: oklch(0.16 0.04 262);
-  --sidebar-foreground: oklch(0.9 0.02 248);
-  --sidebar-primary: oklch(0.6 0.1 245);
-  --sidebar-primary-foreground: oklch(0.99 0.01 248);
-  --sidebar-accent: oklch(0.24 0.045 258);
-  --sidebar-accent-foreground: oklch(0.95 0.01 248);
-  --sidebar-border: oklch(0.26 0.04 258);
-  --sidebar-ring: oklch(0.5 0.09 245);
+  --background: oklch(0.15 0.03 258); /* Deep Dark Navy */
+  --foreground: oklch(0.96 0.01 138);
+  --card: oklch(0.2 0.035 258);
+  --card-foreground: oklch(0.96 0.01 138);
+  --popover: oklch(0.2 0.035 258);
+  --popover-foreground: oklch(0.96 0.01 138);
+  --surface: oklch(0.24 0.03 258);
+  --surface-foreground: oklch(0.96 0.01 138);
+
+  --farmstew-green: oklch(0.62 0.16 138);
+  --forest-green: oklch(0.42 0.12 148);
+  --emerald-accent: oklch(0.72 0.16 160);
+  --light-green: oklch(0.26 0.04 138);
+  --dark-navy: oklch(0.15 0.03 258);
+  --gold-accent: oklch(0.78 0.14 85);
+
+  --primary: oklch(0.62 0.16 138);
+  --primary-foreground: oklch(0.12 0.03 138);
+  --secondary: oklch(0.26 0.04 138);
+  --secondary-foreground: oklch(0.92 0.02 138);
+  --muted: oklch(0.24 0.025 258);
+  --muted-foreground: oklch(0.7 0.02 250);
+  --accent: oklch(0.69 0.17 160);
+  --accent-foreground: oklch(0.12 0.03 160);
+
+  --success: oklch(0.62 0.16 138);
+  --success-foreground: oklch(0.12 0.03 138);
+  --warning: oklch(0.78 0.14 85);
+  --warning-foreground: oklch(0.2 0.04 85);
+  --info: oklch(0.68 0.15 230);
+  --info-foreground: oklch(0.12 0.03 230);
+  --destructive: oklch(0.62 0.22 26);
+  --destructive-foreground: oklch(0.99 0.01 26);
+
+  --border: oklch(0.28 0.03 258);
+  --input: oklch(0.28 0.03 258);
+  --ring: oklch(0.62 0.16 138);
+
+  --chart-1: oklch(0.62 0.16 138);
+  --chart-2: oklch(0.72 0.16 160);
+  --chart-3: oklch(0.78 0.14 85);
+  --chart-4: oklch(0.68 0.15 230);
+  --chart-5: oklch(0.48 0.12 148);
+
+  --sidebar: oklch(0.13 0.03 258);
+  --sidebar-foreground: oklch(0.96 0.01 138);
+  --sidebar-primary: oklch(0.69 0.17 160);
+  --sidebar-primary-foreground: oklch(0.12 0.03 160);
+  --sidebar-accent: oklch(0.18 0.035 258);
+  --sidebar-accent-foreground: oklch(0.99 0.01 138);
+  --sidebar-border: oklch(0.22 0.03 258);
+  --sidebar-ring: oklch(0.62 0.16 138);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+    font-family: var(--font-body);
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
+    font-variant-numeric: tabular-nums;
   }
 
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 }
 
@@ -196,28 +232,28 @@ body {
 @utility brand-gradient {
   background-image: linear-gradient(
     135deg,
-    oklch(0.3 0.1 145) 0%,
-    oklch(0.55 0.18 135) 50%,
-    oklch(0.65 0.18 135) 100%
+    oklch(0.35 0.11 148) 0%,
+    oklch(0.56 0.16 138) 50%,
+    oklch(0.69 0.17 160) 100%
   );
 }
 
 @utility card-elevated {
   box-shadow:
-    0 1px 2px color-mix(in oklab, var(--brand-deep) 8%, transparent),
-    0 8px 24px -12px color-mix(in oklab, var(--brand-deep) 18%, transparent);
+    0 1px 3px color-mix(in oklab, var(--dark-navy) 6%, transparent),
+    0 10px 28px -12px color-mix(in oklab, var(--farmstew-green) 18%, transparent);
 }
 
 /* Scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--brand) 30%, transparent) transparent;
+  scrollbar-color: color-mix(in oklab, var(--primary) 35%, transparent) transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 *::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, var(--brand) 30%, transparent);
+  background: color-mix(in oklab, var(--primary) 35%, transparent);
   border-radius: 9999px;
 }

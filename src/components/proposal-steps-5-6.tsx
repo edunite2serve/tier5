@@ -3,7 +3,15 @@ import { Link } from "@tanstack/react-router";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Target, CheckCircle2, FileText, Download, Save, ArrowLeft, ArrowRight } from "lucide-react";
+import {
+  Target,
+  CheckCircle2,
+  FileText,
+  Download,
+  Save,
+  ArrowLeft,
+  ArrowRight,
+} from "lucide-react";
 import { exportProposalToPdf, exportProposalToWord } from "@/lib/export-document";
 import { buildProposalFromState, type ProposalFormState } from "@/lib/proposal-form-helpers";
 import type { Proposal } from "@/lib/types";
@@ -23,7 +31,8 @@ export function StepTargets({
     <Card className="card-elevated">
       <CardHeader className="border-b border-border bg-muted/20">
         <CardTitle className="text-xl flex items-center gap-2">
-          <Target className="h-5 w-5 text-primary" /> Section 5: Target Population & General Objective
+          <Target className="h-5 w-5 text-primary" /> Section 5: Target Population & General
+          Objective
         </CardTitle>
         <CardDescription>Beneficiary targets and project justification</CardDescription>
       </CardHeader>
@@ -80,7 +89,8 @@ export function StepReviewExport({
           Proposal Submitted & Document Ready
         </CardTitle>
         <CardDescription className="text-sm max-w-xl mx-auto mt-1">
-          Proposal reference <strong className="text-primary font-mono">{form.reference}</strong> is registered. Generate official documents below.
+          Proposal reference <strong className="text-primary font-mono">{form.reference}</strong> is
+          registered. Generate official documents below.
         </CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-6">
@@ -109,7 +119,9 @@ export function StepReviewExport({
               <Download className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-foreground">Microsoft Word Document (.doc)</h3>
+              <h3 className="text-base font-bold text-foreground">
+                Microsoft Word Document (.doc)
+              </h3>
               <p className="text-xs text-muted-foreground mt-0.5">
                 Editable Word document for offline editing or donor sharing.
               </p>

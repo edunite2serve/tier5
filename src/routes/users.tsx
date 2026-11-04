@@ -10,8 +10,20 @@ import { Users } from "lucide-react";
 export const Route = createFileRoute("/users")({
   head: () => ({
     meta: [
-      { title: "User Management — FARM STEW" },
-      { name: "description", content: "Manage system users, roles and country permissions." },
+      { title: "User Management — FARM STEW IMPACT360" },
+      {
+        name: "description",
+        content:
+          "Manage system users, 9 role tiers and country permissions in FARM STEW IMPACT360.",
+      },
+      { property: "og:title", content: "User Management — FARM STEW IMPACT360" },
+      {
+        property: "og:description",
+        content:
+          "Manage system users, 9 role tiers and country permissions in FARM STEW IMPACT360.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: UsersPage,
