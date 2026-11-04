@@ -90,7 +90,18 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
   .validator((d) => z.object({ email: z.string().email() }).parse(d))
   .handler(async ({ data }) => {
     const user = store.users.find((u) => u.email.toLowerCase() === data.email.toLowerCase());
-    if (user) log(user.name, "Requested password reset");
+    if (user) {
+      log(user.name, "Requested password reset");
+      // Send reset email via Cloud Auth (SMTP template) — service-role client
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        await supabaseAdmin.auth.resetPasswordForEmail(data.email, {
+          redirectTo: "/login?mode=reset",
+        });
+      } catch (err) {
+        console.error("[password-reset] Cloud SMTP send failed:", err);
+      }
+    }
     return { ok: true };
   });
 

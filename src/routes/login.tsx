@@ -40,6 +40,10 @@ function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [resetMode, setResetMode] = useState(false);
 
+  const timedOut =
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).get("reason") === "timeout";
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -143,6 +147,12 @@ function LoginPage() {
               ? "Enter your email and we'll send a secure reset link."
               : "Enter your credentials to access the management system."}
           </p>
+
+          {timedOut && !resetMode && (
+            <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-700 dark:text-amber-300">
+              Your session was signed out due to inactivity. Please sign in again to continue.
+            </div>
+          )}
 
           <Card className="mt-6 card-elevated">
             <CardContent className="p-6">

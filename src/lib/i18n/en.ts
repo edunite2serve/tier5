@@ -417,4 +417,14 @@ export const en: Dict = {
   // Language switcher
   "lang.label": "Language",
   "lang.switch": "Switch language",
+
+  // Session timeout / lockout
+  "session.lockedTitle": "Session locked",
+  "session.lockedDesc":
+    "You've been signed out due to inactivity. Please sign in again to continue.",
+  "session.signInAgain": "Sign in again",
+  "session.timeoutWarning":
+    "Your session will expire in {minutes} minute(s) due to inactivity. Keep working to stay signed in.",
+  "session.timeoutWarningTitle": "Are you still there?",
+  "session.extend": "Stay signed in",
 };

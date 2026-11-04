@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 import { LandingProposalForm } from "@/components/landing-proposal-form";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Globe, LogIn } from "lucide-react";
@@ -51,6 +52,7 @@ function LandingPage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <LanguageSwitcher />
             <Badge
               variant="outline"
               className="hidden md:flex gap-1.5 py-1 px-3 border-primary/30 text-primary"

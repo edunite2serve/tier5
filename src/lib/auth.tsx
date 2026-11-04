@@ -22,6 +22,11 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 const STORAGE_KEY = "farmstew.session";
+const ACTIVITY_KEY = "farmstew.lastActivity";
+
+// Session timeout configuration (30 minutes of inactivity)
+const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
+const WARNING_AT_MS = 5 * 60 * 1000; // warn 5 min before lockout
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
@@ -39,16 +44,73 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoading(false);
   }, []);
 
+  // --- Session inactivity tracking ---
+  useEffect(() => {
+    if (!user) return;
+
+    const markActivity = () => {
+      try {
+        localStorage.setItem(ACTIVITY_KEY, String(Date.now()));
+      } catch {
+        /* ignore */
+      }
+    };
+
+    markActivity();
+
+    const events = ["mousedown", "keydown", "scroll", "touchstart", "click"];
+    events.forEach((e) => window.addEventListener(e, markActivity, { passive: true }));
+
+    const interval = window.setInterval(() => {
+      try {
+        const last = Number(localStorage.getItem(ACTIVITY_KEY) ?? Date.now());
+        const idle = Date.now() - last;
+        if (idle >= SESSION_TIMEOUT_MS) {
+          // Auto sign-out
+          setUser(null);
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(ACTIVITY_KEY);
+          window.location.assign("/login?reason=timeout");
+        } else if (idle >= SESSION_TIMEOUT_MS - WARNING_AT_MS) {
+          // Show warning toast (imported lazily to avoid SSR issues)
+          const remaining = Math.ceil((SESSION_TIMEOUT_MS - idle) / 60000);
+          import("sonner").then(({ toast }) => {
+            toast.warning(
+              `Session expires in ${remaining} min — stay active to remain signed in.`,
+              {
+                id: "session-timeout",
+                duration: 10000,
+              },
+            );
+          });
+        }
+      } catch {
+        /* ignore */
+      }
+    }, 30 * 1000);
+
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, markActivity));
+      window.clearInterval(interval);
+    };
+  }, [user]);
+
   const signIn = async (email: string, password: string) => {
     if (!password) throw new Error("Please enter your password.");
     const u = await auth({ data: { email, password } });
     setUser(u);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(u));
+    try {
+      localStorage.setItem(ACTIVITY_KEY, String(Date.now()));
+    } catch {
+      /* ignore */
+    }
   };
 
   const signOut = () => {
     setUser(null);
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(ACTIVITY_KEY);
   };
 
   const resetPassword = async (email: string) => {

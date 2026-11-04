@@ -5,10 +5,13 @@ import { fr } from "./fr";
 import { es } from "./es";
 import { pt } from "./pt";
 import { ny } from "./ny";
+import { sw } from "./sw";
+import { de } from "./de";
+import { zh } from "./zh";
 
 export * from "./types";
 
-const rawDictionaries: Record<Locale, Dict> = { en, fr, es, pt, ny };
+const rawDictionaries: Record<Locale, Dict> = { en, fr, es, pt, ny, sw, de, zh };
 
 const enKeys = Object.keys(en);
 
@@ -19,6 +22,9 @@ const mergedDictionaries: Record<Locale, Dict> = {
   es: {},
   pt: {},
   ny: {},
+  sw: {},
+  de: {},
+  zh: {},
 };
 
 for (const key of enKeys) {
@@ -27,10 +33,13 @@ for (const key of enKeys) {
   mergedDictionaries.es[key] = es[key] ?? fallback;
   mergedDictionaries.pt[key] = pt[key] ?? fallback;
   mergedDictionaries.ny[key] = ny[key] ?? fallback;
+  mergedDictionaries.sw[key] = sw[key] ?? fallback;
+  mergedDictionaries.de[key] = de[key] ?? fallback;
+  mergedDictionaries.zh[key] = zh[key] ?? fallback;
 }
 
 export function getDict(locale: Locale): Dict {
   return mergedDictionaries[locale] ?? en;
 }
 
-export { en, fr, es, pt, ny, rawDictionaries };
+export { en, fr, es, pt, ny, sw, de, zh, rawDictionaries };

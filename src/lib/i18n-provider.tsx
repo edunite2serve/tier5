@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { LOCALES, getDict, type Dict, type Locale } from "./i18n";
+import { LOCALES, LOCALE_META, getDict, type Dict, type Locale } from "./i18n";
 
 interface I18nContextValue {
   locale: Locale;
@@ -46,6 +46,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     }
     if (typeof document !== "undefined") {
       document.documentElement.setAttribute("lang", l);
+      document.documentElement.dir = LOCALE_META[l].dir ?? "ltr";
     }
   }, []);
 
