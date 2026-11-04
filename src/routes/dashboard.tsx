@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -22,7 +22,6 @@ import { getDashboardStats, getAppData } from "@/lib/store.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Link } from "@tanstack/react-router";
 import {
   ResponsiveContainer,
   BarChart,
@@ -35,6 +34,7 @@ import {
   Cell,
   Legend,
 } from "recharts";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
@@ -75,6 +75,7 @@ function fmtCurr(amount: number, curr = "USD") {
 }
 
 function DashboardPage() {
+  const { t } = useTranslation();
   const fetchStats = useServerFn(getDashboardStats);
   const fetchData = useServerFn(getAppData);
 
@@ -128,6 +129,8 @@ function DashboardPage() {
     };
   });
 
+  const certPct = (n: number, d: number) => Math.round((n / (d || 1)) * 100);
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -135,23 +138,20 @@ function DashboardPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
-              Executive Dashboard
+              {t("dash.title")}
             </h1>
             <Badge className="bg-primary/10 text-primary border-primary/20 font-bold uppercase text-[11px]">
               IMPACT360
             </Badge>
           </div>
-          <p className="text-sm text-muted-foreground">
-            FARM STEW International — Integrated Program Management & Community Impact System across
-            6 Countries.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("dash.subtitle")}</p>
         </div>
         <div className="flex items-center gap-2">
           <Button asChild variant="outline">
-            <Link to="/reports">Generate Reports</Link>
+            <Link to="/reports">{t("dash.generateReports")}</Link>
           </Button>
           <Button asChild>
-            <Link to="/proposals/new">New Proposal</Link>
+            <Link to="/proposals/new">{t("dash.newProposal")}</Link>
           </Button>
         </div>
       </div>
@@ -160,32 +160,32 @@ function DashboardPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           {
-            title: "Active Programmes",
+            title: t("dash.activeProgrammes"),
             value: stats.activeProgrammes,
-            sub: `${stats.totalProposals} total proposals`,
+            sub: `${stats.totalProposals} ${t("dash.totalProposals")}`,
             icon: Tractor,
-            badge: "Operational",
+            badge: t("dash.operational"),
           },
           {
-            title: "Countries & Districts",
+            title: t("dash.countriesDistricts"),
             value: `${stats.countries} / ${stats.districts}`,
-            sub: "Countries / Districts covered",
+            sub: t("dash.coverage"),
             icon: Globe2,
-            badge: "Coverage",
+            badge: `${stats.countries} ${t("dash.locations")}`,
           },
           {
-            title: "Communities Engaged",
+            title: t("dash.communitiesEngaged"),
             value: stats.communitiesEngaged,
-            sub: `${stats.certifiedCommunities} certified communities`,
+            sub: t("dash.certifiedCommunities"),
             icon: MapPin,
-            badge: `${Math.round((stats.certifiedCommunities / (stats.communitiesEngaged || 1)) * 100)}% certified`,
+            badge: `${certPct(stats.certifiedCommunities, stats.communitiesEngaged)}% ${t("dash.certified")}`,
           },
           {
-            title: "Registered Households",
+            title: t("dash.registeredHouseholds"),
             value: stats.registeredHouseholds.toLocaleString(),
-            sub: `${stats.certifiedHouseholds} certified households`,
+            sub: t("dash.certifiedHouseholds"),
             icon: Home,
-            badge: `${Math.round((stats.certifiedHouseholds / (stats.registeredHouseholds || 1)) * 100)}% certified`,
+            badge: `${certPct(stats.certifiedHouseholds, stats.registeredHouseholds)}% ${t("dash.certified")}`,
           },
         ].map((item) => {
           const Icon = item.icon;
@@ -221,7 +221,9 @@ function DashboardPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground">Approved Budgets</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  {t("dash.approvedBudgets")}
+                </p>
                 <p className="font-display text-xl font-bold text-foreground">
                   {fmtCurr(stats.totalBudget)}
                 </p>
@@ -235,7 +237,9 @@ function DashboardPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground">Actual Expenditure</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  {t("dash.actualExpenditure")}
+                </p>
                 <p className="font-display text-xl font-bold text-foreground">
                   {fmtCurr(stats.totalExpenditure)}
                 </p>
@@ -249,7 +253,9 @@ function DashboardPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground">Pending Approvals</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  {t("dash.pendingApprovals")}
+                </p>
                 <p className="font-display text-xl font-bold text-foreground">
                   {stats.pendingApprovals}
                 </p>
@@ -263,7 +269,9 @@ function DashboardPage() {
           <CardContent className="p-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground">Active Trainers</p>
+                <p className="text-xs font-medium text-muted-foreground">
+                  {t("dash.activeTrainers")}
+                </p>
                 <p className="font-display text-xl font-bold text-foreground">
                   {stats.activeTrainers}
                 </p>
@@ -279,8 +287,8 @@ function DashboardPage() {
         {/* Chart 1: Proposal Status Distribution */}
         <Card className="card-elevated lg:col-span-1">
           <CardHeader>
-            <CardTitle>Proposal Status</CardTitle>
-            <CardDescription>Breakdown by approval workflow status</CardDescription>
+            <CardTitle>{t("dash.proposalStatus")}</CardTitle>
+            <CardDescription>{t("dash.proposalStatusDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -310,8 +318,8 @@ function DashboardPage() {
         {/* Chart 2: Budget vs Expenditure */}
         <Card className="card-elevated lg:col-span-2">
           <CardHeader>
-            <CardTitle>Budget Allocation vs Expenditure</CardTitle>
-            <CardDescription>Comparison across top programme proposals ($)</CardDescription>
+            <CardTitle>{t("dash.budgetVsExpenditure")}</CardTitle>
+            <CardDescription>{t("dash.budgetVsExpenditureDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -344,8 +352,8 @@ function DashboardPage() {
         {/* Chart 3: Community Registration vs Certification */}
         <Card className="card-elevated">
           <CardHeader>
-            <CardTitle>Household Registration vs Certification</CardTitle>
-            <CardDescription>By target community</CardDescription>
+            <CardTitle>{t("dash.hhVsCert")}</CardTitle>
+            <CardDescription>{t("dash.hhVsCertDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="h-64">
@@ -366,12 +374,12 @@ function DashboardPage() {
         <Card className="card-elevated">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle>Programme Proposals</CardTitle>
-              <CardDescription>Latest submitted and active proposals</CardDescription>
+              <CardTitle>{t("dash.programmeProposals")}</CardTitle>
+              <CardDescription>{t("dash.latestProposals")}</CardDescription>
             </div>
             <Button asChild variant="ghost" size="sm">
               <Link to="/proposals" className="gap-1">
-                View all <ChevronRight className="h-4 w-4" />
+                {t("dash.viewAll")} <ChevronRight className="h-4 w-4" />
               </Link>
             </Button>
           </CardHeader>
@@ -385,7 +393,8 @@ function DashboardPage() {
                   <div className="min-w-0 flex-1 pr-3">
                     <p className="truncate text-sm font-semibold text-foreground">{p.title}</p>
                     <p className="text-xs text-muted-foreground">
-                      {p.reference} · {p.locations[0]?.country ?? "Global"} · {fmtCurr(p.totalCost)}
+                      {p.reference} · {p.locations[0]?.country ?? t("proposals.global")} ·{" "}
+                      {fmtCurr(p.totalCost)}
                     </p>
                   </div>
                   <Badge
@@ -408,19 +417,19 @@ function DashboardPage() {
         <Card className="card-elevated">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <div>
-              <CardTitle className="text-base">Field Surveys (Kobo / ODK)</CardTitle>
-              <CardDescription>Offline enumerator sync</CardDescription>
+              <CardTitle className="text-base">{t("dash.fieldSurveys")}</CardTitle>
+              <CardDescription>{t("dash.fieldSurveysDesc")}</CardDescription>
             </div>
             <ClipboardList className="h-5 w-5 text-primary" />
           </CardHeader>
           <CardContent>
             <p className="font-display text-2xl font-bold">{appData.surveys.length}</p>
             <p className="text-xs text-muted-foreground">
-              {appData.surveySubmissions.length} submissions ·{" "}
-              {appData.surveySubmissions.filter((s) => !s.synced).length} pending sync
+              {appData.surveySubmissions.length} {t("dash.submissions")} ·{" "}
+              {appData.surveySubmissions.filter((s) => !s.synced).length} {t("dash.pendingSync")}
             </p>
             <Button asChild variant="outline" size="sm" className="mt-3 w-full">
-              <Link to="/surveys">Manage Surveys</Link>
+              <Link to="/surveys">{t("dash.manageSurveys")}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -428,18 +437,16 @@ function DashboardPage() {
         <Card className="card-elevated">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <div>
-              <CardTitle className="text-base">Currency Conversion</CardTitle>
-              <CardDescription>Live multi-country FX rates</CardDescription>
+              <CardTitle className="text-base">{t("dash.currency")}</CardTitle>
+              <CardDescription>{t("dash.currencyDesc")}</CardDescription>
             </div>
             <DollarSign className="h-5 w-5 text-success" />
           </CardHeader>
           <CardContent>
             <p className="font-display text-2xl font-bold">{appData.currencyRates.length}</p>
-            <p className="text-xs text-muted-foreground">
-              Currencies tracked · USD base · live rates
-            </p>
+            <p className="text-xs text-muted-foreground">{t("dash.currenciesTracked")}</p>
             <Button asChild variant="outline" size="sm" className="mt-3 w-full">
-              <Link to="/proposals">View Budgets</Link>
+              <Link to="/proposals">{t("dash.viewBudgets")}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -447,19 +454,20 @@ function DashboardPage() {
         <Card className="card-elevated">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <div>
-              <CardTitle className="text-base">Reminders</CardTitle>
-              <CardDescription>SMS & WhatsApp queue</CardDescription>
+              <CardTitle className="text-base">{t("dash.reminders")}</CardTitle>
+              <CardDescription>{t("dash.remindersDesc")}</CardDescription>
             </div>
             <MessageSquare className="h-5 w-5 text-accent" />
           </CardHeader>
           <CardContent>
             <p className="font-display text-2xl font-bold">{appData.reminders.length}</p>
             <p className="text-xs text-muted-foreground">
-              {appData.reminders.filter((r) => r.status === "Scheduled").length} scheduled ·{" "}
-              {appData.reminders.filter((r) => r.status === "Failed").length} failed
+              {appData.reminders.filter((r) => r.status === "Scheduled").length}{" "}
+              {t("dash.scheduled")} ·{" "}
+              {appData.reminders.filter((r) => r.status === "Failed").length} {t("dash.failed")}
             </p>
             <Button asChild variant="outline" size="sm" className="mt-3 w-full">
-              <Link to="/reminders">Manage Reminders</Link>
+              <Link to="/reminders">{t("dash.manageReminders")}</Link>
             </Button>
           </CardContent>
         </Card>

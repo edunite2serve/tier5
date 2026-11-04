@@ -1,28 +1,30 @@
-// FARM STEW IMPACT360 — Spanish dictionary
+// FARM STEW IMPACT360 — Spanish dictionary (canonical keys, full coverage)
 import type { Dict } from "./types";
 
 export const es: Dict = {
+  // Brand / common
   "brand.farmstew": "FARM STEW",
   "brand.impact360": "IMPACT360",
   "brand.tagline": "Sistema integrado de gestión de programas e impacto comunitario",
   "brand.tagline.short": "Gestión integrada de programas",
   "brand.international": "FARM STEW Internacional",
   "brand.acronym": "Agricultura, Actitud, Descanso, Comidas, Saneamiento, Templanza, Empresa, Agua",
-  "brand.outcomes2":
+  "brand.outcomes":
     "Luchar contra el hambre · Salvar vidas · Reducir la pobreza · Restaurar la esperanza · Promover la autosuficiencia",
   "brand.internationalNgo": "Plataforma ONG internacional",
 
+  // Auth / landing header
   "auth.portalLogin": "Acceso al portal del sistema",
   "auth.proceedLogin": "Ir a iniciar sesión",
   "auth.loginRequired": "Se requiere acceso al portal de FARM STEW",
   "auth.loginRequiredDesc":
     "El panel, los módulos operativos y los controles de usuarios están protegidos. Inicie sesión con sus credenciales autorizadas.",
-  "auth.returnPublic2": "← Volver a la solicitud pública",
-  "auth.signIn2": "Iniciar sesión",
+  "auth.returnPublic": "← Volver a la solicitud pública",
+  "auth.signIn": "Iniciar sesión",
   "auth.signOut": "Cerrar sesión",
   "auth.signInAccount": "Inicia sesión en tu cuenta",
   "auth.resetPassword": "Restablece tu contraseña",
-  "auth.signInSubtitle2": "Introduce tus credenciales para acceder al sistema de gestión.",
+  "auth.signInSubtitle": "Introduce tus credenciales para acceder al sistema de gestión.",
   "auth.resetSubtitle": "Introduce tu correo y te enviaremos un enlace seguro de restablecimiento.",
   "auth.email": "Correo electrónico",
   "auth.password": "Contraseña",
@@ -35,12 +37,12 @@ export const es: Dict = {
   "auth.welcomeBack": "Bienvenido de nuevo",
   "auth.resetSent": "Instrucciones de restablecimiento enviadas",
   "auth.resetSentDesc": "Revisa tu bandeja de entrada para el enlace seguro.",
-  "auth.signInFailed2": "Error al iniciar sesión",
+  "auth.signInFailed": "Error al iniciar sesión",
   "auth.enterPassword": "Por favor, introduce tu contraseña.",
   "auth.heroLine1": "Luchar contra el hambre.",
   "auth.heroLine2": "Salvar vidas.",
   "auth.heroLine3": "Restaurar la esperanza.",
-  "auth.heroDesc2":
+  "auth.heroDesc":
     "Gestiona propuestas de programas trianuales, participación comunitaria, certificación de hogares, monitoreo, presupuestos e informes — en varios países, distritos y comunidades.",
   "auth.statCountries": "Países",
   "auth.statCommunities": "Comunidades",
@@ -48,18 +50,20 @@ export const es: Dict = {
   "auth.superadminAccount": "Cuenta Superadmin",
   "auth.passwordLabel": "Contraseña",
 
+  // Landing page
   "landing.subtitle": "Solicitud de programa trianual",
   "landing.title": "Solicitud FARM STEW",
   "landing.description":
     "Entrada digitalizada de propuestas para intervenciones Boots on the Ground. Envía los detalles del programa, captura las coordenadas GPS de las comunidades objetivo y genera documentos certificados en PDF y Word.",
   "landing.footerOrg": "FARM STEW Internacional • Sistema de gestión de programas y propuestas",
 
-  "wizard.step2": "Paso",
+  // Proposal wizard
+  "wizard.step": "Paso",
   "wizard.of": "de",
   "wizard.autoSaved": "Guardado a las",
   "wizard.submitError":
     "Por favor, completa los campos obligatorios (Título, Referencia, Correo de contacto).",
-  "wizard.submitSuccess2": "¡Propuesta enviada con éxito!",
+  "wizard.submitSuccess": "¡Propuesta enviada con éxito!",
   "wizard.submitFailed": "Error al enviar la propuesta.",
   "wizard.s1.title": "Sección 1: Información de la organización",
   "wizard.s1.desc": "Organización ejecutora y datos de contacto principal",
@@ -69,7 +73,7 @@ export const es: Dict = {
   "wizard.s1.reference.ph": "ej. FS-MW-2026-001",
   "wizard.s1.contactPerson": "Persona de contacto principal",
   "wizard.s1.contactPerson.ph": "Nombre completo",
-  "wizard.s1.position": "Cargo / Título",
+  "wizard.s1.position2": "Cargo / Título",
   "wizard.s1.position.ph": "ej. Coordinador del país",
   "wizard.s1.phone": "Número de teléfono",
   "wizard.s1.phone.ph": "+265 999 000 000",
@@ -81,7 +85,7 @@ export const es: Dict = {
   "wizard.s2.projectTitle.ph":
     "ej. Programa de resiliencia comunitaria trianual Boots on the Ground",
   "wizard.s2.description": "Descripción del proyecto",
-  "wizard.s2.description.ph2":
+  "wizard.s2.description.ph":
     "Describe el contexto del programa, las comunidades objetivo y la intervención general...",
   "wizard.s2.objectives": "Objetivos del programa",
   "wizard.s2.objectives.ph": "Indica objetivos específicos y medibles...",
@@ -93,7 +97,7 @@ export const es: Dict = {
   "wizard.s3.year1": "Presupuesto Año 1",
   "wizard.s3.year2": "Presupuesto Año 2",
   "wizard.s3.year3": "Presupuesto Año 3",
-  "wizard.s3.currency": "Moneda",
+  "wizard.s3.currency2": "Moneda",
   "wizard.s3.funding": "Necesidades de financiamiento",
   "wizard.s4.title": "Sección 4: Ubicaciones del proyecto y GPS",
   "wizard.s4.desc": "Añade comunidades objetivo y captura coordenadas GPS en vivo",
@@ -116,18 +120,19 @@ export const es: Dict = {
   "wizard.s6.desc": "Revisa tu propuesta y exporta documentos certificados",
   "wizard.s6.exportPdf": "Exportar PDF",
   "wizard.s6.exportWord": "Exportar Word",
-  "wizard.s6.edit2": "Editar propuesta",
-  "wizard.s6.success": "Propuesta enviada",
+  "wizard.s6.edit": "Editar propuesta",
+  "wizard.s6.success2": "Propuesta enviada",
   "wizard.s6.successDesc":
     "Tu propuesta de programa trianual ha sido recibida. Usa los botones de abajo para exportar una copia oficial.",
   "wizard.next": "Siguiente",
   "wizard.previous": "Anterior",
   "wizard.gps.requesting": "Solicitando coordenadas GPS en vivo...",
   "wizard.gps.captured": "Coordenadas GPS capturadas",
-  "wizard.gps.unsupported2": "La geolocalización no es compatible con tu navegador",
+  "wizard.gps.unsupported": "La geolocalización no es compatible con tu navegador",
   "wizard.gps.error": "Error de GPS",
 
-  "nav.dashboard2": "Panel",
+  // Navigation
+  "nav.dashboard": "Panel",
   "nav.proposals": "Propuestas",
   "nav.implementation": "Implementación",
   "nav.monitoring": "Monitoreo y Evaluación",
@@ -139,8 +144,9 @@ export const es: Dict = {
   "nav.settings": "Ajustes",
   "nav.search": "Buscar propuestas, comunidades, hogares...",
 
+  // Dashboard
   "dash.title": "Panel ejecutivo",
-  "dash.subtitle2":
+  "dash.subtitle":
     "FARM STEW Internacional — Sistema integrado de gestión de programas e impacto comunitario en 6 países.",
   "dash.generateReports": "Generar informes",
   "dash.newProposal": "Nueva propuesta",
@@ -162,7 +168,7 @@ export const es: Dict = {
   "dash.proposalStatusDesc": "Desglose por estado del flujo de aprobación",
   "dash.budgetVsExpenditure": "Presupuesto vs gastos",
   "dash.budgetVsExpenditureDesc": "Comparación de las principales propuestas de programa ($)",
-  "dash.hhVsCert2": "Registro de hogares vs certificación",
+  "dash.hhVsCert": "Registro de hogares vs certificación",
   "dash.hhVsCertDesc": "Por comunidad objetivo",
   "dash.programmeProposals": "Propuestas de programa",
   "dash.latestProposals": "Últimas propuestas enviadas y activas",
@@ -174,16 +180,17 @@ export const es: Dict = {
   "dash.manageSurveys": "Gestionar encuestas",
   "dash.submissions": "envíos",
   "dash.pendingSync": "sincronización pendiente",
-  "dash.currency": "Conversión de moneda",
-  "dash.currencyDesc2": "Tasas de cambio multipaís en vivo",
+  "dash.currency2": "Conversión de moneda",
+  "dash.currencyDesc": "Tasas de cambio multipaís en vivo",
   "dash.currenciesTracked": "Monedas seguidas · base USD · tasas en vivo",
   "dash.viewBudgets": "Ver presupuestos",
   "dash.reminders": "Recordatorios",
   "dash.remindersDesc": "Cola SMS y WhatsApp",
-  "dash.scheduled2": "programados",
+  "dash.scheduled": "programados",
   "dash.failed": "fallidos",
   "dash.manageReminders": "Gestionar recordatorios",
 
+  // Proposals list
   "proposals.title": "Propuestas de programa",
   "proposals.subtitle":
     "Documentos de propuestas de programa trianual digitalizadas y flujos de aprobación.",
@@ -194,7 +201,7 @@ export const es: Dict = {
   "proposals.country": "País:",
   "proposals.allCountries": "Todos los países",
   "proposals.noResults": "No se encontraron propuestas",
-  "proposals.noResultsDesc2": "Ajusta tu búsqueda o tus filtros.",
+  "proposals.noResultsDesc": "Ajusta tu búsqueda o tus filtros.",
   "proposals.viewDocument": "Ver documento",
   "proposals.approve": "Aprobar",
   "proposals.requestRevision": "Solicitar revisión",
@@ -202,23 +209,25 @@ export const es: Dict = {
   "proposals.requestRevisions": "Solicitar revisiones",
   "proposals.youUpdating": "Estás actualizando el estado de",
   "proposals.comments": "Comentarios y retroalimentación",
-  "proposals.commentsPh2": "Introduce los comentarios de revisión o el motivo...",
+  "proposals.commentsPh": "Introduce los comentarios de revisión o el motivo...",
   "proposals.cancel": "Cancelar",
   "proposals.confirm": "Confirmar",
   "proposals.statusUpdated": "Estado de la propuesta actualizado",
   "proposals.updateFailed": "Error al actualizar",
-  "proposals.years2": "años",
+  "proposals.years": "años",
   "proposals.global": "Global",
 
+  // Communities
   "comm.title": "Comunidades y hogares",
   "comm.subtitle": "Registrar, seguir y certificar comunidades y hogares asociados.",
   "comm.certified": "Certificada",
   "comm.inProgress": "En progreso",
   "comm.households": "Hogares",
-  "comm.trainer": "Formador",
+  "comm.trainer2": "Formador",
   "comm.implYear": "Año de implementación",
   "comm.year": "Año",
 
+  // Implementation
   "impl.title": "Implementación del programa",
   "impl.subtitle":
     "Actividades de campo, sesiones de formación semanales y progreso de implementación comunitaria.",
@@ -231,17 +240,20 @@ export const es: Dict = {
   "impl.start": "Inicio",
   "impl.end": "Fin",
 
+  // Monitoring
   "me.title": "Monitoreo y evaluación",
   "me.subtitle": "Indicadores objetivo, líneas base, logros y seguimiento de resultados.",
   "me.baseline": "Línea base",
   "me.target": "Meta",
-  "me.achieved": "alcanzado",
+  "me.achieved2": "alcanzado",
 
+  // Reports
   "reports.title": "Centro de informes",
   "reports.subtitle": "Genera, filtra y exporta informes de programa y financieros de FARM STEW.",
   "reports.exporting": "Exportando",
-  "reports.downloadDesc2": "La descarga del archivo comenzará automáticamente.",
+  "reports.downloadDesc": "La descarga del archivo comenzará automáticamente.",
 
+  // Users
   "users.title": "Gestión de usuarios y roles",
   "users.subtitle":
     "Gestiona el acceso al sistema, asigna roles operativos internacionales y controla las asignaciones de país.",
@@ -255,7 +267,7 @@ export const es: Dict = {
   "users.officers": "Oficiales y M&E",
   "users.progMefinance": "Programa, M&E, Finanzas",
   "users.fieldTrainers": "Formadores de campo",
-  "users.communityCoaches": "Entrenadores comunitarios",
+  "users.communityCoaches2": "Entrenadores comunitarios",
   "users.search": "Buscar por nombre, correo o país...",
   "users.filterRole": "Filtrar por rol:",
   "users.allRoles": "Todos los roles",
@@ -263,21 +275,21 @@ export const es: Dict = {
   "users.youFullPriv":
     "Tienes todos los privilegios de Superadmin para añadir, actualizar, activar o eliminar cualquier cuenta de usuario.",
   "users.showingTeam":
-    "Mostrando miembros del equipo autorizados registradas en los países de FARM STEW.",
+    "Mostrando miembros del equipo autorizados registrados en los países de FARM STEW.",
   "users.initialSuperadmin": "Superadmin inicial",
   "users.active": "Activo",
   "users.inactive": "Inactivo",
   "users.editRole": "Editar rol",
   "users.deactivate": "Desactivar",
   "users.activate": "Activar",
-  "users.noUsers2": "Ningún usuario coincide con tus criterios de búsqueda.",
+  "users.noUsers": "Ningún usuario coincide con tus criterios de búsqueda.",
   "users.editUser": "Editar usuario y rol",
-  "users.addNew2": "Añadir nuevo usuario",
+  "users.addNew": "Añadir nuevo usuario",
   "users.dialogDesc":
     "Configura los detalles de la cuenta, asigna uno de los 9 roles de FARM STEW y la jurisdicción del país.",
-  "users.fullName2": "Nombre completo",
+  "users.fullName": "Nombre completo",
   "users.fullNamePh": "ej. Grace Mwale",
-  "users.email2": "Correo electrónico",
+  "users.emailAddress": "Correo electrónico",
   "users.emailPh": "ej. usuario@farmstew.org",
   "users.systemRole": "Rol del sistema",
   "users.countryJurisdiction": "Jurisdicción del país",
@@ -294,16 +306,17 @@ export const es: Dict = {
   "users.cannotToggleSuperadmin": "El estado de Superadmin no se puede cambiar",
   "users.confirmRemove": "¿Estás seguro de que quieres eliminar a",
   "users.userActivated": "Usuario activado",
-  "users.userDeactivated": "Usuario desactivado",
+  "users.userDeactivated2": "Usuario desactivado",
   "users.saveFailed": "Error al guardar el usuario",
   "users.removeFailed": "Error al eliminar el usuario",
   "users.statusFailed": "Error al actualizar el estado",
 
+  // Role descriptions
   "role.Superadmin":
     "Autoridad completa del sistema, gestiona todos los usuarios, ajustes globales y aprobaciones",
   "role.System Administrator":
     "Administración técnica, configuración, cuentas de usuario y auditorías",
-  "role.Country Coordinator2":
+  "role.Country Coordinator":
     "Supervisión nacional del programa, propuestas comunitarias y aprobaciones",
   "role.Project Coordinator":
     "Ejecución del proyecto, metas operativas y supervisión de formadores",
@@ -317,8 +330,9 @@ export const es: Dict = {
     "Formador comunitario directo, coaching de hogares y seguimiento de asistencia",
   "role.Read-only Viewer": "Acceso solo lectura a propuestas, indicadores, paneles e informes",
 
+  // Settings
   "settings.title": "Ajustes del sistema",
-  "settings.subtitle2":
+  "settings.subtitle":
     "Configuración de Superadmin, identidad de la organización y preferencias globales.",
   "settings.orgProfile": "Perfil de la organización",
   "settings.orgProfileDesc": "Ajustes globales de la organización",
@@ -327,8 +341,9 @@ export const es: Dict = {
   "settings.supportedCurrencies": "Monedas admitidas",
   "settings.save": "Guardar ajustes",
 
+  // Surveys
   "surveys.title": "Encuestas de campo y recolección de datos",
-  "surveys.subtitle2":
+  "surveys.subtitle":
     "Sincronización de encuestas móviles KoboToolbox y ODK para enumeradores sin conexión.",
   "surveys.connect": "Conectar formulario",
   "surveys.connectTitle": "Conectar formulario KoboToolbox / ODK",
@@ -337,7 +352,7 @@ export const es: Dict = {
   "surveys.surveyName": "Nombre de la encuesta",
   "surveys.surveyNamePh": "ej. Encuesta de base de hogares",
   "surveys.sourcePlatform": "Plataforma de origen",
-  "surveys.formId": "ID de formulario / UID del recurso",
+  "surveys.formId2": "ID de formulario / UID del recurso",
   "surveys.serverUrl": "URL del servidor",
   "surveys.linkedProgram": "Programa vinculado (opcional)",
   "surveys.programPh": "Título del programa",
@@ -373,26 +388,27 @@ export const es: Dict = {
   "surveys.syncedBadge": "Sincronizado",
   "surveys.pendingBadge": "Pendiente",
 
+  // Reminders
   "reminders.title": "Recordatorios SMS y WhatsApp",
   "reminders.subtitle":
     "Recordatorios automáticos para visitas de coaching a hogares, reuniones VSLA y sesiones de formación.",
-  "reminders.schedule2": "Programar recordatorio",
+  "reminders.schedule": "Programar recordatorio",
   "reminders.scheduleTitle": "Programar un recordatorio",
   "reminders.scheduleDesc":
     "Envía un SMS o mensaje de WhatsApp automático a un hogar o grupo comunitario.",
   "reminders.channel": "Canal",
-  "reminders.relatedTo": "Relacionado con",
+  "reminders.relatedTo2": "Relacionado con",
   "reminders.recipientName": "Nombre del destinatario",
   "reminders.recipientNamePh": "ej. Familia Banda / Grupo VSLA Kaphuka",
   "reminders.recipientPhone": "Teléfono del destinatario (formato internacional)",
   "reminders.recipientPhonePh": "+265 991 22 33 44",
-  "reminders.community2": "Comunidad (opcional)",
+  "reminders.community": "Comunidad (opcional)",
   "reminders.communityPh": "Chinsapo",
   "reminders.message": "Mensaje",
   "reminders.sendAt": "Enviar a las",
-  "reminders.scheduling2": "Programando…",
-  "reminders.scheduling": "Programar recordatorio",
-  "reminders.namePhoneRequired": "Se requiere nombre y teléfono del destinatario",
+  "reminders.scheduling": "Programando…",
+  "reminders.scheduling2": "Programar recordatorio",
+  "reminders.namePhoneRequired2": "Se requiere nombre y teléfono del destinatario",
   "reminders.scheduledToast": "Recordatorio programado",
   "reminders.scheduleFailed": "Error de programación",
   "reminders.scheduledLabel": "Programados",
@@ -412,6 +428,7 @@ export const es: Dict = {
   "reminders.defaultMessage":
     "Recordatorio FARM STEW: Tu visita de coaching al hogar está programada. Por favor, esté disponible.",
 
+  // Language switcher
   "lang.label": "Idioma",
   "lang.switch": "Cambiar idioma",
 };
