@@ -214,19 +214,51 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.012em;
+  }
+  h1 {
+    font-size: var(--text-page);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  h2 {
+    font-size: var(--text-section);
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: var(--text-card);
+    line-height: 1.3;
+    font-weight: 600;
   }
 }
 
 :root {
-  --font-display: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Responsive, professional medium-sized type scale.
+     Main page headings: 24–26px · Section headings: 19–21px · Card headings: 17px
+     Body: 15–16px · Labels/nav/buttons/tables: 15px · Helper text: 13–14px */
+  --text-page: clamp(1.5rem, 1.4rem + 0.5vw, 1.625rem);
+  --text-section: clamp(1.1875rem, 1.1rem + 0.4vw, 1.3125rem);
+  --text-card: 1.0625rem;
+  --text-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
+  --text-label: 0.9375rem;
+  --text-input: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --text-nav: 0.9375rem;
+  --text-table: 0.9375rem;
+  --text-button: 0.9375rem;
+  --text-helper: clamp(0.8125rem, 0.8rem + 0.1vw, 0.875rem);
 }
 
 body {
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: var(--text-body);
   line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @utility brand-gradient {
