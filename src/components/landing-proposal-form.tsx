@@ -15,6 +15,7 @@ import {
   Download,
   ShieldCheck,
 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n-provider";
 import { StepOrganisation, StepProjectInfo } from "./proposal-steps-1-2";
 import { StepFunding, StepLocations } from "./proposal-steps-3-4";
 import { StepTargets, StepReviewExport } from "./proposal-steps-5-6";
@@ -22,6 +23,7 @@ import { StepTargets, StepReviewExport } from "./proposal-steps-5-6";
 const DRAFT_STORAGE_KEY = "farmstew_proposal_draft_v2";
 
 export function LandingProposalForm() {
+  const { t } = useTranslation();
   const saveFn = useServerFn(saveProposal);
 
   const [saving, setSaving] = useState(false);
@@ -127,13 +129,66 @@ export function LandingProposalForm() {
     }
   }
 
+  const isStepValid = (step: number): boolean => {
+    switch (step) {
+      case 1:
+        return Boolean(
+          form.organisation?.trim() &&
+          form.reference?.trim() &&
+          form.contactPerson?.trim() &&
+          form.contactPosition?.trim() &&
+          form.contactPhone?.trim() &&
+          form.contactEmail?.trim(),
+        );
+      case 2:
+        return Boolean(form.title?.trim() && form.description?.trim() && form.objectives?.trim());
+      case 3:
+        return Boolean(
+          form.currency?.trim() &&
+          Number(form.totalCost) > 0 &&
+          Number(form.year1Budget) > 0 &&
+          form.fundingRequirements?.trim(),
+        );
+      case 4:
+        return Boolean(
+          form.locations &&
+          form.locations.length > 0 &&
+          form.locations.every(
+            (loc) => loc.country?.trim() && loc.district?.trim() && loc.community?.trim(),
+          ),
+        );
+      case 5:
+        return Boolean(form.generalObjective?.trim() && form.targetPopulation?.trim());
+      case 6:
+        return true;
+      default:
+        return true;
+    }
+  };
+
+  const handleStepClick = (targetStep: number) => {
+    if (targetStep <= activeStep) {
+      setActiveStep(targetStep);
+      return;
+    }
+    // Verify all intermediate steps are valid before jumping forward
+    for (let s = 1; s < targetStep; s++) {
+      if (!isStepValid(s)) {
+        toast.error(`Please complete Step ${s} before proceeding.`);
+        setActiveStep(s);
+        return;
+      }
+    }
+    setActiveStep(targetStep);
+  };
+
   const steps = [
-    { num: 1, label: "1. Organisation", icon: Building2 },
-    { num: 2, label: "2. Project Info", icon: FileText },
-    { num: 3, label: "3. Funding", icon: DollarSign },
-    { num: 4, label: "4. Locations & GPS", icon: MapPin },
-    { num: 5, label: "5. Targets & Context", icon: Target },
-    { num: 6, label: "6. Review & Export", icon: Download },
+    { num: 1, label: t("wizard.s1.title"), icon: Building2 },
+    { num: 2, label: t("wizard.s2.title"), icon: FileText },
+    { num: 3, label: t("wizard.s3.title"), icon: DollarSign },
+    { num: 4, label: t("wizard.s4.title"), icon: MapPin },
+    { num: 5, label: t("wizard.s5.title"), icon: Target },
+    { num: 6, label: t("wizard.s6.title"), icon: Download },
   ];
 
   return (
@@ -141,7 +196,7 @@ export function LandingProposalForm() {
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs sm:text-sm font-medium text-muted-foreground">
           <span>
-            Step {activeStep} of 6:{" "}
+            {t("wizard.step")} {activeStep} {t("wizard.of")} 6:{" "}
             <strong className="text-foreground">{steps[activeStep - 1]?.label}</strong>
           </span>
           {autoSaveNotice && (
@@ -160,7 +215,7 @@ export function LandingProposalForm() {
               <button
                 type="button"
                 key={s.num}
-                onClick={() => setActiveStep(s.num)}
+                onClick={() => handleStepClick(s.num)}
                 className={`flex items-center gap-2 p-2.5 rounded-lg text-left text-xs font-semibold border transition-all ${
                   isCurrent
                     ? "bg-primary text-primary-foreground border-primary shadow"
@@ -178,7 +233,19 @@ export function LandingProposalForm() {
       </div>
 
       {activeStep === 1 && (
-        <StepOrganisation form={form} setForm={setForm} onNext={() => setActiveStep(2)} />
+        <StepOrganisation
+          form={form}
+          setForm={setForm}
+          onNext={() => {
+            if (!isStepValid(1)) {
+              toast.error(
+                t("wizard.submitError") || "Please fill in all required organisation fields.",
+              );
+              return;
+            }
+            setActiveStep(2);
+          }}
+        />
       )}
 
       {activeStep === 2 && (
@@ -186,7 +253,13 @@ export function LandingProposalForm() {
           form={form}
           setForm={setForm}
           onPrev={() => setActiveStep(1)}
-          onNext={() => setActiveStep(3)}
+          onNext={() => {
+            if (!isStepValid(2)) {
+              toast.error("Please fill in project title, description and objectives.");
+              return;
+            }
+            setActiveStep(3);
+          }}
         />
       )}
 
@@ -195,7 +268,13 @@ export function LandingProposalForm() {
           form={form}
           setForm={setForm}
           onPrev={() => setActiveStep(2)}
-          onNext={() => setActiveStep(4)}
+          onNext={() => {
+            if (!isStepValid(3)) {
+              toast.error("Please enter a valid total programme cost and Year 1 budget.");
+              return;
+            }
+            setActiveStep(4);
+          }}
         />
       )}
 
@@ -204,7 +283,15 @@ export function LandingProposalForm() {
           form={form}
           setForm={setForm}
           onPrev={() => setActiveStep(3)}
-          onNext={() => setActiveStep(5)}
+          onNext={() => {
+            if (!isStepValid(4)) {
+              toast.error(
+                "Please ensure every target location has country, district, and community filled.",
+              );
+              return;
+            }
+            setActiveStep(5);
+          }}
         />
       )}
 

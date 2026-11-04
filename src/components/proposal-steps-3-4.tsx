@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { ClientOnly } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { useTranslation } from "@/lib/i18n-provider";
 import type { ProposalFormState } from "@/lib/proposal-form-helpers";
 
 const LocationPickerMap = React.lazy(() => import("@/components/location-picker-map"));
@@ -30,25 +31,27 @@ export function StepFunding({
   onPrev: () => void;
   onNext: () => void;
 }) {
+  const { t } = useTranslation();
+
   return (
     <Card className="card-elevated">
       <CardHeader className="border-b border-border bg-muted/20">
         <CardTitle className="text-xl flex items-center gap-2">
-          <DollarSign className="h-5 w-5 text-primary" /> Section 3: Three-Year Funding Summary
+          <DollarSign className="h-5 w-5 text-primary" /> {t("wizard.s3.title")}
         </CardTitle>
-        <CardDescription>Budget projections and funding requirements</CardDescription>
+        <CardDescription>{t("wizard.s3.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-bold">Currency</label>
+            <label className="text-xs font-bold">{t("wizard.s3.currency")}</label>
             <Input
               value={form.currency}
               onChange={(e) => setForm((p) => ({ ...p, currency: e.target.value }))}
             />
           </div>
           <div>
-            <label className="text-xs font-bold">Total Programme Cost</label>
+            <label className="text-xs font-bold">{t("wizard.s3.totalCost")}</label>
             <Input
               type="number"
               value={form.totalCost}
@@ -56,7 +59,7 @@ export function StepFunding({
             />
           </div>
           <div>
-            <label className="text-xs font-bold">Year 1 Budget</label>
+            <label className="text-xs font-bold">{t("wizard.s3.year1")}</label>
             <Input
               type="number"
               value={form.year1Budget}
@@ -64,7 +67,7 @@ export function StepFunding({
             />
           </div>
           <div>
-            <label className="text-xs font-bold">Year 2 Budget</label>
+            <label className="text-xs font-bold">{t("wizard.s3.year2")}</label>
             <Input
               type="number"
               value={form.year2Budget}
@@ -72,7 +75,7 @@ export function StepFunding({
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="text-xs font-bold">Year 3 Budget</label>
+            <label className="text-xs font-bold">{t("wizard.s3.year3")}</label>
             <Input
               type="number"
               value={form.year3Budget}
@@ -81,7 +84,7 @@ export function StepFunding({
           </div>
         </div>
         <div>
-          <label className="text-xs font-bold">Funding Requirements Description</label>
+          <label className="text-xs font-bold">{t("wizard.s3.funding")}</label>
           <Textarea
             rows={2}
             value={form.fundingRequirements}
@@ -90,10 +93,10 @@ export function StepFunding({
         </div>
         <div className="flex justify-between pt-4">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
-            <ArrowLeft className="h-4 w-4" /> Previous
+            <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
           <Button type="button" onClick={onNext} className="gap-2">
-            Next: Locations & GPS <ArrowRight className="h-4 w-4" />
+            {t("wizard.next")}: {t("wizard.s4.title")} <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
       </CardContent>
@@ -112,107 +115,113 @@ export function StepLocations({
   onPrev: () => void;
   onNext: () => void;
 }) {
+  const { t } = useTranslation();
   const [pingingIndex, setPingingIndex] = React.useState<number | null>(null);
 
   const handlePingLocation = (idx: number) => {
     if (typeof window === "undefined" || !navigator.geolocation) {
-      toast.error("Geolocation is not supported by your browser");
+      toast.error(t("wizard.gps.unsupported") || "Geolocation is not supported by your browser");
       return;
     }
+
     setPingingIndex(idx);
-    toast.info("Requesting live GPS coordinates...");
+    toast.info(t("wizard.gps.requesting") || "Requesting GPS coordinates from your device...");
+
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        const lat = Math.round(pos.coords.latitude * 10000) / 10000;
-        const lng = Math.round(pos.coords.longitude * 10000) / 10000;
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
         setForm((prev) => ({
           ...prev,
-          locations: prev.locations.map((l, i) => (i === idx ? { ...l, lat, lng } : l)),
+          locations: prev.locations.map((loc, i) => (i === idx ? { ...loc, lat, lng } : loc)),
         }));
         setPingingIndex(null);
         toast.success(
-          `GPS coordinates captured: ${lat}, ${lng} (accuracy ~${Math.round(pos.coords.accuracy)}m)`,
+          `${t("wizard.gps.captured") || "Captured GPS"}: ${lat}, ${lng} (±${Math.round(pos.coords.accuracy)}m)`,
         );
       },
       (err) => {
         setPingingIndex(null);
-        toast.error(`GPS Error: ${err.message || "Failed to retrieve location"}`);
+        toast.error(`${t("wizard.gps.error") || "GPS Error"}: ${err.message}`);
       },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
     );
   };
+
+  const addLocation = () => {
+    setForm((p) => ({
+      ...p,
+      locations: [
+        ...p.locations,
+        {
+          id: `loc_${Date.now()}`,
+          country: "",
+          district: "",
+          traditionalAuthority: "",
+          community: "",
+          lat: 0,
+          lng: 0,
+          year: 1,
+        },
+      ],
+    }));
+  };
+
+  const removeLocation = (index: number) => {
+    if (form.locations.length <= 1) return;
+    setForm((p) => ({
+      ...p,
+      locations: p.locations.filter((_, i) => i !== index),
+    }));
+  };
+
   return (
     <Card className="card-elevated">
       <CardHeader className="border-b border-border bg-muted/20 flex flex-row items-center justify-between">
         <div>
           <CardTitle className="text-xl flex items-center gap-2">
-            <MapPin className="h-5 w-5 text-primary" /> Section 4: Target Communities & GPS Map
+            <MapPin className="h-5 w-5 text-primary" /> {t("wizard.s4.title")}
           </CardTitle>
-          <CardDescription>Pick coordinates interactively on the Leaflet map</CardDescription>
+          <CardDescription>{t("wizard.s4.desc")}</CardDescription>
         </div>
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          onClick={() =>
-            setForm((prev) => ({
-              ...prev,
-              locations: [
-                ...prev.locations,
-                {
-                  id: `loc_${Date.now()}`,
-                  country: "Malawi",
-                  district: "Dedza",
-                  traditionalAuthority: "Kaphuka",
-                  community: "New Target Community",
-                  lat: -14.25,
-                  lng: 34.35,
-                  year: 1,
-                },
-              ],
-            }))
-          }
-          className="gap-1.5"
-        >
-          <Plus className="h-4 w-4" /> Add Community
+        <Button type="button" size="sm" onClick={addLocation} className="gap-1.5 font-bold">
+          <Plus className="h-4 w-4" /> {t("wizard.s4.addLocation")}
         </Button>
       </CardHeader>
       <CardContent className="p-6 space-y-6">
         {form.locations.map((loc, idx) => (
-          <div key={loc.id} className="p-4 rounded-xl border border-border bg-card space-y-3">
+          <div key={loc.id} className="p-4 rounded-xl border border-border bg-muted/10 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-sm text-foreground flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-primary" /> Community #{idx + 1}:{" "}
-                {loc.community || "Unnamed"}
+              <span className="text-sm font-bold text-foreground flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-primary" />{" "}
+                {loc.community || `${t("wizard.s4.unnamed")} #${idx + 1}`}
               </span>
               <div className="flex items-center gap-2">
                 <Button
                   type="button"
-                  variant="outline"
                   size="sm"
-                  disabled={pingingIndex === idx}
+                  variant="outline"
                   onClick={() => handlePingLocation(idx)}
-                  className="gap-1.5 border-primary/40 text-primary hover:bg-primary/10 hover:text-primary font-semibold"
+                  disabled={pingingIndex === idx}
+                  className="gap-1.5 text-xs font-bold border-primary/40 text-primary hover:bg-primary/10"
                 >
                   {pingingIndex === idx ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" /> {t("wizard.s4.pinging")}
+                    </>
                   ) : (
-                    <Navigation className="h-3.5 w-3.5" />
+                    <>
+                      <Navigation className="h-3.5 w-3.5 text-primary" /> {t("wizard.s4.ping")}
+                    </>
                   )}
-                  {pingingIndex === idx ? "Pinging GPS..." : "Ping GPS"}
                 </Button>
                 {form.locations.length > 1 && (
                   <Button
                     type="button"
-                    variant="ghost"
                     size="sm"
-                    onClick={() =>
-                      setForm((prev) => ({
-                        ...prev,
-                        locations: prev.locations.filter((_, i) => i !== idx),
-                      }))
-                    }
-                    className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                    variant="ghost"
+                    onClick={() => removeLocation(idx)}
+                    className="text-red-500 hover:text-red-600 h-8 w-8 p-0"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -220,10 +229,13 @@ export function StepLocations({
               </div>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4 text-xs">
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
               <div>
-                <label className="font-semibold">Country</label>
+                <label className="text-[11px] font-bold text-muted-foreground">
+                  {t("wizard.s4.country")}
+                </label>
                 <Input
+                  placeholder="e.g. Malawi"
                   value={loc.country}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -237,8 +249,11 @@ export function StepLocations({
                 />
               </div>
               <div>
-                <label className="font-semibold">District</label>
+                <label className="text-[11px] font-bold text-muted-foreground">
+                  {t("wizard.s4.district")}
+                </label>
                 <Input
+                  placeholder="e.g. Machinga"
                   value={loc.district}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -252,8 +267,11 @@ export function StepLocations({
                 />
               </div>
               <div>
-                <label className="font-semibold">Traditional Authority</label>
+                <label className="text-[11px] font-bold text-muted-foreground">
+                  {t("wizard.s4.ta")}
+                </label>
                 <Input
+                  placeholder="e.g. TA Liwonde"
                   value={loc.traditionalAuthority}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -267,8 +285,11 @@ export function StepLocations({
                 />
               </div>
               <div>
-                <label className="font-semibold">Community Name</label>
+                <label className="text-[11px] font-bold text-muted-foreground">
+                  {t("wizard.s4.community")}
+                </label>
                 <Input
+                  placeholder="e.g. Mthawira"
                   value={loc.community}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -281,8 +302,13 @@ export function StepLocations({
                   }}
                 />
               </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
               <div>
-                <label className="font-semibold">Year</label>
+                <label className="text-[11px] font-bold text-muted-foreground">
+                  {t("wizard.s4.year")}
+                </label>
                 <Input
                   type="number"
                   min={1}
@@ -300,11 +326,14 @@ export function StepLocations({
                 />
               </div>
               <div>
-                <label className="font-semibold">Latitude</label>
+                <label className="text-[11px] font-bold text-muted-foreground">
+                  {t("wizard.s4.lat")}
+                </label>
                 <Input
                   type="number"
                   step="any"
-                  value={loc.lat}
+                  value={loc.lat || ""}
+                  placeholder="e.g. -15.12345"
                   onChange={(e) => {
                     const val = Number(e.target.value);
                     setForm((prev) => ({
@@ -315,11 +344,14 @@ export function StepLocations({
                 />
               </div>
               <div>
-                <label className="font-semibold">Longitude</label>
+                <label className="text-[11px] font-bold text-muted-foreground">
+                  {t("wizard.s4.lng")}
+                </label>
                 <Input
                   type="number"
                   step="any"
-                  value={loc.lng}
+                  value={loc.lng || ""}
+                  placeholder="e.g. 35.12345"
                   onChange={(e) => {
                     const val = Number(e.target.value);
                     setForm((prev) => ({
@@ -334,7 +366,7 @@ export function StepLocations({
             <ClientOnly
               fallback={
                 <div className="h-64 bg-muted animate-pulse rounded-lg flex items-center justify-center text-xs text-muted-foreground">
-                  Loading Map...
+                  Loading Interactive Map...
                 </div>
               }
             >
@@ -363,10 +395,10 @@ export function StepLocations({
 
         <div className="flex justify-between pt-4">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
-            <ArrowLeft className="h-4 w-4" /> Previous
+            <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
           <Button type="button" onClick={onNext} className="gap-2">
-            Next: Targets & Context <ArrowRight className="h-4 w-4" />
+            {t("wizard.next")}: {t("wizard.s5.title")} <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
       </CardContent>

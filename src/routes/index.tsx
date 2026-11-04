@@ -4,7 +4,9 @@ import { LandingProposalForm } from "@/components/landing-proposal-form";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Sparkles, Globe, LogIn } from "lucide-react";
+import { Sparkles, Globe, LogIn, Sun, Moon } from "lucide-react";
+import { useTranslation } from "@/lib/i18n-provider";
+import { useTheme } from "@/lib/theme";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,6 +29,9 @@ export const Route = createFileRoute("/")({
 });
 
 function LandingPage() {
+  const { t } = useTranslation();
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur">
@@ -40,28 +45,38 @@ function LandingPage() {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-display text-xl font-black tracking-tight text-primary uppercase block leading-tight">
-                  FARM STEW
+                  {t("brand.farmstew")}
                 </span>
                 <span className="rounded bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary uppercase tracking-wide">
-                  IMPACT360
+                  {t("brand.impact360")}
                 </span>
               </div>
               <span className="text-xs text-muted-foreground font-medium hidden sm:inline">
-                Integrated Program Management & Community Impact System
+                {t("brand.tagline")}
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <LanguageSwitcher />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="h-9 w-9 text-muted-foreground hover:text-foreground"
+            >
+              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </Button>
             <Badge
               variant="outline"
               className="hidden md:flex gap-1.5 py-1 px-3 border-primary/30 text-primary"
             >
-              <Globe className="h-3.5 w-3.5" /> International NGO Platform
+              <Globe className="h-3.5 w-3.5" /> {t("brand.internationalNgo")}
             </Badge>
             <Link to="/login">
               <Button size="sm" variant="default" className="gap-2 font-semibold">
-                <LogIn className="h-4 w-4" /> System Portal Login
+                <LogIn className="h-4 w-4" /> {t("auth.portalLogin")}
               </Button>
             </Link>
           </div>
@@ -71,15 +86,13 @@ function LandingPage() {
       <section className="border-b border-border bg-gradient-to-b from-primary/5 via-background to-background py-8 text-center px-4">
         <div className="container max-w-4xl mx-auto space-y-2">
           <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
-            <Sparkles className="h-3.5 w-3.5" /> Three-Year Program Proposal Application
+            <Sparkles className="h-3.5 w-3.5" /> {t("landing.subtitle")}
           </div>
           <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
-            FARM STEW Program Application
+            {t("landing.title")}
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mx-auto">
-            Digitised proposal entry for Boots on the Ground interventions. Submit programme
-            details, ping GPS coordinates for target communities, and generate certified PDF & Word
-            documents.
+            {t("landing.description")}
           </p>
         </div>
       </section>
@@ -90,10 +103,8 @@ function LandingPage() {
 
       <footer className="border-t border-border bg-muted/30 py-6 text-center text-xs text-muted-foreground">
         <div className="container max-w-7xl mx-auto px-4 space-y-1">
-          <p className="font-semibold text-foreground">
-            FARM STEW International &bull; Program Management & Proposal System
-          </p>
-          <p>Farming, Attitude, Rest, Meals, Sanitation, Temperance, Enterprise, Water</p>
+          <p className="font-semibold text-foreground">{t("landing.footerOrg")}</p>
+          <p>{t("brand.acronym")}</p>
         </div>
       </footer>
     </div>

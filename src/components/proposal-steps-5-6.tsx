@@ -15,6 +15,7 @@ import {
 import { exportProposalToPdf, exportProposalToWord } from "@/lib/export-document";
 import { buildProposalFromState, type ProposalFormState } from "@/lib/proposal-form-helpers";
 import type { Proposal } from "@/lib/types";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export function StepTargets({
   form,
@@ -27,18 +28,19 @@ export function StepTargets({
   saving: boolean;
   onPrev: () => void;
 }) {
+  const { t } = useTranslation();
+
   return (
     <Card className="card-elevated">
       <CardHeader className="border-b border-border bg-muted/20">
         <CardTitle className="text-xl flex items-center gap-2">
-          <Target className="h-5 w-5 text-primary" /> Section 5: Target Population & General
-          Objective
+          <Target className="h-5 w-5 text-primary" /> {t("wizard.s5.title")}
         </CardTitle>
-        <CardDescription>Beneficiary targets and project justification</CardDescription>
+        <CardDescription>{t("wizard.s5.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-4">
         <div>
-          <label className="text-xs font-bold">General Programme Objective</label>
+          <label className="text-xs font-bold">{t("wizard.s5.objective")}</label>
           <Textarea
             rows={3}
             placeholder="State the overall high-level programme purpose..."
@@ -47,7 +49,7 @@ export function StepTargets({
           />
         </div>
         <div>
-          <label className="text-xs font-bold">Target Population Description</label>
+          <label className="text-xs font-bold">{t("wizard.s5.population")}</label>
           <Textarea
             rows={3}
             placeholder="Describe beneficiary demographics, smallholder farming families, women and youth..."
@@ -58,7 +60,7 @@ export function StepTargets({
 
         <div className="flex justify-between pt-4">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
-            <ArrowLeft className="h-4 w-4" /> Previous
+            <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
           <Button type="submit" disabled={saving} size="lg" className="gap-2 font-bold px-8">
             <Save className="h-5 w-5" />
@@ -79,21 +81,16 @@ export function StepReviewExport({
   submittedProposal: Proposal | null;
   onEdit: () => void;
 }) {
+  const { t } = useTranslation();
   const proposalToExport = submittedProposal || buildProposalFromState(form);
 
   return (
-    <Card className="card-elevated border-primary/40 shadow-xl">
-      <CardHeader className="border-b border-border bg-primary/5 text-center py-6">
-        <div className="mx-auto h-14 w-14 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-2">
-          <CheckCircle2 className="h-8 w-8" />
-        </div>
-        <CardTitle className="text-2xl font-extrabold text-foreground">
-          Proposal Submitted & Document Ready
+    <Card className="card-elevated">
+      <CardHeader className="border-b border-border bg-emerald-50/50 dark:bg-emerald-950/20">
+        <CardTitle className="text-xl flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+          <CheckCircle2 className="h-6 w-6" /> {t("wizard.s6.success")}
         </CardTitle>
-        <CardDescription className="text-sm max-w-xl mx-auto mt-1">
-          Proposal reference <strong className="text-primary font-mono">{form.reference}</strong> is
-          registered. Generate official documents below.
-        </CardDescription>
+        <CardDescription>{t("wizard.s6.successDesc")}</CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-6">
         <div className="grid gap-4 md:grid-cols-2">
@@ -112,7 +109,7 @@ export function StepReviewExport({
               onClick={() => exportProposalToPdf(proposalToExport)}
               className="w-full gap-2 font-bold"
             >
-              <Download className="h-4 w-4" /> Print / Export Official PDF
+              <Download className="h-4 w-4" /> {t("wizard.s6.exportPdf")}
             </Button>
           </div>
 
@@ -134,14 +131,14 @@ export function StepReviewExport({
               onClick={() => exportProposalToWord(proposalToExport)}
               className="w-full gap-2 font-bold"
             >
-              <Download className="h-4 w-4" /> Download MS Word File
+              <Download className="h-4 w-4" /> {t("wizard.s6.exportWord")}
             </Button>
           </div>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-border">
           <Button type="button" variant="ghost" onClick={onEdit} className="gap-2">
-            <ArrowLeft className="h-4 w-4" /> Edit Proposal Details
+            <ArrowLeft className="h-4 w-4" /> {t("wizard.s6.edit")}
           </Button>
           <Link to="/proposals">
             <Button variant="default" className="gap-2 font-semibold">
