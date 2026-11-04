@@ -16,8 +16,10 @@ import { Route as ImplementationRouteImport } from './routes/implementation'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MonitoringRouteImport } from './routes/monitoring'
 import { Route as ProposalsRouteImport } from './routes/proposals'
+import { Route as RemindersRouteImport } from './routes/reminders'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SurveysRouteImport } from './routes/surveys'
 import { Route as UsersRouteImport } from './routes/users'
 import { Route as ProposalsIndexRouteImport } from './routes/proposals.index'
 import { Route as ProposalsIdRouteImport } from './routes/proposals.$id'
@@ -58,6 +60,11 @@ const ProposalsRoute = ProposalsRouteImport.update({
   path: '/proposals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RemindersRoute = RemindersRouteImport.update({
+  id: '/reminders',
+  path: '/reminders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReportsRoute = ReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
@@ -66,6 +73,11 @@ const ReportsRoute = ReportsRouteImport.update({
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurveysRoute = SurveysRouteImport.update({
+  id: '/surveys',
+  path: '/surveys',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UsersRoute = UsersRouteImport.update({
@@ -97,8 +109,10 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/monitoring': typeof MonitoringRoute
   '/proposals': typeof ProposalsRouteWithChildren
+  '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
+  '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
@@ -111,8 +125,10 @@ export interface FileRoutesByTo {
   '/implementation': typeof ImplementationRoute
   '/login': typeof LoginRoute
   '/monitoring': typeof MonitoringRoute
+  '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
+  '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
@@ -127,8 +143,10 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/monitoring': typeof MonitoringRoute
   '/proposals': typeof ProposalsRouteWithChildren
+  '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
+  '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
@@ -144,8 +162,10 @@ export interface FileRouteTypes {
     | '/login'
     | '/monitoring'
     | '/proposals'
+    | '/reminders'
     | '/reports'
     | '/settings'
+    | '/surveys'
     | '/users'
     | '/proposals/$id'
     | '/proposals/new'
@@ -158,8 +178,10 @@ export interface FileRouteTypes {
     | '/implementation'
     | '/login'
     | '/monitoring'
+    | '/reminders'
     | '/reports'
     | '/settings'
+    | '/surveys'
     | '/users'
     | '/proposals/$id'
     | '/proposals/new'
@@ -173,8 +195,10 @@ export interface FileRouteTypes {
     | '/login'
     | '/monitoring'
     | '/proposals'
+    | '/reminders'
     | '/reports'
     | '/settings'
+    | '/surveys'
     | '/users'
     | '/proposals/$id'
     | '/proposals/new'
@@ -189,8 +213,10 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MonitoringRoute: typeof MonitoringRoute
   ProposalsRoute: typeof ProposalsRouteWithChildren
+  RemindersRoute: typeof RemindersRoute
   ReportsRoute: typeof ReportsRoute
   SettingsRoute: typeof SettingsRoute
+  SurveysRoute: typeof SurveysRoute
   UsersRoute: typeof UsersRoute
 }
 
@@ -245,6 +271,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProposalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reminders': {
+      id: '/reminders'
+      path: '/reminders'
+      fullPath: '/reminders'
+      preLoaderRoute: typeof RemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reports': {
       id: '/reports'
       path: '/reports'
@@ -257,6 +290,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/surveys': {
+      id: '/surveys'
+      path: '/surveys'
+      fullPath: '/surveys'
+      preLoaderRoute: typeof SurveysRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/users': {
@@ -314,8 +354,10 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MonitoringRoute: MonitoringRoute,
   ProposalsRoute: ProposalsRouteWithChildren,
+  RemindersRoute: RemindersRoute,
   ReportsRoute: ReportsRoute,
   SettingsRoute: SettingsRoute,
+  SurveysRoute: SurveysRoute,
   UsersRoute: UsersRoute,
 }
 export const routeTree = rootRouteImport

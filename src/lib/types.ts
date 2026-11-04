@@ -300,6 +300,77 @@ export interface SystemSettings {
   countries: string[];
 }
 
+// ---------- KoboToolbox / ODK survey sync ----------
+
+export type SurveySourceType = "KoboToolbox" | "ODK" | "Manual";
+export type SurveyStatus = "Draft" | "Active" | "Archived" | "Synced";
+
+export interface Survey {
+  id: string;
+  name: string;
+  source: SurveySourceType;
+  sourceFormId?: string; // Kobo asset uid / ODK formId
+  sourceUrl?: string; // Kobo server URL or ODK aggregate URL
+  description?: string;
+  programId?: string;
+  programTitle?: string;
+  status: SurveyStatus;
+  submissionsCount: number;
+  lastSyncedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type SurveySubmissionPayloadValue =
+  string | number | boolean | null | SurveySubmissionPayloadValue[];
+
+export type SurveySubmissionPayload = Record<string, SurveySubmissionPayloadValue>;
+
+export interface SurveySubmission {
+  id: string;
+  surveyId: string;
+  surveyName: string;
+  respondentName?: string;
+  communityName?: string;
+  householdId?: string;
+  submittedAt: string;
+  formVersion?: string;
+  payload: SurveySubmissionPayload;
+  synced: boolean;
+}
+
+// ---------- Multi-currency conversion ----------
+
+export interface CurrencyRate {
+  code: string;
+  name: string;
+  rateToUSD: number; // 1 USD == rateToUSD of this currency
+  lastUpdated: string;
+}
+
+// ---------- SMS / WhatsApp reminders ----------
+
+export type ReminderChannel = "SMS" | "WhatsApp";
+export type ReminderStatus = "Scheduled" | "Sent" | "Failed" | "Delivered";
+export type ReminderRelatedType =
+  "Coaching Visit" | "VSLA Meeting" | "Training Session" | "Certification" | "Other";
+
+export interface Reminder {
+  id: string;
+  channel: ReminderChannel;
+  recipientName: string;
+  recipientPhone: string;
+  message: string;
+  relatedType: ReminderRelatedType;
+  relatedId?: string;
+  communityName?: string;
+  scheduledAt: string;
+  status: ReminderStatus;
+  sentAt?: string;
+  providerResponse?: string;
+  createdAt: string;
+}
+
 export interface AppData {
   users: User[];
   proposals: Proposal[];
@@ -310,4 +381,8 @@ export interface AppData {
   indicators: MEIndicator[];
   auditLogs: AuditLog[];
   settings: SystemSettings;
+  surveys: Survey[];
+  surveySubmissions: SurveySubmission[];
+  currencyRates: CurrencyRate[];
+  reminders: Reminder[];
 }

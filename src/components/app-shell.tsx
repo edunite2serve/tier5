@@ -15,6 +15,8 @@ import {
   Moon,
   Search,
   Tractor,
+  ClipboardList,
+  MessageSquare,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { useTheme } from "@/lib/theme";
@@ -32,6 +34,8 @@ const NAV = [
   { to: "/monitoring", label: "Monitoring & Evaluation", icon: BarChart3, roles: ["*"] },
   { to: "/reports", label: "Reports", icon: ClipboardCheck, roles: ["*"] },
   { to: "/communities", label: "Communities", icon: MapPin, roles: ["*"] },
+  { to: "/surveys", label: "Field Surveys", icon: ClipboardList, roles: ["*"] },
+  { to: "/reminders", label: "Reminders", icon: MessageSquare, roles: ["*"] },
   { to: "/users", label: "Users", icon: Users, roles: ["Superadmin", "System Administrator"] },
   {
     to: "/settings",

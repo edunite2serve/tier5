@@ -12,8 +12,24 @@ import type {
   AuditLog,
   ProposalStatus,
   Role,
+  Survey,
+  Reminder,
+  CurrencyRate,
+  ReminderChannel,
+  ReminderRelatedType,
 } from "./types";
 import { createSeedData, SUPERADMIN_EMAIL } from "./seed";
+import {
+  upsertSurvey,
+  refreshSurveySubmissions,
+  convertCurrency,
+  refreshCurrencyRates,
+  scheduleReminder,
+  sendReminder,
+  deleteReminder,
+  type SurveySyncInput,
+  type ReminderInput,
+} from "./store-helpers.server";
 
 // In-memory store (single module instance for the server runtime).
 // This is a demo backing store; real persistence comes with Cloud.
@@ -287,3 +303,121 @@ export const ROLE_PERMISSIONS: Record<Role, string[]> = {
   "Field Trainer": ["implementation"],
   "Read-only Viewer": [],
 };
+
+// ---------- KoboToolbox / ODK survey sync ----------
+
+const SurveySyncSchema = z.object({
+  id: z.string().optional(),
+  name: z.string().min(1).max(200),
+  source: z.enum(["KoboToolbox", "ODK", "Manual"]),
+  sourceFormId: z.string().max(200).optional(),
+  sourceUrl: z.string().url().max(500).optional().or(z.literal("")),
+  description: z.string().max(1000).optional(),
+  programTitle: z.string().max(200).optional(),
+});
+
+export const syncSurvey = createServerFn({ method: "POST" })
+  .validator((d) => SurveySyncSchema.parse(d) as SurveySyncInput)
+  .handler(async ({ data }) => {
+    const survey = upsertSurvey(store, data);
+    log("System", `Synced survey ${survey.name} from ${survey.source}`);
+    notify({
+      title: "Survey synced",
+      body: `${survey.name} (${survey.source}) — ${survey.submissionsCount} submissions.`,
+      type: "report",
+    });
+    return survey;
+  });
+
+export const importSurveySubmissions = createServerFn({ method: "POST" })
+  .validator((d) => z.object({ surveyId: z.string(), count: z.number().int().min(0) }).parse(d))
+  .handler(async ({ data }) => {
+    const submissions = refreshSurveySubmissions(store, data.surveyId, data.count);
+    log("System", `Imported ${data.count} survey submissions`);
+    return { count: submissions.length };
+  });
+
+// ---------- Multi-currency conversion ----------
+
+const CurrencyConvertSchema = z.object({
+  amount: z.number(),
+  from: z.string().min(1).max(10),
+  to: z.string().min(1).max(10),
+});
+
+export const convertBudget = createServerFn({ method: "POST" })
+  .validator((d) => CurrencyConvertSchema.parse(d))
+  .handler(async ({ data }) => {
+    const converted = convertCurrency(store, data.amount, data.from, data.to);
+    return { amount: Math.round(converted * 100) / 100, from: data.from, to: data.to };
+  });
+
+export const getCurrencyRates = createServerFn({ method: "GET" }).handler(async () => {
+  // Refresh live rates on read; falls back to static table if unreachable.
+  await refreshCurrencyRates(store);
+  return store.currencyRates as CurrencyRate[];
+});
+
+export const refreshRates = createServerFn({ method: "POST" })
+  .validator((d) => z.object({}).parse(d))
+  .handler(async () => {
+    const rates = await refreshCurrencyRates(store);
+    log("System", "Refreshed currency exchange rates");
+    return rates;
+  });
+
+// ---------- SMS / WhatsApp reminders ----------
+
+const ReminderSchema = z.object({
+  channel: z.enum(["SMS", "WhatsApp"]),
+  recipientName: z.string().min(1).max(200),
+  recipientPhone: z
+    .string()
+    .min(5)
+    .max(30)
+    .regex(/^[+\d][\d\s()-]+$/),
+  message: z.string().min(1).max(1600),
+  relatedType: z.enum([
+    "Coaching Visit",
+    "VSLA Meeting",
+    "Training Session",
+    "Certification",
+    "Other",
+  ]),
+  relatedId: z.string().optional(),
+  communityName: z.string().max(200).optional(),
+  scheduledAt: z.string().min(1),
+});
+
+export const scheduleReminderFn = createServerFn({ method: "POST" })
+  .validator((d) => ReminderSchema.parse(d) as ReminderInput)
+  .handler(async ({ data }) => {
+    const reminder = scheduleReminder(store, data);
+    log("System", `Scheduled ${data.channel} reminder to ${data.recipientPhone}`);
+    notify({
+      title: "Reminder scheduled",
+      body: `${data.channel} reminder to ${data.recipientName} for ${data.relatedType}.`,
+      type: "activity",
+    });
+    return reminder as Reminder;
+  });
+
+export const sendReminderFn = createServerFn({ method: "POST" })
+  .validator((d) => z.object({ id: z.string() }).parse(d))
+  .handler(async ({ data }) => {
+    const reminder = sendReminder(store, data.id);
+    if (reminder) {
+      log("System", `Sent reminder ${reminder.id} to ${reminder.recipientPhone}`);
+    }
+    return reminder as Reminder | null;
+  });
+
+export const deleteReminderFn = createServerFn({ method: "POST" })
+  .validator((d) => z.object({ id: z.string() }).parse(d))
+  .handler(async ({ data }) => {
+    const ok = deleteReminder(store, data.id);
+    if (ok) log("System", "Deleted reminder");
+    return { ok };
+  });
+
+export type { Survey, Reminder, CurrencyRate, ReminderChannel, ReminderRelatedType };

@@ -15,6 +15,8 @@ import {
   Clock,
   Calendar,
   ChevronRight,
+  ClipboardList,
+  MessageSquare,
 } from "lucide-react";
 import { getDashboardStats, getAppData } from "@/lib/store.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -397,6 +399,68 @@ function DashboardPage() {
                 </div>
               ))}
             </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Integrations row: Field Surveys, Currency, Reminders */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="card-elevated">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+            <div>
+              <CardTitle className="text-base">Field Surveys (Kobo / ODK)</CardTitle>
+              <CardDescription>Offline enumerator sync</CardDescription>
+            </div>
+            <ClipboardList className="h-5 w-5 text-primary" />
+          </CardHeader>
+          <CardContent>
+            <p className="font-display text-2xl font-bold">{appData.surveys.length}</p>
+            <p className="text-xs text-muted-foreground">
+              {appData.surveySubmissions.length} submissions ·{" "}
+              {appData.surveySubmissions.filter((s) => !s.synced).length} pending sync
+            </p>
+            <Button asChild variant="outline" size="sm" className="mt-3 w-full">
+              <Link to="/surveys">Manage Surveys</Link>
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="card-elevated">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+            <div>
+              <CardTitle className="text-base">Currency Conversion</CardTitle>
+              <CardDescription>Live multi-country FX rates</CardDescription>
+            </div>
+            <DollarSign className="h-5 w-5 text-success" />
+          </CardHeader>
+          <CardContent>
+            <p className="font-display text-2xl font-bold">{appData.currencyRates.length}</p>
+            <p className="text-xs text-muted-foreground">
+              Currencies tracked · USD base · live rates
+            </p>
+            <Button asChild variant="outline" size="sm" className="mt-3 w-full">
+              <Link to="/proposals">View Budgets</Link>
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="card-elevated">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
+            <div>
+              <CardTitle className="text-base">Reminders</CardTitle>
+              <CardDescription>SMS & WhatsApp queue</CardDescription>
+            </div>
+            <MessageSquare className="h-5 w-5 text-accent" />
+          </CardHeader>
+          <CardContent>
+            <p className="font-display text-2xl font-bold">{appData.reminders.length}</p>
+            <p className="text-xs text-muted-foreground">
+              {appData.reminders.filter((r) => r.status === "Scheduled").length} scheduled ·{" "}
+              {appData.reminders.filter((r) => r.status === "Failed").length} failed
+            </p>
+            <Button asChild variant="outline" size="sm" className="mt-3 w-full">
+              <Link to="/reminders">Manage Reminders</Link>
+            </Button>
           </CardContent>
         </Card>
       </div>

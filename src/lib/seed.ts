@@ -10,6 +10,12 @@ import {
   makeNotifications,
   makeAuditLogs,
 } from "./seed-helpers";
+import {
+  makeSurveys,
+  makeSurveySubmissions,
+  makeCurrencyRates,
+  makeReminders,
+} from "./seed-features";
 
 const SUPERADMIN_EMAIL = "yohanechepe@gmail.com";
 
@@ -206,6 +212,10 @@ export function createSeedData(): AppData {
       currencies: ["USD", "MWK", "UGX", "KES", "TZS", "ZMW"],
       countries: ["Malawi", "Uganda", "Kenya", "Tanzania", "Zambia"],
     },
+    surveys: makeSurveys(),
+    surveySubmissions: makeSurveySubmissions(),
+    currencyRates: makeCurrencyRates(),
+    reminders: makeReminders(),
   };
 }
 

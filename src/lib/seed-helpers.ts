@@ -7,6 +7,10 @@ import type {
   AuditLog,
   Notification,
   ProposalStatus,
+  Survey,
+  SurveySubmission,
+  CurrencyRate,
+  Reminder,
 } from "./types";
 
 export function rid(prefix = "id") {

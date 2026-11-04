@@ -16,6 +16,7 @@ import {
   Download,
 } from "lucide-react";
 import { exportProposalToPdf, exportProposalToWord } from "@/lib/export-document";
+import { CurrencyConverter } from "@/components/currency-converter";
 
 export const Route = createFileRoute("/proposals/$id")({
   head: () => ({
@@ -230,37 +231,62 @@ function ProposalDetailPage() {
         </TabsContent>
 
         <TabsContent value="s11_s15">
-          <Card className="card-elevated">
-            <CardHeader>
-              <CardTitle>Section 14: Three-Year Budget</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b bg-muted/50">
-                      <th className="p-2">Category</th>
-                      <th className="p-2">Description</th>
-                      <th className="p-2">Year 1</th>
-                      <th className="p-2">Year 2</th>
-                      <th className="p-2">Year 3</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {proposal.budget.map((b) => (
-                      <tr key={b.id} className="border-b">
-                        <td className="p-2 font-semibold">{b.category}</td>
-                        <td className="p-2">{b.description}</td>
-                        <td className="p-2">${b.year1.toLocaleString()}</td>
-                        <td className="p-2">${b.year2.toLocaleString()}</td>
-                        <td className="p-2">${b.year3.toLocaleString()}</td>
+          <div className="space-y-4">
+            <Card className="card-elevated">
+              <CardHeader>
+                <CardTitle>Section 14: Three-Year Budget ({proposal.currency})</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b bg-muted/50">
+                        <th className="p-2">Category</th>
+                        <th className="p-2">Description</th>
+                        <th className="p-2">Year 1</th>
+                        <th className="p-2">Year 2</th>
+                        <th className="p-2">Year 3</th>
+                        <th className="p-2">Expenditure</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </CardContent>
-          </Card>
+                    </thead>
+                    <tbody>
+                      {proposal.budget.map((b) => (
+                        <tr key={b.id} className="border-b">
+                          <td className="p-2 font-semibold">{b.category}</td>
+                          <td className="p-2">{b.description}</td>
+                          <td className="p-2">{b.year1.toLocaleString()}</td>
+                          <td className="p-2">{b.year2.toLocaleString()}</td>
+                          <td className="p-2">{b.year3.toLocaleString()}</td>
+                          <td className="p-2 text-muted-foreground">
+                            {b.expenditure.toLocaleString()}
+                          </td>
+                        </tr>
+                      ))}
+                      <tr className="border-b-2 font-bold bg-muted/30">
+                        <td className="p-2" colSpan={2}>
+                          Total ({proposal.currency})
+                        </td>
+                        <td className="p-2">
+                          {proposal.budget.reduce((s, b) => s + b.year1, 0).toLocaleString()}
+                        </td>
+                        <td className="p-2">
+                          {proposal.budget.reduce((s, b) => s + b.year2, 0).toLocaleString()}
+                        </td>
+                        <td className="p-2">
+                          {proposal.budget.reduce((s, b) => s + b.year3, 0).toLocaleString()}
+                        </td>
+                        <td className="p-2 text-success">
+                          {proposal.budget.reduce((s, b) => s + b.expenditure, 0).toLocaleString()}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
+
+            <CurrencyConverter defaultAmount={proposal.totalCost} defaultFrom={proposal.currency} />
+          </div>
         </TabsContent>
       </Tabs>
     </div>
