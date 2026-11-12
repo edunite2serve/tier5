@@ -1,24 +1,17 @@
-// FARM STEW IMPACT360 — Swahili dictionary (canonical keys, full coverage)
+// FARM STEW IMPACT360 — sw dictionary (canonical keys, full coverage)
 import type { Dict } from "./types";
 
 export const sw: Dict = {
-  // Brand / common
   "brand.farmstew": "FARM STEW",
   "brand.impact360": "IMPACT360",
   "brand.tagline": "Mfumo Jumuishi wa Usimamizi wa Programu na Athari za Jumuiya",
   "brand.tagline.short": "Usimamizi Jumuishi wa Programu",
   "brand.international": "FARM STEW Kimataifa",
   "brand.acronym": "Kilimo, Mwenendo, Mapumziko, Mlo, Usafi, Kiasi, Biashara, Maji",
-  "brand.outcomes":
-    "Pambana na njala · Okoa maisha · Punguza umaskini · Rejesha matumaini · Kuza kujitegemea",
   "brand.internationalNgo": "Jukwaa la NGO la Kimataifa",
-
-  // Auth / landing header
   "auth.portalLogin": "Ingia kwenye Portal ya Mfumo",
   "auth.proceedLogin": "Endelea kuingia",
   "auth.loginRequired": "Inahitajika kuingia kwenye Portal ya FARM STEW",
-  "auth.loginRequiredDesc":
-    "Dashibodi, moduli za uendeshaji, na udhibiti wa watumiaji zinalindwa. Ingia kwa vitambulisho vyako vilivyoidhinishwa.",
   "auth.returnPublic": "← Rudi kwenye Maombi ya Umma",
   "auth.signIn": "Ingia",
   "auth.signOut": "Toka",
@@ -42,27 +35,17 @@ export const sw: Dict = {
   "auth.heroLine1": "Kupambana na njala.",
   "auth.heroLine2": "Kuokoa maisha.",
   "auth.heroLine3": "Kurejesha matumaini.",
-  "auth.heroDesc":
-    "Simamia mapendekezo ya programu ya miaka mitatu, ushirikishwaji wa jamii, cheti cha kaya, ufuatiliaji, bajeti na ripoti — katika nchi, wilaya na jamii nyingi.",
   "auth.statCountries": "Nchi",
   "auth.statCommunities": "Jumuiya",
   "auth.statHouseholds": "Kaya",
   "auth.superadminAccount": "Akaunti ya Superadmin",
   "auth.passwordLabel": "Nenosiri",
-
-  // Landing page
   "landing.subtitle": "Maombi ya Programu ya Miaka Mitatu",
   "landing.title": "Maombi ya FARM STEW",
-  "landing.description":
-    "Maombi yaliyodijitalishwa kwa mahudhui ya Boots on the Ground. Wasilisha maelezo ya programu, cheza VIPIMO vya GPS kwa jumuiya lengwa, na tengeneza hati za PDF na Word zenye cheti.",
   "landing.footerOrg": "FARM STEW Kimataifa • Mfumo wa Usimamizi wa Programu na Mapendekezo",
-
-  // Proposal wizard
   "wizard.step": "Hatua",
   "wizard.of": "ya",
   "wizard.autoSaved": "Imehifadhiwa otomatiki saa",
-  "wizard.submitError":
-    "Tafadhali jaza sehemu zinazohitajika (Kichwa, Kumbukumbu, Barua pepe ya mawasiliano).",
   "wizard.submitSuccess": "Pendekezo limewasilishwa kwa mafanikio!",
   "wizard.submitFailed": "Imeshindwa kuwasilisha pendekezo.",
   "wizard.s1.title": "Sehemu ya 1: Taarifa ya Shirika",
@@ -82,11 +65,7 @@ export const sw: Dict = {
   "wizard.s2.title": "Sehemu ya 2: Taarifa ya Mradi na Malengo",
   "wizard.s2.desc": "Kichwa, maelezo na ratiba za programu",
   "wizard.s2.projectTitle": "Kichwa cha Mradi",
-  "wizard.s2.projectTitle.ph":
-    "k.m. Programu ya Miaka Mitatu ya Ustahimilivu wa Jamii Boots on the Ground",
   "wizard.s2.description": "Maelezo ya Mradi",
-  "wizard.s2.description.ph":
-    "Eleza muktadha wa programu, jumuiya lengwa na kauli ya jumuiya ya kuingilia...",
   "wizard.s2.objectives": "Malengo ya Programu",
   "wizard.s2.objectives.ph": "Eleza malengo mahususi yanayopimika...",
   "wizard.s2.startYear": "Mwaka wa Kuanza",
@@ -122,16 +101,12 @@ export const sw: Dict = {
   "wizard.s6.exportWord": "Hamisha Word",
   "wizard.s6.edit": "Hariri Pendekezo",
   "wizard.s6.success": "Pendekezo Limewasilishwa",
-  "wizard.s6.successDesc":
-    "Pendekezo lako la programu ya miaka mitatu limeridhia. Tumia vitufe vya hapa chini kuhamisha nakala rasmi.",
   "wizard.next": "Ifuatayo",
   "wizard.previous": "Iliyotangulia",
   "wizard.gps.requesting": "Inatoa VIPIMO vya GPS moja kwa moja...",
   "wizard.gps.captured": "VIPIMO vya GPS vimechukuliwa",
   "wizard.gps.unsupported": "Geolocation haikuni msaada na kivinjari chako",
   "wizard.gps.error": "Hitilafu ya GPS",
-
-  // Navigation
   "nav.dashboard": "Dashibodi",
   "nav.proposals": "Mapendekezo",
   "nav.implementation": "Utekelezaji",
@@ -143,11 +118,7 @@ export const sw: Dict = {
   "nav.users": "Watumiaji",
   "nav.settings": "Mipangilio",
   "nav.search": "Tafuta mapendekezo, jumuiya, kaya...",
-
-  // Dashboard
   "dash.title": "Dashibodi ya Utawala",
-  "dash.subtitle":
-    "FARM STEW Kimataifa — Mfumo Jumuishi wa Usimamizi wa Programu na Athari za Jamii katika Nchi 6.",
   "dash.generateReports": "Tengeneza Ripoti",
   "dash.newProposal": "Pendekezo Jipya",
   "dash.activeProgrammes": "Programu Zenye Shughuli",
@@ -189,11 +160,7 @@ export const sw: Dict = {
   "dash.scheduled": "yimepangwa",
   "dash.failed": "yameshindwa",
   "dash.manageReminders": "Simamia Makumbusho",
-
-  // Proposals list
   "proposals.title": "Mapendekezo ya Programu",
-  "proposals.subtitle":
-    "Hati za mapendekezo ya programu ya miaka mitatu zilizodijitalishwa na mitiririko wa idhini.",
   "proposals.new": "Pendekezo Jipya",
   "proposals.search": "Tafuta kwa kichwa, kumbukumbu, mtu wa mawasiliano...",
   "proposals.status": "Hali:",
@@ -216,8 +183,6 @@ export const sw: Dict = {
   "proposals.updateFailed": "Imeshindwa kusasisha",
   "proposals.years": "miaka",
   "proposals.global": "Duniani Nzima",
-
-  // Communities
   "comm.title": "Jumuiya na Kaya",
   "comm.subtitle": "Andikisha, fuatilia na kutoa cheti kwa jumuiya na kaya washirika.",
   "comm.certified": "ImeIdhinishwa",
@@ -226,11 +191,7 @@ export const sw: Dict = {
   "comm.trainer": "Mkufunzi",
   "comm.implYear": "Mwaka wa Utekelezaji",
   "comm.year": "Mwaka",
-
-  // Implementation
   "impl.title": "Utekelezaji wa Programu",
-  "impl.subtitle":
-    "Shughuli za shamba, vikao vya mafunzo ya kila wiki na maendeleo ya utekelezaji wa jamii.",
   "impl.engagedCommunities": "Jumuiya Zilizoshirikiwa",
   "impl.registeredHouseholds": "Kaya Zilizoandikishwa",
   "impl.activeTrainers": "Wakufunzi Wenye Shughuli",
@@ -239,24 +200,16 @@ export const sw: Dict = {
   "impl.responsible": "Mhusika",
   "impl.start": "Mwanzo",
   "impl.end": "Mwisho",
-
-  // Monitoring
   "me.title": "Ufuatiliaji & Tathmini",
   "me.subtitle": "Vielelezo lengwa, mstari wa msingi, mafanikio na kufuatilia matokeo.",
   "me.baseline": "Mstari wa Msingi",
   "me.target": "Lengo",
   "me.achieved": "imefikiwa",
-
-  // Reports
   "reports.title": "Kituo cha Ripoti",
   "reports.subtitle2": "Tengeneza, chuja na hamashe ripoti za programu na za kifedha za FARM STEW.",
   "reports.exporting": "Inahamisha",
   "reports.downloadDesc": "Upakuaji wa faili utaanza otomatiki.",
-
-  // Users
   "users.title": "Usimamizi wa Watumiaji na Majukumu",
-  "users.subtitle2":
-    "Simamia ufikivu wa mfumo, kagua majukumu ya kimataifa ya uendeshaji na udhibuti wa ugawanyaji wa nchi.",
   "users.roles": "Majukumu 9 ya Mfumo",
   "users.add": "Ongeza / Alika Mtumiaji",
   "users.totalUsers": "Watumiaji Wote",
@@ -272,10 +225,6 @@ export const sw: Dict = {
   "users.filterRole2": "Chuja kwa Kijukumu:",
   "users.allRoles": "Majukumu Yote",
   "users.systemUsers": "Watumiaji wa Mfumo",
-  "users.youFullPriv2":
-    "Una mamlaka kamili ya Superadmin kuongeza, kusasisha, kuwasha au kuondoa akaunti yoyote ya mtumiaji.",
-  "users.showingTeam":
-    "Inaonyesha wajumbe wa timu waliodhinishwa walioandikishwa katika nchi za FARM STEW.",
   "users.initialSuperadmin": "Superadmin wa Awali",
   "users.active": "Zenye Shughuli",
   "users.inactive2": "Bila Shughuli",
@@ -285,8 +234,6 @@ export const sw: Dict = {
   "users.noUsers": "Hakuna mtumiaji aliyeendana na vigezo vyako vya utafutaji.",
   "users.editUser": "Hariri Mtumiaji na Kijukumu",
   "users.addNew": "Ongeza Mtumiaji Mpya wa Mfumo",
-  "users.dialogDesc":
-    "Sanidisha maelezo ya akaunti, kagua moja ya majukumu 9 ya FARM STEW na ugawe nchi.",
   "users.fullName": "Jina Kamili",
   "users.fullNamePh": "k.m. Grace Mwale",
   "users.emailAddress": "Anuani ya Barua Pepe",
@@ -310,24 +257,10 @@ export const sw: Dict = {
   "users.saveFailed": "Imeshindwa kuhifadhi mtumiaji",
   "users.removeFailed": "Imeshindwa kuondoa mtumiaji",
   "users.statusFailed": "Imeshindwa kusasisha hali",
-
-  // Role descriptions
-  "role.Superadmin":
-    "Mamlaka kamili ya mfumo, simamia watumiaji wote, mipangilio ya kimataifa na idhini",
   "role.System Administrator2": "Utawala wa kiufundi, usanidi, akaunti za watumiaji na ukaguzi",
   "role.Country Coordinator2": "Usimamizi wa kitaifa wa programu, mapendekezo ya jamii na idhini",
   "role.Project Coordinator": "Utekelezaji wa mradi, lengo za uendeshaji na usimamizi wa wakufunzi",
-  "role.Programme Officer":
-    "Ufuatiliaji wa shughuli za shamba, ushirikishwaji wa jamii na utoaji wa mafunzo",
-  "role.Monitoring and Evaluation Officer":
-    "Mistari ya msingi/lengo za vielelezo, utafiti na uchanganuzi wa athari",
-  "role.Finance Officer":
-    "Mgawanyiko wa bajeti, ubadilishaji wa sarafu nyingi na kufuatilia matumizi",
-  "role.Field Trainer":
-    "Mkufunzi wa moja kwa moja wa jamii, mkufunzi wa kaya na kufuatilia mahudhurio",
   "role.Read-only Viewer": "Ufikivu wa kusoma tu kwa mapendekezo, vielelezo, dashibodi na ripoti",
-
-  // Settings
   "settings.title": "Mipangilio ya Mfumo",
   "settings.subtitle2": "Usanidi wa Superadmin, utambulisho wa shirika na mapendeleo ya kimataifa.",
   "settings.orgProfile": "Wasifu wa Shirika",
@@ -336,15 +269,9 @@ export const sw: Dict = {
   "settings.tagline": "Kaulimbiu",
   "settings.supportedCurrencies": "Sarafu Zinazotegemewa",
   "settings.save2": "Hifadhi Mipangilio",
-
-  // Surveys
   "surveys.title": "Utafiti wa Shamba na Ukusanyaji wa Data",
-  "surveys.subtitle":
-    "Usawazishaji wa utafiti wa simu za KoboToolbox na ODK kwa waorodheshaji wa nje ya mtandao.",
   "surveys.connect": "Unganisha Fomu ya Utafiti",
   "surveys.connectTitle": "Unganisha Fomu ya KoboToolbox / ODK",
-  "surveys.connectDesc":
-    "Sawazisha fomu iliyopo ya ukusanyaji wa shamba kwa waorodheshaji wa nje ya mtandao.",
   "surveys.surveyName": "Jina la Utafiti",
   "surveys.surveyNamePh": "k.m. Utafiti wa Mstari wa Msingi wa Kaya",
   "surveys.sourcePlatform": "Jukwaa la Chanzo",
@@ -365,8 +292,6 @@ export const sw: Dict = {
   "surveys.pendingSync": "Usawazishaji Unasubiri",
   "surveys.fieldSources": "Vyanzo vya Shamba",
   "surveys.connectedForms": "Fomu za Utafiti Zilizounganishwa",
-  "surveys.connectedFormsDesc":
-    "Fomu zilizowekwa kwa waorodheshaji wa shamba kwa ukusanyaji wa nje ya mtandao wa data ya kaya na jamii.",
   "surveys.formIdLabel": "Kitambulisho cha Fomu",
   "surveys.submissions": "Mawasilisho",
   "surveys.program": "Programu",
@@ -383,15 +308,9 @@ export const sw: Dict = {
   "surveys.statusLabel": "Hali",
   "surveys.syncedBadge": "Imesawazishwa",
   "surveys.pendingBadge": "Inasubiri",
-
-  // Reminders
   "reminders.title": "Makumbusho ya SMS na WhatsApp",
-  "reminders.subtitle":
-    "Makumbusho otomatiki kwa ziara za mkufunzi wa kaya, mikutano ya VSLA na vikao vya mafunzo.",
   "reminders.schedule": "Panga Makumbusho",
   "reminders.scheduleTitle": "Panga Makumbusho",
-  "reminders.scheduleDesc2":
-    "Tuma ujumbe wa SMS au WhatsApp otomatiki kwa kaya au kikundi cha jamii.",
   "reminders.channel": "Njia",
   "reminders.relatedTo": "Inahusiana na",
   "reminders.recipientName": "Jina la Mpokeaji",
@@ -412,8 +331,6 @@ export const sw: Dict = {
   "reminders.failed": "Yameshindwa",
   "reminders.channels": "Njia",
   "reminders.queue": "Foleni ya Makumbusho",
-  "reminders.queueDesc":
-    "Makumbusho yote yaliyopangwa na kutumwa katika programu. Katika uzalishaji yanatumwa kupitia Twilio / Africa's Talking / WhatsApp Cloud API.",
   "reminders.provider": "Mtoa Huduma",
   "reminders.sent": "Yametumwa",
   "reminders.sentToast": "Makumbusho yametumwa",
@@ -421,20 +338,160 @@ export const sw: Dict = {
   "reminders.sendFailed": "Imeshindwa kutuma",
   "reminders.sendNow": "Tuma Sasa",
   "reminders.deleted2": "Makumbusho yamefutwa",
-  "reminders.defaultMessage":
-    "Makumbusho ya FARM STEW: Ziara yako ya mkufunzi wa kaya imepangwa. Tafadhali kuwa tayari.",
-
-  // Language switcher
   "lang.label": "Lugha",
   "lang.switch": "Badilisha lugha",
-
-  // Session timeout / lockout
   "session.lockedTitle": "Kikao kimefungwa",
-  "session.lockedDesc":
-    "Umetolewa kwa sababu ya kutoshughulika. Tafadhali ingia tena ili kuendelea.",
   "session.signInAgain": "Ingia tena",
-  "session.timeoutWarning":
-    "Kikao chako kitaisha katika dakika {minutes} kwa sababu ya kutoshughulika. Endelea kufanya kazi ili kubaki.",
   "session.timeoutWarningTitle": "Je, bado uko?",
   "session.extend": "Endelea kusainiwa",
+  "brand.outcomes": "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
+  "auth.loginRequiredDesc": "Dashboard, operational modules, and user controls are protected. Sign in with your authorized credentials.",
+  "auth.heroDesc": "Manage three-year programme proposals, community engagement, household certification, monitoring, budgets and reporting — across countries, districts and communities.",
+  "landing.description": "Digitised proposal entry for Boots on the Ground interventions. Submit programme details, ping GPS coordinates for target communities, and generate certified PDF & Word documents.",
+  "landing.wizardBadge": "Interactive Proposal Wizard",
+  "landing.formTitle": "FARM STEW Program Application Form",
+  "landing.formDesc": "Complete all sections, ping GPS coordinates for target communities, and download certified PDF/Word exports.",
+  "landing.close": "Close",
+  "landing.applyNow": "Apply Now",
+  "landing.apply": "Apply",
+  "landing.submitProposal": "Submit Program Proposal",
+  "landing.staffPortal": "Staff Portal Access",
+  "showcase.heroBadge1": "TIER 5 — Boots on the Ground",
+  "showcase.heroBadge2": "3-Year Cycle Framework",
+  "showcase.heroTitle": "FARM STEW Three-Year Program Proposal",
+  "showcase.heroDesc": "Equipping rural and vulnerable households with the recipe for abundant life: hands-on training in organic farming, plant-based nutrition, sanitation, enterprise, and water purification to achieve sustainable community certification.",
+  "showcase.exploreLink": "Explore 3-Year Model & Outcomes ↓",
+  "showcase.statHouseholds": "Ideal number of households (HH): 50 per community",
+  "showcase.statWeeks": "Weeks of coaching / year",
+  "showcase.statCert": "Certification target",
+  "showcase.statCommunities": "Communities / 3 years",
+  "showcase.section1": "Section 1: Program Outcome",
+  "showcase.section2": "Section 2: Program Cycle",
+  "showcase.sectionOutputs": "Section 11: Project Outputs",
+  "showcase.sectionMethodology": "Section 13: Methodology",
+  "showcase.sectionIncentives": "Section 13.7: Certified Community Incentives",
+  "showcase.outcomesHeading": "5 Core Pillars of Sustainable Transformation",
+  "showcase.outcomesSub": "Measured through rigorous baseline and endline assessments across every enrolled household.",
+  "showcase.problemLabel": "Problem:",
+  "showcase.outcomeLabel": "Outcome:",
+  "showcase.outcome1.title": "1. Fight Hunger",
+  "showcase.outcome1.problem": "1 in 5 children under 5 suffers from severe malnutrition.",
+  "showcase.outcome1.result": "By Year 3, 100% of target population is well nourished with diversified plant-based kitchen gardens and seed security.",
+  "showcase.outcome2.title": "2. Save Lives",
+  "showcase.outcome2.problem": "Preventable waterborne and hygiene-related diseases threaten child survival.",
+  "showcase.outcome2.result": "100% of target population survives, especially children to age 5, through tippy-taps, water purification, and sanitation.",
+  "showcase.outcome3.title": "3. Alleviate Poverty",
+  "showcase.outcome3.problem": "Two-thirds of extreme poor are subsistence farmers with limited savings instruments.",
+  "showcase.outcome3.result": "100% of enrolled families participate in Village Savings and Loan Associations (VSLA) and profitable micro-enterprises.",
+  "showcase.outcome4.title": "4. Restore Hope",
+  "showcase.outcome4.problem": "Depression, domestic abuse, substance addictions, and menstrual health stigmas.",
+  "showcase.outcome4.result": "Violence-free homes, weekly fellowship, reusable menstrual hygiene kits for schoolgirls, and reduced addictions.",
+  "showcase.outcome5.title": "5. Promote Self-Reliance",
+  "showcase.outcome5.problem": "Traditional external aid frequently breeds dependency and breaks local initiative.",
+  "showcase.outcome5.result": "Measured sustainable progress remains active and documented 2 full years after official FARM STEW Home Certification.",
+  "showcase.cycleHeading": "3-Year Cycle Trainer Deployment Schedule",
+  "showcase.cycleSub": "Structured progressive coaching model enabling 1 trainer to impact 10 communities (500 households) over 3 years.",
+  "showcase.submitForCountry": "Submit Proposal for Your Country",
+  "showcase.year1.label": "Year 1 (Y1)",
+  "showcase.year1.badge": "4 Communities",
+  "showcase.year1.item1": "Trainer coaches <strong>4 communities</strong> weekly (Mon, Tue, Wed, Thu) for 48 weeks.",
+  "showcase.year1.item2": "50 households registered per community with commitment forms signed.",
+  "showcase.year1.item3": "Baseline survey administered to &ge; 40 households per community.",
+  "showcase.year1.item4": "Year-end evaluation to certify households meeting full FARM STEW criteria.",
+  "showcase.year2.label": "Year 2 (Y2)",
+  "showcase.year2.badge": "7 Communities Total",
+  "showcase.year2.item1": "Continues coaching <strong>4 Y1 communities 1 day/month</strong> (volunteers handle weekly check-ins).",
+  "showcase.year2.item2": "Launches <strong>3 new communities</strong> (E, F, G) trained weekly (48 visits/yr each).",
+  "showcase.year2.item3": "Total active communities under supervision expands to 7.",
+  "showcase.year3.label": "Year 3 (Y3)",
+  "showcase.year3.badge": "10 Communities Total",
+  "showcase.year3.item1": "Y1 communities visited once every 3 months for sustainability checks.",
+  "showcase.year3.item2": "Y2 communities visited 1 day/month.",
+  "showcase.year3.item3": "Launches <strong>final 3 communities</strong> (H, I, J) with 48 weekly trainings.",
+  "showcase.year3.item4": "Endline impact assessment & official <strong>80% community certification</strong> awards.",
+  "showcase.outputsHeading": "9 Core Outputs for Certified Homes & Communities",
+  "showcase.outputsSub": "Clear, verifiable milestones collected through training records and certification audits.",
+  "showcase.output1.title": "Productive Kitchen Gardens & Farms",
+  "showcase.output1.desc": "Compost piles, mulching, seed saving, organic crop nurseries, and double-dug beds.",
+  "showcase.output2.title": "Child Nutrition & Healthy Weight",
+  "showcase.output2.desc": "Normal MUAC, absence of bilateral edema, enriched porridge, and breastfeeding up to age two.",
+  "showcase.output3.title": "Improved Household Hygiene",
+  "showcase.output3.desc": "Functional tippy-taps with soap, rubbish pits, energy-saving stoves, dish racks, and clean latrines.",
+  "showcase.output4.title": "Safe Water Purification",
+  "showcase.output4.desc": "Boiling, solar disinfection (SODIS), charcoal filtration, and covered water storage.",
+  "showcase.output5.title": "Village Savings & Loans (VSLA)",
+  "showcase.output5.desc": "Formalized community savings groups, shared investment funds, and transparent book-keeping.",
+  "showcase.output6.title": "Household Enterprises (IGA)",
+  "showcase.output6.desc": "Soybean processing, agricultural value-addition, small animal husbandry, and family businesses.",
+  "showcase.output7.title": "Menstrual Hygiene Management",
+  "showcase.output7.desc": "Reusable washable pad kits for mothers and schoolgirls (11–15 years) ensuring uninterrupted education.",
+  "showcase.output8.title": "Family Wellbeing & Peace",
+  "showcase.output8.desc": "Weekly faith fellowship, temperance, substance-free homes, and positive conflict resolution.",
+  "showcase.output9.title": "Sustained Self-Reliance",
+  "showcase.output9.desc": "Quarterly ongoing monitoring showing persistent certification compliance 2 years post-graduation.",
+  "showcase.cat.hunger": "Fight Hunger",
+  "showcase.cat.disease": "Prevent Disease",
+  "showcase.cat.poverty": "Alleviate Poverty",
+  "showcase.cat.hope": "Restore Hope",
+  "showcase.cat.selfreliance": "Promote Self-reliance",
+  "showcase.methodologyHeading": "Behavior Change & Community Engagement",
+  "showcase.methodTot": "Training of Trainers (TOT):",
+  "showcase.methodTotDesc": "Intensive certification on the Recipe for Abundant Life manual, pedagogical skills, and field management.",
+  "showcase.methodVolunteer": "Volunteer Participation:",
+  "showcase.methodVolunteerDesc": "Two local volunteers per community mobilized to sustain weekly coaching between trainer visits.",
+  "showcase.methodEngagement": "Total Community Engagement:",
+  "showcase.methodEngagementDesc": "Serving all people regardless of creed, race, gender, or marital status under signed partner MoUs.",
+  "showcase.incentivesHeading": "80% Certification Threshold & Rewards",
+  "showcase.incentivesDesc": "When <strong>&ge; 80%</strong> of registered households become Certified FARM STEW Homes, the community earns official recognition and qualifies for capital development incentives:",
+  "showcase.incentive1": "Protected Boreholes",
+  "showcase.incentive2": "Seedlings & Nurseries",
+  "showcase.incentive3": "Threshing Floors",
+  "showcase.incentive4": "Small Enterprises",
+  "showcase.ctaHeading": "Ready to Submit a Boots on the Ground Program Proposal?",
+  "showcase.ctaDesc": "Complete the interactive multi-step proposal form with GPS pinging for each community, annual household target projections, and instant certified PDF/Word export.",
+  "showcase.ctaButton": "Open Application Form",
+  "wizard.submitError": "Please fill in the required fields (Title, Reference, Contact Email).",
+  "wizard.s2.projectTitle.ph": "e.g. Three-Year Boots on the Ground Community Resilience Programme",
+  "wizard.s2.description.ph": "Describe the programme context, target communities and overall intervention...",
+  "wizard.s6.successDesc": "Your three-year programme proposal has been received. Use the buttons below to export an official copy.",
+  "wizard.completeStep": "Please complete Step {step} before proceeding.",
+  "wizard.negativeBudget": "Budget values cannot be negative. Please enter zero or positive amounts.",
+  "wizard.s1.required": "Please fill in all required organisation fields.",
+  "wizard.s2.required": "Please fill in project title, description and objectives.",
+  "wizard.s3.required": "Please enter valid (zero or positive) budget values and funding requirements.",
+  "wizard.s4.required": "Please ensure every target location has country, district, and community filled.",
+  "wizard.s3.totalCostHint": "Total programme cost should equal the sum of the three annual budgets.",
+  "wizard.s4.loadingMap": "Loading Interactive Map...",
+  "wizard.s4.communityDesc": "Community Description (socioeconomic context & justification)",
+  "wizard.s4.communityDescPh": "Describe the general poverty situation, major socioeconomic challenges, specific needs and vulnerabilities of this community, and why FARM STEW intervention is necessary...",
+  "wizard.s4.communityDescHint": "This context supports sponsorship, fundraising, and resource mobilisation for this community.",
+  "wizard.submitting": "Submitting Proposal...",
+  "wizard.submitProposal": "Submit Official Proposal",
+  "wizard.s6.pdfTitle": "Official FARM STEW PDF",
+  "wizard.s6.pdfDesc": "Includes official letterhead, logo, GPS tables and budget totals.",
+  "wizard.s6.wordTitle": "Microsoft Word Document (.doc)",
+  "wizard.s6.wordDesc": "Editable Word document for offline editing or donor sharing.",
+  "wizard.s6.viewPortal": "View In System Portal",
+  "nav.notifications": "Notifications",
+  "dash.subtitle": "FARM STEW International — Integrated Program Management & Community Impact System across 6 Countries.",
+  "proposals.subtitle": "Digitised three-year programme proposal documents and approval workflows.",
+  "impl.subtitle": "Field activities, weekly training sessions and community implementation progress.",
+  "users.subtitle2": "Manage system access, assign international operational roles and control country assignments.",
+  "users.youFullPriv2": "You have full Superadmin privileges to add, update, activate or remove any user account.",
+  "users.showingTeam": "Showing authorized team members registered across FARM STEW countries.",
+  "users.dialogDesc": "Configure user account details, assign one of the 9 FARM STEW roles and assign country jurisdiction.",
+  "role.Superadmin": "Complete system authority, manage all users, global settings & approvals",
+  "role.Programme Officer": "Field activity tracking, community engagement & training delivery",
+  "role.Monitoring and Evaluation Officer": "Indicator baselines/targets, surveys & impact analytics",
+  "role.Finance Officer": "Budget allocations, multi-currency conversion & expenditure tracking",
+  "role.Field Trainer": "Direct community trainer, household coaching & attendance tracking",
+  "surveys.subtitle": "KoboToolbox & ODK mobile survey sync for offline field enumerators.",
+  "surveys.connectDesc": "Sync an existing field collection form for offline enumerators.",
+  "surveys.connectedFormsDesc": "Forms deployed to field enumerators for offline household & community data collection.",
+  "reminders.subtitle": "Automated reminders for household coaching visits, VSLA meetings and training sessions.",
+  "reminders.scheduleDesc2": "Send an automated SMS or WhatsApp message to a household or community group.",
+  "reminders.queueDesc": "All scheduled and sent reminders across programmes. In production these are dispatched via Twilio / Africa's Talking / WhatsApp Cloud API.",
+  "reminders.defaultMessage": "FARM STEW reminder: Your household coaching visit is scheduled. Please be available.",
+  "session.lockedDesc": "You've been signed out due to inactivity. Please sign in again to continue.",
+  "session.timeoutWarning": "Your session will expire in {minutes} minute(s) due to inactivity. Keep working to stay signed in.",
 };

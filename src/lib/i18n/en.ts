@@ -590,4 +590,17 @@ export const en: Dict = {
     "Your session will expire in {minutes} minute(s) due to inactivity. Keep working to stay signed in.",
   "session.timeoutWarningTitle": "Are you still there?",
   "session.extend": "Stay signed in",
+
+  // Communities & Households module
+  "communities.title": "Communities & Households",
+  "communities.subtitle": "Register, track and certify partner communities and households.",
+  "communities.certified": "Certified",
+  "communities.inProgress": "In Progress",
+  "communities.households": "Households",
+  "communities.trainer": "Trainer",
+  "communities.implYear": "Implementation Year",
+  "communities.year": "Year",
+  "communities.empty": "No communities registered yet",
+  "communities.emptyDesc": "Communities will appear here once proposals are approved and implementation begins.",
+  "communities.loading": "Loading communities…",
 };
