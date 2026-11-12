@@ -64,7 +64,7 @@ export function StepTargets({
           </Button>
           <Button type="submit" disabled={saving} size="lg" className="gap-2 font-bold px-8">
             <Save className="h-5 w-5" />
-            {saving ? "Submitting Proposal..." : "Submit Official Proposal"}
+            {saving ? t("wizard.submitting") : t("wizard.submitProposal")}
           </Button>
         </div>
       </CardContent>
@@ -99,10 +99,8 @@ export function StepReviewExport({
               <FileText className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-foreground">Official FARM STEW PDF</h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Includes official letterhead, logo, GPS tables and budget totals.
-              </p>
+              <h3 className="text-base font-bold text-foreground">{t("wizard.s6.pdfTitle")}</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">{t("wizard.s6.pdfDesc")}</p>
             </div>
             <Button
               type="button"
@@ -118,12 +116,8 @@ export function StepReviewExport({
               <Download className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-foreground">
-                Microsoft Word Document (.doc)
-              </h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Editable Word document for offline editing or donor sharing.
-              </p>
+              <h3 className="text-base font-bold text-foreground">{t("wizard.s6.wordTitle")}</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">{t("wizard.s6.wordDesc")}</p>
             </div>
             <Button
               type="button"
@@ -142,7 +136,7 @@ export function StepReviewExport({
           </Button>
           <Link to="/proposals">
             <Button variant="default" className="gap-2 font-semibold">
-              View In System Portal <ArrowRight className="h-4 w-4" />
+              {t("wizard.s6.viewPortal")} <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>
         </div>

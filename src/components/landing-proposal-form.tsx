@@ -4,7 +4,11 @@ import { useServerFn } from "@tanstack/react-start";
 import { saveProposal } from "@/lib/store.functions";
 import { postTrackingEvent, buildTrackingPayload } from "@/lib/tracking";
 import type { Proposal } from "@/lib/types";
-import { buildProposalFromState, type ProposalFormState } from "@/lib/proposal-form-helpers";
+import {
+  buildProposalFromState,
+  sanitizeBudget,
+  type ProposalFormState,
+} from "@/lib/proposal-form-helpers";
 import { toast } from "sonner";
 import {
   Building2,
@@ -58,6 +62,7 @@ export function LandingProposalForm() {
         lat: 0,
         lng: 0,
         year: 1,
+        description: "",
       },
     ],
     targetPopulation: "",
@@ -87,7 +92,16 @@ export function LandingProposalForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!form.title || !form.reference || !form.contactEmail) {
-      toast.error("Please fill in the required fields (Title, Reference, Contact Email).");
+      toast.error(t("wizard.submitError"));
+      return;
+    }
+    if (
+      form.totalCost < 0 ||
+      form.year1Budget < 0 ||
+      form.year2Budget < 0 ||
+      form.year3Budget < 0
+    ) {
+      toast.error(t("wizard.negativeBudget"));
       return;
     }
     setSaving(true);
@@ -120,10 +134,10 @@ export function LandingProposalForm() {
 
       setSubmittedProposal(newProp);
       localStorage.removeItem(DRAFT_STORAGE_KEY);
-      toast.success("Proposal submitted successfully!");
+      toast.success(t("wizard.submitSuccess"));
       setActiveStep(6);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to submit proposal.");
+      toast.error(err instanceof Error ? err.message : t("wizard.submitFailed"));
     } finally {
       setSaving(false);
     }
@@ -145,8 +159,10 @@ export function LandingProposalForm() {
       case 3:
         return Boolean(
           form.currency?.trim() &&
-          Number(form.totalCost) > 0 &&
-          Number(form.year1Budget) > 0 &&
+          Number(form.totalCost) >= 0 &&
+          Number(form.year1Budget) >= 0 &&
+          Number(form.year2Budget) >= 0 &&
+          Number(form.year3Budget) >= 0 &&
           form.fundingRequirements?.trim(),
         );
       case 4:
@@ -174,7 +190,7 @@ export function LandingProposalForm() {
     // Verify all intermediate steps are valid before jumping forward
     for (let s = 1; s < targetStep; s++) {
       if (!isStepValid(s)) {
-        toast.error(`Please complete Step ${s} before proceeding.`);
+        toast.error(t("wizard.completeStep").replace("{step}", String(s)));
         setActiveStep(s);
         return;
       }
@@ -238,9 +254,7 @@ export function LandingProposalForm() {
           setForm={setForm}
           onNext={() => {
             if (!isStepValid(1)) {
-              toast.error(
-                t("wizard.submitError") || "Please fill in all required organisation fields.",
-              );
+              toast.error(t("wizard.s1.required"));
               return;
             }
             setActiveStep(2);
@@ -255,7 +269,7 @@ export function LandingProposalForm() {
           onPrev={() => setActiveStep(1)}
           onNext={() => {
             if (!isStepValid(2)) {
-              toast.error("Please fill in project title, description and objectives.");
+              toast.error(t("wizard.s2.required"));
               return;
             }
             setActiveStep(3);
@@ -270,7 +284,7 @@ export function LandingProposalForm() {
           onPrev={() => setActiveStep(2)}
           onNext={() => {
             if (!isStepValid(3)) {
-              toast.error("Please enter a valid total programme cost and Year 1 budget.");
+              toast.error(t("wizard.s3.required"));
               return;
             }
             setActiveStep(4);
@@ -285,9 +299,7 @@ export function LandingProposalForm() {
           onPrev={() => setActiveStep(3)}
           onNext={() => {
             if (!isStepValid(4)) {
-              toast.error(
-                "Please ensure every target location has country, district, and community filled.",
-              );
+              toast.error(t("wizard.s4.required"));
               return;
             }
             setActiveStep(5);

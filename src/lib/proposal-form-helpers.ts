@@ -23,6 +23,12 @@ export interface ProposalFormState {
   generalObjective: string;
 }
 
+// Sanitize numeric inputs: reject negative values, allow zero & positive.
+export function sanitizeBudget(value: number): number {
+  if (Number.isNaN(value) || value < 0) return 0;
+  return value;
+}
+
 export function buildProposalFromState(state: ProposalFormState): Proposal {
   return {
     id: `prop_${Math.random().toString(36).slice(2, 9)}`,

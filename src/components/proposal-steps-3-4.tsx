@@ -16,7 +16,7 @@ import {
 import { ClientOnly } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useTranslation } from "@/lib/i18n-provider";
-import type { ProposalFormState } from "@/lib/proposal-form-helpers";
+import { sanitizeBudget, type ProposalFormState } from "@/lib/proposal-form-helpers";
 
 const LocationPickerMap = React.lazy(() => import("@/components/location-picker-map"));
 
@@ -51,36 +51,50 @@ export function StepFunding({
             />
           </div>
           <div>
-            <label className="text-xs font-bold">{t("wizard.s3.totalCost")}</label>
-            <Input
-              type="number"
-              value={form.totalCost}
-              onChange={(e) => setForm((p) => ({ ...p, totalCost: Number(e.target.value) }))}
-            />
-          </div>
-          <div>
             <label className="text-xs font-bold">{t("wizard.s3.year1")}</label>
             <Input
               type="number"
+              min={0}
               value={form.year1Budget}
-              onChange={(e) => setForm((p) => ({ ...p, year1Budget: Number(e.target.value) }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, year1Budget: sanitizeBudget(Number(e.target.value)) }))
+              }
             />
           </div>
           <div>
             <label className="text-xs font-bold">{t("wizard.s3.year2")}</label>
             <Input
               type="number"
+              min={0}
               value={form.year2Budget}
-              onChange={(e) => setForm((p) => ({ ...p, year2Budget: Number(e.target.value) }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, year2Budget: sanitizeBudget(Number(e.target.value)) }))
+              }
             />
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <label className="text-xs font-bold">{t("wizard.s3.year3")}</label>
             <Input
               type="number"
+              min={0}
               value={form.year3Budget}
-              onChange={(e) => setForm((p) => ({ ...p, year3Budget: Number(e.target.value) }))}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, year3Budget: sanitizeBudget(Number(e.target.value)) }))
+              }
             />
+          </div>
+          {/* Total Program Cost moved to appear immediately below Year 3 Budget */}
+          <div className="sm:col-span-2">
+            <label className="text-xs font-bold">{t("wizard.s3.totalCost")}</label>
+            <Input
+              type="number"
+              min={0}
+              value={form.totalCost}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, totalCost: sanitizeBudget(Number(e.target.value)) }))
+              }
+            />
+            <p className="text-[11px] text-muted-foreground mt-1">{t("wizard.s3.totalCostHint")}</p>
           </div>
         </div>
         <div>
@@ -162,6 +176,7 @@ export function StepLocations({
           lat: 0,
           lng: 0,
           year: 1,
+          description: "",
         },
       ],
     }));
@@ -366,14 +381,14 @@ export function StepLocations({
             <ClientOnly
               fallback={
                 <div className="h-64 bg-muted animate-pulse rounded-lg flex items-center justify-center text-xs text-muted-foreground">
-                  Loading Interactive Map...
+                  {t("wizard.s4.loadingMap")}
                 </div>
               }
             >
               <React.Suspense
                 fallback={
                   <div className="h-64 bg-muted animate-pulse rounded-lg flex items-center justify-center text-xs text-muted-foreground">
-                    Loading Map...
+                    {t("wizard.s4.loadingMap")}
                   </div>
                 }
               >
@@ -390,6 +405,30 @@ export function StepLocations({
                 />
               </React.Suspense>
             </ClientOnly>
+
+            {/* Per-community socioeconomic description / justification */}
+            <div className="space-y-1.5">
+              <label className="text-[11px] font-bold text-muted-foreground">
+                {t("wizard.s4.communityDesc")}
+              </label>
+              <Textarea
+                rows={4}
+                placeholder={t("wizard.s4.communityDescPh")}
+                value={loc.description ?? ""}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setForm((prev) => ({
+                    ...prev,
+                    locations: prev.locations.map((l, i) =>
+                      i === idx ? { ...l, description: val } : l,
+                    ),
+                  }));
+                }}
+              />
+              <p className="text-[10px] text-muted-foreground">
+                {t("wizard.s4.communityDescHint")}
+              </p>
+            </div>
           </div>
         ))}
 

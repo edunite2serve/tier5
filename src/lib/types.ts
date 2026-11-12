@@ -66,6 +66,7 @@ export interface ProjectLocation {
   lng: number;
   year: number; // 1, 2, or 3
   jurisdiction?: string;
+  description?: string; // per-community socioeconomic context / justification
 }
 
 export interface AnnualTarget {

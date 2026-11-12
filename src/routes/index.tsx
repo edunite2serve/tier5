@@ -97,8 +97,8 @@ function LandingPage() {
               className="gap-1.5 sm:gap-2 font-bold text-xs sm:text-sm px-2.5 sm:px-4"
             >
               <FileText className="h-4 w-4" />
-              <span className="hidden xs:inline">Apply Now</span>
-              <span className="xs:hidden">Apply</span>
+              <span className="hidden xs:inline">{t("landing.applyNow")}</span>
+              <span className="xs:hidden">{t("landing.apply")}</span>
             </Button>
 
             {/* System portal login: icon only with accessible label & tooltip */}
@@ -117,7 +117,7 @@ function LandingPage() {
       </header>
 
       <main className="flex-1 container max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-12 space-y-8 sm:space-y-12 w-full min-w-0">
-        {/* Toggleable Application Form Container */}
+        {/* Application Form — shown exclusively when active, hiding the main page content */}
         {showApplicationForm ? (
           <div
             ref={formSectionRef}
@@ -126,14 +126,13 @@ function LandingPage() {
             <div className="flex items-center justify-between border-b border-border pb-3 sm:pb-4 gap-3">
               <div className="min-w-0">
                 <Badge className="bg-primary text-primary-foreground font-bold mb-1 text-[10px] sm:text-xs">
-                  Interactive Proposal Wizard
+                  {t("landing.wizardBadge")}
                 </Badge>
                 <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-black text-foreground">
-                  FARM STEW Program Application Form
+                  {t("landing.formTitle")}
                 </h2>
                 <p className="text-[11px] sm:text-xs lg:text-sm text-muted-foreground">
-                  Complete all sections, ping GPS coordinates for target communities, and download
-                  certified PDF/Word exports.
+                  {t("landing.formDesc")}
                 </p>
               </div>
               <Button
@@ -142,16 +141,17 @@ function LandingPage() {
                 onClick={() => setShowApplicationForm(false)}
                 className="gap-1 text-muted-foreground hover:text-foreground shrink-0"
               >
-                <X className="h-4 w-4" /> <span className="hidden sm:inline">Close</span>
+                <X className="h-4 w-4" />{" "}
+                <span className="hidden sm:inline">{t("landing.close")}</span>
               </Button>
             </div>
 
             <LandingProposalForm />
           </div>
-        ) : null}
-
-        {/* Website Landing & Document Visualizer */}
-        <Tier5ProposalShowcase onApplyClick={handleApplyClick} />
+        ) : (
+          /* Website Landing & Document Visualizer — only shown when the form is closed */
+          <Tier5ProposalShowcase onApplyClick={handleApplyClick} />
+        )}
       </main>
 
       <footer className="border-t border-border bg-muted/30 py-6 sm:py-8 text-center text-[11px] sm:text-xs text-muted-foreground">
@@ -163,11 +163,11 @@ function LandingPage() {
               onClick={handleApplyClick}
               className="text-primary hover:underline font-semibold"
             >
-              Submit Program Proposal
+              {t("landing.submitProposal")}
             </button>
             <span className="hidden sm:inline">•</span>
             <Link to="/login" className="text-muted-foreground hover:text-foreground">
-              Staff Portal Access
+              {t("landing.staffPortal")}
             </Link>
           </div>
         </div>
