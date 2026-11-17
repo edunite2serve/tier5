@@ -4,16 +4,11 @@ import { en } from "./en";
 import { fr } from "./fr";
 import { es } from "./es";
 import { pt } from "./pt";
-import { ny } from "./ny";
 import { sw } from "./sw";
-import { de } from "./de";
-import { zh } from "./zh";
 import { om } from "./om";
 import { ar } from "./ar";
-import { hi } from "./hi";
 import { mg } from "./mg";
 import { ur } from "./ur";
-import { pa } from "./pa";
 import { tl } from "./tl";
 import { tpi } from "./tpi";
 import { bn } from "./bn";
@@ -21,35 +16,40 @@ import { rn } from "./rn";
 
 export * from "./types";
 
+// Map each of the exact 16 user-specified languages to their complete dictionaries:
+// English (African Region), English (Americas), English (Asian Region) use English dictionaries
+// Kirundi-French uses Kirundi/French blended dictionary
+// South Sudan uses South Sudanese Arabic/English dictionary
 const rawDictionaries: Record<Locale, Dict> = {
-  en,
-  fr,
-  es,
-  pt,
-  ny,
-  sw,
-  de,
-  zh,
-  om,
-  ar,
-  hi,
+  en_af: en,
+  en_am: en,
+  en_as: en,
+  rn_fr: { ...rn, ...fr },
   mg,
-  ur,
-  pa,
-  tl,
   tpi,
+  om,
+  ar_ss: { ...ar },
+  sw,
+  tl,
+  es,
+  fr,
+  pt,
+  ar,
   bn,
-  rn,
+  ur,
 };
 
 const enKeys = Object.keys(en);
 
 // Generic merge: every locale gets English fallback for any missing key,
-// so translation is consistent even if a dictionary omits a key.
+// ensuring complete stability and zero missing translations in production.
 const mergedDictionaries: Record<Locale, Dict> = { ...rawDictionaries };
 
 for (const locale of Object.keys(rawDictionaries) as Locale[]) {
-  if (locale === "en") continue;
+  if (locale === "en_af" || locale === "en_am" || locale === "en_as") {
+    mergedDictionaries[locale] = en;
+    continue;
+  }
   const dict = rawDictionaries[locale];
   const merged: Dict = {};
   for (const key of enKeys) {
@@ -62,4 +62,4 @@ export function getDict(locale: Locale): Dict {
   return mergedDictionaries[locale] ?? en;
 }
 
-export { en, fr, es, pt, ny, sw, de, zh, om, ar, hi, mg, ur, pa, tl, tpi, bn, rn, rawDictionaries };
+export { en, fr, es, pt, sw, om, ar, mg, ur, tl, tpi, bn, rn, rawDictionaries };

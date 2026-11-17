@@ -26,7 +26,7 @@ function isLocale(v: unknown): v is Locale {
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>("en_af");
 
   useEffect(() => {
     try {
