@@ -20,13 +20,15 @@ export function buildBilingualPreviewHtml(
   locale: Locale,
 ): string {
   const meta = LOCALE_META[locale] ?? { name: String(locale), label: String(locale) };
-  const rows = en.metrics.map((m, i) => {
-    const tm = translated.metrics[i] ?? { label: m.label, value: m.value };
-    return `<tr>
+  const rows = en.metrics
+    .map((m, i) => {
+      const tm = translated.metrics[i] ?? { label: m.label, value: m.value };
+      return `<tr>
       <td><strong>${m.label}</strong><br/><span style="color:#475569">${m.value}</span></td>
       <td><strong>${tm.label}</strong><br/><span style="color:#475569">${tm.value}</span></td>
     </tr>`;
-  }).join("");
+    })
+    .join("");
 
   return `<!DOCTYPE html>
 <html>

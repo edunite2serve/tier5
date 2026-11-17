@@ -52,9 +52,7 @@ function CommunitiesPage() {
         <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
           {t("communities.title")}
         </h1>
-        <p className="text-sm text-muted-foreground">
-          {t("communities.desc")}
-        </p>
+        <p className="text-sm text-muted-foreground">{t("communities.desc")}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

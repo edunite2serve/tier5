@@ -566,17 +566,20 @@ export const rn: Dict = {
     "Communities will appear here once proposals are approved and implementation begins.",
   "communities.loading": "Bifata imiryango…",
   "detect.bannerTitle": "Twatuye ururimi rwawe rw'umuguitiro",
-  "detect.bannerDesc": "Mucukumbe yawe yashyizweho ku {language}. Urashaka kuhindura urubuga mu rurimi rwiyi?",
+  "detect.bannerDesc":
+    "Mucukumbe yawe yashyizweho ku {language}. Urashaka kuhindura urubuga mu rurimi rwiyi?",
   "detect.useLanguage": "Koresha {language}",
   "detect.keepCurrent": "Gumana {language}",
   "detect.detected": "Rwatuye",
   "offline.ready": "Akarongo k'ururimi garagara nta makumpani",
-  "offline.readyDesc": "Inyugutiikoreshwa yabitswe kuri iki gikoresho ku myitozo y'akarere ifite interineti nkeya.",
+  "offline.readyDesc":
+    "Inyugutiikoreshwa yabitswe kuri iki gikoresho ku myitozo y'akarere ifite interineti nkeya.",
   "offline.caching": "Ibitsa akarongo k'ururimi…",
   "offline.cachedAt": "Kabitse nta makumpani ku {date}",
   "reports.preview": "Irebera",
   "reports.previewTitle": "Irebera ry'ubuhindurerelemvugo ku ruhande",
-  "reports.previewDesc": "Reba ibigize raporo mu Cyongereza hamwe nururimi rwatoranyijwe mbere yo kuyohereza mu PDF cyangwa Word.",
+  "reports.previewDesc":
+    "Reba ibigize raporo mu Cyongereza hamwe nururimi rwatoranyijwe mbere yo kuyohereza mu PDF cyangwa Word.",
   "reports.englishColumn": "Icyongereza (Inkomoko)",
   "reports.translatedColumn": "{language} (Ubyuhindure)",
   "reports.closePreview": "Funga irebera",

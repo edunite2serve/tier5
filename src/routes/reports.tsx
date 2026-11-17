@@ -47,18 +47,55 @@ interface ReportDef {
 }
 
 const REPORTS: ReportDef[] = [
-  { key: "monthly", titleKey: "reports.monthly", descKey: "reports.monthlyDesc", typeKey: "reports.typeOperational" },
-  { key: "quarterly", titleKey: "reports.quarterly", descKey: "reports.quarterlyDesc", typeKey: "reports.typeME" },
-  { key: "annual", titleKey: "reports.annual", descKey: "reports.annualDesc", typeKey: "reports.typeAnnual" },
-  { key: "budget", titleKey: "reports.budget", descKey: "reports.budgetDesc", typeKey: "reports.typeFinancial" },
-  { key: "certification", titleKey: "reports.certification", descKey: "reports.certificationDesc", typeKey: "reports.typeCertification" },
-  { key: "trainer", titleKey: "reports.trainer", descKey: "reports.trainerDesc", typeKey: "reports.typeHR" },
+  {
+    key: "monthly",
+    titleKey: "reports.monthly",
+    descKey: "reports.monthlyDesc",
+    typeKey: "reports.typeOperational",
+  },
+  {
+    key: "quarterly",
+    titleKey: "reports.quarterly",
+    descKey: "reports.quarterlyDesc",
+    typeKey: "reports.typeME",
+  },
+  {
+    key: "annual",
+    titleKey: "reports.annual",
+    descKey: "reports.annualDesc",
+    typeKey: "reports.typeAnnual",
+  },
+  {
+    key: "budget",
+    titleKey: "reports.budget",
+    descKey: "reports.budgetDesc",
+    typeKey: "reports.typeFinancial",
+  },
+  {
+    key: "certification",
+    titleKey: "reports.certification",
+    descKey: "reports.certificationDesc",
+    typeKey: "reports.typeCertification",
+  },
+  {
+    key: "trainer",
+    titleKey: "reports.trainer",
+    descKey: "reports.trainerDesc",
+    typeKey: "reports.typeHR",
+  },
 ];
 
 function buildReportContent(
   reportKey: string,
   dict: Record<string, string>,
-  appData: { proposals?: unknown[]; communities?: unknown[]; households?: unknown[]; trainers?: unknown[] } | undefined,
+  appData:
+    | {
+        proposals?: unknown[];
+        communities?: unknown[];
+        households?: unknown[];
+        trainers?: unknown[];
+      }
+    | undefined,
 ): ReportContent {
   const proposals = appData?.proposals ?? [];
   const communities = appData?.communities ?? [];
@@ -109,8 +146,14 @@ function buildReportContent(
         "Full-year achievements including household certifications, community recognition awards, and aggregated impact across all programme countries.",
       metrics: [
         { label: "Programmes Delivered", value: String(proposals.length) },
-        { label: "Communities Certified", value: String(communities.filter((c: any) => c.certified).length) },
-        { label: "Households Certified", value: String(households.filter((h: any) => h.certified).length) },
+        {
+          label: "Communities Certified",
+          value: String(communities.filter((c: any) => c.certified).length),
+        },
+        {
+          label: "Households Certified",
+          value: String(households.filter((h: any) => h.certified).length),
+        },
         { label: "Trainers Deployed", value: String(trainers.length) },
       ],
       narrative:
@@ -140,9 +183,18 @@ function buildReportContent(
       overview:
         "Summary of certified households and communities meeting the ≥80% threshold, with badge and incentive allocation status.",
       metrics: [
-        { label: "Communities Certified (≥80%)", value: String(communities.filter((c: any) => c.certified).length) },
-        { label: "Households Certified", value: String(households.filter((h: any) => h.certified).length) },
-        { label: "Pending Assessments", value: String(households.filter((h: any) => !h.certified).length) },
+        {
+          label: "Communities Certified (≥80%)",
+          value: String(communities.filter((c: any) => c.certified).length),
+        },
+        {
+          label: "Households Certified",
+          value: String(households.filter((h: any) => h.certified).length),
+        },
+        {
+          label: "Pending Assessments",
+          value: String(households.filter((h: any) => !h.certified).length),
+        },
         { label: "Incentives Awarded", value: "—" },
       ],
       narrative:
@@ -158,7 +210,10 @@ function buildReportContent(
       metrics: [
         { label: "Active Trainers", value: String(trainers.length) },
         { label: "Communities Covered", value: String(communities.length) },
-        { label: "Avg. Households/Trainer", value: trainers.length ? String(Math.round(households.length / trainers.length)) : "0" },
+        {
+          label: "Avg. Households/Trainer",
+          value: trainers.length ? String(Math.round(households.length / trainers.length)) : "0",
+        },
         { label: "Visits Logged", value: "—" },
       ],
       narrative:
@@ -166,7 +221,18 @@ function buildReportContent(
     },
   };
   const fallback = base["monthly"];
-  return base[reportKey] ?? fallback;
+  return (
+    base[reportKey] ??
+    fallback ?? {
+      title: dict["reports.monthly"] ?? "Monthly Programme Progress Report",
+      type: dict["reports.typeOperational"] ?? "Operational",
+      period,
+      preparedBy: "FARM STEW M&E Team",
+      overview: "",
+      metrics: [],
+      narrative: "",
+    }
+  );
 }
 
 function ReportsPage() {

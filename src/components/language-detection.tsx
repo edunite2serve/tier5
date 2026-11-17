@@ -29,7 +29,8 @@ export function LanguageDetectionBanner() {
                 {t("detect.bannerDesc", { language: meta.name })}
               </p>
               <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-primary">
-                {t("detect.detected")}: {meta.flag} {meta.name} · {t("lang.label")}: {currentMeta.flag} {currentMeta.name}
+                {t("detect.detected")}: {meta.flag} {meta.name} · {t("lang.label")}:{" "}
+                {currentMeta.flag} {currentMeta.name}
               </p>
             </div>
           </div>
@@ -40,7 +41,9 @@ export function LanguageDetectionBanner() {
             </Button>
             <Button size="sm" variant="ghost" onClick={dismissDetection} className="h-8 gap-1.5">
               <X className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{t("detect.keepCurrent", { language: currentMeta.name })}</span>
+              <span className="hidden sm:inline">
+                {t("detect.keepCurrent", { language: currentMeta.name })}
+              </span>
             </Button>
           </div>
         </div>
@@ -78,7 +81,9 @@ export function OfflineCacheIndicator() {
 
   return (
     <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-muted/40 px-2.5 py-1.5">
-      <WifiOff className={`h-3.5 w-3.5 ${offlineReady ? "text-primary" : "text-muted-foreground"}`} />
+      <WifiOff
+        className={`h-3.5 w-3.5 ${offlineReady ? "text-primary" : "text-muted-foreground"}`}
+      />
       <div className="hidden flex-col leading-tight sm:flex">
         <span className="text-[11px] font-semibold text-foreground">
           {offlineReady ? t("offline.ready") : t("offline.caching")} · {meta.name}

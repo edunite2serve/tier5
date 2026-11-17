@@ -566,7 +566,8 @@ export const ur: Dict = {
     "Communities will appear here once proposals are approved and implementation begins.",
   "communities.loading": "برادریاں لوڈ ہو رہی ہیں…",
   "detect.bannerTitle": "ہم نے آپ کی پسندیدہ زبان کا پتہ لگایا",
-  "detect.bannerDesc": "آپ کا براؤزر {language} پر سیٹ ہے۔ کیا آپ پلیٹ فارم کو اس زبان میں تبدیل کرنا چاہتے ہیں؟",
+  "detect.bannerDesc":
+    "آپ کا براؤزر {language} پر سیٹ ہے۔ کیا آپ پلیٹ فارم کو اس زبان میں تبدیل کرنا چاہتے ہیں؟",
   "detect.useLanguage": "{language} استعمال کریں",
   "detect.keepCurrent": "{language} رکھیں",
   "detect.detected": "پتہ چلا",
@@ -577,7 +578,8 @@ export const ur: Dict = {
   "offline.refresh": "آف لائن کیش ریفریش کریں",
   "reports.preview": "پیش نظارہ",
   "reports.previewTitle": "سائیڈ بائی سائیڈ ترجمہ پیش نظارہ",
-  "reports.previewDesc": "PDF یا Word میں برآمد کرنے سے پہلے انگریزی اور منتخب زبان میں رپورٹ کے مواد کا جائزہ لیں۔",
+  "reports.previewDesc":
+    "PDF یا Word میں برآمد کرنے سے پہلے انگریزی اور منتخب زبان میں رپورٹ کے مواد کا جائزہ لیں۔",
   "reports.englishColumn": "انگریزی (ماخذ)",
   "reports.translatedColumn": "{language} (ترجمہ)",
   "reports.closePreview": "پیش نظارہ بند کریں",

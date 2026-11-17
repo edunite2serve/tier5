@@ -571,13 +571,15 @@ export const ar: Dict = {
   "detect.keepCurrent": "الاحتفاظ بـ {language}",
   "detect.detected": "تم اكتشافه",
   "offline.ready": "حزمة اللغة متاحة دون اتصال",
-  "offline.readyDesc": "القاموس النشط مخزّن مؤقتًا على هذا الجهاز للاستخدام الميداني بعرض نطاق ترددي منخفض.",
+  "offline.readyDesc":
+    "القاموس النشط مخزّن مؤقتًا على هذا الجهاز للاستخدام الميداني بعرض نطاق ترددي منخفض.",
   "offline.caching": "جارٍ تخزين حزمة اللغة…",
   "offline.cachedAt": "تم التخزين دون اتصال في {date}",
   "offline.refresh": "تحديث ذاكرة التخزين المؤقت دون اتصال",
   "reports.preview": "معاينة",
   "reports.previewTitle": "معاينة الترجمة جنباً إلى جنب",
-  "reports.previewDesc": "راجع محتوى التقرير بالإنجليزية جنبًا إلى جنب مع اللغة المحددة قبل التصدير إلى PDF أو Word.",
+  "reports.previewDesc":
+    "راجع محتوى التقرير بالإنجليزية جنبًا إلى جنب مع اللغة المحددة قبل التصدير إلى PDF أو Word.",
   "reports.englishColumn": "الإنجليزية (المصدر)",
   "reports.translatedColumn": "{language} (الترجمة)",
   "reports.closePreview": "إغلاق المعاينة",

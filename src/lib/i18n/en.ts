@@ -607,18 +607,21 @@ export const en: Dict = {
 
   // Browser language auto-detection banner
   "detect.bannerTitle": "We detected your preferred language",
-  "detect.bannerDesc": "Your browser is set to {language}. Would you like to switch the platform to this language?",
+  "detect.bannerDesc":
+    "Your browser is set to {language}. Would you like to switch the platform to this language?",
   "detect.useLanguage": "Use {language}",
   "detect.keepCurrent": "Keep {language}",
   "detect.detected": "Detected",
   "offline.ready": "Language pack available offline",
-  "offline.readyDesc": "The active dictionary is cached on this device for low-bandwidth field use.",
+  "offline.readyDesc":
+    "The active dictionary is cached on this device for low-bandwidth field use.",
   "offline.caching": "Caching language pack…",
   "offline.cachedAt": "Cached offline on {date}",
   "offline.refresh": "Refresh offline cache",
   "reports.preview": "Preview",
   "reports.previewTitle": "Side-by-Side Translation Preview",
-  "reports.previewDesc": "Review report content in English alongside the selected language before exporting to PDF or Word.",
+  "reports.previewDesc":
+    "Review report content in English alongside the selected language before exporting to PDF or Word.",
   "reports.englishColumn": "English (Source)",
   "reports.translatedColumn": "{language} (Translation)",
   "reports.closePreview": "Close Preview",

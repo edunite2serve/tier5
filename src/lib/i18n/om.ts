@@ -566,7 +566,8 @@ export const om: Dict = {
     "Communities will appear here once proposals are approved and implementation begins.",
   "communities.loading": "Hawuumana ach-chaa jira…",
   "detect.bannerTitle": "Afaan dhuunfaa kee arganne",
-  "detect.bannerDesc": "Biraawzarichi kee {language} irratti qindaa'e. Pilaatfoormii afaan kanaatti jijjiiruu barbaaddaa?",
+  "detect.bannerDesc":
+    "Biraawzarichi kee {language} irratti qindaa'e. Pilaatfoormii afaan kanaatti jijjiiruu barbaaddaa?",
   "detect.useLanguage": "{language} fayyadami",
   "detect.keepCurrent": "{language} eegi",
   "detect.detected": "Argame",
@@ -577,7 +578,8 @@ export const om: Dict = {
   "offline.refresh": "Kaa'annaa offlaayinii haaroomsi",
   "reports.preview": "Ilali",
   "reports.previewTitle": "Walfakkaachu hiikka lamaan",
-  "reports.previewDesc": "Gabaasa PDF ykn Wordtti baasuun otoo hin ta'in dura, Afaan Ingiliishii fi afaan filataniin qabiyyee gabaasaa ilali.",
+  "reports.previewDesc":
+    "Gabaasa PDF ykn Wordtti baasuun otoo hin ta'in dura, Afaan Ingiliishii fi afaan filataniin qabiyyee gabaasaa ilali.",
   "reports.englishColumn": "Afaan Ingiliishii (Madda)",
   "reports.translatedColumn": "{language} (Hiikka)",
   "reports.closePreview": "Ilalcha cufi",
