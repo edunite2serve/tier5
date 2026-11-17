@@ -5,6 +5,7 @@ import { getAppData } from "@/lib/store.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, Award } from "lucide-react";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/communities")({
   head: () => ({
@@ -29,6 +30,7 @@ export const Route = createFileRoute("/communities")({
 });
 
 function CommunitiesPage() {
+  const { t } = useTranslation();
   const fetchData = useServerFn(getAppData);
 
   const { data: appData, isLoading } = useQuery({
@@ -48,10 +50,10 @@ function CommunitiesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          Communities & Households
+          {t("communities.title")}
         </h1>
         <p className="text-sm text-muted-foreground">
-          Register, track and certify partner communities and households.
+          {t("communities.desc")}
         </p>
       </div>
 
@@ -61,7 +63,7 @@ function CommunitiesPage() {
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <Badge variant={c.certified ? "default" : "outline"}>
-                  {c.certified ? "Certified" : "In Progress"}
+                  {c.certified ? t("communities.certified") : t("communities.inProgress")}
                 </Badge>
                 <MapPin className="h-4 w-4 text-muted-foreground" />
               </div>

@@ -43,7 +43,7 @@ export const LOCALE_META: Record<
   en: { label: "EN", flag: "🇺🇸", name: "English" },
   rn_fr: { label: "RN-FR", flag: "🇧🇮", name: "Kirundi-French" },
   mg: { label: "MG", flag: "🇲🇬", name: "Malagasy" },
-  tpi: { label: "TPI", flag: "🇵🇬", name: "Oceania (Tok Pisin)" },
+  tpi: { label: "EN", flag: "🇵🇬", name: "Oceania (English)" },
   om: { label: "OM", flag: "🇪🇹", name: "Oromic" },
   ar_ss: { label: "SS", flag: "🇸🇸", name: "South Sudan" },
   sw: { label: "SW", flag: "🇰🇪", name: "Swahili" },

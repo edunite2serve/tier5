@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "sonner";
+import { useTranslation } from "@/lib/i18n-provider";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 export const Route = createFileRoute("/login")({
   beforeLoad: () => {
@@ -32,6 +34,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function LoginPage() {
+  const { t } = useTranslation();
   const { signIn, resetPassword } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -50,17 +53,17 @@ function LoginPage() {
     try {
       if (resetMode) {
         await resetPassword(email);
-        toast.success("Password reset instructions sent", {
-          description: "Check your inbox for the secure reset link.",
+        toast.success(t("auth.resetSuccessTitle"), {
+          description: t("auth.resetSuccessDesc"),
         });
         setResetMode(false);
       } else {
         await signIn(email, password);
-        toast.success("Welcome back");
+        toast.success(t("auth.welcomeBack"));
         window.location.assign("/dashboard");
       }
     } catch (err) {
-      toast.error("Sign in failed", {
+      toast.error(t("auth.signInFailed"), {
         description: err instanceof Error ? err.message : "Please try again.",
       });
     } finally {

@@ -21,7 +21,7 @@ const rawDictionaries: Record<Locale, Dict> = {
   en,
   rn_fr: { ...en, ...fr, ...rn },
   mg: { ...en, ...mg },
-  tpi: { ...en, ...tpi },
+  tpi: en, // Oceania uses official English per specification
   om: { ...en, ...om },
   ar_ss: { ...en, ...ar },
   sw: { ...en, ...sw },
