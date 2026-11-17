@@ -8,7 +8,8 @@ export const zh: Dict = {
   "brand.tagline.short": "综合项目管理",
   "brand.international": "FARM STEW International",
   "brand.acronym": "农业、态度、休息、膳食、卫生、节制、企业、水",
-  "brand.outcomes": "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
+  "brand.outcomes":
+    "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
   "brand.internationalNgo": "国际非政府组织平台",
   "auth.portalLogin": "系统门户登录",
   "auth.proceedLogin": "前往登录",
@@ -37,7 +38,8 @@ export const zh: Dict = {
   "auth.heroLine1": "消除饥饿。",
   "auth.heroLine2": "拯救生命。",
   "auth.heroLine3": "恢复希望。",
-  "auth.heroDesc": "管理三年期项目提案、社区参与、家庭认证、监测、预算和报告 — 跨越国家、地区和社区。",
+  "auth.heroDesc":
+    "管理三年期项目提案、社区参与、家庭认证、监测、预算和报告 — 跨越国家、地区和社区。",
   "auth.statCountries": "国家",
   "auth.statCommunities": "社区",
   "auth.statHouseholds": "家庭",
@@ -45,7 +47,8 @@ export const zh: Dict = {
   "auth.passwordLabel": "密码",
   "landing.subtitle": "三年期项目申请",
   "landing.title": "FARM STEW 项目申请",
-  "landing.description": "数字化的提案录入。提交项目详情，获取目标社区 GPS 坐标，并生成认证的 PDF/Word 文档。",
+  "landing.description":
+    "数字化的提案录入。提交项目详情，获取目标社区 GPS 坐标，并生成认证的 PDF/Word 文档。",
   "landing.footerOrg": "FARM STEW International • 项目与提案管理系统",
   "landing.wizardBadge": "交互式提案向导",
   "landing.formTitle": "FARM STEW 项目申请表",
@@ -58,7 +61,8 @@ export const zh: Dict = {
   "showcase.heroBadge1": "TIER 5 — Boots on the Ground",
   "showcase.heroBadge2": "3 年周期框架",
   "showcase.heroTitle": "FARM STEW 三年项目提案",
-  "showcase.heroDesc": "为农村和弱势家庭配备丰盛生活的秘诀：有机农业、植物营养、卫生、企业和水净化的实践培训，以实现可持续的社区认证。",
+  "showcase.heroDesc":
+    "为农村和弱势家庭配备丰盛生活的秘诀：有机农业、植物营养、卫生、企业和水净化的实践培训，以实现可持续的社区认证。",
   "showcase.exploreLink": "探索 3 年模式与成果 ↓",
   "showcase.statHouseholds": "理想家庭数 (HH)：每社区 50 户",
   "showcase.statWeeks": "每年辅导周数",
@@ -75,21 +79,26 @@ export const zh: Dict = {
   "showcase.outcomeLabel": "成果：",
   "showcase.outcome1.title": "1. 消除饥饿",
   "showcase.outcome1.problem": "5 岁以下儿童中 1/5 患有严重营养不良。",
-  "showcase.outcome1.result": "到第 3 年，100% 的目标人口通过多样化的植物性菜园和种子安全获得良好营养。",
+  "showcase.outcome1.result":
+    "到第 3 年，100% 的目标人口通过多样化的植物性菜园和种子安全获得良好营养。",
   "showcase.outcome2.title": "2. 拯救生命",
   "showcase.outcome2.problem": "可预防的水源性和卫生相关疾病威胁儿童生存。",
-  "showcase.outcome2.result": "100% 的目标人口存活，特别是 5 岁以下儿童，通过简易洗手设施、水净化和卫生。",
+  "showcase.outcome2.result":
+    "100% 的目标人口存活，特别是 5 岁以下儿童，通过简易洗手设施、水净化和卫生。",
   "showcase.outcome3.title": "3. 减轻贫困",
   "showcase.outcome3.problem": "三分之二的极端贫困者是储蓄工具有限的自给农民。",
   "showcase.outcome3.result": "100% 的注册家庭参与村级储蓄和贷款协会 (VSLA) 和盈利的微型企业。",
   "showcase.outcome4.title": "4. 恢复希望",
   "showcase.outcome4.problem": "抑郁、家庭暴力、物质成瘾和月经健康污名。",
-  "showcase.outcome4.result": "无暴力家庭、每周聚会、女学生可重复使用的月经卫生用品，以及减少成瘾。",
+  "showcase.outcome4.result":
+    "无暴力家庭、每周聚会、女学生可重复使用的月经卫生用品，以及减少成瘾。",
   "showcase.outcome5.title": "5. 促进自立",
   "showcase.outcome5.problem": "传统外部援助经常滋生依赖并破坏当地主动性。",
-  "showcase.outcome5.result": "衡量的可持续进展在正式 FARM STEW 家庭认证后 2 整年保持活跃并有记录。",
+  "showcase.outcome5.result":
+    "衡量的可持续进展在正式 FARM STEW 家庭认证后 2 整年保持活跃并有记录。",
   "showcase.cycleHeading": "3 年培训师部署时间表",
-  "showcase.cycleSub": "结构化的渐进式辅导模式，使 1 名培训师在 3 年内影响 10 个社区（500 个家庭）。",
+  "showcase.cycleSub":
+    "结构化的渐进式辅导模式，使 1 名培训师在 3 年内影响 10 个社区（500 个家庭）。",
   "showcase.submitForCountry": "为您的国家提交提案",
   "showcase.year1.label": "第 1 年 (Y1)",
   "showcase.year1.badge": "4 Communities",
@@ -123,7 +132,8 @@ export const zh: Dict = {
   "showcase.output6.title": "家庭企业 (IGA)",
   "showcase.output6.desc": "大豆加工、农业增值、小规模养殖和家庭企业。",
   "showcase.output7.title": "月经卫生管理",
-  "showcase.output7.desc": "为母亲和女学生（11-15 岁）提供的可重复使用洗涤卫生巾套装，确保教育不中断。",
+  "showcase.output7.desc":
+    "为母亲和女学生（11-15 岁）提供的可重复使用洗涤卫生巾套装，确保教育不中断。",
   "showcase.output8.title": "家庭幸福与和平",
   "showcase.output8.desc": "每周信仰聚会、节制、无毒家庭和积极的冲突解决。",
   "showcase.output9.title": "持续自立",
@@ -139,15 +149,18 @@ export const zh: Dict = {
   "showcase.methodVolunteer": "志愿者参与：",
   "showcase.methodVolunteerDesc": "每个社区动员两名当地志愿者，在培训师访问之间维持每周辅导。",
   "showcase.methodEngagement": "全面社区参与：",
-  "showcase.methodEngagementDesc": "在签署的合作伙伴谅解备忘录下，不分信仰、种族、性别或婚姻状况为所有人服务。",
+  "showcase.methodEngagementDesc":
+    "在签署的合作伙伴谅解备忘录下，不分信仰、种族、性别或婚姻状况为所有人服务。",
   "showcase.incentivesHeading": "80% 认证门槛与奖励",
-  "showcase.incentivesDesc": "当 <strong>&ge; 80%</strong> 的注册家庭成为认证 FARM STEW 家庭时，社区获得正式认可并有资格获得发展激励：",
+  "showcase.incentivesDesc":
+    "当 <strong>&ge; 80%</strong> 的注册家庭成为认证 FARM STEW 家庭时，社区获得正式认可并有资格获得发展激励：",
   "showcase.incentive1": "受保护的水井",
   "showcase.incentive2": "苗木和苗圃",
   "showcase.incentive3": "脱粒场",
   "showcase.incentive4": "小型企业",
   "showcase.ctaHeading": "准备好提交 Boots on the Ground 项目提案了吗？",
-  "showcase.ctaDesc": "完成交互式多步骤提案表，为每个社区进行 GPS 定位、年度家庭预测和即时认证的 PDF/Word 导出。",
+  "showcase.ctaDesc":
+    "完成交互式多步骤提案表，为每个社区进行 GPS 定位、年度家庭预测和即时认证的 PDF/Word 导出。",
   "showcase.ctaButton": "打开申请表",
   "wizard.step": "Step",
   "wizard.of": "of",
@@ -174,7 +187,8 @@ export const zh: Dict = {
   "wizard.s2.projectTitle": "Project Title",
   "wizard.s2.projectTitle.ph": "e.g. Three-Year Boots on the Ground Community Resilience Programme",
   "wizard.s2.description": "Project Description",
-  "wizard.s2.description.ph": "Describe the programme context, target communities and overall intervention...",
+  "wizard.s2.description.ph":
+    "Describe the programme context, target communities and overall intervention...",
   "wizard.s2.objectives": "Programme Objectives",
   "wizard.s2.objectives.ph": "State specific, measurable programme objectives...",
   "wizard.s2.startYear": "Start Year",
@@ -210,20 +224,27 @@ export const zh: Dict = {
   "wizard.s6.exportWord": "Export Word",
   "wizard.s6.edit": "Edit Proposal",
   "wizard.s6.success": "Proposal Submitted",
-  "wizard.s6.successDesc": "Your three-year programme proposal has been received. Use the buttons below to export an official copy.",
+  "wizard.s6.successDesc":
+    "Your three-year programme proposal has been received. Use the buttons below to export an official copy.",
   "wizard.next": "Next",
   "wizard.previous": "Previous",
   "wizard.completeStep": "Please complete Step {step} before proceeding.",
-  "wizard.negativeBudget": "Budget values cannot be negative. Please enter zero or positive amounts.",
+  "wizard.negativeBudget":
+    "Budget values cannot be negative. Please enter zero or positive amounts.",
   "wizard.s1.required": "Please fill in all required organisation fields.",
   "wizard.s2.required": "Please fill in project title, description and objectives.",
-  "wizard.s3.required": "Please enter valid (zero or positive) budget values and funding requirements.",
-  "wizard.s4.required": "Please ensure every target location has country, district, and community filled.",
-  "wizard.s3.totalCostHint": "Total programme cost should equal the sum of the three annual budgets.",
+  "wizard.s3.required":
+    "Please enter valid (zero or positive) budget values and funding requirements.",
+  "wizard.s4.required":
+    "Please ensure every target location has country, district, and community filled.",
+  "wizard.s3.totalCostHint":
+    "Total programme cost should equal the sum of the three annual budgets.",
   "wizard.s4.loadingMap": "Loading Interactive Map...",
   "wizard.s4.communityDesc": "Community Description (socioeconomic context & justification)",
-  "wizard.s4.communityDescPh": "Describe the general poverty situation, major socioeconomic challenges, specific needs and vulnerabilities of this community, and why FARM STEW intervention is necessary...",
-  "wizard.s4.communityDescHint": "This context supports sponsorship, fundraising, and resource mobilisation for this community.",
+  "wizard.s4.communityDescPh":
+    "Describe the general poverty situation, major socioeconomic challenges, specific needs and vulnerabilities of this community, and why FARM STEW intervention is necessary...",
+  "wizard.s4.communityDescHint":
+    "This context supports sponsorship, fundraising, and resource mobilisation for this community.",
   "wizard.submitting": "Submitting Proposal...",
   "wizard.submitProposal": "Submit Official Proposal",
   "wizard.s6.pdfTitle": "Official FARM STEW PDF",
@@ -248,7 +269,8 @@ export const zh: Dict = {
   "nav.settings": "设置",
   "nav.search": "搜索提案、社区、家庭...",
   "dash.title": "Executive Dashboard",
-  "dash.subtitle": "FARM STEW International — Integrated Program Management & Community Impact System across 6 Countries.",
+  "dash.subtitle":
+    "FARM STEW International — Integrated Program Management & Community Impact System across 6 Countries.",
   "dash.generateReports": "Generate Reports",
   "dash.newProposal": "New Proposal",
   "dash.activeProgrammes": "Active Programmes",
@@ -323,7 +345,8 @@ export const zh: Dict = {
   "comm.implYear": "Implementation Year",
   "comm.year": "Year",
   "impl.title": "Programme Implementation",
-  "impl.subtitle": "Field activities, weekly training sessions and community implementation progress.",
+  "impl.subtitle":
+    "Field activities, weekly training sessions and community implementation progress.",
   "impl.engagedCommunities": "Engaged Communities",
   "impl.registeredHouseholds": "Registered Households",
   "impl.activeTrainers": "Active Trainers",
@@ -342,7 +365,8 @@ export const zh: Dict = {
   "reports.exporting": "Exporting",
   "reports.downloadDesc": "File download will begin automatically.",
   "users.title": "User & Role Management",
-  "users.subtitle2": "Manage system access, assign international operational roles and control country assignments.",
+  "users.subtitle2":
+    "Manage system access, assign international operational roles and control country assignments.",
   "users.roles": "9 System Roles",
   "users.add": "Add / Invite User",
   "users.totalUsers": "Total Users",
@@ -358,7 +382,8 @@ export const zh: Dict = {
   "users.filterRole2": "Filter by Role:",
   "users.allRoles": "All Roles",
   "users.systemUsers": "System Users",
-  "users.youFullPriv2": "You have full Superadmin privileges to add, update, activate or remove any user account.",
+  "users.youFullPriv2":
+    "You have full Superadmin privileges to add, update, activate or remove any user account.",
   "users.showingTeam": "Showing authorized team members registered across FARM STEW countries.",
   "users.initialSuperadmin": "Initial Superadmin",
   "users.active": "Active",
@@ -369,7 +394,8 @@ export const zh: Dict = {
   "users.noUsers": "No users matched your search criteria.",
   "users.editUser": "Edit User & Role",
   "users.addNew": "Add New System User",
-  "users.dialogDesc": "Configure user account details, assign one of the 9 FARM STEW roles and assign country jurisdiction.",
+  "users.dialogDesc":
+    "Configure user account details, assign one of the 9 FARM STEW roles and assign country jurisdiction.",
   "users.fullName": "Full Name",
   "users.fullNamePh": "e.g. Grace Mwale",
   "users.emailAddress": "Email Address",
@@ -398,7 +424,8 @@ export const zh: Dict = {
   "role.Country Coordinator2": "National program oversight, community proposals & approvals",
   "role.Project Coordinator": "Project execution, operational targets & trainer oversight",
   "role.Programme Officer": "Field activity tracking, community engagement & training delivery",
-  "role.Monitoring and Evaluation Officer": "Indicator baselines/targets, surveys & impact analytics",
+  "role.Monitoring and Evaluation Officer":
+    "Indicator baselines/targets, surveys & impact analytics",
   "role.Finance Officer": "Budget allocations, multi-currency conversion & expenditure tracking",
   "role.Field Trainer": "Direct community trainer, household coaching & attendance tracking",
   "role.Read-only Viewer": "Read-only access to proposals, indicators, dashboards & reports",
@@ -435,7 +462,8 @@ export const zh: Dict = {
   "surveys.pendingSync": "Pending Sync",
   "surveys.fieldSources": "Field Sources",
   "surveys.connectedForms": "Connected Survey Forms",
-  "surveys.connectedFormsDesc": "Forms deployed to field enumerators for offline household & community data collection.",
+  "surveys.connectedFormsDesc":
+    "Forms deployed to field enumerators for offline household & community data collection.",
   "surveys.formIdLabel": "Form ID",
   "surveys.submissions": "Submissions",
   "surveys.program": "Programme",
@@ -453,10 +481,12 @@ export const zh: Dict = {
   "surveys.syncedBadge": "Synced",
   "surveys.pendingBadge": "Pending",
   "reminders.title": "SMS & WhatsApp Reminders",
-  "reminders.subtitle": "Automated reminders for household coaching visits, VSLA meetings and training sessions.",
+  "reminders.subtitle":
+    "Automated reminders for household coaching visits, VSLA meetings and training sessions.",
   "reminders.schedule": "Schedule Reminder",
   "reminders.scheduleTitle": "Schedule a Reminder",
-  "reminders.scheduleDesc2": "Send an automated SMS or WhatsApp message to a household or community group.",
+  "reminders.scheduleDesc2":
+    "Send an automated SMS or WhatsApp message to a household or community group.",
   "reminders.channel": "Channel",
   "reminders.relatedTo": "Related To",
   "reminders.recipientName": "Recipient Name",
@@ -477,7 +507,8 @@ export const zh: Dict = {
   "reminders.failed": "Failed",
   "reminders.channels": "Channels",
   "reminders.queue": "Reminder Queue",
-  "reminders.queueDesc": "All scheduled and sent reminders across programmes. In production these are dispatched via Twilio / Africa's Talking / WhatsApp Cloud API.",
+  "reminders.queueDesc":
+    "All scheduled and sent reminders across programmes. In production these are dispatched via Twilio / Africa's Talking / WhatsApp Cloud API.",
   "reminders.provider": "Provider",
   "reminders.sent": "Sent",
   "reminders.sentToast": "Reminder sent",
@@ -485,7 +516,8 @@ export const zh: Dict = {
   "reminders.sendFailed": "Send failed",
   "reminders.sendNow": "Send Now",
   "reminders.deleted2": "Reminder deleted",
-  "reminders.defaultMessage": "FARM STEW reminder: Your household coaching visit is scheduled. Please be available.",
+  "reminders.defaultMessage":
+    "FARM STEW reminder: Your household coaching visit is scheduled. Please be available.",
   "lang.label": "语言",
   "lang.switch": "切换语言",
   "session.lockedTitle": "会话已锁定",

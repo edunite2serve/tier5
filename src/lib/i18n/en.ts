@@ -601,6 +601,7 @@ export const en: Dict = {
   "communities.implYear": "Implementation Year",
   "communities.year": "Year",
   "communities.empty": "No communities registered yet",
-  "communities.emptyDesc": "Communities will appear here once proposals are approved and implementation begins.",
+  "communities.emptyDesc":
+    "Communities will appear here once proposals are approved and implementation begins.",
   "communities.loading": "Loading communities…",
 };

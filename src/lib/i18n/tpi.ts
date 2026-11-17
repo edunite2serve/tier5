@@ -8,12 +8,14 @@ export const tpi: Dict = {
   "brand.tagline.short": "Integretid program managmen",
   "brand.international": "FARM STEW International",
   "brand.acronym": "Gaden, Atitud, Restim, Kaikai, klinpela, kainaim, bisnis, wara",
-  "brand.outcomes": "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
+  "brand.outcomes":
+    "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
   "brand.internationalNgo": "Intanesenol NGO platform",
   "auth.portalLogin": "Login long sistem portal",
   "auth.proceedLogin": "Proceed to Login",
   "auth.loginRequired": "Mas mas FARM STEW portal login",
-  "auth.loginRequiredDesc": "Dashboard, operation module, na yuser control ol i pret. Login wantaim na ol auotorized credensol.",
+  "auth.loginRequiredDesc":
+    "Dashboard, operation module, na yuser control ol i pret. Login wantaim na ol auotorized credensol.",
   "auth.returnPublic": "← Go bek long pablik applikesen",
   "auth.signIn": "Login",
   "auth.signOut": "Logout",
@@ -37,7 +39,8 @@ export const tpi: Dict = {
   "auth.heroLine1": "Batan hangre.",
   "auth.heroLine2": "Sevim laip.",
   "auth.heroLine3": "Bringim bek hopen.",
-  "auth.heroDesc": "Managim tri-ia program proposals, community participesin, household setifiket, monitoring, basted na repot — long ol kantri, distrik na community.",
+  "auth.heroDesc":
+    "Managim tri-ia program proposals, community participesin, household setifiket, monitoring, basted na repot — long ol kantri, distrik na community.",
   "auth.statCountries": "Kantri",
   "auth.statCommunities": "Community",
   "auth.statHouseholds": "Haus",
@@ -45,11 +48,13 @@ export const tpi: Dict = {
   "auth.passwordLabel": "Paswod",
   "landing.subtitle": "Three-Year Program Proposal Application",
   "landing.title": "FARM STEW Applikesin",
-  "landing.description": "Digitised proposal entry for Boots on the Ground interventions. Submit programme details, ping GPS coordinates for target communities, and generate certified PDF & Word documents.",
+  "landing.description":
+    "Digitised proposal entry for Boots on the Ground interventions. Submit programme details, ping GPS coordinates for target communities, and generate certified PDF & Word documents.",
   "landing.footerOrg": "FARM STEW International • Program Management & Proposal System",
   "landing.wizardBadge": "Interactive Proposal Wizard",
   "landing.formTitle": "FARM STEW Program Application Form",
-  "landing.formDesc": "Complete all sections, ping GPS coordinates for target communities, and download certified PDF/Word exports.",
+  "landing.formDesc":
+    "Complete all sections, ping GPS coordinates for target communities, and download certified PDF/Word exports.",
   "landing.close": "Klosim",
   "landing.applyNow": "Apply",
   "landing.apply": "Apply",
@@ -58,7 +63,8 @@ export const tpi: Dict = {
   "showcase.heroBadge1": "TIER 5 — Boots on the Ground",
   "showcase.heroBadge2": "3-Year Cycle Framework",
   "showcase.heroTitle": "FARM STEW Tri-ia Program Proposal",
-  "showcase.heroDesc": "Equipping rural and vulnerable households with the recipe for abundant life: hands-on training in organic farming, plant-based nutrition, sanitation, enterprise, and water purification to achieve sustainable community certification.",
+  "showcase.heroDesc":
+    "Equipping rural and vulnerable households with the recipe for abundant life: hands-on training in organic farming, plant-based nutrition, sanitation, enterprise, and water purification to achieve sustainable community certification.",
   "showcase.exploreLink": "Explore 3-Year Model & Outcomes ↓",
   "showcase.statHouseholds": "Best namba bilong household (HH): 50 long wan community",
   "showcase.statWeeks": "Wok coaching per yia",
@@ -70,64 +76,91 @@ export const tpi: Dict = {
   "showcase.sectionMethodology": "Section 13: Methodology",
   "showcase.sectionIncentives": "Section 13.7: Certified Community Incentives",
   "showcase.outcomesHeading": "5 main pilae bilong sustenable senj",
-  "showcase.outcomesSub": "Measured through rigorous baseline and endline assessments across every enrolled household.",
+  "showcase.outcomesSub":
+    "Measured through rigorous baseline and endline assessments across every enrolled household.",
   "showcase.problemLabel": "Problem:",
   "showcase.outcomeLabel": "Outcome:",
   "showcase.outcome1.title": "1. Batan hangre",
   "showcase.outcome1.problem": "1 in 5 children under 5 suffers from severe malnutrition.",
-  "showcase.outcome1.result": "By Year 3, 100% of target population is well nourished with diversified plant-based kitchen gardens and seed security.",
+  "showcase.outcome1.result":
+    "By Year 3, 100% of target population is well nourished with diversified plant-based kitchen gardens and seed security.",
   "showcase.outcome2.title": "2. Sevim laip",
-  "showcase.outcome2.problem": "Preventable waterborne and hygiene-related diseases threaten child survival.",
-  "showcase.outcome2.result": "100% of target population survives, especially children to age 5, through tippy-taps, water purification, and sanitation.",
+  "showcase.outcome2.problem":
+    "Preventable waterborne and hygiene-related diseases threaten child survival.",
+  "showcase.outcome2.result":
+    "100% of target population survives, especially children to age 5, through tippy-taps, water purification, and sanitation.",
   "showcase.outcome3.title": "3. Redusim povere",
-  "showcase.outcome3.problem": "Two-thirds of extreme poor are subsistence farmers with limited savings instruments.",
-  "showcase.outcome3.result": "100% of enrolled families participate in Village Savings and Loan Associations (VSLA) and profitable micro-enterprises.",
+  "showcase.outcome3.problem":
+    "Two-thirds of extreme poor are subsistence farmers with limited savings instruments.",
+  "showcase.outcome3.result":
+    "100% of enrolled families participate in Village Savings and Loan Associations (VSLA) and profitable micro-enterprises.",
   "showcase.outcome4.title": "4. Bringim bek hopen",
-  "showcase.outcome4.problem": "Depression, domestic abuse, substance addictions, and menstrual health stigmas.",
-  "showcase.outcome4.result": "Violence-free homes, weekly fellowship, reusable menstrual hygiene kits for schoolgirls, and reduced addictions.",
+  "showcase.outcome4.problem":
+    "Depression, domestic abuse, substance addictions, and menstrual health stigmas.",
+  "showcase.outcome4.result":
+    "Violence-free homes, weekly fellowship, reusable menstrual hygiene kits for schoolgirls, and reduced addictions.",
   "showcase.outcome5.title": "5. Promotsim self-rely",
-  "showcase.outcome5.problem": "Traditional external aid frequently breeds dependency and breaks local initiative.",
-  "showcase.outcome5.result": "Measured sustainable progress remains active and documented 2 full years after official FARM STEW Home Certification.",
+  "showcase.outcome5.problem":
+    "Traditional external aid frequently breeds dependency and breaks local initiative.",
+  "showcase.outcome5.result":
+    "Measured sustainable progress remains active and documented 2 full years after official FARM STEW Home Certification.",
   "showcase.cycleHeading": "Tri-ia trainer deploiment skedul",
-  "showcase.cycleSub": "Structured progressive coaching model enabling 1 trainer to impact 10 communities (500 households) over 3 years.",
+  "showcase.cycleSub":
+    "Structured progressive coaching model enabling 1 trainer to impact 10 communities (500 households) over 3 years.",
   "showcase.submitForCountry": "Soleim proposal bilong yu kantri",
   "showcase.year1.label": "Yia 1 (Y1)",
   "showcase.year1.badge": "4 Communities",
-  "showcase.year1.item1": "Trainer coaches <strong>4 communities</strong> weekly (Mon, Tue, Wed, Thu) for 48 weeks.",
+  "showcase.year1.item1":
+    "Trainer coaches <strong>4 communities</strong> weekly (Mon, Tue, Wed, Thu) for 48 weeks.",
   "showcase.year1.item2": "50 households registered per community with commitment forms signed.",
   "showcase.year1.item3": "Baseline survey administered to &ge; 40 households per community.",
-  "showcase.year1.item4": "Year-end evaluation to certify households meeting full FARM STEW criteria.",
+  "showcase.year1.item4":
+    "Year-end evaluation to certify households meeting full FARM STEW criteria.",
   "showcase.year2.label": "Yia 2 (Y2)",
   "showcase.year2.badge": "7 Communities Total",
-  "showcase.year2.item1": "Continues coaching <strong>4 Y1 communities 1 day/month</strong> (volunteers handle weekly check-ins).",
-  "showcase.year2.item2": "Launches <strong>3 new communities</strong> (E, F, G) trained weekly (48 visits/yr each).",
+  "showcase.year2.item1":
+    "Continues coaching <strong>4 Y1 communities 1 day/month</strong> (volunteers handle weekly check-ins).",
+  "showcase.year2.item2":
+    "Launches <strong>3 new communities</strong> (E, F, G) trained weekly (48 visits/yr each).",
   "showcase.year2.item3": "Total active communities under supervision expands to 7.",
   "showcase.year3.label": "Yia 3 (Y3)",
   "showcase.year3.badge": "10 Communities Total",
   "showcase.year3.item1": "Y1 communities visited once every 3 months for sustainability checks.",
   "showcase.year3.item2": "Y2 communities visited 1 day/month.",
-  "showcase.year3.item3": "Launches <strong>final 3 communities</strong> (H, I, J) with 48 weekly trainings.",
-  "showcase.year3.item4": "Endline impact assessment & official <strong>80% community certification</strong> awards.",
+  "showcase.year3.item3":
+    "Launches <strong>final 3 communities</strong> (H, I, J) with 48 weekly trainings.",
+  "showcase.year3.item4":
+    "Endline impact assessment & official <strong>80% community certification</strong> awards.",
   "showcase.outputsHeading": "9 main output",
-  "showcase.outputsSub": "Clear, verifiable milestones collected through training records and certification audits.",
+  "showcase.outputsSub":
+    "Clear, verifiable milestones collected through training records and certification audits.",
   "showcase.output1.title": "Productive Kitchen Gardens & Farms",
-  "showcase.output1.desc": "Compost piles, mulching, seed saving, organic crop nurseries, and double-dug beds.",
+  "showcase.output1.desc":
+    "Compost piles, mulching, seed saving, organic crop nurseries, and double-dug beds.",
   "showcase.output2.title": "Child Nutrition & Healthy Weight",
-  "showcase.output2.desc": "Normal MUAC, absence of bilateral edema, enriched porridge, and breastfeeding up to age two.",
+  "showcase.output2.desc":
+    "Normal MUAC, absence of bilateral edema, enriched porridge, and breastfeeding up to age two.",
   "showcase.output3.title": "Improved Household Hygiene",
-  "showcase.output3.desc": "Functional tippy-taps with soap, rubbish pits, energy-saving stoves, dish racks, and clean latrines.",
+  "showcase.output3.desc":
+    "Functional tippy-taps with soap, rubbish pits, energy-saving stoves, dish racks, and clean latrines.",
   "showcase.output4.title": "Safe Water Purification",
-  "showcase.output4.desc": "Boiling, solar disinfection (SODIS), charcoal filtration, and covered water storage.",
+  "showcase.output4.desc":
+    "Boiling, solar disinfection (SODIS), charcoal filtration, and covered water storage.",
   "showcase.output5.title": "Village Savings & Loans (VSLA)",
-  "showcase.output5.desc": "Formalized community savings groups, shared investment funds, and transparent book-keeping.",
+  "showcase.output5.desc":
+    "Formalized community savings groups, shared investment funds, and transparent book-keeping.",
   "showcase.output6.title": "Household Enterprises (IGA)",
-  "showcase.output6.desc": "Soybean processing, agricultural value-addition, small animal husbandry, and family businesses.",
+  "showcase.output6.desc":
+    "Soybean processing, agricultural value-addition, small animal husbandry, and family businesses.",
   "showcase.output7.title": "Menstrual Hygiene Management",
-  "showcase.output7.desc": "Reusable washable pad kits for mothers and schoolgirls (11–15 years) ensuring uninterrupted education.",
+  "showcase.output7.desc":
+    "Reusable washable pad kits for mothers and schoolgirls (11–15 years) ensuring uninterrupted education.",
   "showcase.output8.title": "Family Wellbeing & Peace",
-  "showcase.output8.desc": "Weekly faith fellowship, temperance, substance-free homes, and positive conflict resolution.",
+  "showcase.output8.desc":
+    "Weekly faith fellowship, temperance, substance-free homes, and positive conflict resolution.",
   "showcase.output9.title": "Sustained Self-Reliance",
-  "showcase.output9.desc": "Quarterly ongoing monitoring showing persistent certification compliance 2 years post-graduation.",
+  "showcase.output9.desc":
+    "Quarterly ongoing monitoring showing persistent certification compliance 2 years post-graduation.",
   "showcase.cat.hunger": "Fight Hunger",
   "showcase.cat.disease": "Prevent Disease",
   "showcase.cat.poverty": "Alleviate Poverty",
@@ -135,19 +168,24 @@ export const tpi: Dict = {
   "showcase.cat.selfreliance": "Promote Self-reliance",
   "showcase.methodologyHeading": "Behavior Change & Community Engagement",
   "showcase.methodTot": "Training of Trainers (TOT):",
-  "showcase.methodTotDesc": "Intensive certification on the Recipe for Abundant Life manual, pedagogical skills, and field management.",
+  "showcase.methodTotDesc":
+    "Intensive certification on the Recipe for Abundant Life manual, pedagogical skills, and field management.",
   "showcase.methodVolunteer": "Volunteer Participation:",
-  "showcase.methodVolunteerDesc": "Two local volunteers per community mobilized to sustain weekly coaching between trainer visits.",
+  "showcase.methodVolunteerDesc":
+    "Two local volunteers per community mobilized to sustain weekly coaching between trainer visits.",
   "showcase.methodEngagement": "Total Community Engagement:",
-  "showcase.methodEngagementDesc": "Serving all people regardless of creed, race, gender, or marital status under signed partner MoUs.",
+  "showcase.methodEngagementDesc":
+    "Serving all people regardless of creed, race, gender, or marital status under signed partner MoUs.",
   "showcase.incentivesHeading": "80% Certification Threshold & Rewards",
-  "showcase.incentivesDesc": "When <strong>&ge; 80%</strong> of registered households become Certified FARM STEW Homes, the community earns official recognition and qualifies for capital development incentives:",
+  "showcase.incentivesDesc":
+    "When <strong>&ge; 80%</strong> of registered households become Certified FARM STEW Homes, the community earns official recognition and qualifies for capital development incentives:",
   "showcase.incentive1": "Protected Boreholes",
   "showcase.incentive2": "Seedlings & Nurseries",
   "showcase.incentive3": "Threshing Floors",
   "showcase.incentive4": "Small Enterprises",
   "showcase.ctaHeading": "Ready to Submit a Boots on the Ground Program Proposal?",
-  "showcase.ctaDesc": "Complete the interactive multi-step proposal form with GPS pinging for each community, annual household target projections, and instant certified PDF/Word export.",
+  "showcase.ctaDesc":
+    "Complete the interactive multi-step proposal form with GPS pinging for each community, annual household target projections, and instant certified PDF/Word export.",
   "showcase.ctaButton": "Opim applikesen form",
   "wizard.step": "Step",
   "wizard.of": "of",
@@ -174,7 +212,8 @@ export const tpi: Dict = {
   "wizard.s2.projectTitle": "Project Title",
   "wizard.s2.projectTitle.ph": "e.g. Three-Year Boots on the Ground Community Resilience Programme",
   "wizard.s2.description": "Project Description",
-  "wizard.s2.description.ph": "Describe the programme context, target communities and overall intervention...",
+  "wizard.s2.description.ph":
+    "Describe the programme context, target communities and overall intervention...",
   "wizard.s2.objectives": "Programme Objectives",
   "wizard.s2.objectives.ph": "State specific, measurable programme objectives...",
   "wizard.s2.startYear": "Start Year",
@@ -210,20 +249,27 @@ export const tpi: Dict = {
   "wizard.s6.exportWord": "Export Word",
   "wizard.s6.edit": "Edit Proposal",
   "wizard.s6.success": "Proposal Submitted",
-  "wizard.s6.successDesc": "Your three-year programme proposal has been received. Use the buttons below to export an official copy.",
+  "wizard.s6.successDesc":
+    "Your three-year programme proposal has been received. Use the buttons below to export an official copy.",
   "wizard.next": "Next",
   "wizard.previous": "Previous",
   "wizard.completeStep": "Please complete Step {step} before proceeding.",
-  "wizard.negativeBudget": "Budget values cannot be negative. Please enter zero or positive amounts.",
+  "wizard.negativeBudget":
+    "Budget values cannot be negative. Please enter zero or positive amounts.",
   "wizard.s1.required": "Please fill in all required organisation fields.",
   "wizard.s2.required": "Please fill in project title, description and objectives.",
-  "wizard.s3.required": "Please enter valid (zero or positive) budget values and funding requirements.",
-  "wizard.s4.required": "Please ensure every target location has country, district, and community filled.",
-  "wizard.s3.totalCostHint": "Total programme cost should equal the sum of the three annual budgets.",
+  "wizard.s3.required":
+    "Please enter valid (zero or positive) budget values and funding requirements.",
+  "wizard.s4.required":
+    "Please ensure every target location has country, district, and community filled.",
+  "wizard.s3.totalCostHint":
+    "Total programme cost should equal the sum of the three annual budgets.",
   "wizard.s4.loadingMap": "Loading Interactive Map...",
   "wizard.s4.communityDesc": "Community Description (socioeconomic context & justification)",
-  "wizard.s4.communityDescPh": "Describe the general poverty situation, major socioeconomic challenges, specific needs and vulnerabilities of this community, and why FARM STEW intervention is necessary...",
-  "wizard.s4.communityDescHint": "This context supports sponsorship, fundraising, and resource mobilisation for this community.",
+  "wizard.s4.communityDescPh":
+    "Describe the general poverty situation, major socioeconomic challenges, specific needs and vulnerabilities of this community, and why FARM STEW intervention is necessary...",
+  "wizard.s4.communityDescHint":
+    "This context supports sponsorship, fundraising, and resource mobilisation for this community.",
   "wizard.submitting": "Submitting Proposal...",
   "wizard.submitProposal": "Submit Official Proposal",
   "wizard.s6.pdfTitle": "Official FARM STEW PDF",
@@ -248,7 +294,8 @@ export const tpi: Dict = {
   "nav.settings": "Setting",
   "nav.search": "Search proposals, communities, households...",
   "dash.title": "Executive Dashboard",
-  "dash.subtitle": "FARM STEW International — Integrated Program Management & Community Impact System across 6 Countries.",
+  "dash.subtitle":
+    "FARM STEW International — Integrated Program Management & Community Impact System across 6 Countries.",
   "dash.generateReports": "Generate Reports",
   "dash.newProposal": "New Proposal",
   "dash.activeProgrammes": "Active Programmes",
@@ -323,7 +370,8 @@ export const tpi: Dict = {
   "comm.implYear": "Implementation Year",
   "comm.year": "Year",
   "impl.title": "Programme Implementation",
-  "impl.subtitle": "Field activities, weekly training sessions and community implementation progress.",
+  "impl.subtitle":
+    "Field activities, weekly training sessions and community implementation progress.",
   "impl.engagedCommunities": "Engaged Communities",
   "impl.registeredHouseholds": "Registered Households",
   "impl.activeTrainers": "Active Trainers",
@@ -342,7 +390,8 @@ export const tpi: Dict = {
   "reports.exporting": "Exporting",
   "reports.downloadDesc": "File download will begin automatically.",
   "users.title": "User & Role Management",
-  "users.subtitle2": "Manage system access, assign international operational roles and control country assignments.",
+  "users.subtitle2":
+    "Manage system access, assign international operational roles and control country assignments.",
   "users.roles": "9 System Roles",
   "users.add": "Add / Invite User",
   "users.totalUsers": "Total Users",
@@ -358,7 +407,8 @@ export const tpi: Dict = {
   "users.filterRole2": "Filter by Role:",
   "users.allRoles": "All Roles",
   "users.systemUsers": "System Users",
-  "users.youFullPriv2": "You have full Superadmin privileges to add, update, activate or remove any user account.",
+  "users.youFullPriv2":
+    "You have full Superadmin privileges to add, update, activate or remove any user account.",
   "users.showingTeam": "Showing authorized team members registered across FARM STEW countries.",
   "users.initialSuperadmin": "Initial Superadmin",
   "users.active": "Active",
@@ -369,7 +419,8 @@ export const tpi: Dict = {
   "users.noUsers": "No users matched your search criteria.",
   "users.editUser": "Edit User & Role",
   "users.addNew": "Add New System User",
-  "users.dialogDesc": "Configure user account details, assign one of the 9 FARM STEW roles and assign country jurisdiction.",
+  "users.dialogDesc":
+    "Configure user account details, assign one of the 9 FARM STEW roles and assign country jurisdiction.",
   "users.fullName": "Full Name",
   "users.fullNamePh": "e.g. Grace Mwale",
   "users.emailAddress": "Email Address",
@@ -398,7 +449,8 @@ export const tpi: Dict = {
   "role.Country Coordinator2": "National program oversight, community proposals & approvals",
   "role.Project Coordinator": "Project execution, operational targets & trainer oversight",
   "role.Programme Officer": "Field activity tracking, community engagement & training delivery",
-  "role.Monitoring and Evaluation Officer": "Indicator baselines/targets, surveys & impact analytics",
+  "role.Monitoring and Evaluation Officer":
+    "Indicator baselines/targets, surveys & impact analytics",
   "role.Finance Officer": "Budget allocations, multi-currency conversion & expenditure tracking",
   "role.Field Trainer": "Direct community trainer, household coaching & attendance tracking",
   "role.Read-only Viewer": "Read-only access to proposals, indicators, dashboards & reports",
@@ -435,7 +487,8 @@ export const tpi: Dict = {
   "surveys.pendingSync": "Pending Sync",
   "surveys.fieldSources": "Field Sources",
   "surveys.connectedForms": "Connected Survey Forms",
-  "surveys.connectedFormsDesc": "Forms deployed to field enumerators for offline household & community data collection.",
+  "surveys.connectedFormsDesc":
+    "Forms deployed to field enumerators for offline household & community data collection.",
   "surveys.formIdLabel": "Form ID",
   "surveys.submissions": "Submissions",
   "surveys.program": "Programme",
@@ -453,10 +506,12 @@ export const tpi: Dict = {
   "surveys.syncedBadge": "Synced",
   "surveys.pendingBadge": "Pending",
   "reminders.title": "SMS & WhatsApp Reminders",
-  "reminders.subtitle": "Automated reminders for household coaching visits, VSLA meetings and training sessions.",
+  "reminders.subtitle":
+    "Automated reminders for household coaching visits, VSLA meetings and training sessions.",
   "reminders.schedule": "Schedule Reminder",
   "reminders.scheduleTitle": "Schedule a Reminder",
-  "reminders.scheduleDesc2": "Send an automated SMS or WhatsApp message to a household or community group.",
+  "reminders.scheduleDesc2":
+    "Send an automated SMS or WhatsApp message to a household or community group.",
   "reminders.channel": "Channel",
   "reminders.relatedTo": "Related To",
   "reminders.recipientName": "Recipient Name",
@@ -477,7 +532,8 @@ export const tpi: Dict = {
   "reminders.failed": "Failed",
   "reminders.channels": "Channels",
   "reminders.queue": "Reminder Queue",
-  "reminders.queueDesc": "All scheduled and sent reminders across programmes. In production these are dispatched via Twilio / Africa's Talking / WhatsApp Cloud API.",
+  "reminders.queueDesc":
+    "All scheduled and sent reminders across programmes. In production these are dispatched via Twilio / Africa's Talking / WhatsApp Cloud API.",
   "reminders.provider": "Provider",
   "reminders.sent": "Sent",
   "reminders.sentToast": "Reminder sent",
@@ -485,13 +541,16 @@ export const tpi: Dict = {
   "reminders.sendFailed": "Send failed",
   "reminders.sendNow": "Send Now",
   "reminders.deleted2": "Reminder deleted",
-  "reminders.defaultMessage": "FARM STEW reminder: Your household coaching visit is scheduled. Please be available.",
+  "reminders.defaultMessage":
+    "FARM STEW reminder: Your household coaching visit is scheduled. Please be available.",
   "lang.label": "Tokples",
   "lang.switch": "Senisim tokples",
   "session.lockedTitle": "Session i pas",
-  "session.lockedDesc": "You've been signed out due to inactivity. Please sign in again to continue.",
+  "session.lockedDesc":
+    "You've been signed out due to inactivity. Please sign in again to continue.",
   "session.signInAgain": "Login gen",
-  "session.timeoutWarning": "Your session will expire in {minutes} minute(s) due to inactivity. Keep working to stay signed in.",
+  "session.timeoutWarning":
+    "Your session will expire in {minutes} minute(s) due to inactivity. Keep working to stay signed in.",
   "session.timeoutWarningTitle": "Are you still there?",
   "session.extend": "Stay signed in",
   "communities.title": "Community na Household",
@@ -503,6 +562,7 @@ export const tpi: Dict = {
   "communities.implYear": "Implementation Year",
   "communities.year": "Yia",
   "communities.empty": "I no gat communi yet",
-  "communities.emptyDesc": "Communities will appear here once proposals are approved and implementation begins.",
+  "communities.emptyDesc":
+    "Communities will appear here once proposals are approved and implementation begins.",
   "communities.loading": "Loading communi…",
 };

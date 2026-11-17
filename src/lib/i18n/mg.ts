@@ -7,13 +7,16 @@ export const mg: Dict = {
   "brand.tagline": "Fitantanana Programa Integrated & Rafitra fiantraikan'ny fiarahamonina",
   "brand.tagline.short": "Fitantanana Programa Integrated",
   "brand.international": "FARM STEW International",
-  "brand.acronym": "Fiompiana, Toe-tsaina, Fitsaharana, Sakafo, Fanadiovana, Fahononan-tena, Orinasa, Rano",
-  "brand.outcomes": "Miady amin'ny hanoanana · Vonjeo ny Aina · Manamaivana ny Fahantrana · Mamerina ny Fanantenana · Mampiroborobo ny Fizakan-tena",
+  "brand.acronym":
+    "Fiompiana, Toe-tsaina, Fitsaharana, Sakafo, Fanadiovana, Fahononan-tena, Orinasa, Rano",
+  "brand.outcomes":
+    "Miady amin'ny hanoanana · Vonjeo ny Aina · Manamaivana ny Fahantrana · Mamerina ny Fanantenana · Mampiroborobo ny Fizakan-tena",
   "brand.internationalNgo": "Platform ONG iraisam-pirenena",
   "auth.portalLogin": "System Portal Login",
   "auth.proceedLogin": "Tohizo ny Login",
   "auth.loginRequired": "FARM STEW Portal mila fidirana",
-  "auth.loginRequiredDesc": "Ny dashboard, ny maody miasa ary ny fanaraha-maso ny mpampiasa dia voaaro. Midira miaraka amin'ny fahazoan-dàlana nomenao.",
+  "auth.loginRequiredDesc":
+    "Ny dashboard, ny maody miasa ary ny fanaraha-maso ny mpampiasa dia voaaro. Midira miaraka amin'ny fahazoan-dàlana nomenao.",
   "auth.returnPublic": "← Miverina amin'ny Fampiharana Tolo-kevitra ho an'ny daholobe",
   "auth.signIn": "Hiditra",
   "auth.signOut": "hivoaka",
@@ -37,7 +40,8 @@ export const mg: Dict = {
   "auth.heroLine1": "Miady amin'ny hanoanana.",
   "auth.heroLine2": "Mamonjy Aina.",
   "auth.heroLine3": "Famerenana ny Fanantenana.",
-  "auth.heroDesc": "Tantano ny tolo-kevitry ny programa mandritra ny telo taona, ny fandraisana anjaran'ny vondrom-piarahamonina, ny fanamarinana an-tokantrano, ny fanaraha-maso, ny tetibola ary ny tatitra — manerana ny firenena, distrika ary vondrom-piarahamonina.",
+  "auth.heroDesc":
+    "Tantano ny tolo-kevitry ny programa mandritra ny telo taona, ny fandraisana anjaran'ny vondrom-piarahamonina, ny fanamarinana an-tokantrano, ny fanaraha-maso, ny tetibola ary ny tatitra — manerana ny firenena, distrika ary vondrom-piarahamonina.",
   "auth.statCountries": "TANY",
   "auth.statCommunities": "Vondrom-piarahamonina",
   "auth.statHouseholds": "fianakaviana",
@@ -45,11 +49,13 @@ export const mg: Dict = {
   "auth.passwordLabel": "Password",
   "landing.subtitle": "Fampiharana Fanolorana Programa Telo Taona",
   "landing.title": "Fampiharana Programa FARM STEW",
-  "landing.description": "Fidirana soso-kevitra nomerika ho an'ny fidirana an-tsehatra Boots on the Ground. Alefaso ny antsipirian'ny programa, ping GPS ho an'ny vondrom-piarahamonina kendrena, ary mamorona antontan-taratasy PDF & Word voamarina.",
+  "landing.description":
+    "Fidirana soso-kevitra nomerika ho an'ny fidirana an-tsehatra Boots on the Ground. Alefaso ny antsipirian'ny programa, ping GPS ho an'ny vondrom-piarahamonina kendrena, ary mamorona antontan-taratasy PDF & Word voamarina.",
   "landing.footerOrg": "FARM STEW International • Rafitra fitantanana ny programa sy soso-kevitra",
   "landing.wizardBadge": "Interactive Proposal Wizard",
   "landing.formTitle": "Taratasy Fampiharana Programa FARM STEW",
-  "landing.formDesc": "Fenoy ny fizarana rehetra, ping GPS ho an'ny vondrom-piarahamonina kendrena, ary misintona ny fanondranana PDF/Word voamarina.",
+  "landing.formDesc":
+    "Fenoy ny fizarana rehetra, ping GPS ho an'ny vondrom-piarahamonina kendrena, ary misintona ny fanondranana PDF/Word voamarina.",
   "landing.close": "AKAIKY",
   "landing.applyNow": "Ampiharo izao",
   "landing.apply": "AMPIHARO",
@@ -58,7 +64,8 @@ export const mg: Dict = {
   "showcase.heroBadge1": "TIER 5 - Boots amin'ny tany",
   "showcase.heroBadge2": "Rafitra tsingerina 3 taona",
   "showcase.heroTitle": "FARM STEW Tolo-kevitra Fandaharana Telo Taona",
-  "showcase.heroDesc": "Fampiofanana ny tokantrano ambanivohitra sy marefo amin'ny fomba fanamboarana ny fiainana be dia be: fanofanana an-tanana amin'ny fambolena organika, sakafo avy amin'ny zavamaniry, fidiovana, orinasa ary fanadiovana ny rano mba hahazoana fanamarinana maharitra eo amin'ny fiaraha-monina.",
+  "showcase.heroDesc":
+    "Fampiofanana ny tokantrano ambanivohitra sy marefo amin'ny fomba fanamboarana ny fiainana be dia be: fanofanana an-tanana amin'ny fambolena organika, sakafo avy amin'ny zavamaniry, fidiovana, orinasa ary fanadiovana ny rano mba hahazoana fanamarinana maharitra eo amin'ny fiaraha-monina.",
   "showcase.exploreLink": "Diniho ny modely 3 taona sy ny vokatra ↓",
   "showcase.statHouseholds": "Isan'ny tokatrano (HH): 50 isaky ny fokontany",
   "showcase.statWeeks": "Herinandro fanofanana / taona",
@@ -68,86 +75,125 @@ export const mg: Dict = {
   "showcase.section2": "Fizarana 2: Cycle Program",
   "showcase.sectionOutputs": "Fizarana faha-11: Vokatry ny tetikasa",
   "showcase.sectionMethodology": "Fizarana 13: Metodolojia",
-  "showcase.sectionIncentives": "Fizarana 13.7: Famporisihana ho an'ny vondrom-piarahamonina voamarina",
+  "showcase.sectionIncentives":
+    "Fizarana 13.7: Famporisihana ho an'ny vondrom-piarahamonina voamarina",
   "showcase.outcomesHeading": "Andry fototra 5 amin'ny fanovana maharitra",
-  "showcase.outcomesSub": "Refesina amin'ny alàlan'ny fanombanana henjana sy tombana farany amin'ny tokantrano rehetra voasoratra anarana.",
+  "showcase.outcomesSub":
+    "Refesina amin'ny alàlan'ny fanombanana henjana sy tombana farany amin'ny tokantrano rehetra voasoratra anarana.",
   "showcase.problemLabel": "Olana:",
   "showcase.outcomeLabel": "Vokany:",
   "showcase.outcome1.title": "1. Miady amin'ny hanoanana",
-  "showcase.outcome1.problem": "1 ao anatin’ny 5 ankizy latsaky ny 5 taona no mijaly noho ny tsy fahampian-tsakafo mafy.",
-  "showcase.outcome1.result": "Amin'ny taona 3, 100% ny mponina kendrena dia voavoly tsara miaraka amin'ny zaridaina an-dakozia misy zavamaniry isan-karazany sy fiarovana voa.",
+  "showcase.outcome1.problem":
+    "1 ao anatin’ny 5 ankizy latsaky ny 5 taona no mijaly noho ny tsy fahampian-tsakafo mafy.",
+  "showcase.outcome1.result":
+    "Amin'ny taona 3, 100% ny mponina kendrena dia voavoly tsara miaraka amin'ny zaridaina an-dakozia misy zavamaniry isan-karazany sy fiarovana voa.",
   "showcase.outcome2.title": "2. Vonjeo ny Aina",
-  "showcase.outcome2.problem": "Mandrahona ny fahaveloman'ny zaza ny aretina azo sorohina avy amin'ny rano sy ny fahadiovana.",
-  "showcase.outcome2.result": "Ny 100% amin'ny mponina kendrena dia velona, ​​indrindra fa ny ankizy hatramin'ny 5 taona, amin'ny alàlan'ny paompy tippy, fanadiovana rano ary fanadiovana.",
+  "showcase.outcome2.problem":
+    "Mandrahona ny fahaveloman'ny zaza ny aretina azo sorohina avy amin'ny rano sy ny fahadiovana.",
+  "showcase.outcome2.result":
+    "Ny 100% amin'ny mponina kendrena dia velona, ​​indrindra fa ny ankizy hatramin'ny 5 taona, amin'ny alàlan'ny paompy tippy, fanadiovana rano ary fanadiovana.",
   "showcase.outcome3.title": "3. Fanafoanana ny fahantrana",
-  "showcase.outcome3.problem": "Ny roa ampahatelon'ny mahantra indrindra dia tantsaha mivelona amin'ny fitaovana fitahirizana voafetra.",
-  "showcase.outcome3.result": "Ny 100% amin'ireo fianakaviana misoratra anarana dia mandray anjara amin'ny fikambanan'ny mpitahiry sy fampindramam-bola (VSLA) sy orinasa madinika mahasoa.",
+  "showcase.outcome3.problem":
+    "Ny roa ampahatelon'ny mahantra indrindra dia tantsaha mivelona amin'ny fitaovana fitahirizana voafetra.",
+  "showcase.outcome3.result":
+    "Ny 100% amin'ireo fianakaviana misoratra anarana dia mandray anjara amin'ny fikambanan'ny mpitahiry sy fampindramam-bola (VSLA) sy orinasa madinika mahasoa.",
   "showcase.outcome4.title": "4. Avereno ny Fanantenana",
-  "showcase.outcome4.problem": "Ny fahaketrahana, ny fanararaotana an-trano, ny fiankinan-doha amin'ny zava-mahadomelina, ary ny fanilikilihana ara-pahasalamana amin'ny fadimbolana.",
-  "showcase.outcome4.result": "Trano tsy misy herisetra, fiarahana isan-kerinandro, fitaovana fidiovana mandritra ny fadimbolana ho an'ny ankizivavy mpianatra, ary mihena ny fiankinan-doha.",
+  "showcase.outcome4.problem":
+    "Ny fahaketrahana, ny fanararaotana an-trano, ny fiankinan-doha amin'ny zava-mahadomelina, ary ny fanilikilihana ara-pahasalamana amin'ny fadimbolana.",
+  "showcase.outcome4.result":
+    "Trano tsy misy herisetra, fiarahana isan-kerinandro, fitaovana fidiovana mandritra ny fadimbolana ho an'ny ankizivavy mpianatra, ary mihena ny fiankinan-doha.",
   "showcase.outcome5.title": "5. Amporisiho ny fizakan-tena",
-  "showcase.outcome5.problem": "Matetika ny fanampiana avy any ivelany no miteraka fiankinan-doha ary manimba ny fandraisana andraikitra eo an-toerana.",
-  "showcase.outcome5.result": "Ny fandrosoana maharitra voarefy dia mijanona ho mavitrika ary voarakitra an-tsoratra 2 taona feno taorian'ny fanamarinana ofisialy FARM STEW Home.",
+  "showcase.outcome5.problem":
+    "Matetika ny fanampiana avy any ivelany no miteraka fiankinan-doha ary manimba ny fandraisana andraikitra eo an-toerana.",
+  "showcase.outcome5.result":
+    "Ny fandrosoana maharitra voarefy dia mijanona ho mavitrika ary voarakitra an-tsoratra 2 taona feno taorian'ny fanamarinana ofisialy FARM STEW Home.",
   "showcase.cycleHeading": "Fandaharam-pametrahana Mpanofana bisikileta 3 taona",
-  "showcase.cycleSub": "Modely fanofanana mandroso voarafitra ahafahan'ny mpampiofana 1 hisy fiantraikany amin'ny vondrom-piarahamonina 10 (tokatrano 500) mandritra ny 3 taona.",
+  "showcase.cycleSub":
+    "Modely fanofanana mandroso voarafitra ahafahan'ny mpampiofana 1 hisy fiantraikany amin'ny vondrom-piarahamonina 10 (tokatrano 500) mandritra ny 3 taona.",
   "showcase.submitForCountry": "Alefaso ny soso-kevitra ho an'ny firenenao",
   "showcase.year1.label": "Taona 1 (Y1)",
   "showcase.year1.badge": "4 fiaraha-monina",
-  "showcase.year1.item1": "Mpanazatra <strong>vondrona 4</strong>isan-kerinandro (Alatsinainy, Alakamisy, Alakamisy) mandritra ny 48 herinandro.",
-  "showcase.year1.item2": "Tokantrano 50 misoratra isaky ny vondrom-piarahamonina misy taratasy fanolorana sonia.",
-  "showcase.year1.item3": "Fanadihadiana fototra natao ho an'ny tokantrano ≥ 40 isaky ny vondrom-piarahamonina.",
-  "showcase.year1.item4": "Tombana amin'ny faran'ny taona mba hanamarinana ireo tokantrano mahafeno fepetra feno FARM STEW.",
+  "showcase.year1.item1":
+    "Mpanazatra <strong>vondrona 4</strong>isan-kerinandro (Alatsinainy, Alakamisy, Alakamisy) mandritra ny 48 herinandro.",
+  "showcase.year1.item2":
+    "Tokantrano 50 misoratra isaky ny vondrom-piarahamonina misy taratasy fanolorana sonia.",
+  "showcase.year1.item3":
+    "Fanadihadiana fototra natao ho an'ny tokantrano ≥ 40 isaky ny vondrom-piarahamonina.",
+  "showcase.year1.item4":
+    "Tombana amin'ny faran'ny taona mba hanamarinana ireo tokantrano mahafeno fepetra feno FARM STEW.",
   "showcase.year2.label": "Taona 2 (Y2)",
   "showcase.year2.badge": "7 Vondrom-piarahamonina Total",
-  "showcase.year2.item1": "Manohy ny fiofanana <strong>4 Y1 vondrom-piarahamonina 1 andro/volana</strong> (ny mpilatsaka an-tsitrapo no mitantana ny fidirana isan-kerinandro).",
-  "showcase.year2.item2": "Manokatra <strong>vondrom-piarahamonina vaovao 3</strong> (E, F, G) voaofana isan-kerinandro (48 fitsidihana/taona tsirairay).",
-  "showcase.year2.item3": "Ny fitambaran'ny vondrom-piarahamonina mavitrika eo ambany fanaraha-maso dia miitatra ho 7.",
+  "showcase.year2.item1":
+    "Manohy ny fiofanana <strong>4 Y1 vondrom-piarahamonina 1 andro/volana</strong> (ny mpilatsaka an-tsitrapo no mitantana ny fidirana isan-kerinandro).",
+  "showcase.year2.item2":
+    "Manokatra <strong>vondrom-piarahamonina vaovao 3</strong> (E, F, G) voaofana isan-kerinandro (48 fitsidihana/taona tsirairay).",
+  "showcase.year2.item3":
+    "Ny fitambaran'ny vondrom-piarahamonina mavitrika eo ambany fanaraha-maso dia miitatra ho 7.",
   "showcase.year3.label": "Taona 3 (Y3)",
   "showcase.year3.badge": "Fiaraha-monina 10 Total",
-  "showcase.year3.item1": "Ny vondrom-piarahamonina Y1 dia nitsidika indray mandeha isaky ny 3 volana ho an'ny fanamarinana maharitra.",
+  "showcase.year3.item1":
+    "Ny vondrom-piarahamonina Y1 dia nitsidika indray mandeha isaky ny 3 volana ho an'ny fanamarinana maharitra.",
   "showcase.year3.item2": "Nitsidika 1 andro/volana ny vondrom-piarahamonina Y2.",
-  "showcase.year3.item3": "Manokatra <strong>vondrona 3 farany</strong>(H, I, J) miaraka amin'ny fiofanana 48 isan-kerinandro.",
-  "showcase.year3.item4": "Fanombanana ny fiantraikan'ny fiafarana & loka ofisialy <strong>80% fanamarinana vondrom-piarahamonina</strong>.",
+  "showcase.year3.item3":
+    "Manokatra <strong>vondrona 3 farany</strong>(H, I, J) miaraka amin'ny fiofanana 48 isan-kerinandro.",
+  "showcase.year3.item4":
+    "Fanombanana ny fiantraikan'ny fiafarana & loka ofisialy <strong>80% fanamarinana vondrom-piarahamonina</strong>.",
   "showcase.outputsHeading": "9 vokatra fototra ho an'ny trano sy vondrom-piarahamonina voamarina",
-  "showcase.outputsSub": "Zava-bita mazava sy azo hamarinina nangonina tamin'ny alalan'ny firaketana fanofanana sy fanamarinana fanamarinana.",
+  "showcase.outputsSub":
+    "Zava-bita mazava sy azo hamarinina nangonina tamin'ny alalan'ny firaketana fanofanana sy fanamarinana fanamarinana.",
   "showcase.output1.title": "Zaridaina sy toeram-pambolena mamokatra",
-  "showcase.output1.desc": "Ny komposta, ny mulching, ny fitahirizana voa, ny toeram-pambolena organika, ary ny fandriana misy lavaka roa.",
+  "showcase.output1.desc":
+    "Ny komposta, ny mulching, ny fitahirizana voa, ny toeram-pambolena organika, ary ny fandriana misy lavaka roa.",
   "showcase.output2.title": "Sakafo ara-tsakafo sy lanja ara-pahasalamana",
-  "showcase.output2.desc": "MUAC mahazatra, tsy fisian'ny edema bilateral, lafarinina manankarena, ary fampinonoana hatramin'ny roa taona.",
+  "showcase.output2.desc":
+    "MUAC mahazatra, tsy fisian'ny edema bilateral, lafarinina manankarena, ary fampinonoana hatramin'ny roa taona.",
   "showcase.output3.title": "Fanatsarana ny fahadiovana ao an-tokantrano",
-  "showcase.output3.desc": "Paompy tippy azo ampiasaina miaraka amin'ny savony, lavaka fako, fatana mitsitsy angovo, fitoeran-dovia ary lavadrano madio.",
+  "showcase.output3.desc":
+    "Paompy tippy azo ampiasaina miaraka amin'ny savony, lavaka fako, fatana mitsitsy angovo, fitoeran-dovia ary lavadrano madio.",
   "showcase.output4.title": "Fanadiovana rano azo antoka",
-  "showcase.output4.desc": "Mangotraka, fandihizana masoandro (SODIS), sivana saribao, ary fitahirizana rano mitafo.",
+  "showcase.output4.desc":
+    "Mangotraka, fandihizana masoandro (SODIS), sivana saribao, ary fitahirizana rano mitafo.",
   "showcase.output5.title": "Tahirim-bola sy fampindramam-bola (VSLA)",
-  "showcase.output5.desc": "Vondrona mitahiry ny vondrom-piarahamonina ofisialy, vola fampiasam-bola iombonana, ary fitahirizana boky mangarahara.",
+  "showcase.output5.desc":
+    "Vondrona mitahiry ny vondrom-piarahamonina ofisialy, vola fampiasam-bola iombonana, ary fitahirizana boky mangarahara.",
   "showcase.output6.title": "Orinasa ao an-tokantrano (IGA)",
-  "showcase.output6.desc": "Fanodinana soja, fampitomboana ny sanda ara-pambolena, fiompiana biby kely, ary orinasam-pianakaviana.",
+  "showcase.output6.desc":
+    "Fanodinana soja, fampitomboana ny sanda ara-pambolena, fiompiana biby kely, ary orinasam-pianakaviana.",
   "showcase.output7.title": "Fitantanana ny fahadiovana ara-potoana",
-  "showcase.output7.desc": "Kitapo pad azo sasana azo ampiasaina indray ho an'ny reny sy ny ankizivavy mpianatra (11-15 taona) miantoka ny fampianarana tsy tapaka.",
+  "showcase.output7.desc":
+    "Kitapo pad azo sasana azo ampiasaina indray ho an'ny reny sy ny ankizivavy mpianatra (11-15 taona) miantoka ny fampianarana tsy tapaka.",
   "showcase.output8.title": "Fiadanan'ny fianakaviana sy fiadanana",
-  "showcase.output8.desc": "Fiombonam-pinoana isan-kerinandro, fahononam-po, tokantrano tsy misy akora, ary famahana fifandirana tsara.",
+  "showcase.output8.desc":
+    "Fiombonam-pinoana isan-kerinandro, fahononam-po, tokantrano tsy misy akora, ary famahana fifandirana tsara.",
   "showcase.output9.title": "Fizakan-tena maharitra",
-  "showcase.output9.desc": "Fanaraha-maso mitohy isan-telo volana mampiseho fanarahan-dalàna maharitra 2 taona aorian'ny fizarana diplaoma.",
+  "showcase.output9.desc":
+    "Fanaraha-maso mitohy isan-telo volana mampiseho fanarahan-dalàna maharitra 2 taona aorian'ny fizarana diplaoma.",
   "showcase.cat.hunger": "Miady amin'ny hanoanana",
   "showcase.cat.disease": "Misoroka ny aretina",
   "showcase.cat.poverty": "Manamaivana ny fahantrana",
   "showcase.cat.hope": "Avereno ny Fanantenana",
   "showcase.cat.selfreliance": "Amporisiho ny fizakan-tena",
-  "showcase.methodologyHeading": "Fiovana fitondran-tena & Fandraisana anjara amin'ny fiaraha-monina",
+  "showcase.methodologyHeading":
+    "Fiovana fitondran-tena & Fandraisana anjara amin'ny fiaraha-monina",
   "showcase.methodTot": "Fampiofanana ho an'ny mpampiofana (TOT):",
-  "showcase.methodTotDesc": "Fanamarinana mafonja momba ny boky fampianarana Recipe for Abundant Life, fahaiza-manao pedagojika ary fitantanana saha.",
+  "showcase.methodTotDesc":
+    "Fanamarinana mafonja momba ny boky fampianarana Recipe for Abundant Life, fahaiza-manao pedagojika ary fitantanana saha.",
   "showcase.methodVolunteer": "Fandraisana anjara an-tsitrapo:",
-  "showcase.methodVolunteerDesc": "Mpiasa an-tsitrapo roa isaky ny vondrom-piarahamonina no nihetsika hanohana ny fiofanana isan-kerinandro eo anelanelan'ny fitsidihan'ny mpampiofana.",
+  "showcase.methodVolunteerDesc":
+    "Mpiasa an-tsitrapo roa isaky ny vondrom-piarahamonina no nihetsika hanohana ny fiofanana isan-kerinandro eo anelanelan'ny fitsidihan'ny mpampiofana.",
   "showcase.methodEngagement": "Fandraisana anjara amin'ny fiaraha-monina manontolo:",
-  "showcase.methodEngagementDesc": "Manompo ny olona rehetra na inona na inona finoana, firazanana, lahy sy vavy, na sata ara-panambadiana eo ambanin'ny fifanarahana fifanarahana nosoniavina.",
+  "showcase.methodEngagementDesc":
+    "Manompo ny olona rehetra na inona na inona finoana, firazanana, lahy sy vavy, na sata ara-panambadiana eo ambanin'ny fifanarahana fifanarahana nosoniavina.",
   "showcase.incentivesHeading": "80% ny fetran'ny fanamarinana sy valisoa",
-  "showcase.incentivesDesc": "Rehefa <strong>≥ 80%</strong>n'ny tokantrano voasoratra anarana no lasa Tokan-trano Certified FARM STEW, dia mahazo fankatoavana ofisialy ny vondrom-piarahamonina ary mahafeno fepetra amin'ny fandrisihana fampivoarana renivola:",
+  "showcase.incentivesDesc":
+    "Rehefa <strong>≥ 80%</strong>n'ny tokantrano voasoratra anarana no lasa Tokan-trano Certified FARM STEW, dia mahazo fankatoavana ofisialy ny vondrom-piarahamonina ary mahafeno fepetra amin'ny fandrisihana fampivoarana renivola:",
   "showcase.incentive1": "Borehole arovana",
   "showcase.incentive2": "zana-kazo & zana-trondro",
   "showcase.incentive3": "Famoloana",
   "showcase.incentive4": "Orinasa madinika",
   "showcase.ctaHeading": "Vonona ny hanolotra tolo-kevitry ny programa Boots on the Ground?",
-  "showcase.ctaDesc": "Fenoy ny tolo-kevitra misy dingana isan-karazany miaraka amin'ny GPS pinging ho an'ny vondrom-piarahamonina tsirairay, ny vinavinan'ny tokantrano isan-taona, ary ny fanondranana PDF/Word voamarina avy hatrany.",
+  "showcase.ctaDesc":
+    "Fenoy ny tolo-kevitra misy dingana isan-karazany miaraka amin'ny GPS pinging ho an'ny vondrom-piarahamonina tsirairay, ny vinavinan'ny tokantrano isan-taona, ary ny fanondranana PDF/Word voamarina avy hatrany.",
   "showcase.ctaButton": "Sokafy ny taratasy fangatahana",
   "wizard.step": "Dingana",
   "wizard.of": "nY",
@@ -174,7 +220,8 @@ export const mg: Dict = {
   "wizard.s2.projectTitle": "Lohatenin'ny tetikasa",
   "wizard.s2.projectTitle.ph": "oh. Telo taona Boots on the Ground Community Resilience Program",
   "wizard.s2.description": "Famariparitana ny tetikasa",
-  "wizard.s2.description.ph": "Farito ny tontolon'ny fandaharan'asa, ny vondrom-piarahamonina kendrena ary ny fandraisana anjara amin'ny ankapobeny...",
+  "wizard.s2.description.ph":
+    "Farito ny tontolon'ny fandaharan'asa, ny vondrom-piarahamonina kendrena ary ny fandraisana anjara amin'ny ankapobeny...",
   "wizard.s2.objectives": "Tanjona Fandaharana",
   "wizard.s2.objectives.ph": "Tanjon'ny programa azo refesina ny fanjakana...",
   "wizard.s2.startYear": "Taona fanombohana",
@@ -210,26 +257,36 @@ export const mg: Dict = {
   "wizard.s6.exportWord": "Export Word",
   "wizard.s6.edit": "Ahitsio Soso-kevitra",
   "wizard.s6.success": "Natolotra ny soso-kevitra",
-  "wizard.s6.successDesc": "Voaray ny tolo-kevitry ny programa mandritra ny telo taona. Ampiasao ireo bokotra etsy ambany hanondranana dika ofisialy.",
+  "wizard.s6.successDesc":
+    "Voaray ny tolo-kevitry ny programa mandritra ny telo taona. Ampiasao ireo bokotra etsy ambany hanondranana dika ofisialy.",
   "wizard.next": "Manaraka",
   "wizard.previous": "Teo aloha",
   "wizard.completeStep": "Fenoy azafady ny dingana {step} alohan'ny handehanana.",
-  "wizard.negativeBudget": "Ny sandan'ny tetibola dia tsy mety ho ratsy. Ampidiro aotra na isa tsara azafady.",
+  "wizard.negativeBudget":
+    "Ny sandan'ny tetibola dia tsy mety ho ratsy. Ampidiro aotra na isa tsara azafady.",
   "wizard.s1.required": "Fenoy azafady ny saha fandaminana ilaina rehetra.",
   "wizard.s2.required": "Fenoy ny lohatenin'ny tetikasa, ny famaritana ary ny tanjona.",
-  "wizard.s3.required": "Ampidiro azafady ny sandan'ny tetibola manankery (aotra na tsara) sy ny fepetra takiana amin'ny famatsiam-bola.",
-  "wizard.s4.required": "Ataovy azo antoka fa feno firenena, distrika ary vondrom-piarahamonina ny toerana kendrena tsirairay.",
-  "wizard.s3.totalCostHint": "Ny fitambaran'ny sandan'ny fandaharana dia tokony hitovy amin'ny fitambaran'ny tetibola telo isan-taona.",
+  "wizard.s3.required":
+    "Ampidiro azafady ny sandan'ny tetibola manankery (aotra na tsara) sy ny fepetra takiana amin'ny famatsiam-bola.",
+  "wizard.s4.required":
+    "Ataovy azo antoka fa feno firenena, distrika ary vondrom-piarahamonina ny toerana kendrena tsirairay.",
+  "wizard.s3.totalCostHint":
+    "Ny fitambaran'ny sandan'ny fandaharana dia tokony hitovy amin'ny fitambaran'ny tetibola telo isan-taona.",
   "wizard.s4.loadingMap": "Mametraka Sarintany Interactive...",
-  "wizard.s4.communityDesc": "Famariparitana ny fiaraha-monina (faritra ara-tsosialy sy fanamarinana)",
-  "wizard.s4.communityDescPh": "Farito ny toe-javatra iainan'ny fahantrana amin'ny ankapobeny, ny fanamby ara-tsosialy lehibe, ny filàna manokana sy ny fahalemen'ity vondrom-piarahamonina ity, ary ny antony ilàna ny fandraisana an-tanana ny FARM STEW...",
-  "wizard.s4.communityDescHint": "Ity toe-javatra ity dia manohana ny fanohanana, ny fanangonam-bola ary ny fanentanana ny loharanon-karena ho an'ity vondrom-piarahamonina ity.",
+  "wizard.s4.communityDesc":
+    "Famariparitana ny fiaraha-monina (faritra ara-tsosialy sy fanamarinana)",
+  "wizard.s4.communityDescPh":
+    "Farito ny toe-javatra iainan'ny fahantrana amin'ny ankapobeny, ny fanamby ara-tsosialy lehibe, ny filàna manokana sy ny fahalemen'ity vondrom-piarahamonina ity, ary ny antony ilàna ny fandraisana an-tanana ny FARM STEW...",
+  "wizard.s4.communityDescHint":
+    "Ity toe-javatra ity dia manohana ny fanohanana, ny fanangonam-bola ary ny fanentanana ny loharanon-karena ho an'ity vondrom-piarahamonina ity.",
   "wizard.submitting": "Mandefa tolo-kevitra...",
   "wizard.submitProposal": "Alefaso ny soso-kevitra ofisialy",
   "wizard.s6.pdfTitle": "PDF ofisialy FARM STEW",
-  "wizard.s6.pdfDesc": "Ahitana lohan-taratasy ofisialy, logo, tabilao GPS ary fitambaran'ny tetibola.",
+  "wizard.s6.pdfDesc":
+    "Ahitana lohan-taratasy ofisialy, logo, tabilao GPS ary fitambaran'ny tetibola.",
   "wizard.s6.wordTitle": "Microsoft Word Document (.doc)",
-  "wizard.s6.wordDesc": "Taratasy Word azo ovaina ho an'ny fanitsiana an-tserasera na fizarana fanomezana.",
+  "wizard.s6.wordDesc":
+    "Taratasy Word azo ovaina ho an'ny fanitsiana an-tserasera na fizarana fanomezana.",
   "wizard.s6.viewPortal": "Jereo ao amin'ny System Portal",
   "wizard.gps.requesting": "Mangataka fandrindrana GPS mivantana...",
   "wizard.gps.captured": "Nalaina ny coordinates GPS",
@@ -248,7 +305,8 @@ export const mg: Dict = {
   "nav.settings": "Fikirana",
   "nav.search": "Fikarohana tolo-kevitra, fiaraha-monina, tokantrano...",
   "dash.title": "Dashboard mpanatanteraka",
-  "dash.subtitle": "FARM STEW International — Fitantanana ny programa sy rafitra misy fiantraikany eo amin'ny fiaraha-monina manerana ny firenena 6.",
+  "dash.subtitle":
+    "FARM STEW International — Fitantanana ny programa sy rafitra misy fiantraikany eo amin'ny fiaraha-monina manerana ny firenena 6.",
   "dash.generateReports": "Mamorona tatitra",
   "dash.newProposal": "Soso-kevitra vaovao",
   "dash.activeProgrammes": "Programa mavitrika",
@@ -291,7 +349,8 @@ export const mg: Dict = {
   "dash.failed": "tsy nahomby",
   "dash.manageReminders": "Mitantana Fampahatsiahivana",
   "proposals.title": "Tolo-drafitra",
-  "proposals.subtitle": "Taratasy tolo-kevitry ny programa telo taona nomerika sy ny fizotran'ny fankatoavana.",
+  "proposals.subtitle":
+    "Taratasy tolo-kevitry ny programa telo taona nomerika sy ny fizotran'ny fankatoavana.",
   "proposals.new": "Soso-kevitra vaovao",
   "proposals.search": "Karoka amin'ny lohateny, reference, olona mifandray...",
   "proposals.status": "Sata:",
@@ -323,7 +382,8 @@ export const mg: Dict = {
   "comm.implYear": "Implementation Year",
   "comm.year": "TAOM-",
   "impl.title": "Programme Implementation",
-  "impl.subtitle": "Field activities, weekly training sessions and community implementation progress.",
+  "impl.subtitle":
+    "Field activities, weekly training sessions and community implementation progress.",
   "impl.engagedCommunities": "Engaged Communities",
   "impl.registeredHouseholds": "Tokantrano voasoratra anarana",
   "impl.activeTrainers": "Mpanazatra mavitrika",
@@ -342,7 +402,8 @@ export const mg: Dict = {
   "reports.exporting": "Exporting",
   "reports.downloadDesc": "File download will begin automatically.",
   "users.title": "User & Role Management",
-  "users.subtitle2": "Manage system access, assign international operational roles and control country assignments.",
+  "users.subtitle2":
+    "Manage system access, assign international operational roles and control country assignments.",
   "users.roles": "9 System Roles",
   "users.add": "Add / Invite User",
   "users.totalUsers": "Total Users",
@@ -358,7 +419,8 @@ export const mg: Dict = {
   "users.filterRole2": "Filter by Role:",
   "users.allRoles": "All Roles",
   "users.systemUsers": "System Users",
-  "users.youFullPriv2": "You have full Superadmin privileges to add, update, activate or remove any user account.",
+  "users.youFullPriv2":
+    "You have full Superadmin privileges to add, update, activate or remove any user account.",
   "users.showingTeam": "Showing authorized team members registered across FARM STEW countries.",
   "users.initialSuperadmin": "Initial Superadmin",
   "users.active": "Active",
@@ -369,7 +431,8 @@ export const mg: Dict = {
   "users.noUsers": "No users matched your search criteria.",
   "users.editUser": "Edit User & Role",
   "users.addNew": "Add New System User",
-  "users.dialogDesc": "Configure user account details, assign one of the 9 FARM STEW roles and assign country jurisdiction.",
+  "users.dialogDesc":
+    "Configure user account details, assign one of the 9 FARM STEW roles and assign country jurisdiction.",
   "users.fullName": "Full Name",
   "users.fullNamePh": "e.g. Grace Mwale",
   "users.emailAddress": "Adiresy mailaka",
@@ -398,7 +461,8 @@ export const mg: Dict = {
   "role.Country Coordinator2": "National program oversight, community proposals & approvals",
   "role.Project Coordinator": "Project execution, operational targets & trainer oversight",
   "role.Programme Officer": "Field activity tracking, community engagement & training delivery",
-  "role.Monitoring and Evaluation Officer": "Indicator baselines/targets, surveys & impact analytics",
+  "role.Monitoring and Evaluation Officer":
+    "Indicator baselines/targets, surveys & impact analytics",
   "role.Finance Officer": "Budget allocations, multi-currency conversion & expenditure tracking",
   "role.Field Trainer": "Direct community trainer, household coaching & attendance tracking",
   "role.Read-only Viewer": "Read-only access to proposals, indicators, dashboards & reports",
@@ -435,7 +499,8 @@ export const mg: Dict = {
   "surveys.pendingSync": "Pending Sync",
   "surveys.fieldSources": "Field Sources",
   "surveys.connectedForms": "Connected Survey Forms",
-  "surveys.connectedFormsDesc": "Forms deployed to field enumerators for offline household & community data collection.",
+  "surveys.connectedFormsDesc":
+    "Forms deployed to field enumerators for offline household & community data collection.",
   "surveys.formIdLabel": "Form ID",
   "surveys.submissions": "Submissions",
   "surveys.program": "Programme",
@@ -453,10 +518,12 @@ export const mg: Dict = {
   "surveys.syncedBadge": "Synced",
   "surveys.pendingBadge": "Pending",
   "reminders.title": "SMS & WhatsApp Reminders",
-  "reminders.subtitle": "Automated reminders for household coaching visits, VSLA meetings and training sessions.",
+  "reminders.subtitle":
+    "Automated reminders for household coaching visits, VSLA meetings and training sessions.",
   "reminders.schedule": "Schedule Reminder",
   "reminders.scheduleTitle": "Schedule a Reminder",
-  "reminders.scheduleDesc2": "Send an automated SMS or WhatsApp message to a household or community group.",
+  "reminders.scheduleDesc2":
+    "Send an automated SMS or WhatsApp message to a household or community group.",
   "reminders.channel": "Channel",
   "reminders.relatedTo": "Related To",
   "reminders.recipientName": "Recipient Name",
@@ -477,7 +544,8 @@ export const mg: Dict = {
   "reminders.failed": "Failed",
   "reminders.channels": "Channels",
   "reminders.queue": "Reminder Queue",
-  "reminders.queueDesc": "All scheduled and sent reminders across programmes. In production these are dispatched via Twilio / Africa's Talking / WhatsApp Cloud API.",
+  "reminders.queueDesc":
+    "All scheduled and sent reminders across programmes. In production these are dispatched via Twilio / Africa's Talking / WhatsApp Cloud API.",
   "reminders.provider": "Provider",
   "reminders.sent": "Sent",
   "reminders.sentToast": "Reminder sent",
@@ -485,13 +553,16 @@ export const mg: Dict = {
   "reminders.sendFailed": "Send failed",
   "reminders.sendNow": "Send Now",
   "reminders.deleted2": "Reminder deleted",
-  "reminders.defaultMessage": "FARM STEW reminder: Your household coaching visit is scheduled. Please be available.",
+  "reminders.defaultMessage":
+    "FARM STEW reminder: Your household coaching visit is scheduled. Please be available.",
   "lang.label": "Language",
   "lang.switch": "Switch language",
   "session.lockedTitle": "Session locked",
-  "session.lockedDesc": "You've been signed out due to inactivity. Please sign in again to continue.",
+  "session.lockedDesc":
+    "You've been signed out due to inactivity. Please sign in again to continue.",
   "session.signInAgain": "Sign in again",
-  "session.timeoutWarning": "Your session will expire in {minutes} minute(s) due to inactivity. Keep working to stay signed in.",
+  "session.timeoutWarning":
+    "Your session will expire in {minutes} minute(s) due to inactivity. Keep working to stay signed in.",
   "session.timeoutWarningTitle": "Are you still there?",
   "session.extend": "Stay signed in",
   "communities.title": "Communities & Households",
@@ -503,6 +574,7 @@ export const mg: Dict = {
   "communities.implYear": "Implementation Year",
   "communities.year": "TAOM-",
   "communities.empty": "No communities registered yet",
-  "communities.emptyDesc": "Communities will appear here once proposals are approved and implementation begins.",
+  "communities.emptyDesc":
+    "Communities will appear here once proposals are approved and implementation begins.",
   "communities.loading": "Loading communities…",
 };

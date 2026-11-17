@@ -8,12 +8,14 @@ export const sw: Dict = {
   "brand.tagline.short": "Usimamizi wa Programu iliyojumuishwa",
   "brand.international": "FARM STEW International",
   "brand.acronym": "Kilimo, Mtazamo, Pumziko, Milo, Usafi wa Mazingira, Kiasi, Biashara, Maji",
-  "brand.outcomes": "Pambana na Njaa · Okoa Maisha · Punguza Umaskini · Rejesha Matumaini · Kukuza Kujitegemea",
+  "brand.outcomes":
+    "Pambana na Njaa · Okoa Maisha · Punguza Umaskini · Rejesha Matumaini · Kukuza Kujitegemea",
   "brand.internationalNgo": "Jukwaa la Kimataifa la NGO",
   "auth.portalLogin": "Kuingia kwa Tovuti ya Mfumo",
   "auth.proceedLogin": "Endelea Kuingia",
   "auth.loginRequired": "Kuingia kwa Tovuti ya FARM STEW Inahitajika",
-  "auth.loginRequiredDesc": "Dashibodi, moduli za uendeshaji, na vidhibiti vya watumiaji zinalindwa. Ingia kwa kutumia stakabadhi zako zilizoidhinishwa.",
+  "auth.loginRequiredDesc":
+    "Dashibodi, moduli za uendeshaji, na vidhibiti vya watumiaji zinalindwa. Ingia kwa kutumia stakabadhi zako zilizoidhinishwa.",
   "auth.returnPublic": "← Rudi kwa Ombi la Pendekezo la Umma",
   "auth.signIn": "Ingia",
   "auth.signOut": "Ondoka",
@@ -37,7 +39,8 @@ export const sw: Dict = {
   "auth.heroLine1": "Kupambana na Njaa.",
   "auth.heroLine2": "Kuokoa Maisha.",
   "auth.heroLine3": "Kurejesha Tumaini.",
-  "auth.heroDesc": "Dhibiti mapendekezo ya programu ya miaka mitatu, ushirikishwaji wa jamii, uidhinishaji wa kaya, ufuatiliaji, bajeti na kuripoti - kote katika nchi, wilaya na jumuiya.",
+  "auth.heroDesc":
+    "Dhibiti mapendekezo ya programu ya miaka mitatu, ushirikishwaji wa jamii, uidhinishaji wa kaya, ufuatiliaji, bajeti na kuripoti - kote katika nchi, wilaya na jumuiya.",
   "auth.statCountries": "Nchi",
   "auth.statCommunities": "Jumuiya",
   "auth.statHouseholds": "Kaya",
@@ -45,11 +48,13 @@ export const sw: Dict = {
   "auth.passwordLabel": "Nenosiri",
   "landing.subtitle": "Maombi ya Pendekezo la Programu ya Miaka Mitatu",
   "landing.title": "Maombi ya Programu ya FARM STEW",
-  "landing.description": "Ingizo la pendekezo la dijiti la uingiliaji kati wa buti kwenye ardhi. Wasilisha maelezo ya programu, viwianishi vya GPS vya ping kwa jumuiya lengwa, na utoe hati za PDF & Word zilizoidhinishwa.",
+  "landing.description":
+    "Ingizo la pendekezo la dijiti la uingiliaji kati wa buti kwenye ardhi. Wasilisha maelezo ya programu, viwianishi vya GPS vya ping kwa jumuiya lengwa, na utoe hati za PDF & Word zilizoidhinishwa.",
   "landing.footerOrg": "FARM STEW International • Usimamizi wa Programu & Mfumo wa Pendekezo",
   "landing.wizardBadge": "Mchawi wa Pendekezo la Mwingiliano",
   "landing.formTitle": "Fomu ya Maombi ya Mpango wa FARM STEW",
-  "landing.formDesc": "Kamilisha sehemu zote, viwianishi vya GPS vya ping kwa jumuiya lengwa, na upakue uhamishaji wa PDF/Word ulioidhinishwa.",
+  "landing.formDesc":
+    "Kamilisha sehemu zote, viwianishi vya GPS vya ping kwa jumuiya lengwa, na upakue uhamishaji wa PDF/Word ulioidhinishwa.",
   "landing.close": "Funga",
   "landing.applyNow": "Tumia Sasa",
   "landing.apply": "Omba",
@@ -58,7 +63,8 @@ export const sw: Dict = {
   "showcase.heroBadge1": "TIER 5 - buti kwenye ardhi",
   "showcase.heroBadge2": "Mfumo wa Mzunguko wa Miaka 3",
   "showcase.heroTitle": "Pendekezo la Mpango wa Miaka Mitatu wa FARM STEW",
-  "showcase.heroDesc": "Kuzipatia kaya za vijijini na zilizo hatarini kichocheo cha maisha tele: mafunzo kwa vitendo katika kilimo-hai, lishe inayotegemea mimea, usafi wa mazingira, biashara, na utakaso wa maji ili kufikia uthibitisho endelevu wa jamii.",
+  "showcase.heroDesc":
+    "Kuzipatia kaya za vijijini na zilizo hatarini kichocheo cha maisha tele: mafunzo kwa vitendo katika kilimo-hai, lishe inayotegemea mimea, usafi wa mazingira, biashara, na utakaso wa maji ili kufikia uthibitisho endelevu wa jamii.",
   "showcase.exploreLink": "Gundua Muundo na Matokeo ya Miaka 3 ↓",
   "showcase.statHouseholds": "Idadi Inayofaa ya kaya (HH): 50 kwa kila jamii",
   "showcase.statWeeks": "Wiki za kufundisha / mwaka",
@@ -70,64 +76,93 @@ export const sw: Dict = {
   "showcase.sectionMethodology": "Sehemu ya 13: Mbinu",
   "showcase.sectionIncentives": "Sehemu ya 13.7: Vivutio vya Jumuiya vilivyothibitishwa",
   "showcase.outcomesHeading": "Nguzo 5 za Msingi za Mabadiliko Endelevu",
-  "showcase.outcomesSub": "Inapimwa kupitia tathmini kali za msingi na za mwisho katika kila kaya iliyosajiliwa.",
+  "showcase.outcomesSub":
+    "Inapimwa kupitia tathmini kali za msingi na za mwisho katika kila kaya iliyosajiliwa.",
   "showcase.problemLabel": "Tatizo:",
   "showcase.outcomeLabel": "Matokeo:",
   "showcase.outcome1.title": "1. Pambana na Njaa",
   "showcase.outcome1.problem": "Mtoto 1 kati ya 5 chini ya miaka 5 anakabiliwa na utapiamlo mkali.",
-  "showcase.outcome1.result": "Kufikia Mwaka wa 3, 100% ya watu wanaolengwa watakuwa wamelishwa vyema na bustani za jikoni za mimea mbalimbali na usalama wa mbegu.",
+  "showcase.outcome1.result":
+    "Kufikia Mwaka wa 3, 100% ya watu wanaolengwa watakuwa wamelishwa vyema na bustani za jikoni za mimea mbalimbali na usalama wa mbegu.",
   "showcase.outcome2.title": "2. Okoa Maisha",
-  "showcase.outcome2.problem": "Magonjwa yanayozuilika yanayotokana na maji na usafi yanatishia maisha ya mtoto.",
-  "showcase.outcome2.result": "Asilimia 100 ya watu wanaolengwa huendelea kuishi, hasa watoto hadi umri wa miaka 5, kupitia mabomba ya kutolea maji, kusafisha maji na usafi wa mazingira.",
+  "showcase.outcome2.problem":
+    "Magonjwa yanayozuilika yanayotokana na maji na usafi yanatishia maisha ya mtoto.",
+  "showcase.outcome2.result":
+    "Asilimia 100 ya watu wanaolengwa huendelea kuishi, hasa watoto hadi umri wa miaka 5, kupitia mabomba ya kutolea maji, kusafisha maji na usafi wa mazingira.",
   "showcase.outcome3.title": "3. Kuondoa Umaskini",
-  "showcase.outcome3.problem": "Theluthi mbili ya maskini waliokithiri ni wakulima wadogo wadogo na zana ndogo za kuweka akiba.",
-  "showcase.outcome3.result": "100% ya familia zilizojiandikisha hushiriki katika Vyama vya Akiba na Mikopo vya Vijiji (VSLA) na biashara ndogo ndogo zenye faida.",
+  "showcase.outcome3.problem":
+    "Theluthi mbili ya maskini waliokithiri ni wakulima wadogo wadogo na zana ndogo za kuweka akiba.",
+  "showcase.outcome3.result":
+    "100% ya familia zilizojiandikisha hushiriki katika Vyama vya Akiba na Mikopo vya Vijiji (VSLA) na biashara ndogo ndogo zenye faida.",
   "showcase.outcome4.title": "4. Rejesha Matumaini",
-  "showcase.outcome4.problem": "Unyogovu, unyanyasaji wa nyumbani, ulevi wa madawa ya kulevya, na unyanyapaa wa afya ya hedhi.",
-  "showcase.outcome4.result": "Nyumba zisizo na vurugu, ushirika wa kila wiki, vifaa vya usafi wa hedhi vinavyoweza kutumika tena kwa wasichana wa shule, na uraibu uliopungua.",
+  "showcase.outcome4.problem":
+    "Unyogovu, unyanyasaji wa nyumbani, ulevi wa madawa ya kulevya, na unyanyapaa wa afya ya hedhi.",
+  "showcase.outcome4.result":
+    "Nyumba zisizo na vurugu, ushirika wa kila wiki, vifaa vya usafi wa hedhi vinavyoweza kutumika tena kwa wasichana wa shule, na uraibu uliopungua.",
   "showcase.outcome5.title": "5. Kukuza Kujitegemea",
-  "showcase.outcome5.problem": "Msaada wa kitamaduni kutoka nje mara nyingi huzaa utegemezi na huvunja mpango wa ndani.",
-  "showcase.outcome5.result": "Maendeleo yaliyopimwa yanasalia kuwa amilifu na kurekodiwa miaka 2 kamili baada ya Udhibitisho rasmi wa FARM STEW Home.",
+  "showcase.outcome5.problem":
+    "Msaada wa kitamaduni kutoka nje mara nyingi huzaa utegemezi na huvunja mpango wa ndani.",
+  "showcase.outcome5.result":
+    "Maendeleo yaliyopimwa yanasalia kuwa amilifu na kurekodiwa miaka 2 kamili baada ya Udhibitisho rasmi wa FARM STEW Home.",
   "showcase.cycleHeading": "Ratiba ya Usambazaji wa Mkufunzi wa Mzunguko wa Miaka 3",
-  "showcase.cycleSub": "Muundo wa mafunzo endelevu unaowezesha mkufunzi 1 kuathiri jamii 10 (kaya 500) kwa muda wa miaka 3.",
+  "showcase.cycleSub":
+    "Muundo wa mafunzo endelevu unaowezesha mkufunzi 1 kuathiri jamii 10 (kaya 500) kwa muda wa miaka 3.",
   "showcase.submitForCountry": "Wasilisha Pendekezo la Nchi Yako",
   "showcase.year1.label": "Mwaka wa 1 (Y1)",
   "showcase.year1.badge": "4 Jumuiya",
-  "showcase.year1.item1": "Mkufunzi hufundisha <strong>jumuiya 4</strong> kila wiki (Jumatatu, Jumanne, Jumatano, Alhamisi) kwa wiki 48.",
-  "showcase.year1.item2": "Kaya 50 zilizosajiliwa kwa kila jumuiya na fomu za ahadi zimetiwa saini.",
+  "showcase.year1.item1":
+    "Mkufunzi hufundisha <strong>jumuiya 4</strong> kila wiki (Jumatatu, Jumanne, Jumatano, Alhamisi) kwa wiki 48.",
+  "showcase.year1.item2":
+    "Kaya 50 zilizosajiliwa kwa kila jumuiya na fomu za ahadi zimetiwa saini.",
   "showcase.year1.item3": "Utafiti wa kimsingi unaosimamiwa kwa ≥ kaya 40 kwa kila jamii.",
-  "showcase.year1.item4": "Tathmini ya mwisho wa mwaka ili kuthibitisha kaya zinazokidhi vigezo kamili vya FARM STEW.",
+  "showcase.year1.item4":
+    "Tathmini ya mwisho wa mwaka ili kuthibitisha kaya zinazokidhi vigezo kamili vya FARM STEW.",
   "showcase.year2.label": "Mwaka wa 2 (Y2)",
   "showcase.year2.badge": "Jumla ya Jumuiya 7",
-  "showcase.year2.item1": "Inaendelea kufundisha <strong>jumuiya 4 za Y1 siku 1/mwezi</strong> (wajitolea hushughulikia kuingia kila wiki).",
-  "showcase.year2.item2": "Huzindua <strong>jumuiya 3 mpya</strong> (E, F, G) zinazofunzwa kila wiki (matembezi 48 kila mwaka).",
+  "showcase.year2.item1":
+    "Inaendelea kufundisha <strong>jumuiya 4 za Y1 siku 1/mwezi</strong> (wajitolea hushughulikia kuingia kila wiki).",
+  "showcase.year2.item2":
+    "Huzindua <strong>jumuiya 3 mpya</strong> (E, F, G) zinazofunzwa kila wiki (matembezi 48 kila mwaka).",
   "showcase.year2.item3": "Jumla ya jumuiya zinazoendelea chini ya usimamizi zitaongezeka hadi 7.",
   "showcase.year3.label": "Mwaka wa 3 (Y3)",
   "showcase.year3.badge": "Jumla ya Jumuiya 10",
-  "showcase.year3.item1": "Jumuiya za Y1 zilitembelewa mara moja kila baada ya miezi 3 kwa ukaguzi wa uendelevu.",
+  "showcase.year3.item1":
+    "Jumuiya za Y1 zilitembelewa mara moja kila baada ya miezi 3 kwa ukaguzi wa uendelevu.",
   "showcase.year3.item2": "Jumuiya za Y2 zilitembelewa siku 1/mwezi.",
-  "showcase.year3.item3": "Inazindua <strong>jumuiya 3 za mwisho</strong> (H, I, J) na mafunzo 48 ya kila wiki.",
-  "showcase.year3.item4": "Tathmini ya athari ya mwisho na tuzo rasmi za <strong>80% ya uthibitisho wa jumuiya</strong>.",
+  "showcase.year3.item3":
+    "Inazindua <strong>jumuiya 3 za mwisho</strong> (H, I, J) na mafunzo 48 ya kila wiki.",
+  "showcase.year3.item4":
+    "Tathmini ya athari ya mwisho na tuzo rasmi za <strong>80% ya uthibitisho wa jumuiya</strong>.",
   "showcase.outputsHeading": "Matokeo 9 ya Msingi kwa Nyumba na Jumuiya Zilizoidhinishwa",
-  "showcase.outputsSub": "Hatua za wazi, zinazoweza kuthibitishwa zinazokusanywa kupitia rekodi za mafunzo na ukaguzi wa uidhinishaji.",
+  "showcase.outputsSub":
+    "Hatua za wazi, zinazoweza kuthibitishwa zinazokusanywa kupitia rekodi za mafunzo na ukaguzi wa uidhinishaji.",
   "showcase.output1.title": "Bustani za Jikoni na Mashamba Yenye Tija",
-  "showcase.output1.desc": "Mirundo ya mboji, matandazo, kuhifadhi mbegu, vitalu vya mazao ya kilimo hai, na vitanda vilivyochimbwa mara mbili.",
+  "showcase.output1.desc":
+    "Mirundo ya mboji, matandazo, kuhifadhi mbegu, vitalu vya mazao ya kilimo hai, na vitanda vilivyochimbwa mara mbili.",
   "showcase.output2.title": "Lishe ya Mtoto & Uzito Bora kiafya",
-  "showcase.output2.desc": "MUAC ya kawaida, kutokuwepo kwa edema ya nchi mbili, uji ulioboreshwa, na kunyonyesha hadi umri wa miaka miwili.",
+  "showcase.output2.desc":
+    "MUAC ya kawaida, kutokuwepo kwa edema ya nchi mbili, uji ulioboreshwa, na kunyonyesha hadi umri wa miaka miwili.",
   "showcase.output3.title": "Kuboresha Usafi wa Kaya",
-  "showcase.output3.desc": "Vidonge vinavyofanya kazi vyenye sabuni, mashimo ya takataka, majiko ya kuokoa nishati, rafu za sahani na vyoo safi.",
+  "showcase.output3.desc":
+    "Vidonge vinavyofanya kazi vyenye sabuni, mashimo ya takataka, majiko ya kuokoa nishati, rafu za sahani na vyoo safi.",
   "showcase.output4.title": "Usafishaji wa Maji Salama",
-  "showcase.output4.desc": "Kuchemsha, kuua viini vya jua (SODIS), uchujaji wa mkaa, na hifadhi ya maji iliyofunikwa.",
+  "showcase.output4.desc":
+    "Kuchemsha, kuua viini vya jua (SODIS), uchujaji wa mkaa, na hifadhi ya maji iliyofunikwa.",
   "showcase.output5.title": "Akiba na Mikopo ya Kijiji (VSLA)",
-  "showcase.output5.desc": "Vikundi vilivyorasimishwa vya kuweka akiba vya jumuiya, fedha za uwekezaji zilizoshirikiwa, na uwekaji vitabu kwa uwazi.",
+  "showcase.output5.desc":
+    "Vikundi vilivyorasimishwa vya kuweka akiba vya jumuiya, fedha za uwekezaji zilizoshirikiwa, na uwekaji vitabu kwa uwazi.",
   "showcase.output6.title": "Biashara za Kaya (IGA)",
-  "showcase.output6.desc": "Usindikaji wa maharage ya soya, kuongeza thamani ya kilimo, ufugaji mdogo, na biashara za familia.",
+  "showcase.output6.desc":
+    "Usindikaji wa maharage ya soya, kuongeza thamani ya kilimo, ufugaji mdogo, na biashara za familia.",
   "showcase.output7.title": "Usimamizi wa Usafi wa Hedhi",
-  "showcase.output7.desc": "Seti za pedi zinazoweza kutumika tena kwa akina mama na wasichana wa shule (miaka 11-15) kuhakikisha elimu isiyokatizwa.",
+  "showcase.output7.desc":
+    "Seti za pedi zinazoweza kutumika tena kwa akina mama na wasichana wa shule (miaka 11-15) kuhakikisha elimu isiyokatizwa.",
   "showcase.output8.title": "Ustawi wa Familia na Amani",
-  "showcase.output8.desc": "Ushirika wa imani ya kila wiki, kiasi, nyumba zisizo na vitu, na utatuzi chanya wa migogoro.",
+  "showcase.output8.desc":
+    "Ushirika wa imani ya kila wiki, kiasi, nyumba zisizo na vitu, na utatuzi chanya wa migogoro.",
   "showcase.output9.title": "Kujitegemea Endelevu",
-  "showcase.output9.desc": "Ufuatiliaji unaoendelea wa kila robo mwaka unaoonyesha utiifu wa vyeti unaoendelea miaka 2 baada ya kuhitimu.",
+  "showcase.output9.desc":
+    "Ufuatiliaji unaoendelea wa kila robo mwaka unaoonyesha utiifu wa vyeti unaoendelea miaka 2 baada ya kuhitimu.",
   "showcase.cat.hunger": "Kupambana na Njaa",
   "showcase.cat.disease": "Kuzuia Ugonjwa",
   "showcase.cat.poverty": "Kupunguza Umaskini",
@@ -135,24 +170,30 @@ export const sw: Dict = {
   "showcase.cat.selfreliance": "Kukuza Kujitegemea",
   "showcase.methodologyHeading": "Mabadiliko ya Tabia & Ushirikiano wa Jamii",
   "showcase.methodTot": "Mafunzo ya Wakufunzi (TOT):",
-  "showcase.methodTotDesc": "Uthibitishaji wa kina kwenye Mwongozo wa Kichocheo cha Maisha Mengi, ujuzi wa ufundishaji, na usimamizi wa nyanjani.",
+  "showcase.methodTotDesc":
+    "Uthibitishaji wa kina kwenye Mwongozo wa Kichocheo cha Maisha Mengi, ujuzi wa ufundishaji, na usimamizi wa nyanjani.",
   "showcase.methodVolunteer": "Ushiriki wa Kujitolea:",
-  "showcase.methodVolunteerDesc": "Wajitolea wawili wa ndani kwa kila jumuiya walihamasishwa kuendeleza mafunzo ya kila wiki kati ya ziara za wakufunzi.",
+  "showcase.methodVolunteerDesc":
+    "Wajitolea wawili wa ndani kwa kila jumuiya walihamasishwa kuendeleza mafunzo ya kila wiki kati ya ziara za wakufunzi.",
   "showcase.methodEngagement": "Jumla ya Ushirikiano wa Jumuiya:",
-  "showcase.methodEngagementDesc": "Kuhudumia watu wote bila kujali imani, rangi, jinsia au hali ya ndoa chini ya Makubaliano ya Washirika yaliyotiwa saini.",
+  "showcase.methodEngagementDesc":
+    "Kuhudumia watu wote bila kujali imani, rangi, jinsia au hali ya ndoa chini ya Makubaliano ya Washirika yaliyotiwa saini.",
   "showcase.incentivesHeading": "Kiwango cha Juu cha Uidhinishaji na Zawadi 80%.",
-  "showcase.incentivesDesc": "Wakati <strong>≥ 80%</strong> ya kaya zilizosajiliwa zinakuwa Nyumba Zilizoidhinishwa za FARM STEW, jumuiya hupata utambuzi rasmi na kuhitimu kupata motisha za kukuza mtaji:",
+  "showcase.incentivesDesc":
+    "Wakati <strong>≥ 80%</strong> ya kaya zilizosajiliwa zinakuwa Nyumba Zilizoidhinishwa za FARM STEW, jumuiya hupata utambuzi rasmi na kuhitimu kupata motisha za kukuza mtaji:",
   "showcase.incentive1": "Visima Vilivyolindwa",
   "showcase.incentive2": "Miche na Vitalu",
   "showcase.incentive3": "Sakafu za Kupura",
   "showcase.incentive4": "Biashara Ndogo",
   "showcase.ctaHeading": "Je, uko tayari Kuwasilisha Buti kwenye Pendekezo la Mpango wa Msingi?",
-  "showcase.ctaDesc": "Jaza fomu inayoingiliana ya pendekezo la hatua nyingi ukitumia pinging ya GPS kwa kila jumuiya, makadirio ya kila mwaka ya lengo la kaya, na usafirishaji wa PDF/Word ulioidhinishwa papo hapo.",
+  "showcase.ctaDesc":
+    "Jaza fomu inayoingiliana ya pendekezo la hatua nyingi ukitumia pinging ya GPS kwa kila jumuiya, makadirio ya kila mwaka ya lengo la kaya, na usafirishaji wa PDF/Word ulioidhinishwa papo hapo.",
   "showcase.ctaButton": "Fungua Fomu ya Maombi",
   "wizard.step": "Hatua",
   "wizard.of": "ya",
   "wizard.autoSaved": "Imehifadhiwa kiotomatiki saa",
-  "wizard.submitError": "Tafadhali jaza sehemu zinazohitajika (Kichwa, Rejeleo, Barua pepe ya Mawasiliano).",
+  "wizard.submitError":
+    "Tafadhali jaza sehemu zinazohitajika (Kichwa, Rejeleo, Barua pepe ya Mawasiliano).",
   "wizard.submitSuccess": "Pendekezo limewasilishwa kwa mafanikio!",
   "wizard.submitFailed": "Imeshindwa kuwasilisha pendekezo.",
   "wizard.s1.title": "Sehemu ya 1: Taarifa za Shirika",
@@ -172,9 +213,11 @@ export const sw: Dict = {
   "wizard.s2.title": "Sehemu ya 2: Taarifa na Malengo ya Mradi",
   "wizard.s2.desc": "Kichwa, maelezo na ratiba za programu",
   "wizard.s2.projectTitle": "Kichwa cha Mradi",
-  "wizard.s2.projectTitle.ph": "k.m. Viatu vya Miaka Mitatu kwenye Mpango wa Ustahimilivu wa Jumuiya",
+  "wizard.s2.projectTitle.ph":
+    "k.m. Viatu vya Miaka Mitatu kwenye Mpango wa Ustahimilivu wa Jumuiya",
   "wizard.s2.description": "Maelezo ya Mradi",
-  "wizard.s2.description.ph": "Eleza muktadha wa programu, jumuiya lengwa na uingiliaji kati kwa ujumla...",
+  "wizard.s2.description.ph":
+    "Eleza muktadha wa programu, jumuiya lengwa na uingiliaji kati kwa ujumla...",
   "wizard.s2.objectives": "Malengo ya Programu",
   "wizard.s2.objectives.ph": "Taja malengo mahususi ya programu yanayopimika...",
   "wizard.s2.startYear": "Mwaka wa Kuanza",
@@ -210,26 +253,34 @@ export const sw: Dict = {
   "wizard.s6.exportWord": "Hamisha Neno",
   "wizard.s6.edit": "Badilisha Pendekezo",
   "wizard.s6.success": "Pendekezo Limewasilishwa",
-  "wizard.s6.successDesc": "Pendekezo lako la programu ya miaka mitatu limepokelewa. Tumia vitufe vilivyo hapa chini ili kuhamisha nakala rasmi.",
+  "wizard.s6.successDesc":
+    "Pendekezo lako la programu ya miaka mitatu limepokelewa. Tumia vitufe vilivyo hapa chini ili kuhamisha nakala rasmi.",
   "wizard.next": "Inayofuata",
   "wizard.previous": "Iliyotangulia",
   "wizard.completeStep": "Tafadhali kamilisha Hatua {step} kabla ya kuendelea.",
-  "wizard.negativeBudget": "Thamani za bajeti haziwezi kuwa hasi. Tafadhali weka kiasi sifuri au chanya.",
+  "wizard.negativeBudget":
+    "Thamani za bajeti haziwezi kuwa hasi. Tafadhali weka kiasi sifuri au chanya.",
   "wizard.s1.required": "Tafadhali jaza sehemu zote za shirika zinazohitajika.",
   "wizard.s2.required": "Tafadhali jaza kichwa cha mradi, maelezo na malengo.",
-  "wizard.s3.required": "Tafadhali weka thamani halali za bajeti (sifuri au chanya) na mahitaji ya ufadhili.",
-  "wizard.s4.required": "Tafadhali hakikisha kila eneo linalolengwa lina nchi, wilaya na jumuiya iliyojaa.",
-  "wizard.s3.totalCostHint": "Gharama ya jumla ya programu inapaswa kuwa sawa na jumla ya bajeti tatu za kila mwaka.",
+  "wizard.s3.required":
+    "Tafadhali weka thamani halali za bajeti (sifuri au chanya) na mahitaji ya ufadhili.",
+  "wizard.s4.required":
+    "Tafadhali hakikisha kila eneo linalolengwa lina nchi, wilaya na jumuiya iliyojaa.",
+  "wizard.s3.totalCostHint":
+    "Gharama ya jumla ya programu inapaswa kuwa sawa na jumla ya bajeti tatu za kila mwaka.",
   "wizard.s4.loadingMap": "Inapakia Ramani inayoingiliana...",
   "wizard.s4.communityDesc": "Maelezo ya Jumuiya (muktadha wa kijamii na kiuchumi)",
-  "wizard.s4.communityDescPh": "Eleza hali ya umaskini kwa ujumla, changamoto kuu za kijamii na kiuchumi, mahitaji maalum na udhaifu wa jumuiya hii, na kwa nini uingiliaji kati wa FARM STEW ni muhimu...",
-  "wizard.s4.communityDescHint": "Muktadha huu unaauni ufadhili, uchangishaji fedha, na uhamasishaji wa rasilimali kwa jumuiya hii.",
+  "wizard.s4.communityDescPh":
+    "Eleza hali ya umaskini kwa ujumla, changamoto kuu za kijamii na kiuchumi, mahitaji maalum na udhaifu wa jumuiya hii, na kwa nini uingiliaji kati wa FARM STEW ni muhimu...",
+  "wizard.s4.communityDescHint":
+    "Muktadha huu unaauni ufadhili, uchangishaji fedha, na uhamasishaji wa rasilimali kwa jumuiya hii.",
   "wizard.submitting": "Inawasilisha Pendekezo...",
   "wizard.submitProposal": "Pendekeza Pendekezo Rasmi",
   "wizard.s6.pdfTitle": "Kitoweo Rasmi cha SHAMBA PDF",
   "wizard.s6.pdfDesc": "Inajumuisha barua rasmi, nembo, jedwali za GPS na jumla ya bajeti.",
   "wizard.s6.wordTitle": "Hati ya Microsoft Word (.doc)",
-  "wizard.s6.wordDesc": "Hati ya Neno inayoweza kuhaririwa kwa uhariri wa nje ya mtandao au kushiriki wafadhili.",
+  "wizard.s6.wordDesc":
+    "Hati ya Neno inayoweza kuhaririwa kwa uhariri wa nje ya mtandao au kushiriki wafadhili.",
   "wizard.s6.viewPortal": "Tazama Katika Tovuti ya Mfumo",
   "wizard.gps.requesting": "Inaomba kuratibu za GPS moja kwa moja...",
   "wizard.gps.captured": "Viwianishi vya GPS vimenaswa",
@@ -248,7 +299,8 @@ export const sw: Dict = {
   "nav.settings": "Mipangilio",
   "nav.search": "Tafuta mapendekezo, jumuiya, kaya...",
   "dash.title": "Dashibodi ya Mtendaji",
-  "dash.subtitle": "FARM STEW International — Usimamizi wa Programu Jumuishi na Mfumo wa Athari kwa Jamii katika Nchi 6.",
+  "dash.subtitle":
+    "FARM STEW International — Usimamizi wa Programu Jumuishi na Mfumo wa Athari kwa Jamii katika Nchi 6.",
   "dash.generateReports": "Tengeneza Ripoti",
   "dash.newProposal": "Pendekezo Jipya",
   "dash.activeProgrammes": "Programu Zinazotumika",
@@ -291,7 +343,8 @@ export const sw: Dict = {
   "dash.failed": "imeshindwa",
   "dash.manageReminders": "Dhibiti Vikumbusho",
   "proposals.title": "Mapendekezo ya Programu",
-  "proposals.subtitle": "Hati za pendekezo la programu ya miaka mitatu na mtiririko wa kazi wa idhini ya dijiti.",
+  "proposals.subtitle":
+    "Hati za pendekezo la programu ya miaka mitatu na mtiririko wa kazi wa idhini ya dijiti.",
   "proposals.new": "Pendekezo Jipya",
   "proposals.search": "Tafuta kwa jina, rejeleo, mtu wa kuwasiliana naye...",
   "proposals.status": "Hali:",
@@ -323,7 +376,8 @@ export const sw: Dict = {
   "comm.implYear": "Mwaka wa Utekelezaji",
   "comm.year": "Mwaka",
   "impl.title": "Utekelezaji wa Mpango",
-  "impl.subtitle": "Shughuli za shambani, vikao vya mafunzo vya kila wiki na maendeleo ya utekelezaji wa jumuiya.",
+  "impl.subtitle":
+    "Shughuli za shambani, vikao vya mafunzo vya kila wiki na maendeleo ya utekelezaji wa jumuiya.",
   "impl.engagedCommunities": "Jumuiya Zinazoshiriki",
   "impl.registeredHouseholds": "Kaya zilizosajiliwa",
   "impl.activeTrainers": "Wakufunzi Watendaji",
@@ -342,7 +396,8 @@ export const sw: Dict = {
   "reports.exporting": "Inasafirisha nje",
   "reports.downloadDesc": "Upakuaji wa faili utaanza kiotomatiki.",
   "users.title": "Usimamizi wa Watumiaji na Wajibu",
-  "users.subtitle2": "Dhibiti ufikiaji wa mfumo, toa majukumu ya kiutendaji ya kimataifa na udhibiti kazi za nchi.",
+  "users.subtitle2":
+    "Dhibiti ufikiaji wa mfumo, toa majukumu ya kiutendaji ya kimataifa na udhibiti kazi za nchi.",
   "users.roles": "9 Majukumu ya Mfumo",
   "users.add": "Ongeza / Alika Mtumiaji",
   "users.totalUsers": "Jumla ya Watumiaji",
@@ -358,8 +413,10 @@ export const sw: Dict = {
   "users.filterRole2": "Chuja kwa Wajibu:",
   "users.allRoles": "Majukumu Yote",
   "users.systemUsers": "Watumiaji wa Mfumo",
-  "users.youFullPriv2": "Una haki kamili za Superadmin za kuongeza, kusasisha, kuwezesha au kuondoa akaunti yoyote ya mtumiaji.",
-  "users.showingTeam": "Inaonyesha washiriki wa timu walioidhinishwa waliosajiliwa kote katika nchi za FARM STEW.",
+  "users.youFullPriv2":
+    "Una haki kamili za Superadmin za kuongeza, kusasisha, kuwezesha au kuondoa akaunti yoyote ya mtumiaji.",
+  "users.showingTeam":
+    "Inaonyesha washiriki wa timu walioidhinishwa waliosajiliwa kote katika nchi za FARM STEW.",
   "users.initialSuperadmin": "Superadmin ya awali",
   "users.active": "Inayotumika",
   "users.inactive2": "Isiyotumika",
@@ -369,7 +426,8 @@ export const sw: Dict = {
   "users.noUsers": "Hakuna watumiaji waliolingana na vigezo vya utafutaji wako.",
   "users.editUser": "Badilisha Mtumiaji & Wajibu",
   "users.addNew": "Ongeza Mtumiaji wa Mfumo Mpya",
-  "users.dialogDesc": "Sanidi maelezo ya akaunti ya mtumiaji, toa mojawapo ya majukumu 9 ya FARM STEW na ukabidhi mamlaka ya nchi.",
+  "users.dialogDesc":
+    "Sanidi maelezo ya akaunti ya mtumiaji, toa mojawapo ya majukumu 9 ya FARM STEW na ukabidhi mamlaka ya nchi.",
   "users.fullName": "Jina Kamili",
   "users.fullNamePh": "k.m. Grace Mwale",
   "users.emailAddress": "Anwani ya Barua Pepe",
@@ -393,15 +451,22 @@ export const sw: Dict = {
   "users.saveFailed": "Imeshindwa kuhifadhi mtumiaji",
   "users.removeFailed": "Imeshindwa kuondoa mtumiaji",
   "users.statusFailed": "Imeshindwa kusasisha hali",
-  "role.Superadmin": "Kamilisha mamlaka ya mfumo, dhibiti watumiaji wote, mipangilio ya kimataifa na uidhinishaji",
+  "role.Superadmin":
+    "Kamilisha mamlaka ya mfumo, dhibiti watumiaji wote, mipangilio ya kimataifa na uidhinishaji",
   "role.System Administrator2": "Usimamizi wa kiufundi, usanidi, hesabu za watumiaji na ukaguzi",
   "role.Country Coordinator2": "Uangalizi wa programu ya kitaifa, mapendekezo ya jamii na idhini",
-  "role.Project Coordinator": "Utekelezaji wa mradi, malengo ya uendeshaji na uangalizi wa mkufunzi",
-  "role.Programme Officer": "Ufuatiliaji wa shughuli za shambani, ushiriki wa jamii na utoaji wa mafunzo",
-  "role.Monitoring and Evaluation Officer": "Viashirio vya msingi/lengo, tafiti na uchanganuzi wa athari",
-  "role.Finance Officer": "Ugawaji wa bajeti, ubadilishaji wa sarafu nyingi na ufuatiliaji wa matumizi",
-  "role.Field Trainer": "Mkufunzi wa moja kwa moja wa jamii, mafunzo ya kaya na ufuatiliaji wa mahudhurio",
-  "role.Read-only Viewer": "Ufikiaji wa kusoma pekee kwa mapendekezo, viashiria, dashibodi na ripoti",
+  "role.Project Coordinator":
+    "Utekelezaji wa mradi, malengo ya uendeshaji na uangalizi wa mkufunzi",
+  "role.Programme Officer":
+    "Ufuatiliaji wa shughuli za shambani, ushiriki wa jamii na utoaji wa mafunzo",
+  "role.Monitoring and Evaluation Officer":
+    "Viashirio vya msingi/lengo, tafiti na uchanganuzi wa athari",
+  "role.Finance Officer":
+    "Ugawaji wa bajeti, ubadilishaji wa sarafu nyingi na ufuatiliaji wa matumizi",
+  "role.Field Trainer":
+    "Mkufunzi wa moja kwa moja wa jamii, mafunzo ya kaya na ufuatiliaji wa mahudhurio",
+  "role.Read-only Viewer":
+    "Ufikiaji wa kusoma pekee kwa mapendekezo, viashiria, dashibodi na ripoti",
   "settings.title": "Mipangilio ya Mfumo",
   "settings.subtitle2": "Usanidi wa Superadmin, chapa ya shirika na mapendeleo ya kimataifa.",
   "settings.orgProfile": "Wasifu wa Shirika",
@@ -411,10 +476,12 @@ export const sw: Dict = {
   "settings.supportedCurrencies": "Sarafu Zinazotumika",
   "settings.save2": "Hifadhi Mipangilio",
   "surveys.title": "Tafiti za Uga na Ukusanyaji Data",
-  "surveys.subtitle": "Usawazishaji wa uchunguzi wa simu ya KoboToolbox na ODK kwa wahesabuji wa sehemu za nje ya mtandao.",
+  "surveys.subtitle":
+    "Usawazishaji wa uchunguzi wa simu ya KoboToolbox na ODK kwa wahesabuji wa sehemu za nje ya mtandao.",
   "surveys.connect": "Unganisha Fomu ya Utafiti",
   "surveys.connectTitle": "Unganisha KoboToolbox / Fomu ya ODK",
-  "surveys.connectDesc": "Sawazisha fomu iliyopo ya ukusanyaji wa uga kwa wahesabuji wa nje ya mtandao.",
+  "surveys.connectDesc":
+    "Sawazisha fomu iliyopo ya ukusanyaji wa uga kwa wahesabuji wa nje ya mtandao.",
   "surveys.surveyName": "Jina la Utafiti",
   "surveys.surveyNamePh": "k.m. Utafiti wa Msingi wa Kaya",
   "surveys.sourcePlatform": "Jukwaa la Chanzo",
@@ -435,7 +502,8 @@ export const sw: Dict = {
   "surveys.pendingSync": "Inasubiri Usawazishaji",
   "surveys.fieldSources": "Vyanzo vya shamba",
   "surveys.connectedForms": "Fomu za Utafiti Zilizounganishwa",
-  "surveys.connectedFormsDesc": "Fomu zimetumwa kwa wakadiriaji wa uga kwa ajili ya ukusanyaji wa data ya kaya na jumuiya nje ya mtandao.",
+  "surveys.connectedFormsDesc":
+    "Fomu zimetumwa kwa wakadiriaji wa uga kwa ajili ya ukusanyaji wa data ya kaya na jumuiya nje ya mtandao.",
   "surveys.formIdLabel": "Kitambulisho cha fomu",
   "surveys.submissions": "Mawasilisho",
   "surveys.program": "Mpango",
@@ -453,10 +521,12 @@ export const sw: Dict = {
   "surveys.syncedBadge": "Imesawazishwa",
   "surveys.pendingBadge": "Inasubiri",
   "reminders.title": "Vikumbusho vya SMS na WhatsApp",
-  "reminders.subtitle": "Vikumbusho otomatiki vya ziara za kufundisha kaya, mikutano ya VSLA na vipindi vya mafunzo.",
+  "reminders.subtitle":
+    "Vikumbusho otomatiki vya ziara za kufundisha kaya, mikutano ya VSLA na vipindi vya mafunzo.",
   "reminders.schedule": "Kikumbusho cha Ratiba",
   "reminders.scheduleTitle": "Panga Kikumbusho",
-  "reminders.scheduleDesc2": "Tuma SMS otomatiki au ujumbe wa WhatsApp kwa kaya au kikundi cha jumuiya.",
+  "reminders.scheduleDesc2":
+    "Tuma SMS otomatiki au ujumbe wa WhatsApp kwa kaya au kikundi cha jumuiya.",
   "reminders.channel": "Kituo",
   "reminders.relatedTo": "Kuhusiana Na",
   "reminders.recipientName": "Jina la Mpokeaji",
@@ -477,7 +547,8 @@ export const sw: Dict = {
   "reminders.failed": "Imeshindwa",
   "reminders.channels": "Vituo",
   "reminders.queue": "Foleni ya Kikumbusho",
-  "reminders.queueDesc": "Vikumbusho vyote vilivyoratibiwa na vilivyotumwa katika programu zote. Katika uzalishaji, hizi hutumwa kupitia Twilio / Africa's Talking / WhatsApp Cloud API.",
+  "reminders.queueDesc":
+    "Vikumbusho vyote vilivyoratibiwa na vilivyotumwa katika programu zote. Katika uzalishaji, hizi hutumwa kupitia Twilio / Africa's Talking / WhatsApp Cloud API.",
   "reminders.provider": "Mtoa huduma",
   "reminders.sent": "Imetumwa",
   "reminders.sentToast": "Kikumbusho kimetumwa",
@@ -485,13 +556,16 @@ export const sw: Dict = {
   "reminders.sendFailed": "Imeshindwa kutuma",
   "reminders.sendNow": "Tuma Sasa",
   "reminders.deleted2": "Kikumbusho kimefutwa",
-  "reminders.defaultMessage": "Kikumbusho cha STEW FARM: Ziara yako ya kufundisha kaya imeratibiwa. Tafadhali patikana.",
+  "reminders.defaultMessage":
+    "Kikumbusho cha STEW FARM: Ziara yako ya kufundisha kaya imeratibiwa. Tafadhali patikana.",
   "lang.label": "Lugha",
   "lang.switch": "Badilisha lugha",
   "session.lockedTitle": "Kikao kimefungwa",
-  "session.lockedDesc": "Umeondolewa kwenye akaunti kwa sababu ya kutokuwa na shughuli. Tafadhali ingia tena ili kuendelea.",
+  "session.lockedDesc":
+    "Umeondolewa kwenye akaunti kwa sababu ya kutokuwa na shughuli. Tafadhali ingia tena ili kuendelea.",
   "session.signInAgain": "Ingia tena",
-  "session.timeoutWarning": "Muda wa kipindi chako utaisha baada ya dakika {minutes} kwa sababu ya kutokuwa na shughuli. Endelea kufanya kazi ili kubaki umeingia.",
+  "session.timeoutWarning":
+    "Muda wa kipindi chako utaisha baada ya dakika {minutes} kwa sababu ya kutokuwa na shughuli. Endelea kufanya kazi ili kubaki umeingia.",
   "session.timeoutWarningTitle": "Bado upo?",
   "session.extend": "Endelea kuingia",
   "communities.title": "Jumuiya na Kaya",
@@ -503,6 +577,7 @@ export const sw: Dict = {
   "communities.implYear": "Mwaka wa Utekelezaji",
   "communities.year": "Mwaka",
   "communities.empty": "Bado hakuna jumuiya zilizosajiliwa",
-  "communities.emptyDesc": "Jumuiya zitaonekana hapa mara tu mapendekezo yatakapoidhinishwa na utekelezaji kuanza.",
+  "communities.emptyDesc":
+    "Jumuiya zitaonekana hapa mara tu mapendekezo yatakapoidhinishwa na utekelezaji kuanza.",
   "communities.loading": "Inapakia jumuiya...",
 };

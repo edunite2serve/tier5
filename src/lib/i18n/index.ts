@@ -16,44 +16,41 @@ import { rn } from "./rn";
 
 export * from "./types";
 
-// Map each of the exact 16 user-specified languages to their complete dictionaries:
-// English (African Region), English (Americas), English (Asian Region) use English dictionaries
-// Kirundi-French uses Kirundi/French blended dictionary
-// South Sudan uses South Sudanese Arabic/English dictionary
+// Raw dictionaries mapped to each supported locale
 const rawDictionaries: Record<Locale, Dict> = {
-  en_af: en,
-  en_am: en,
-  en_as: en,
-  rn_fr: { ...rn, ...fr },
-  mg,
-  tpi,
-  om,
-  ar_ss: { ...ar },
-  sw,
-  tl,
-  es,
-  fr,
-  pt,
-  ar,
-  bn,
-  ur,
+  en,
+  rn_fr: { ...en, ...fr, ...rn },
+  mg: { ...en, ...mg },
+  tpi: { ...en, ...tpi },
+  om: { ...en, ...om },
+  ar_ss: { ...en, ...ar },
+  sw: { ...en, ...sw },
+  tl: { ...en, ...tl },
+  es: { ...en, ...es },
+  fr: { ...en, ...fr },
+  pt: { ...en, ...pt },
+  ar: { ...en, ...ar },
+  bn: { ...en, ...bn },
+  ur: { ...en, ...ur },
 };
 
 const enKeys = Object.keys(en);
 
-// Generic merge: every locale gets English fallback for any missing key,
-// ensuring complete stability and zero missing translations in production.
+// Pre-merged dictionaries with 100% key coverage:
+// Any key not defined in target language falls back gracefully to English,
+// guaranteeing zero missing keys across the entire application.
 const mergedDictionaries: Record<Locale, Dict> = { ...rawDictionaries };
 
 for (const locale of Object.keys(rawDictionaries) as Locale[]) {
-  if (locale === "en_af" || locale === "en_am" || locale === "en_as") {
+  if (locale === "en") {
     mergedDictionaries[locale] = en;
     continue;
   }
   const dict = rawDictionaries[locale];
   const merged: Dict = {};
   for (const key of enKeys) {
-    merged[key] = dict[key] ?? en[key] ?? "";
+    const val = dict[key];
+    merged[key] = val && val.trim().length > 0 ? val : (en[key] ?? "");
   }
   mergedDictionaries[locale] = merged;
 }

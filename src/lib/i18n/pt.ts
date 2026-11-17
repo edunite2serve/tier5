@@ -8,12 +8,14 @@ export const pt: Dict = {
   "brand.tagline.short": "Gestão integrada de programas",
   "brand.international": "FARM STEW International",
   "brand.acronym": "Agricultura, Atitude, Descanso, Refeições, Higiene, Temperança, Empresa, Água",
-  "brand.outcomes": "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
+  "brand.outcomes":
+    "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
   "brand.internationalNgo": "Plataforma ONG internacional",
   "auth.portalLogin": "Acesso ao portal do sistema",
   "auth.proceedLogin": "Ir para o login",
   "auth.loginRequired": "Acesso ao portal FARM STEW necessário",
-  "auth.loginRequiredDesc": "O painel, módulos operacionais e controles de usuário são protegidos. Entre com suas credenciais autorizadas.",
+  "auth.loginRequiredDesc":
+    "O painel, módulos operacionais e controles de usuário são protegidos. Entre com suas credenciais autorizadas.",
   "auth.returnPublic": "← Voltar à candidatura pública",
   "auth.signIn": "Entrar",
   "auth.signOut": "Sair",
@@ -37,7 +39,8 @@ export const pt: Dict = {
   "auth.heroLine1": "Combater a fome.",
   "auth.heroLine2": "Salvar vidas.",
   "auth.heroLine3": "Restaurar a esperança.",
-  "auth.heroDesc": "Gerencie propostas de programas trienais, engajamento comunitário, certificação de lares, monitoramento, orçamentos e relatórios — em países, distritos e comunidades.",
+  "auth.heroDesc":
+    "Gerencie propostas de programas trienais, engajamento comunitário, certificação de lares, monitoramento, orçamentos e relatórios — em países, distritos e comunidades.",
   "auth.statCountries": "Países",
   "auth.statCommunities": "Comunidades",
   "auth.statHouseholds": "Lares",
@@ -45,11 +48,13 @@ export const pt: Dict = {
   "auth.passwordLabel": "Senha",
   "landing.subtitle": "Candidatura a programa trienal",
   "landing.title": "Candidatura FARM STEW",
-  "landing.description": "Entrada digitalizada de propostas para intervenções Boots on the Ground. Envie detalhes do programa, obtenha coordenadas GPS das comunidades-alvo e gere documentos PDF e Word certificados.",
+  "landing.description":
+    "Entrada digitalizada de propostas para intervenções Boots on the Ground. Envie detalhes do programa, obtenha coordenadas GPS das comunidades-alvo e gere documentos PDF e Word certificados.",
   "landing.footerOrg": "FARM STEW International • Sistema de gestão de programas e propostas",
   "landing.wizardBadge": "Assistente de proposta interativo",
   "landing.formTitle": "Formulário de candidatura FARM STEW",
-  "landing.formDesc": "Complete todas as seções, obtenha coordenadas GPS das comunidades-alvo e baixe exportações PDF/Word certificadas.",
+  "landing.formDesc":
+    "Complete todas as seções, obtenha coordenadas GPS das comunidades-alvo e baixe exportações PDF/Word certificadas.",
   "landing.close": "Fechar",
   "landing.applyNow": "Candidatar",
   "landing.apply": "Candidatar",
@@ -58,7 +63,8 @@ export const pt: Dict = {
   "showcase.heroBadge1": "TIER 5 — Boots on the Ground",
   "showcase.heroBadge2": "Estrutura de ciclo de 3 anos",
   "showcase.heroTitle": "Proposta de programa trienal FARM STEW",
-  "showcase.heroDesc": "Equipar lares rurais e vulneráveis com a receita para uma vida abundante: treinamento prático em agricultura orgânica, nutrição vegetal, higiene, empresa e purificação de água para alcançar certificação comunitária sustentável.",
+  "showcase.heroDesc":
+    "Equipar lares rurais e vulneráveis com a receita para uma vida abundante: treinamento prático em agricultura orgânica, nutrição vegetal, higiene, empresa e purificação de água para alcançar certificação comunitária sustentável.",
   "showcase.exploreLink": "Explorar modelo de 3 anos e resultados ↓",
   "showcase.statHouseholds": "Número ideal de lares (HH): 50 por comunidade",
   "showcase.statWeeks": "Semanas de treinamento / ano",
@@ -70,64 +76,94 @@ export const pt: Dict = {
   "showcase.sectionMethodology": "Seção 13: Metodologia",
   "showcase.sectionIncentives": "Seção 13.7: Incentivos para comunidades certificadas",
   "showcase.outcomesHeading": "5 pilares fundamentais de transformação sustentável",
-  "showcase.outcomesSub": "Medidos através de avaliações rigorosas de linha de base e final em cada lar inscrito.",
+  "showcase.outcomesSub":
+    "Medidos através de avaliações rigorosas de linha de base e final em cada lar inscrito.",
   "showcase.problemLabel": "Problema:",
   "showcase.outcomeLabel": "Resultado:",
   "showcase.outcome1.title": "1. Combater a fome",
-  "showcase.outcome1.problem": "1 em cada 5 crianças menores de 5 anos sofre de desnutrição severa.",
-  "showcase.outcome1.result": "Até o Ano 3, 100 % da população-alvo está bem nutrida com hortas diversificadas de base vegetal e segurança de sementes.",
+  "showcase.outcome1.problem":
+    "1 em cada 5 crianças menores de 5 anos sofre de desnutrição severa.",
+  "showcase.outcome1.result":
+    "Até o Ano 3, 100 % da população-alvo está bem nutrida com hortas diversificadas de base vegetal e segurança de sementes.",
   "showcase.outcome2.title": "2. Salvar vidas",
-  "showcase.outcome2.problem": "Doenças evitáveis transmitidas pela água e higiene ameaçam a sobrevivência infantil.",
-  "showcase.outcome2.result": "100 % da população-alvo sobrevive, especialmente crianças até 5 anos, através de tippy-taps, purificação de água e higiene.",
+  "showcase.outcome2.problem":
+    "Doenças evitáveis transmitidas pela água e higiene ameaçam a sobrevivência infantil.",
+  "showcase.outcome2.result":
+    "100 % da população-alvo sobrevive, especialmente crianças até 5 anos, através de tippy-taps, purificação de água e higiene.",
   "showcase.outcome3.title": "3. Reduzir a pobreza",
-  "showcase.outcome3.problem": "Dois terços dos extremamente pobres são agricultores de subsistência com instrumentos de poupança limitados.",
-  "showcase.outcome3.result": "100 % das famílias inscritas participam em Associações de Poupança e Crédito Comunitário (VSLA) e microempresas rentáveis.",
+  "showcase.outcome3.problem":
+    "Dois terços dos extremamente pobres são agricultores de subsistência com instrumentos de poupança limitados.",
+  "showcase.outcome3.result":
+    "100 % das famílias inscritas participam em Associações de Poupança e Crédito Comunitário (VSLA) e microempresas rentáveis.",
   "showcase.outcome4.title": "4. Restaurar a esperança",
-  "showcase.outcome4.problem": "Depressão, abuso doméstico, dependências e estigmas de saúde menstrual.",
-  "showcase.outcome4.result": "Lares sem violência, reuniões semanais, kits de higiene menstrual reutilizáveis para estudantes e dependências reduzidas.",
+  "showcase.outcome4.problem":
+    "Depressão, abuso doméstico, dependências e estigmas de saúde menstrual.",
+  "showcase.outcome4.result":
+    "Lares sem violência, reuniões semanais, kits de higiene menstrual reutilizáveis para estudantes e dependências reduzidas.",
   "showcase.outcome5.title": "5. Promover a autossuficiência",
-  "showcase.outcome5.problem": "A ajuda externa tradicional frequentemente gera dependência e quebra a iniciativa local.",
-  "showcase.outcome5.result": "O progresso sustentável medido permanece ativo e documentado 2 anos completos após a certificação oficial de Lar FARM STEW.",
+  "showcase.outcome5.problem":
+    "A ajuda externa tradicional frequentemente gera dependência e quebra a iniciativa local.",
+  "showcase.outcome5.result":
+    "O progresso sustentável medido permanece ativo e documentado 2 anos completos após a certificação oficial de Lar FARM STEW.",
   "showcase.cycleHeading": "Cronograma de implantação de treinadores no ciclo de 3 anos",
-  "showcase.cycleSub": "Modelo estruturado de treinamento progressivo permitindo que 1 treinador impacte 10 comunidades (500 lares) em 3 anos.",
+  "showcase.cycleSub":
+    "Modelo estruturado de treinamento progressivo permitindo que 1 treinador impacte 10 comunidades (500 lares) em 3 anos.",
   "showcase.submitForCountry": "Enviar proposta para o seu país",
   "showcase.year1.label": "Ano 1 (Y1)",
   "showcase.year1.badge": "4 Comunidades",
-  "showcase.year1.item1": "O treinador treina <strong>4 comunidades</strong> semanalmente (seg, ter, qua, qui) durante 48 semanas.",
-  "showcase.year1.item2": "50 lares inscritos por comunidade com formulários de compromisso assinados.",
+  "showcase.year1.item1":
+    "O treinador treina <strong>4 comunidades</strong> semanalmente (seg, ter, qua, qui) durante 48 semanas.",
+  "showcase.year1.item2":
+    "50 lares inscritos por comunidade com formulários de compromisso assinados.",
   "showcase.year1.item3": "Pesquisa de linha de base administrada a &ge; 40 lares por comunidade.",
-  "showcase.year1.item4": "Avaliação de fim de ano para certificar lares que cumprem todos os critérios FARM STEW.",
+  "showcase.year1.item4":
+    "Avaliação de fim de ano para certificar lares que cumprem todos os critérios FARM STEW.",
   "showcase.year2.label": "Ano 2 (Y2)",
   "showcase.year2.badge": "7 Comunidades no total",
-  "showcase.year2.item1": "Continua treinando <strong>4 comunidades Y1 1 dia/mês</strong> (voluntários cuidam dos acompanhamentos semanais).",
-  "showcase.year2.item2": "Inicia <strong>3 novas comunidades</strong> (E, F, G) treinadas semanalmente (48 visitas/ano cada).",
+  "showcase.year2.item1":
+    "Continua treinando <strong>4 comunidades Y1 1 dia/mês</strong> (voluntários cuidam dos acompanhamentos semanais).",
+  "showcase.year2.item2":
+    "Inicia <strong>3 novas comunidades</strong> (E, F, G) treinadas semanalmente (48 visitas/ano cada).",
   "showcase.year2.item3": "O total de comunidades ativas sob supervisão expande para 7.",
   "showcase.year3.label": "Ano 3 (Y3)",
   "showcase.year3.badge": "10 Comunidades no total",
-  "showcase.year3.item1": "Comunidades Y1 visitadas uma vez a cada 3 meses para verificações de sustentabilidade.",
+  "showcase.year3.item1":
+    "Comunidades Y1 visitadas uma vez a cada 3 meses para verificações de sustentabilidade.",
   "showcase.year3.item2": "Comunidades Y2 visitadas 1 dia/mês.",
-  "showcase.year3.item3": "Inicia as <strong>últimas 3 comunidades</strong> (H, I, J) com 48 treinamentos semanais.",
-  "showcase.year3.item4": "Avaliação de impacto final e entregas oficiais de <strong>certificação comunitária de 80 %</strong>.",
+  "showcase.year3.item3":
+    "Inicia as <strong>últimas 3 comunidades</strong> (H, I, J) com 48 treinamentos semanais.",
+  "showcase.year3.item4":
+    "Avaliação de impacto final e entregas oficiais de <strong>certificação comunitária de 80 %</strong>.",
   "showcase.outputsHeading": "9 produtos fundamentais para lares e comunidades certificados",
-  "showcase.outputsSub": "Marcos claros e verificáveis recolhidos através de registros de treinamento e auditorias de certificação.",
+  "showcase.outputsSub":
+    "Marcos claros e verificáveis recolhidos através de registros de treinamento e auditorias de certificação.",
   "showcase.output1.title": "Hortas e quintas produtivas",
-  "showcase.output1.desc": "Compostagem, cobertura morta, conservação de sementes, viveiros orgânicos e canteiros de dupla escavação.",
+  "showcase.output1.desc":
+    "Compostagem, cobertura morta, conservação de sementes, viveiros orgânicos e canteiros de dupla escavação.",
   "showcase.output2.title": "Nutrição infantil e peso saudável",
-  "showcase.output2.desc": "MUAC normal, ausência de edema bilateral, papa enriquecida e amamentação até aos dois anos.",
+  "showcase.output2.desc":
+    "MUAC normal, ausência de edema bilateral, papa enriquecida e amamentação até aos dois anos.",
   "showcase.output3.title": "Higiene melhorada do lar",
-  "showcase.output3.desc": "Tippy-taps funcionais com sabão, fossas de lixo, fogões poupadores, escorredores e latrinas limpas.",
+  "showcase.output3.desc":
+    "Tippy-taps funcionais com sabão, fossas de lixo, fogões poupadores, escorredores e latrinas limpas.",
   "showcase.output4.title": "Purificação segura da água",
-  "showcase.output4.desc": "Fervura, desinfeção solar (SODIS), filtração com carvão e armazenamento coberto de água.",
+  "showcase.output4.desc":
+    "Fervura, desinfeção solar (SODIS), filtração com carvão e armazenamento coberto de água.",
   "showcase.output5.title": "Poupança e crédito comunitário (VSLA)",
-  "showcase.output5.desc": "Grupos de poupança comunitária formalizados, fundos de investimento partilhados e contabilidade transparente.",
+  "showcase.output5.desc":
+    "Grupos de poupança comunitária formalizados, fundos de investimento partilhados e contabilidade transparente.",
   "showcase.output6.title": "Empresas do lar (IGA)",
-  "showcase.output6.desc": "Processamento de soja, valor acrescentado agrícola, pequena criação de animais e negócios familiares.",
+  "showcase.output6.desc":
+    "Processamento de soja, valor acrescentado agrícola, pequena criação de animais e negócios familiares.",
   "showcase.output7.title": "Gestão de higiene menstrual",
-  "showcase.output7.desc": "Kits de absorventes laváveis reutilizáveis para mães e estudantes (11–15 anos) garantindo educação ininterrupta.",
+  "showcase.output7.desc":
+    "Kits de absorventes laváveis reutilizáveis para mães e estudantes (11–15 anos) garantindo educação ininterrupta.",
   "showcase.output8.title": "Bem-estar familiar e paz",
-  "showcase.output8.desc": "Reuniões semanais de fé, temperança, lares sem substâncias e resolução positiva de conflitos.",
+  "showcase.output8.desc":
+    "Reuniões semanais de fé, temperança, lares sem substâncias e resolução positiva de conflitos.",
   "showcase.output9.title": "Autossuficiência sustentável",
-  "showcase.output9.desc": "Monitoramento trimestral contínuo mostrando conformidade persistente de certificação 2 anos após a graduação.",
+  "showcase.output9.desc":
+    "Monitoramento trimestral contínuo mostrando conformidade persistente de certificação 2 anos após a graduação.",
   "showcase.cat.hunger": "Combater a fome",
   "showcase.cat.disease": "Prevenir doenças",
   "showcase.cat.poverty": "Reduzir a pobreza",
@@ -135,19 +171,24 @@ export const pt: Dict = {
   "showcase.cat.selfreliance": "Promover a autossuficiência",
   "showcase.methodologyHeading": "Mudança de comportamento e engajamento comunitário",
   "showcase.methodTot": "Treinamento de treinadores (TOT):",
-  "showcase.methodTotDesc": "Certificação intensiva no manual Receita para uma Vida Abundante, habilidades pedagógicas e gestão de campo.",
+  "showcase.methodTotDesc":
+    "Certificação intensiva no manual Receita para uma Vida Abundante, habilidades pedagógicas e gestão de campo.",
   "showcase.methodVolunteer": "Participação de voluntários:",
-  "showcase.methodVolunteerDesc": "Dois voluntários locais por comunidade mobilizados para sustentar o treinamento semanal entre visitas do treinador.",
+  "showcase.methodVolunteerDesc":
+    "Dois voluntários locais por comunidade mobilizados para sustentar o treinamento semanal entre visitas do treinador.",
   "showcase.methodEngagement": "Engajamento comunitário total:",
-  "showcase.methodEngagementDesc": "Servir todas as pessoas independentemente de crença, raça, género ou estado civil sob acordos de parceiros assinados.",
+  "showcase.methodEngagementDesc":
+    "Servir todas as pessoas independentemente de crença, raça, género ou estado civil sob acordos de parceiros assinados.",
   "showcase.incentivesHeading": "Limiar de certificação de 80 % e recompensas",
-  "showcase.incentivesDesc": "Quando <strong>&ge; 80 %</strong> dos lares inscritos se tornam Lares FARM STEW Certificados, a comunidade obtém reconhecimento oficial e qualifica-se para incentivos de desenvolvimento:",
+  "showcase.incentivesDesc":
+    "Quando <strong>&ge; 80 %</strong> dos lares inscritos se tornam Lares FARM STEW Certificados, a comunidade obtém reconhecimento oficial e qualifica-se para incentivos de desenvolvimento:",
   "showcase.incentive1": "Furos protegidos",
   "showcase.incentive2": "Viveiros e plântulas",
   "showcase.incentive3": "Eiras de debulha",
   "showcase.incentive4": "Pequenas empresas",
   "showcase.ctaHeading": "Pronto para enviar uma proposta de programa Boots on the Ground?",
-  "showcase.ctaDesc": "Complete o formulário de proposta interativo de múltiplas etapas com obtenção de GPS para cada comunidade, projeções anuais de lares e exportação instantânea PDF/Word certificada.",
+  "showcase.ctaDesc":
+    "Complete o formulário de proposta interativo de múltiplas etapas com obtenção de GPS para cada comunidade, projeções anuais de lares e exportação instantânea PDF/Word certificada.",
   "showcase.ctaButton": "Abrir formulário de candidatura",
   "wizard.step": "Passo",
   "wizard.of": "de",
@@ -210,20 +251,25 @@ export const pt: Dict = {
   "wizard.s6.exportWord": "Exportar Word",
   "wizard.s6.edit": "Editar proposta",
   "wizard.s6.success": "Proposta enviada",
-  "wizard.s6.successDesc": "A sua proposta trienal foi recebida. Use os botões para exportar uma cópia oficial.",
+  "wizard.s6.successDesc":
+    "A sua proposta trienal foi recebida. Use os botões para exportar uma cópia oficial.",
   "wizard.next": "Próximo",
   "wizard.previous": "Anterior",
   "wizard.completeStep": "Complete o Passo {step} antes de continuar.",
-  "wizard.negativeBudget": "Os valores orçamentais não podem ser negativos. Insira valores zero ou positivos.",
+  "wizard.negativeBudget":
+    "Os valores orçamentais não podem ser negativos. Insira valores zero ou positivos.",
   "wizard.s1.required": "Preencha todos os campos da organização.",
   "wizard.s2.required": "Preencha título, descrição e objetivos.",
-  "wizard.s3.required": "Insira valores orçamentais válidos (zero ou positivos) e necessidades de financiamento.",
+  "wizard.s3.required":
+    "Insira valores orçamentais válidos (zero ou positivos) e necessidades de financiamento.",
   "wizard.s4.required": "Certifique-se de que cada localização tem país, distrito e comunidade.",
   "wizard.s3.totalCostHint": "O custo total deve ser igual à soma dos três orçamentos anuais.",
   "wizard.s4.loadingMap": "A carregar mapa interativo…",
   "wizard.s4.communityDesc": "Descrição da comunidade (contexto socioeconómico e justificação)",
-  "wizard.s4.communityDescPh": "Descreva a situação de pobreza, desafios socioeconómicos, necessidades e vulnerabilidades, e por que a intervenção FARM STEW é necessária...",
-  "wizard.s4.communityDescHint": "Este contexto apoia o patrocínio, recolha de fundos e mobilização de recursos.",
+  "wizard.s4.communityDescPh":
+    "Descreva a situação de pobreza, desafios socioeconómicos, necessidades e vulnerabilidades, e por que a intervenção FARM STEW é necessária...",
+  "wizard.s4.communityDescHint":
+    "Este contexto apoia o patrocínio, recolha de fundos e mobilização de recursos.",
   "wizard.submitting": "A enviar proposta…",
   "wizard.submitProposal": "Enviar proposta oficial",
   "wizard.s6.pdfTitle": "PDF oficial FARM STEW",
@@ -248,7 +294,8 @@ export const pt: Dict = {
   "nav.settings": "Configurações",
   "nav.search": "Pesquisar propostas, comunidades, lares...",
   "dash.title": "Painel executivo",
-  "dash.subtitle": "FARM STEW International — Sistema integrado de gestão de programas e impacto comunitário em 6 países.",
+  "dash.subtitle":
+    "FARM STEW International — Sistema integrado de gestão de programas e impacto comunitário em 6 países.",
   "dash.generateReports": "Gerar relatórios",
   "dash.newProposal": "Nova proposta",
   "dash.activeProgrammes": "Programas ativos",
@@ -342,7 +389,8 @@ export const pt: Dict = {
   "reports.exporting": "A exportar",
   "reports.downloadDesc": "O descarregamento do ficheiro começará automaticamente.",
   "users.title": "Gestão de utilizadores e funções",
-  "users.subtitle2": "Gerir acessos, atribuir funções operacionais internacionais e controlar atribuições de país.",
+  "users.subtitle2":
+    "Gerir acessos, atribuir funções operacionais internacionais e controlar atribuições de país.",
   "users.roles": "9 funções de sistema",
   "users.add": "Adicionar / Convidar utilizador",
   "users.totalUsers": "Total de utilizadores",
@@ -358,7 +406,8 @@ export const pt: Dict = {
   "users.filterRole2": "Filtrar por função:",
   "users.allRoles": "Todas as funções",
   "users.systemUsers": "Utilizadores do sistema",
-  "users.youFullPriv2": "Tem privilégios completos de Superadmin para adicionar, atualizar, ativar ou remover utilizadores.",
+  "users.youFullPriv2":
+    "Tem privilégios completos de Superadmin para adicionar, atualizar, ativar ou remover utilizadores.",
   "users.showingTeam": "A mostrar membros autorizados registados nos países FARM STEW.",
   "users.initialSuperadmin": "Superadmin inicial",
   "users.active": "Ativo",
@@ -369,7 +418,8 @@ export const pt: Dict = {
   "users.noUsers": "Nenhum utilizador corresponde.",
   "users.editUser": "Editar utilizador e função",
   "users.addNew": "Adicionar novo utilizador",
-  "users.dialogDesc": "Configure a conta, atribua uma das 9 funções FARM STEW e a jurisdição de país.",
+  "users.dialogDesc":
+    "Configure a conta, atribua uma das 9 funções FARM STEW e a jurisdição de país.",
   "users.fullName": "Nome completo",
   "users.fullNamePh": "ex. Grace Mwale",
   "users.emailAddress": "E-mail",
@@ -398,8 +448,10 @@ export const pt: Dict = {
   "role.Country Coordinator2": "Supervisão nacional, propostas comunitárias e aprovações",
   "role.Project Coordinator": "Execução de projeto, metas operacionais e supervisão de treinadores",
   "role.Programme Officer": "Acompanhamento de atividades, envolvimento comunitário e formação",
-  "role.Monitoring and Evaluation Officer": "Linhas de base/metas de indicadores, inquéritos e análise de impacto",
-  "role.Finance Officer": "Alocações orçamentais, conversão multinacional e acompanhamento de despesas",
+  "role.Monitoring and Evaluation Officer":
+    "Linhas de base/metas de indicadores, inquéritos e análise de impacto",
+  "role.Finance Officer":
+    "Alocações orçamentais, conversão multinacional e acompanhamento de despesas",
   "role.Field Trainer": "Treinador comunitário, coaching de lares e assiduidade",
   "role.Read-only Viewer": "Acesso só de leitura a propostas, indicadores, painéis e relatórios",
   "settings.title": "Configurações do sistema",
@@ -411,7 +463,8 @@ export const pt: Dict = {
   "settings.supportedCurrencies": "Moedas suportadas",
   "settings.save2": "Guardar configurações",
   "surveys.title": "Pesquisas de campo e recolha de dados",
-  "surveys.subtitle": "Sincronização de inquéritos móveis KoboToolbox e ODK para enumeradores offline.",
+  "surveys.subtitle":
+    "Sincronização de inquéritos móveis KoboToolbox e ODK para enumeradores offline.",
   "surveys.connect": "Ligar formulário",
   "surveys.connectTitle": "Ligar formulário KoboToolbox / ODK",
   "surveys.connectDesc": "Sincronize um formulário existente para enumeradores offline.",
@@ -453,10 +506,12 @@ export const pt: Dict = {
   "surveys.syncedBadge": "Sincronizado",
   "surveys.pendingBadge": "Pendente",
   "reminders.title": "Lembretes SMS e WhatsApp",
-  "reminders.subtitle": "Lembretes automatizados para visitas de coaching, reuniões VSLA e formações.",
+  "reminders.subtitle":
+    "Lembretes automatizados para visitas de coaching, reuniões VSLA e formações.",
   "reminders.schedule": "Agendar lembrete",
   "reminders.scheduleTitle": "Agendar um lembrete",
-  "reminders.scheduleDesc2": "Enviar uma mensagem SMS ou WhatsApp automatizada a um lar ou grupo comunitário.",
+  "reminders.scheduleDesc2":
+    "Enviar uma mensagem SMS ou WhatsApp automatizada a um lar ou grupo comunitário.",
   "reminders.channel": "Canal",
   "reminders.relatedTo": "Relacionado com",
   "reminders.recipientName": "Nome do destinatário",
@@ -477,7 +532,8 @@ export const pt: Dict = {
   "reminders.failed": "Falhados",
   "reminders.channels": "Canais",
   "reminders.queue": "Fila de lembretes",
-  "reminders.queueDesc": "Todos os lembretes. Em produção enviados via Twilio / WhatsApp Cloud API.",
+  "reminders.queueDesc":
+    "Todos os lembretes. Em produção enviados via Twilio / WhatsApp Cloud API.",
   "reminders.provider": "Fornecedor",
   "reminders.sent": "Enviado",
   "reminders.sentToast": "Lembrete enviado",
@@ -485,13 +541,16 @@ export const pt: Dict = {
   "reminders.sendFailed": "Falha ao enviar",
   "reminders.sendNow": "Enviar agora",
   "reminders.deleted2": "Lembrete eliminado",
-  "reminders.defaultMessage": "Lembrete FARM STEW: A sua visita de coaching está agendada. Por favor esteja disponível.",
+  "reminders.defaultMessage":
+    "Lembrete FARM STEW: A sua visita de coaching está agendada. Por favor esteja disponível.",
   "lang.label": "Idioma",
   "lang.switch": "Mudar idioma",
   "session.lockedTitle": "Sessão bloqueada",
-  "session.lockedDesc": "A sua sessão foi encerrada por inatividade. Volte a iniciar sessão para continuar.",
+  "session.lockedDesc":
+    "A sua sessão foi encerrada por inatividade. Volte a iniciar sessão para continuar.",
   "session.signInAgain": "Entrar novamente",
-  "session.timeoutWarning": "A sua sessão expirará em {minutes} minuto(s) por inatividade. Continue a trabalhar para se manter conectado.",
+  "session.timeoutWarning":
+    "A sua sessão expirará em {minutes} minuto(s) por inatividade. Continue a trabalhar para se manter conectado.",
   "session.timeoutWarningTitle": "Ainda está aí?",
   "session.extend": "Manter sessão",
   "communities.title": "Comunidades e lares",
@@ -503,6 +562,7 @@ export const pt: Dict = {
   "communities.implYear": "Ano de implementação",
   "communities.year": "Ano",
   "communities.empty": "Ainda não há comunidades registadas",
-  "communities.emptyDesc": "As comunidades aparecerão aqui assim que as propostas forem aprovadas e a implementação começar.",
+  "communities.emptyDesc":
+    "As comunidades aparecerão aqui assim que as propostas forem aprovadas e a implementação começar.",
   "communities.loading": "A carregar comunidades…",
 };

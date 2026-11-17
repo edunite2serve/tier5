@@ -26,12 +26,17 @@ function isLocale(v: unknown): v is Locale {
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en_af");
+  const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (isLocale(stored)) setLocaleState(stored);
+      if (stored === "en_af" || stored === "en_am" || stored === "en_as") {
+        setLocaleState("en");
+        localStorage.setItem(STORAGE_KEY, "en");
+      } else if (isLocale(stored)) {
+        setLocaleState(stored);
+      }
     } catch {
       /* ignore */
     }
@@ -46,7 +51,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     }
     if (typeof document !== "undefined") {
       document.documentElement.setAttribute("lang", l);
-      document.documentElement.dir = LOCALE_META[l].dir ?? "ltr";
+      document.documentElement.dir = LOCALE_META[l]?.dir ?? "ltr";
     }
   }, []);
 
