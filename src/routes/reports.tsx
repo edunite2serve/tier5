@@ -220,19 +220,16 @@ function buildReportContent(
         "Trainer deployment follows the three-year cycle schedule. Performance is measured against weekly coaching completion and household certification rates within assigned communities.",
     },
   };
-  const fallback = base["monthly"];
-  return (
-    base[reportKey] ??
-    fallback ?? {
-      title: dict["reports.monthly"] ?? "Monthly Programme Progress Report",
-      type: dict["reports.typeOperational"] ?? "Operational",
-      period,
-      preparedBy: "FARM STEW M&E Team",
-      overview: "",
-      metrics: [],
-      narrative: "",
-    }
-  );
+  const fallback: ReportContent = base["monthly"] ?? {
+    title: dict["reports.monthly"] ?? "Monthly Programme Progress Report",
+    type: dict["reports.typeOperational"] ?? "Operational",
+    period,
+    preparedBy: "FARM STEW M&E Team",
+    overview: "",
+    metrics: [],
+    narrative: "",
+  };
+  return base[reportKey] ?? fallback;
 }
 
 function ReportsPage() {
