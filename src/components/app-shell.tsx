@@ -23,6 +23,7 @@ import { useAuth } from "@/lib/auth";
 import { useTheme } from "@/lib/theme";
 import { useTranslation } from "@/lib/i18n-provider";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { LanguageDetectionBanner, OfflineCacheIndicator } from "@/components/language-detection";
 import { NotificationBell } from "@/components/notification-bell";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -170,6 +171,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Input placeholder={t("nav.search")} className="pl-9" />
           </div>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <div className="hidden lg:block">
+              <OfflineCacheIndicator />
+            </div>
             <LanguageSwitcher />
             <Button
               variant="ghost"
@@ -183,6 +187,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <NotificationBell />
           </div>
         </header>
+        <LanguageDetectionBanner />
         <main className="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6 min-w-0">{children}</main>
       </div>
     </div>

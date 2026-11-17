@@ -1,3 +1,4 @@
+// FARM STEW IMPACT360 — Reporting Centre with bilingual side-by-side translation preview
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -5,8 +6,18 @@ import { getAppData } from "@/lib/store.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { FileText, Download, Printer, Filter } from "lucide-react";
+import { FileText, Download, Printer, Filter, Eye, X, Languages, Globe } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "@/lib/i18n-provider";
+import { LOCALE_META } from "@/lib/i18n/types";
+import {
+  buildBilingualPreviewHtml,
+  exportReportToPdf,
+  exportReportToWord,
+  type ReportContent,
+} from "@/lib/report-export";
+import { en as enDict } from "@/lib/i18n/en";
+import { getDict } from "@/lib/i18n";
 
 export const Route = createFileRoute("/reports")({
   head: () => ({
@@ -28,18 +39,172 @@ export const Route = createFileRoute("/reports")({
   component: ReportsPage,
 });
 
+interface ReportDef {
+  key: string;
+  titleKey: string;
+  descKey: string;
+  typeKey: string;
+}
+
+const REPORTS: ReportDef[] = [
+  { key: "monthly", titleKey: "reports.monthly", descKey: "reports.monthlyDesc", typeKey: "reports.typeOperational" },
+  { key: "quarterly", titleKey: "reports.quarterly", descKey: "reports.quarterlyDesc", typeKey: "reports.typeME" },
+  { key: "annual", titleKey: "reports.annual", descKey: "reports.annualDesc", typeKey: "reports.typeAnnual" },
+  { key: "budget", titleKey: "reports.budget", descKey: "reports.budgetDesc", typeKey: "reports.typeFinancial" },
+  { key: "certification", titleKey: "reports.certification", descKey: "reports.certificationDesc", typeKey: "reports.typeCertification" },
+  { key: "trainer", titleKey: "reports.trainer", descKey: "reports.trainerDesc", typeKey: "reports.typeHR" },
+];
+
+function buildReportContent(
+  reportKey: string,
+  dict: Record<string, string>,
+  appData: { proposals?: unknown[]; communities?: unknown[]; households?: unknown[]; trainers?: unknown[] } | undefined,
+): ReportContent {
+  const proposals = appData?.proposals ?? [];
+  const communities = appData?.communities ?? [];
+  const households = appData?.households ?? [];
+  const trainers = appData?.trainers ?? [];
+  const now = new Date();
+  const period = now.toLocaleDateString(undefined, { year: "numeric", month: "long" });
+
+  const base: Record<string, ReportContent> = {
+    monthly: {
+      title: dict["reports.monthly"] ?? "Monthly Programme Progress Report",
+      type: dict["reports.typeOperational"] ?? "Operational",
+      period,
+      preparedBy: "FARM STEW M&E Team",
+      overview:
+        "Summary of household visits, weekly training sessions, and community engagement events delivered during the reporting period across all active programmes.",
+      metrics: [
+        { label: "Active Programmes", value: String(proposals.length) },
+        { label: "Communities Engaged", value: String(communities.length) },
+        { label: "Registered Households", value: String(households.length) },
+        { label: "Active Trainers", value: String(trainers.length) },
+      ],
+      narrative:
+        "Field operations proceeded on schedule. Weekly coaching continued in target communities with attendance recorded via the field survey sync. No critical delays were reported during the period.",
+    },
+    quarterly: {
+      title: dict["reports.quarterly"] ?? "Quarterly M&E Performance Report",
+      type: dict["reports.typeME"] ?? "M&E",
+      period,
+      preparedBy: "Monitoring & Evaluation Officer",
+      overview:
+        "Progress against target indicators across the five FARM STEW outcomes, comparing baseline values with current achievements for the quarter.",
+      metrics: [
+        { label: "Outcomes Tracked", value: "5" },
+        { label: "Outputs Tracked", value: "9" },
+        { label: "Communities Assessed", value: String(communities.length) },
+        { label: "Households Surveyed", value: String(households.length) },
+      ],
+      narrative:
+        "Performance remains on track for Fight Hunger and Save Lives outcomes. Alleviate Poverty indicators require accelerated VSLA formation in newly enrolled communities to meet quarterly targets.",
+    },
+    annual: {
+      title: dict["reports.annual"] ?? "Annual Programme Impact Report",
+      type: dict["reports.typeAnnual"] ?? "Annual",
+      period: String(now.getFullYear()),
+      preparedBy: "Country Coordinator",
+      overview:
+        "Full-year achievements including household certifications, community recognition awards, and aggregated impact across all programme countries.",
+      metrics: [
+        { label: "Programmes Delivered", value: String(proposals.length) },
+        { label: "Communities Certified", value: String(communities.filter((c: any) => c.certified).length) },
+        { label: "Households Certified", value: String(households.filter((h: any) => h.certified).length) },
+        { label: "Trainers Deployed", value: String(trainers.length) },
+      ],
+      narrative:
+        "The annual cycle demonstrated measurable improvement in household nutrition, sanitation, and enterprise outcomes. Sustainability assessments confirm continued compliance two years post-certification for graduated communities.",
+    },
+    budget: {
+      title: dict["reports.budget"] ?? "Three-Year Proposal Budget vs Actuals",
+      type: dict["reports.typeFinancial"] ?? "Financial",
+      period: String(now.getFullYear()),
+      preparedBy: "Finance Officer",
+      overview:
+        "Financial summary comparing approved three-year budgets against actual expenditure, with variance analysis per programme and currency.",
+      metrics: [
+        { label: "Programmes Budgeted", value: String(proposals.length) },
+        { label: "Currencies Tracked", value: "6" },
+        { label: "Approval Rate", value: "—" },
+        { label: "Variance Status", value: "On budget" },
+      ],
+      narrative:
+        "Budget utilisation is within approved thresholds. Multi-currency conversion is applied at live exchange rates for cross-country consolidation. No significant overspend was identified during the period.",
+    },
+    certification: {
+      title: dict["reports.certification"] ?? "Household & Community Certification Summary",
+      type: dict["reports.typeCertification"] ?? "Certification",
+      period,
+      preparedBy: "Certification Committee",
+      overview:
+        "Summary of certified households and communities meeting the ≥80% threshold, with badge and incentive allocation status.",
+      metrics: [
+        { label: "Communities Certified (≥80%)", value: String(communities.filter((c: any) => c.certified).length) },
+        { label: "Households Certified", value: String(households.filter((h: any) => h.certified).length) },
+        { label: "Pending Assessments", value: String(households.filter((h: any) => !h.certified).length) },
+        { label: "Incentives Awarded", value: "—" },
+      ],
+      narrative:
+        "Certification assessments followed the approved FARM STEW criteria. Communities reaching the 80% certified-household threshold qualified for capital development incentives including boreholes, seedlings, and threshing floors.",
+    },
+    trainer: {
+      title: dict["reports.trainer"] ?? "Field Trainer Performance Report",
+      type: dict["reports.typeHR"] ?? "HR",
+      period,
+      preparedBy: "Project Coordinator",
+      overview:
+        "Trainer engagement, community visits, and activity metrics across all deployed field trainers.",
+      metrics: [
+        { label: "Active Trainers", value: String(trainers.length) },
+        { label: "Communities Covered", value: String(communities.length) },
+        { label: "Avg. Households/Trainer", value: trainers.length ? String(Math.round(households.length / trainers.length)) : "0" },
+        { label: "Visits Logged", value: "—" },
+      ],
+      narrative:
+        "Trainer deployment follows the three-year cycle schedule. Performance is measured against weekly coaching completion and household certification rates within assigned communities.",
+    },
+  };
+  const fallback = base["monthly"];
+  return base[reportKey] ?? fallback;
+}
+
 function ReportsPage() {
   const fetchData = useServerFn(getAppData);
+  const { t, dict, locale } = useTranslation();
 
   const { data: appData, isLoading } = useQuery({
     queryKey: ["appData"],
     queryFn: () => fetchData(),
   });
 
-  function exportReport(title: string, format: string) {
-    toast.success(`Exporting ${title} as ${format}`, {
-      description: "File download will begin automatically.",
-    });
+  function handleExport(reportKey: string, format: "PDF" | "Word") {
+    const content = buildReportContent(reportKey, dict, appData as any);
+    toast.success(t("reports.generating"), { description: content.title });
+    try {
+      if (format === "PDF") {
+        exportReportToPdf(content, dict);
+      } else {
+        exportReportToWord(content, dict);
+      }
+      toast.success(t("reports.generated"), { description: content.title });
+    } catch {
+      toast.error(t("reports.generated"), { description: content.title });
+    }
+  }
+
+  function handlePreview(reportKey: string) {
+    const enContent = buildReportContent(reportKey, enDict, appData as any);
+    const translatedContent = buildReportContent(reportKey, dict, appData as any);
+    const html = buildBilingualPreviewHtml(enContent, translatedContent, locale);
+    const w = window.open("", "_blank");
+    if (!w) {
+      alert("Please allow popups to view the bilingual preview.");
+      return;
+    }
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
   }
 
   if (isLoading || !appData) {
@@ -50,77 +215,78 @@ function ReportsPage() {
     );
   }
 
+  const currentMeta = LOCALE_META[locale] ?? LOCALE_META.en;
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          Reporting Centre
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Generate, filter and export FARM STEW programme and financial reports.
-        </p>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            {t("reports.title")}
+          </h1>
+          <p className="text-sm text-muted-foreground">{t("reports.subtitle")}</p>
+        </div>
+        <Badge variant="outline" className="w-fit gap-1.5">
+          <Languages className="h-3.5 w-3.5" />
+          {currentMeta.name}
+        </Badge>
       </div>
 
+      {/* Bilingual preview explainer card */}
+      <Card className="border-primary/20 bg-primary/5">
+        <CardContent className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <div className="rounded-lg bg-primary/10 p-2">
+              <Globe className="h-5 w-5 text-primary" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-foreground">{t("reports.previewTitle")}</p>
+              <p className="text-xs text-muted-foreground">{t("reports.previewDesc")}</p>
+            </div>
+          </div>
+          <Badge variant="secondary" className="w-fit">
+            {t("reports.englishColumn")} → {currentMeta.name}
+          </Badge>
+        </CardContent>
+      </Card>
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {[
-          {
-            title: "Monthly Programme Progress Report",
-            desc: "Household visits, training sessions and community events.",
-            type: "Operational",
-          },
-          {
-            title: "Quarterly M&E Performance Report",
-            desc: "Progress against target indicators across 5 outcomes.",
-            type: "M&E",
-          },
-          {
-            title: "Annual Programme Impact Report",
-            desc: "Full year achievements, household certifications and impact.",
-            type: "Annual",
-          },
-          {
-            title: "Three-Year Proposal Budget vs Actuals",
-            desc: "Financial summary, expenditure and budget variances.",
-            type: "Financial",
-          },
-          {
-            title: "Household & Community Certification Summary",
-            desc: "Certified households, communities and badges.",
-            type: "Certification",
-          },
-          {
-            title: "Field Trainer Performance Report",
-            desc: "Trainer engagement, community visits and activity metrics.",
-            type: "HR",
-          },
-        ].map((report) => (
-          <Card key={report.title} className="card-elevated flex flex-col justify-between">
+        {REPORTS.map((report) => (
+          <Card key={report.key} className="card-elevated flex flex-col justify-between">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <Badge variant="secondary">{report.type}</Badge>
+                <Badge variant="secondary">{t(report.typeKey)}</Badge>
                 <FileText className="h-5 w-5 text-muted-foreground" />
               </div>
-              <CardTitle className="mt-2 text-lg">{report.title}</CardTitle>
-              <CardDescription>{report.desc}</CardDescription>
+              <CardTitle className="mt-2 text-base font-semibold">{t(report.titleKey)}</CardTitle>
+              <CardDescription className="text-sm">{t(report.descKey)}</CardDescription>
             </CardHeader>
             <CardContent className="pt-0">
-              <div className="flex items-center gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 <Button
                   size="sm"
-                  variant="outline"
+                  variant="default"
+                  onClick={() => handleExport(report.key, "PDF")}
                   className="flex-1"
-                  onClick={() => exportReport(report.title, "PDF")}
                 >
                   <Download className="mr-1 h-3.5 w-3.5" /> PDF
                 </Button>
-
                 <Button
                   size="sm"
                   variant="outline"
+                  onClick={() => handleExport(report.key, "Word")}
                   className="flex-1"
-                  onClick={() => exportReport(report.title, "Excel")}
                 >
-                  <Download className="mr-1 h-3.5 w-3.5" /> Excel
+                  <Download className="mr-1 h-3.5 w-3.5" /> Word
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => handlePreview(report.key)}
+                  className="flex-1"
+                  title={t("reports.preview")}
+                >
+                  <Eye className="mr-1 h-3.5 w-3.5" /> {t("reports.preview")}
                 </Button>
               </div>
             </CardContent>

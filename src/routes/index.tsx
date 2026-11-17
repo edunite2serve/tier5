@@ -4,6 +4,7 @@ import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 import { LandingProposalForm } from "@/components/landing-proposal-form";
 import { Tier5ProposalShowcase } from "@/components/tier5-proposal-showcase";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { LanguageDetectionBanner } from "@/components/language-detection";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Globe, LogIn, Sun, Moon, FileText, LayoutGrid, X } from "lucide-react";
@@ -45,6 +46,7 @@ function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
+      <LanguageDetectionBanner />
       <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur">
         <div className="container max-w-7xl mx-auto flex h-16 sm:h-20 items-center justify-between gap-2 px-3 sm:px-6">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
