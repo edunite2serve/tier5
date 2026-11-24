@@ -236,7 +236,8 @@ function ProposalsIndexPage() {
                           {statusBadgeText[p.status]}
                         </Badge>
                         <span className="text-xs text-muted-foreground">
-                          {p.startYear ?? "—"} – {p.endYear ?? "—"} ({((p.endYear ?? 0) - (p.startYear ?? 0) + 1)} {t("proposals.years")})
+                          {p.startYear ?? "—"} – {p.endYear ?? "—"} (
+                          {(p.endYear ?? 0) - (p.startYear ?? 0) + 1} {t("proposals.years")})
                         </span>
                       </div>
                       <h3 className="font-display text-xl font-bold text-foreground">{p.title}</h3>
@@ -244,7 +245,8 @@ function ProposalsIndexPage() {
                       <div className="flex flex-wrap gap-4 text-xs text-muted-foreground pt-1">
                         <span className="flex items-center gap-1">
                           <Globe2 className="h-3.5 w-3.5" />
-                          {p.locations[0]?.country ?? t("proposals.global")} ({p.locations.length} {t("proposals.locationsCount")})
+                          {p.locations[0]?.country ?? t("proposals.global")} ({p.locations.length}{" "}
+                          {t("proposals.locationsCount")})
                         </span>
                         <span className="flex items-center gap-1">
                           <Building className="h-3.5 w-3.5" />

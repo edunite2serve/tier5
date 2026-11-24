@@ -88,15 +88,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
             <span className="truncate font-display text-base font-bold leading-tight">
-              FARM STEW
+              {t("shell.brand")}
             </span>
             <span className="rounded bg-emerald-500/20 px-1 py-0.2 text-[10px] font-bold text-emerald-400">
-              IMPACT360
+              {t("shell.product")}
             </span>
           </div>
-          <p className="truncate text-xs text-sidebar-foreground/70">
-            Integrated Program Management
-          </p>
+          <p className="truncate text-xs text-sidebar-foreground/70">{t("shell.tagline")}</p>
         </div>
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
@@ -157,7 +155,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="flex h-14 items-center gap-2 sm:gap-4 border-b border-border bg-card px-3 lg:px-6">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                aria-label={t("shell.openMenu")}
+              >
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
@@ -179,8 +182,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              aria-label={t("auth.signOut") === "auth.signOut" ? "Toggle theme" : "Toggle theme"}
-              title="Toggle theme"
+              aria-label={t("shell.toggleTheme")}
+              title={t("shell.toggleTheme")}
             >
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
@@ -196,6 +199,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 export function AuthenticatedLayout({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
+  const { t } = useTranslation();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   // Public routes that do NOT require login
@@ -224,19 +228,16 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <h2 className="font-display text-2xl font-bold text-foreground">
-              FARM STEW Portal Login Required
+              {t("shell.portalLoginRequired")}
             </h2>
-            <p className="text-xs text-muted-foreground mt-1">
-              Dashboard, operational modules, and user controls are protected. Sign in with your
-              authorized credentials.
-            </p>
+            <p className="text-xs text-muted-foreground mt-1">{t("shell.portalLoginDesc")}</p>
           </div>
           <Button asChild className="w-full font-bold">
-            <Link to="/login">Proceed to Login</Link>
+            <Link to="/login">{t("shell.proceedLogin")}</Link>
           </Button>
           <div>
             <Link to="/" className="text-xs text-muted-foreground hover:underline">
-              ← Return to Public Proposal Application
+              {t("shell.returnPublic")}
             </Link>
           </div>
         </div>

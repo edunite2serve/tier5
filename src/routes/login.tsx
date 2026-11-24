@@ -53,8 +53,8 @@ function LoginPage() {
     try {
       if (resetMode) {
         await resetPassword(email);
-        toast.success(t("auth.resetSuccessTitle"), {
-          description: t("auth.resetSuccessDesc"),
+        toast.success(t("auth.resetSent"), {
+          description: t("auth.resetSentDesc"),
         });
         setResetMode(false);
       } else {
