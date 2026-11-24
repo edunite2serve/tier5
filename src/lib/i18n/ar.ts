@@ -1,4 +1,5 @@
-// FARM STEW IMPACT360 — ar dictionary (complete, full coverage)
+// FARM STEW IMPACT360 — ar dictionary (Arabic, full coverage)
+// Auto-generated from scripts/translations/ar-full.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const ar: Dict = {
@@ -8,12 +9,14 @@ export const ar: Dict = {
   "brand.tagline.short": "إدارة البرامج المتكاملة",
   "brand.international": "FARM STEW International",
   "brand.acronym": "زراعة، موقف، راحة، وجبات، صرف صحي، اعتدال، مشاريع، مياه",
-  "brand.outcomes": "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
+  "brand.outcomes":
+    "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
   "brand.internationalNgo": "منصة NGO دولية",
   "auth.portalLogin": "تسجيل الدخول إلى بوابة النظام",
   "auth.proceedLogin": "المتابعة لتسجيل الدخول",
   "auth.loginRequired": "مطلوب تسجيل الدخول إلى بوابة FARM STEW",
-  "auth.loginRequiredDesc": "لوحة المعلومات والوحدات التشغيلية وضوابط المستخدم محمية. سجّل الدخول باستخدام بيانات الاعتماد المصرّح بها.",
+  "auth.loginRequiredDesc":
+    "لوحة المعلومات والوحدات التشغيلية وضوابط المستخدم محمية. سجّل الدخول باستخدام بيانات الاعتماد المصرّح بها.",
   "auth.returnPublic": "← العودة إلى طلب التقديم العام",
   "auth.signIn": "تسجيل الدخول",
   "auth.signOut": "تسجيل الخروج",
@@ -37,7 +40,8 @@ export const ar: Dict = {
   "auth.heroLine1": "مكافحة الجوع.",
   "auth.heroLine2": "إنقاذ الأرواح.",
   "auth.heroLine3": "استعادة الأمل.",
-  "auth.heroDesc": "إدارة مقترحات البرامج لمدة ثلاث سنوات، والمشاركة المجتمعية، ومنح شهادات الأسر، والرصد، والميزانيات، والتقارير — عبر البلدان والمقاطعات والمجتمعات.",
+  "auth.heroDesc":
+    "إدارة مقترحات البرامج لمدة ثلاث سنوات، والمشاركة المجتمعية، ومنح شهادات الأسر، والرصد، والميزانيات، والتقارير — عبر البلدان والمقاطعات والمجتمعات.",
   "auth.statCountries": "بلدان",
   "auth.statCommunities": "مجتمعات",
   "auth.statHouseholds": "أسر",
@@ -45,11 +49,13 @@ export const ar: Dict = {
   "auth.passwordLabel": "كلمة المرور",
   "landing.subtitle": "طلب تقديم مقترح برنامج لمدة ثلاث سنوات",
   "landing.title": "طلب برنامج FARM STEW",
-  "landing.description": "إدخال رقمي للمقترحات لتدخلات الأحذية على الأرض. قدّم تفاصيل البرنامج، وحدد إحداثيات GPS للمجتمعات المستهدفة، وأنشئ مستندات PDF وWord معتمدة.",
+  "landing.description":
+    "إدخال رقمي للمقترحات لتدخلات الأحذية على الأرض. قدّم تفاصيل البرنامج، وحدد إحداثيات GPS للمجتمعات المستهدفة، وأنشئ مستندات PDF وWord معتمدة.",
   "landing.footerOrg": "FARM STEW International • نظام إدارة البرامج والمقترحات",
   "landing.wizardBadge": "معالج المقترحات التفاعلي",
   "landing.formTitle": "نموذج طلب برنامج FARM STEW",
-  "landing.formDesc": "أكمل جميع الأقسام، وحدد إحداثيات GPS للمجتمعات المستهدفة، ونزّل ملفات PDF/Word المعتمدة.",
+  "landing.formDesc":
+    "أكمل جميع الأقسام، وحدد إحداثيات GPS للمجتمعات المستهدفة، ونزّل ملفات PDF/Word المعتمدة.",
   "landing.close": "إغلاق",
   "landing.applyNow": "قدّم الآن",
   "landing.apply": "قدّم",
@@ -58,7 +64,8 @@ export const ar: Dict = {
   "showcase.heroBadge1": "المستوى 5 — الأحذية على الأرض",
   "showcase.heroBadge2": "إطار دورة 3 سنوات",
   "showcase.heroTitle": "مقترح برنامج FARM STEW لمدة ثلاث سنوات",
-  "showcase.heroDesc": "تجهيز الأسر الريفية والضعيفة بوصفة الحياة الوفيرة: تدريب عملي على الزراعة العضوية والتغذية النباتية والصرف الصحي والمشاريع وتنقية المياه لتحقيق شهادة مجتمعية مستدامة.",
+  "showcase.heroDesc":
+    "تجهيز الأسر الريفية والضعيفة بوصفة الحياة الوفيرة: تدريب عملي على الزراعة العضوية والتغذية النباتية والصرف الصحي والمشاريع وتنقية المياه لتحقيق شهادة مجتمعية مستدامة.",
   "showcase.exploreLink": "استكشف نموذج 3 سنوات والنتائج ↓",
   "showcase.statHouseholds": "العدد المثالي للأسر (HH): 50 لكل مجتمع",
   "showcase.statWeeks": "أسابيع التدريب / سنة",
@@ -75,32 +82,45 @@ export const ar: Dict = {
   "showcase.outcomeLabel": "النتيجة:",
   "showcase.outcome1.title": "1. مكافحة الجوع",
   "showcase.outcome1.problem": "1 من كل 5 أطفال تحت سن 5 يعاني من سوء التغذية الحاد.",
-  "showcase.outcome1.result": "بحلول السنة 3، 100% من السكان المستهدفين يتمتعون بتغذية جيدة بفضل حدائق المطابخ النباتية المتنوعة وأمن البذور.",
+  "showcase.outcome1.result":
+    "بحلول السنة 3، 100% من السكان المستهدفين يتمتعون بتغذية جيدة بفضل حدائق المطابخ النباتية المتنوعة وأمن البذور.",
   "showcase.outcome2.title": "2. إنقاذ الأرواح",
-  "showcase.outcome2.problem": "الأمراض المنقولة بالماء والمرتبطة بالنظافة التي يمكن الوقاية منها تهدد بقاء الأطفال.",
-  "showcase.outcome2.result": "100% من السكان المستهدفين ينجون، خاصة الأطفال حتى سن 5، من خلال صنابير التيبي وتنقية المياه والصرف الصحي.",
+  "showcase.outcome2.problem":
+    "الأمراض المنقولة بالماء والمرتبطة بالنظافة التي يمكن الوقاية منها تهدد بقاء الأطفال.",
+  "showcase.outcome2.result":
+    "100% من السكان المستهدفين ينجون، خاصة الأطفال حتى سن 5، من خلال صنابير التيبي وتنقية المياه والصرف الصحي.",
   "showcase.outcome3.title": "3. التخفيف من الفقر",
   "showcase.outcome3.problem": "ثلثا الفقراء المدقعين هم مزارعون لكفاف العيش بأدوات ادخار محدودة.",
-  "showcase.outcome3.result": "100% من الأسر المسجلة تشارك في جمعيات الادخار والقروى القروضية (VSLA) والمشاريع الصغيرة المربحة.",
+  "showcase.outcome3.result":
+    "100% من الأسر المسجلة تشارك في جمعيات الادخار والقروى القروضية (VSLA) والمشاريع الصغيرة المربحة.",
   "showcase.outcome4.title": "4. استعادة الأمل",
-  "showcase.outcome4.problem": "الاكتئاب والإساءة المنزلية وإدمان المواد والوصمة المتعلقة بالصحة الإنجابية.",
-  "showcase.outcome4.result": "بيوت خالية من العنف، تجمعات أسبوعية، مجموعات النظافة الإنجابية القابلة لإعادة الاستخدام للطالبات، وتقليل الإدمان.",
+  "showcase.outcome4.problem":
+    "الاكتئاب والإساءة المنزلية وإدمان المواد والوصمة المتعلقة بالصحة الإنجابية.",
+  "showcase.outcome4.result":
+    "بيوت خالية من العنف، تجمعات أسبوعية، مجموعات النظافة الإنجابية القابلة لإعادة الاستخدام للطالبات، وتقليل الإدمان.",
   "showcase.outcome5.title": "5. تعزيز الاعتماد على الذات",
-  "showcase.outcome5.problem": "المساعدات الخارجية التقليدية غالبًا ما تخلق الاعتماد وتكسر المبادرة المحلية.",
-  "showcase.outcome5.result": "يظل التقدم المستدام المستمد قائمًا وموثقًا لمدة عامين كاملين بعد شهادة منزل FARM STEW الرسمية.",
+  "showcase.outcome5.problem":
+    "المساعدات الخارجية التقليدية غالبًا ما تخلق الاعتماد وتكسر المبادرة المحلية.",
+  "showcase.outcome5.result":
+    "يظل التقدم المستدام المستمد قائمًا وموثقًا لمدة عامين كاملين بعد شهادة منزل FARM STEW الرسمية.",
   "showcase.cycleHeading": "جدول نشر المدربين لدورة 3 سنوات",
-  "showcase.cycleSub": "نموذج تدريب تدريجي منظم يمكّن مدربًا واحدًا من التأثير على 10 مجتمعات (500 أسرة) على مدى 3 سنوات.",
+  "showcase.cycleSub":
+    "نموذج تدريب تدريجي منظم يمكّن مدربًا واحدًا من التأثير على 10 مجتمعات (500 أسرة) على مدى 3 سنوات.",
   "showcase.submitForCountry": "قدّم مقترحًا لبلدك",
   "showcase.year1.label": "السنة 1 (Y1)",
   "showcase.year1.badge": "4 مجتمعات",
-  "showcase.year1.item1": "يدرّب المدرب <strong>4 مجتمعات</strong> أسبوعيًا (الإثنين، الثلاثاء، الأربعاء، الخميس) لمدة 48 أسبوعًا.",
+  "showcase.year1.item1":
+    "يدرّب المدرب <strong>4 مجتمعات</strong> أسبوعيًا (الإثنين، الثلاثاء، الأربعاء، الخميس) لمدة 48 أسبوعًا.",
   "showcase.year1.item2": "50 أسرة مسجلة لكل مجتمع مع نماذج التزام موقعة.",
   "showcase.year1.item3": "أُجري استبيان أساسي لـ &ge; 40 أسرة لكل مجتمع.",
-  "showcase.year1.item4": "تقييم نهاية العام لمنح الشهادات للأسر التي تستوفي معايير FARM STEW الكاملة.",
+  "showcase.year1.item4":
+    "تقييم نهاية العام لمنح الشهادات للأسر التي تستوفي معايير FARM STEW الكاملة.",
   "showcase.year2.label": "السنة 2 (Y2)",
   "showcase.year2.badge": "7 مجتمعات إجمالاً",
-  "showcase.year2.item1": "يواصل تدريب <strong>4 مجتمعات Y1 يومًا واحدًا/شهر</strong> (المتطوعون يديرون المتابعة الأسبوعية).",
-  "showcase.year2.item2": "يطلق <strong>3 مجتمعات جديدة</strong> (E, F, G) بتدريب أسبوعي (48 زيارة/سنة لكل منها).",
+  "showcase.year2.item1":
+    "يواصل تدريب <strong>4 مجتمعات Y1 يومًا واحدًا/شهر</strong> (المتطوعون يديرون المتابعة الأسبوعية).",
+  "showcase.year2.item2":
+    "يطلق <strong>3 مجتمعات جديدة</strong> (E, F, G) بتدريب أسبوعي (48 زيارة/سنة لكل منها).",
   "showcase.year2.item3": "يتوسع إجمالي المجتمعات النشطة تحت الإشراف إلى 7.",
   "showcase.year3.label": "السنة 3 (Y3)",
   "showcase.year3.badge": "10 مجتمعات إجمالاً",
@@ -109,25 +129,33 @@ export const ar: Dict = {
   "showcase.year3.item3": "يطلق <strong>آخر 3 مجتمعات</strong> (H, I, J) مع 48 تدريبًا أسبوعيًا.",
   "showcase.year3.item4": "تقييم الأثر النهائي ومكافآت <strong>شهادة مجتمعية 80%</strong> الرسمية.",
   "showcase.outputsHeading": "9 مخرجات أساسية للبيوت والمجتمعات المعتمدة",
-  "showcase.outputsSub": "معالم واضحة وقابلة للتحقق تُجمع من خلال سجلات التدريب وعمليات تدقيق الشهادات.",
+  "showcase.outputsSub":
+    "معالم واضحة وقابلة للتحقق تُجمع من خلال سجلات التدريب وعمليات تدقيق الشهادات.",
   "showcase.output1.title": "حدائق المطابخ والمزارع المنتجة",
-  "showcase.output1.desc": "أكوام السماد العضوي والتغطية وحفظ البذور ومشتلات المحاصيل العضوية والأسرّة المزدوجة الحفر.",
+  "showcase.output1.desc":
+    "أكوام السماد العضوي والتغطية وحفظ البذور ومشتلات المحاصيل العضوية والأسرّة المزدوجة الحفر.",
   "showcase.output2.title": "تغذية الطفل والوزن الصحي",
-  "showcase.output2.desc": "MUAC طبيعي، غياب الوذمة الثنائية، عصيدة غنية، والرضاعة الطبيعية حتى سن سنتين.",
+  "showcase.output2.desc":
+    "MUAC طبيعي، غياب الوذمة الثنائية، عصيدة غنية، والرضاعة الطبيعية حتى سن سنتين.",
   "showcase.output3.title": "تحسين النظافة المنزلية",
-  "showcase.output3.desc": "صنابير تيبي فعالة مع الصابون، حفر القمامة، مواقد توفير الطاقة، رفوف الأطباق، ومراحيض نظيفة.",
+  "showcase.output3.desc":
+    "صنابير تيبي فعالة مع الصابون، حفر القمامة، مواقد توفير الطاقة، رفوف الأطباق، ومراحيض نظيفة.",
   "showcase.output4.title": "تنقية المياه الآمنة",
   "showcase.output4.desc": "الغلي، التطهير الشمسي (SODIS)، الترشيح بالفحم، وتخزين المياه المغطى.",
   "showcase.output5.title": "ادخار وقروض القرى (VSLA)",
   "showcase.output5.desc": "مجموعات ادخار مجتمعية رسمية، صناديق استثمار مشتركة، ومسك دفاتر شفاف.",
   "showcase.output6.title": "مشاريع الأسر (IGA)",
-  "showcase.output6.desc": "معالجة فول الصويا، القيمة المضافة الزراعية، تربية الحيوانات الصغيرة، والأعمال العائلية.",
+  "showcase.output6.desc":
+    "معالجة فول الصويا، القيمة المضافة الزراعية، تربية الحيوانات الصغيرة، والأعمال العائلية.",
   "showcase.output7.title": "إدارة النظافة الإنجابية",
-  "showcase.output7.desc": "مجموعات فوطة قابلة للغسل وإعادة الاستخدام للأمهات والطالبات (11-15 سنة) لضمان التعليم المتواصل.",
+  "showcase.output7.desc":
+    "مجموعات فوطة قابلة للغسل وإعادة الاستخدام للأمهات والطالبات (11-15 سنة) لضمان التعليم المتواصل.",
   "showcase.output8.title": "رفاهية الأسرة والسلام",
-  "showcase.output8.desc": "تجمعات إيمان أسبوعية، الاعتدال، بيوت خالية من المواد، وحل النزاعات الإيجابي.",
+  "showcase.output8.desc":
+    "تجمعات إيمان أسبوعية، الاعتدال، بيوت خالية من المواد، وحل النزاعات الإيجابي.",
   "showcase.output9.title": "الاعتماد على الذات المستدام",
-  "showcase.output9.desc": "رصد ربع سنوي مستمر يُظهر الامتثال المستمر للشهادة لمدة عامين بعد التخرج.",
+  "showcase.output9.desc":
+    "رصد ربع سنوي مستمر يُظهر الامتثال المستمر للشهادة لمدة عامين بعد التخرج.",
   "showcase.cat.hunger": "مكافحة الجوع",
   "showcase.cat.disease": "الوقاية من الأمراض",
   "showcase.cat.poverty": "التخفيف من الفقر",
@@ -135,19 +163,24 @@ export const ar: Dict = {
   "showcase.cat.selfreliance": "تعزيز الاعتماد على الذات",
   "showcase.methodologyHeading": "تغيير السلوك والمشاركة المجتمعية",
   "showcase.methodTot": "تدريب المدربين (TOT):",
-  "showcase.methodTotDesc": "شهادة مكثفة على دليل وصفة الحياة الوفيرة، والمهارات التربوية، وإدارة الميدان.",
+  "showcase.methodTotDesc":
+    "شهادة مكثفة على دليل وصفة الحياة الوفيرة، والمهارات التربوية، وإدارة الميدان.",
   "showcase.methodVolunteer": "مشاركة المتطوعين:",
-  "showcase.methodVolunteerDesc": "تعبئة متطوعين محليين اثنين لكل مجتمع للحفاظ على التدريب الأسبوعي بين زيارات المدرب.",
+  "showcase.methodVolunteerDesc":
+    "تعبئة متطوعين محليين اثنين لكل مجتمع للحفاظ على التدريب الأسبوعي بين زيارات المدرب.",
   "showcase.methodEngagement": "المشاركة المجتمعية الكاملة:",
-  "showcase.methodEngagementDesc": "خدمة جميع الناس بغض النظر عن العقيدة أو العرق أو الجنس أو الحالة الزوجية بموجب مذكرات تفاهم موقعة.",
+  "showcase.methodEngagementDesc":
+    "خدمة جميع الناس بغض النظر عن العقيدة أو العرق أو الجنس أو الحالة الزوجية بموجب مذكرات تفاهم موقعة.",
   "showcase.incentivesHeading": "حد الشهادة 80% والمكافآت",
-  "showcase.incentivesDesc": "عندما يصبح <strong>&ge; 80%</strong> من الأسر المسجلة بيوت FARM STEW معتمدة، يحصل المجتمع على اعتراف رسمي ويصبح مؤهلاً لحوافز تطوير رأس المال:",
+  "showcase.incentivesDesc":
+    "عندما يصبح <strong>&ge; 80%</strong> من الأسر المسجلة بيوت FARM STEW معتمدة، يحصل المجتمع على اعتراف رسمي ويصبح مؤهلاً لحوافز تطوير رأس المال:",
   "showcase.incentive1": "آبار محمية",
   "showcase.incentive2": "الشتلات والمشتل",
   "showcase.incentive3": "بيدر الدرس",
   "showcase.incentive4": "مشاريع صغيرة",
   "showcase.ctaHeading": "هل أنت مستعد لتقديم مقترح برنامج الأحذية على الأرض؟",
-  "showcase.ctaDesc": "أكمل نموذج المقترح التفاعلي متعدد الخطوات مع تحديد GPS لكل مجتمع، وتوقعات الأهداف السنوية للأسر، وتصدير PDF/Word معتمد فوري.",
+  "showcase.ctaDesc":
+    "أكمل نموذج المقترح التفاعلي متعدد الخطوات مع تحديد GPS لكل مجتمع، وتوقعات الأهداف السنوية للأسر، وتصدير PDF/Word معتمد فوري.",
   "showcase.ctaButton": "فتح نموذج الطلب",
   "wizard.step": "خطوة",
   "wizard.of": "من",
@@ -210,7 +243,8 @@ export const ar: Dict = {
   "wizard.s6.exportWord": "تصدير Word",
   "wizard.s6.edit": "تعديل المقترح",
   "wizard.s6.success": "تم تقديم المقترح",
-  "wizard.s6.successDesc": "تم استلام مقترح برنامجك لمدة ثلاث سنوات. استخدم الأزرار أدناه لتصدير نسخة رسمية.",
+  "wizard.s6.successDesc":
+    "تم استلام مقترح برنامجك لمدة ثلاث سنوات. استخدم الأزرار أدناه لتصدير نسخة رسمية.",
   "wizard.next": "التالي",
   "wizard.previous": "السابق",
   "wizard.completeStep": "يرجى إكمال الخطوة {step} قبل المتابعة.",
@@ -219,11 +253,14 @@ export const ar: Dict = {
   "wizard.s2.required": "يرجى ملء عنوان المشروع والوصف والأهداف.",
   "wizard.s3.required": "يرجى إدخال قيم ميزانية صالحة (صفر أو موجبة) ومتطلبات التمويل.",
   "wizard.s4.required": "يرجى التأكد من أن كل موقع مستهدف به بلد ومقاطعة ومجتمع مملوء.",
-  "wizard.s3.totalCostHint": "يجب أن تساوي التكلفة الإجمالية للبرنامج مجموع الميزانيات السنوية الثلاث.",
+  "wizard.s3.totalCostHint":
+    "يجب أن تساوي التكلفة الإجمالية للبرنامج مجموع الميزانيات السنوية الثلاث.",
   "wizard.s4.loadingMap": "جاري تحميل الخريطة التفاعلية...",
   "wizard.s4.communityDesc": "وصف المجتمع (السياق الاجتماعي والاقتصادي والمبرر)",
-  "wizard.s4.communityDescPh": "صف وضع الفقر العام والتحديات الاجتماعية والاقتصادية الرئيسية والاحتياجات والنقاط الضعيفة المحددة لهذا المجتمع، ولماذا تدخل FARM STEW ضروري...",
-  "wizard.s4.communityDescHint": "يدعم هذا السياق الرعاية وجمع التمويل وتعبئة الموارد لهذا المجتمع.",
+  "wizard.s4.communityDescPh":
+    "صف وضع الفقر العام والتحديات الاجتماعية والاقتصادية الرئيسية والاحتياجات والنقاط الضعيفة المحددة لهذا المجتمع، ولماذا تدخل FARM STEW ضروري...",
+  "wizard.s4.communityDescHint":
+    "يدعم هذا السياق الرعاية وجمع التمويل وتعبئة الموارد لهذا المجتمع.",
   "wizard.submitting": "جاري تقديم المقترح...",
   "wizard.submitProposal": "تقديم المقترح الرسمي",
   "wizard.s6.pdfTitle": "PDF رسمي من FARM STEW",
@@ -248,7 +285,8 @@ export const ar: Dict = {
   "nav.settings": "الإعدادات",
   "nav.search": "البحث عن مقترحات، مجتمعات، أسر...",
   "dash.title": "لوحة المعلومات التنفيذية",
-  "dash.subtitle": "FARM STEW International — نظام إدارة البرامج المتكامل وتأثير المجتمعي عبر 6 بلدان.",
+  "dash.subtitle":
+    "FARM STEW International — نظام إدارة البرامج المتكامل وتأثير المجتمعي عبر 6 بلدان.",
   "dash.generateReports": "إنشاء التقارير",
   "dash.newProposal": "مقترح جديد",
   "dash.activeProgrammes": "البرامج النشطة",
@@ -342,7 +380,8 @@ export const ar: Dict = {
   "reports.exporting": "جاري التصدير",
   "reports.downloadDesc": "سيبدأ تنزيل الملف تلقائيًا.",
   "users.title": "إدارة المستخدمين والأدوار",
-  "users.subtitle2": "إدارة الوصول إلى النظام وتعيين الأدوار التشغيلية الدولية والتحكم في تعيينات البلدان.",
+  "users.subtitle2":
+    "إدارة الوصول إلى النظام وتعيين الأدوار التشغيلية الدولية والتحكم في تعيينات البلدان.",
   "users.roles": "9 أدوار للنظام",
   "users.add": "إضافة / دعوة مستخدم",
   "users.totalUsers": "إجمالي المستخدمين",
@@ -358,7 +397,8 @@ export const ar: Dict = {
   "users.filterRole2": "تصفية حسب الدور:",
   "users.allRoles": "كل الأدوار",
   "users.systemUsers": "مستخدمو النظام",
-  "users.youFullPriv2": "لديك صلاحيات Superadmin كاملة لإضافة أو تحديث أو تفعيل أو إزالة أي حساب مستخدم.",
+  "users.youFullPriv2":
+    "لديك صلاحيات Superadmin كاملة لإضافة أو تحديث أو تفعيل أو إزالة أي حساب مستخدم.",
   "users.showingTeam": "عرض أعضاء الفريق المصرّح لهم المسجلين عبر بلدان FARM STEW.",
   "users.initialSuperadmin": "Superadmin الأولي",
   "users.active": "نشط",
@@ -369,7 +409,8 @@ export const ar: Dict = {
   "users.noUsers": "لا يوجد مستخدمون يطابقون معايير البحث.",
   "users.editUser": "تعديل المستخدم والدور",
   "users.addNew": "إضافة مستخدم نظام جديد",
-  "users.dialogDesc": "تكوين تفاصيل حساب المستخدم وتعيين أحد أدوار FARM STEW التسعة وتعيين اختصاص البلد.",
+  "users.dialogDesc":
+    "تكوين تفاصيل حساب المستخدم وتعيين أحد أدوار FARM STEW التسعة وتعيين اختصاص البلد.",
   "users.fullName": "الاسم الكامل",
   "users.fullNamePh": "مثال Grace Mwale",
   "users.emailAddress": "عنوان البريد الإلكتروني",
@@ -435,7 +476,8 @@ export const ar: Dict = {
   "surveys.pendingSync": "مزامنة معلقة",
   "surveys.fieldSources": "مصادر الميدان",
   "surveys.connectedForms": "نماذج المسح المتصلة",
-  "surveys.connectedFormsDesc": "نماذج منشورة للعدادين الميدانيين لجمع بيانات الأسر والمجتمعات دون اتصال.",
+  "surveys.connectedFormsDesc":
+    "نماذج منشورة للعدادين الميدانيين لجمع بيانات الأسر والمجتمعات دون اتصال.",
   "surveys.formIdLabel": "معرف النموذج",
   "surveys.submissions": "مقدمات",
   "surveys.program": "البرنامج",
@@ -477,7 +519,8 @@ export const ar: Dict = {
   "reminders.failed": "فشل",
   "reminders.channels": "القنوات",
   "reminders.queue": "قائمة التذكيرات",
-  "reminders.queueDesc": "جميع التذكيرات المجدولة والمُرسلة عبر البرامج. في الإنتاج يتم إرسالها عبر Twilio / Africa's Talking / WhatsApp Cloud API.",
+  "reminders.queueDesc":
+    "جميع التذكيرات المجدولة والمُرسلة عبر البرامج. في الإنتاج يتم إرسالها عبر Twilio / Africa's Talking / WhatsApp Cloud API.",
   "reminders.provider": "المزود",
   "reminders.sent": "أُرسل",
   "reminders.sentToast": "تم إرسال التذكير",
@@ -491,7 +534,8 @@ export const ar: Dict = {
   "session.lockedTitle": "تم قفل الجلسة",
   "session.lockedDesc": "تم تسجيل خروجك بسبب عدم النشاط. يرجى تسجيل الدخول مرة أخرى للمتابعة.",
   "session.signInAgain": "تسجيل الدخول مرة أخرى",
-  "session.timeoutWarning": "ستنتهي صلاحية جلستك خلال {minutes} دقيقة بسبب عدم النشاط. واصل العمل للبقاء مسجلاً.",
+  "session.timeoutWarning":
+    "ستنتهي صلاحية جلستك خلال {minutes} دقيقة بسبب عدم النشاط. واصل العمل للبقاء مسجلاً.",
   "session.timeoutWarningTitle": "هل ما زلت موجودًا؟",
   "session.extend": "البقاء مسجلاً",
   "communities.title": "المجتمعات والأسر",
@@ -505,25 +549,28 @@ export const ar: Dict = {
   "communities.empty": "لا توجد مجتمعات مسجلة بعد",
   "communities.emptyDesc": "ستظهر المجتمعات هنا بمجرد اعتماد المقترحات وبدء التنفيذ.",
   "communities.loading": "جاري تحميل المجتمعات…",
+  "proposals.archived": "مؤرشف",
+  "proposals.locationsCount": "مواقع",
   "detect.bannerTitle": "اكتشفنا لغتك المفضلة",
   "detect.bannerDesc": "متصفحك مضبوط على {language}. هل تريد تبديل المنصة إلى هذه اللغة؟",
   "detect.useLanguage": "استخدام {language}",
   "detect.keepCurrent": "الإبقاء على {language}",
   "detect.detected": "تم اكتشاف",
   "offline.ready": "حزمة اللغة متاحة دون اتصال",
-  "offline.readyDesc": "القاموس النشط مخزّن مؤقتًا على هذا الجهاز للاستخدام الميداني ذي النطاق الترددي المنخفض.",
+  "offline.readyDesc":
+    "القاموس النشط مخزّن مؤقتًا على هذا الجهاز للاستخدام الميداني ذي النطاق الترددي المنخفض.",
   "offline.caching": "جاري التخزين المؤقت لحزمة اللغة…",
   "offline.cachedAt": "تم التخزين المؤقت دون اتصال في {date}",
   "offline.refresh": "تحديث ذاكرة التخزين المؤقت دون اتصال",
   "reports.preview": "معاينة",
   "reports.previewTitle": "معاينة الترجمة جنبًا إلى جنب",
-  "reports.previewDesc": "راجع محتوى التقرير بالإنجليزية جنبًا إلى جنب مع اللغة المحددة قبل التصدير إلى PDF أو Word.",
+  "reports.previewDesc":
+    "راجع محتوى التقرير بالإنجليزية جنبًا إلى جنب مع اللغة المحددة قبل التصدير إلى PDF أو Word.",
   "reports.englishColumn": "الإنجليزية (المصدر)",
   "reports.translatedColumn": "{language} (الترجمة)",
   "reports.closePreview": "إغلاق المعاينة",
   "reports.exportPdf": "تصدير PDF",
   "reports.exportWord": "تصدير Word",
-  "reports.exportExcel": "Excel",
   "reports.reportType": "النوع",
   "reports.generating": "جاري إنشاء المستند…",
   "reports.generated": "تم تصدير التقرير",
@@ -546,16 +593,14 @@ export const ar: Dict = {
   "reports.trainer": "تقرير أداء المدرب الميداني",
   "reports.trainerDesc": "مشاركة المدرب وزيارات المجتمع ومقاييس الأنشطة.",
   "reports.typeOperational": "تشغيلي",
-  "reports.typeME": "M&E",
   "reports.typeAnnual": "سنوي",
   "reports.typeFinancial": "مالي",
   "reports.typeCertification": "شهادة",
-  "reports.typeHR": "HR",
   "notifications.unread": "غير مقروء",
-  "notifications.subtitle": "جميع تنبيهات نشاط النظام — موافقات المقترحات ومزامنة المسوحات والتذكيرات ودعوات المستخدمين.",
-  "notifications.feedDesc": "تغذية نشاط في الوقت الفعلي. تظهر الإدخالات الجديدة تلقائيًا مع معالجة المقترحات والمسوحات والتذكيرات.",
-  "proposals.archived": "مؤرشف",
-  "proposals.locationsCount": "مواقع",
+  "notifications.subtitle":
+    "جميع تنبيهات نشاط النظام — موافقات المقترحات ومزامنة المسوحات والتذكيرات ودعوات المستخدمين.",
+  "notifications.feedDesc":
+    "تغذية نشاط في الوقت الفعلي. تظهر الإدخالات الجديدة تلقائيًا مع معالجة المقترحات والمسوحات والتذكيرات.",
   "np.createTitle": "إنشاء مقترح برنامج جديد",
   "np.documentSubtitle": "مستند مقترح FARM STEW ثلاثي السنوات رقمي",
   "np.saving": "جاري الحفظ...",
@@ -579,18 +624,16 @@ export const ar: Dict = {
   "np.country": "البلد",
   "np.district": "المقاطعة",
   "np.community": "المجتمع",
-  "np.gpsMapPicker": "GPS Map Picker",
   "np.loadingMap": "جاري تحميل الخريطة...",
   "np.generalObjective": "الهدف العام للبرنامج",
   "np.targetPopulation": "وصف السكان المستهدفين",
-  "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
   "shell.tagline": "إدارة البرامج المتكاملة",
   "shell.openMenu": "فتح القائمة",
   "shell.toggleTheme": "تبديل المظهر",
   "shell.loginPortal": "تسجيل الدخول إلى بوابة النظام",
   "shell.portalLoginRequired": "مطلوب تسجيل الدخول إلى بوابة FARM STEW",
-  "shell.portalLoginDesc": "لوحة المعلومات والوحدات التشغيلية وضوابط المستخدم محمية. سجّل الدخول باستخدام بيانات الاعتماد المصرّح بها.",
+  "shell.portalLoginDesc":
+    "لوحة المعلومات والوحدات التشغيلية وضوابط المستخدم محمية. سجّل الدخول باستخدام بيانات الاعتماد المصرّح بها.",
   "shell.proceedLogin": "المتابعة لتسجيل الدخول",
   "shell.returnPublic": "← العودة إلى طلب التقديم العام",
   "impl.activeActivitiesTitle": "الأنشطة الميدانية النشطة",
@@ -650,13 +693,13 @@ export const ar: Dict = {
   "reminders.communityLabel": "المجتمع (اختياري)",
   "reminders.messageLabel": "الرسالة",
   "reminders.queueTitle": "قائمة التذكيرات",
-  "reminders.queueDesc2": "جميع التذكيرات المجدولة والمُرسلة عبر البرامج. في الإنتاج يتم إرسالها عبر Twilio / Africa's Talking / WhatsApp Cloud API.",
+  "reminders.queueDesc2":
+    "جميع التذكيرات المجدولة والمُرسلة عبر البرامج. في الإنتاج يتم إرسالها عبر Twilio / Africa's Talking / WhatsApp Cloud API.",
   "reminders.coachingVisit": "زيارة تدريب",
   "reminders.vslaMeeting": "اجتماع VSLA",
   "reminders.trainingSession": "جلسة تدريب",
   "reminders.certification": "شهادة",
   "reminders.other": "أخرى",
-  "reminders.communityPh2": "Chinsapo",
   "surveys.connectTitle2": "ربط نموذج KoboToolbox / ODK",
   "surveys.connectDesc2": "مزامنة نموذج جمع ميداني موجود للعدادين دون اتصال.",
   "surveys.surveyNameLabel": "اسم المسح",
@@ -669,7 +712,8 @@ export const ar: Dict = {
   "surveys.descLabel": "الوصف (اختياري)",
   "surveys.descPh3": "ماذا يجمع هذا النموذج؟",
   "surveys.connectedFormsTitle": "نماذج المسح المتصلة",
-  "surveys.connectedFormsDesc2": "نماذج منشورة للعدادين الميدانيين لجمع بيانات الأسر والمجتمعات دون اتصال.",
+  "surveys.connectedFormsDesc2":
+    "نماذج منشورة للعدادين الميدانيين لجمع بيانات الأسر والمجتمعات دون اتصال.",
   "surveys.recentSubsTitle": "مقدمات المسح الأخيرة",
   "surveys.recentSubsDesc2": "أحدث السجلات المتزامنة من الأجهزة الميدانية",
   "surveys.programLabel": "البرنامج:",

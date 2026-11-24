@@ -1,4 +1,5 @@
-// FARM STEW IMPACT360 — bn dictionary (complete, full coverage)
+// FARM STEW IMPACT360 — bn dictionary (Bengali, full coverage)
+// Auto-generated from scripts/translations/bn-full.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const bn: Dict = {
@@ -8,12 +9,14 @@ export const bn: Dict = {
   "brand.tagline.short": "সমন্বিত প্রোগ্রাম ব্যবস্থাপনা",
   "brand.international": "FARM STEW International",
   "brand.acronym": "কৃষি, মনোভাব, বিশ্রাম, খাবার, স্যানিটেশন, সংযম, উদ্যোগ, পানি",
-  "brand.outcomes": "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
+  "brand.outcomes":
+    "Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance",
   "brand.internationalNgo": "আন্তর্জাতিক NGO প্ল্যাটফর্ম",
   "auth.portalLogin": "সিস্টেম পোর্টাল লগইন",
   "auth.proceedLogin": "লগইন এগিয়ে যান",
   "auth.loginRequired": "FARM STEW পোর্টাল লগইন আবশ্যক",
-  "auth.loginRequiredDesc": "ড্যাশবোর্ড, পরিচালনা মডিউল এবং ব্যবহারকারী নিয়ন্ত্রণ সুরক্ষিত। আপনার অনুমোদিত প্রমাণপত্র দিয়ে সাইন ইন করুন।",
+  "auth.loginRequiredDesc":
+    "ড্যাশবোর্ড, পরিচালনা মডিউল এবং ব্যবহারকারী নিয়ন্ত্রণ সুরক্ষিত। আপনার অনুমোদিত প্রমাণপত্র দিয়ে সাইন ইন করুন।",
   "auth.returnPublic": "← প্রতিষ্ঠানিক আবেদনে ফিরে যান",
   "auth.signIn": "সাইন ইন",
   "auth.signOut": "সাইন আউট",
@@ -37,7 +40,8 @@ export const bn: Dict = {
   "auth.heroLine1": "ক্ষুধার বিরুদ্ধে লড়াই।",
   "auth.heroLine2": "জীবন বাঁচান।",
   "auth.heroLine3": "আশা ফিরিয়ে আনুন।",
-  "auth.heroDesc": "তিন বছরের প্রোগ্রাম প্রস্তাব, সামুদায়িক সম্পৃক্ততা, পরিবার সনদপ্রদান, পর্যবেক্ষণ, বাজেট ও প্রতিবেদন পরিচালনা — দেশ, জেলা ও সম্প্রদায় জুড়ে।",
+  "auth.heroDesc":
+    "তিন বছরের প্রোগ্রাম প্রস্তাব, সামুদায়িক সম্পৃক্ততা, পরিবার সনদপ্রদান, পর্যবেক্ষণ, বাজেট ও প্রতিবেদন পরিচালনা — দেশ, জেলা ও সম্প্রদায় জুড়ে।",
   "auth.statCountries": "দেশ",
   "auth.statCommunities": "সম্প্রদায়",
   "auth.statHouseholds": "পরিবার",
@@ -45,11 +49,13 @@ export const bn: Dict = {
   "auth.passwordLabel": "পাসওয়ার্ড",
   "landing.subtitle": "তিন বছরের প্রোগ্রাম প্রস্তাব আবেদন",
   "landing.title": "FARM STEW প্রোগ্রাম আবেদন",
-  "landing.description": "Boots on the Ground হস্তক্ষেপের জন্য ডিজিটাইজড প্রস্তাব এন্ট্রি। প্রোগ্রামের বিবরণ জমা দিন, লক্ষ্য সম্প্রদায়ের জন্য GPS কোঅর্ডিনেট পিং করুন, এবং সনদপ্রাপ্ত PDF ও Word নথি তৈরি করুন।",
+  "landing.description":
+    "Boots on the Ground হস্তক্ষেপের জন্য ডিজিটাইজড প্রস্তাব এন্ট্রি। প্রোগ্রামের বিবরণ জমা দিন, লক্ষ্য সম্প্রদায়ের জন্য GPS কোঅর্ডিনেট পিং করুন, এবং সনদপ্রাপ্ত PDF ও Word নথি তৈরি করুন।",
   "landing.footerOrg": "FARM STEW International • প্রোগ্রাম ব্যবস্থাপনা ও প্রস্তাব সিস্টেম",
   "landing.wizardBadge": "ইন্টারঅ্যাক্টিভ প্রস্তাব উইজার্ড",
   "landing.formTitle": "FARM STEW প্রোগ্রাম আবেদন ফর্ম",
-  "landing.formDesc": "সকল বিভাগ পূরণ করুন, লক্ষ্য সম্প্রদায়ের জন্য GPS কোঅর্ডিনেট পিং করুন, এবং সনদপ্রাপ্ত PDF/Word এক্সপোর্ট ডাউনলোড করুন।",
+  "landing.formDesc":
+    "সকল বিভাগ পূরণ করুন, লক্ষ্য সম্প্রদায়ের জন্য GPS কোঅর্ডিনেট পিং করুন, এবং সনদপ্রাপ্ত PDF/Word এক্সপোর্ট ডাউনলোড করুন।",
   "landing.close": "বন্ধ করুন",
   "landing.applyNow": "এখন আবেদন করুন",
   "landing.apply": "আবেদন",
@@ -58,7 +64,8 @@ export const bn: Dict = {
   "showcase.heroBadge1": "স্তর ৫ — মাটিতে বুট",
   "showcase.heroBadge2": "৩-বছরের চক্র কাঠামো",
   "showcase.heroTitle": "FARM STEW তিন বছরের প্রোগ্রাম প্রস্তাব",
-  "showcase.heroDesc": "গ্রামীণ ও দুর্বল পরিবারকে প্রাচুর্যময় জীবনের রেসিপি দিয়ে সজ্জিত করা: জৈব কৃষি, উদ্ভিদ-ভিত্তিক পুষ্টি, স্যানিটেশন, উদ্যোগ এবং জল শোধনে ব্যবহারিক প্রশিক্ষণ যাতে টেকসই সামুদায়িক সনদপ্রদান অর্জিত হয়।",
+  "showcase.heroDesc":
+    "গ্রামীণ ও দুর্বল পরিবারকে প্রাচুর্যময় জীবনের রেসিপি দিয়ে সজ্জিত করা: জৈব কৃষি, উদ্ভিদ-ভিত্তিক পুষ্টি, স্যানিটেশন, উদ্যোগ এবং জল শোধনে ব্যবহারিক প্রশিক্ষণ যাতে টেকসই সামুদায়িক সনদপ্রদান অর্জিত হয়।",
   "showcase.exploreLink": "৩-বছরের মডেল ও ফলাফল অন্বেষণ করুন ↓",
   "showcase.statHouseholds": "আদর্শ পরিবার সংখ্যা (HH): প্রতি সম্প্রদায়ে ৫০টি",
   "showcase.statWeeks": "বছরে কোচিং সপ্তাহ",
@@ -70,64 +77,90 @@ export const bn: Dict = {
   "showcase.sectionMethodology": "বিভাগ ১৩: পদ্ধতিবিদ্যা",
   "showcase.sectionIncentives": "বিভাগ ১৩.৭: সনদপ্রাপ্ত সম্প্রদায়ের উৎসাহ",
   "showcase.outcomesHeading": "টেকসই রূপান্তরের ৫টি মূল স্তম্ভ",
-  "showcase.outcomesSub": "প্রতিটি নিবন্ধিত পরিবারে কঠোর ভিত্তি-স্তর ও অন্তিম মূল্যায়নের মাধ্যমে পরিমাপকৃত।",
+  "showcase.outcomesSub":
+    "প্রতিটি নিবন্ধিত পরিবারে কঠোর ভিত্তি-স্তর ও অন্তিম মূল্যায়নের মাধ্যমে পরিমাপকৃত।",
   "showcase.problemLabel": "সমস্যা:",
   "showcase.outcomeLabel": "ফলাফল:",
   "showcase.outcome1.title": "১. ক্ষুধার বিরুদ্ধে লড়াই",
   "showcase.outcome1.problem": "৫ বছরের কম বয়সী ৫টি শিশুর মধ্যে ১টি গুরুতর অপুষ্টিতে ভোগে।",
-  "showcase.outcome1.result": "তৃতীয় বছরের মধ্যে, লক্ষ্য জনগোষ্ঠীর ১০০% বৈচিত্র্যময় উদ্ভিদ-ভিত্তিক রান্নাঘরের বাগান ও বীজ নিরাপত্তার মাধ্যমে সুপুষ্টিত।",
+  "showcase.outcome1.result":
+    "তৃতীয় বছরের মধ্যে, লক্ষ্য জনগোষ্ঠীর ১০০% বৈচিত্র্যময় উদ্ভিদ-ভিত্তিক রান্নাঘরের বাগান ও বীজ নিরাপত্তার মাধ্যমে সুপুষ্টিত।",
   "showcase.outcome2.title": "২. জীবন বাঁচান",
-  "showcase.outcome2.problem": "প্রতিরোধযোগ্য জলবাহিত ও স্যানিটেশন-সম্পর্কিত রোগ শিশুর বেঁচে থাকাকে হুমকির মুখে ফেলে।",
-  "showcase.outcome2.result": "টিপি-ট্যাপ, জল শোধন ও স্যানিটেশনের মাধ্যমে লক্ষ্য জনগোষ্ঠীর ১০০% বেঁচে থাকে, বিশেষত ৫ বছর বয়স পর্যন্ত শিশুরা।",
+  "showcase.outcome2.problem":
+    "প্রতিরোধযোগ্য জলবাহিত ও স্যানিটেশন-সম্পর্কিত রোগ শিশুর বেঁচে থাকাকে হুমকির মুখে ফেলে।",
+  "showcase.outcome2.result":
+    "টিপি-ট্যাপ, জল শোধন ও স্যানিটেশনের মাধ্যমে লক্ষ্য জনগোষ্ঠীর ১০০% বেঁচে থাকে, বিশেষত ৫ বছর বয়স পর্যন্ত শিশুরা।",
   "showcase.outcome3.title": "৩. দারিদ্র্য লাঘব",
-  "showcase.outcome3.problem": "চরম দরিদ্রের দুই-তৃতীয়াংশ জীবিকা-নির্ভর কৃষক যাদের সীমিত সঞ্চয় সুবিধা রয়েছে।",
-  "showcase.outcome3.result": "নিবন্ধিত পরিবারের ১০০% গ্রামীণ সঞ্চয় ও ঋণ সমিতি (VSLA) এবং লাভজনক ক্ষুদ্র-উদ্যোগে অংশগ্রহণ করে।",
+  "showcase.outcome3.problem":
+    "চরম দরিদ্রের দুই-তৃতীয়াংশ জীবিকা-নির্ভর কৃষক যাদের সীমিত সঞ্চয় সুবিধা রয়েছে।",
+  "showcase.outcome3.result":
+    "নিবন্ধিত পরিবারের ১০০% গ্রামীণ সঞ্চয় ও ঋণ সমিতি (VSLA) এবং লাভজনক ক্ষুদ্র-উদ্যোগে অংশগ্রহণ করে।",
   "showcase.outcome4.title": "৪. আশা ফিরিয়ে আনুন",
-  "showcase.outcome4.problem": "বিষণ্ণতা, গার্হস্থ্য নির্যাতন, মাদকাসক্তি এবং ঋতুস্রাব-সম্পর্কিত সামাজিক কলঙ্ক।",
-  "showcase.outcome4.result": "সহিংসতামুক্ত ঘর, সাপ্তাহিক সহবত্স, বিদ্যালয়ের ছাত্রীদের জন্য পুনঃব্যবহারযোগ্য ঋতুস্রাব-স্বাস্থ্য কিট এবং হ্রাসকৃত মাদকাসক্তি।",
+  "showcase.outcome4.problem":
+    "বিষণ্ণতা, গার্হস্থ্য নির্যাতন, মাদকাসক্তি এবং ঋতুস্রাব-সম্পর্কিত সামাজিক কলঙ্ক।",
+  "showcase.outcome4.result":
+    "সহিংসতামুক্ত ঘর, সাপ্তাহিক সহবত্স, বিদ্যালয়ের ছাত্রীদের জন্য পুনঃব্যবহারযোগ্য ঋতুস্রাব-স্বাস্থ্য কিট এবং হ্রাসকৃত মাদকাসক্তি।",
   "showcase.outcome5.title": "৫. আত্মনির্ভরতা প্রচার",
-  "showcase.outcome5.problem": "ঐতিহ্যবাহী বাহ্যিক সাহায্য প্রায়শই নির্ভরতা সৃষ্টি করে এবং স্থানীয় উদ্যোগ ভেঙে দেয়।",
-  "showcase.outcome5.result": "পরিমাপকৃত টেকসই অগ্রগতি আনুষ্ঠানিক FARM STEW হোম সনদপ্রদানের ২ বছর পরেও সক্রিয় ও নথিভুক্ত থাকে।",
+  "showcase.outcome5.problem":
+    "ঐতিহ্যবাহী বাহ্যিক সাহায্য প্রায়শই নির্ভরতা সৃষ্টি করে এবং স্থানীয় উদ্যোগ ভেঙে দেয়।",
+  "showcase.outcome5.result":
+    "পরিমাপকৃত টেকসই অগ্রগতি আনুষ্ঠানিক FARM STEW হোম সনদপ্রদানের ২ বছর পরেও সক্রিয় ও নথিভুক্ত থাকে।",
   "showcase.cycleHeading": "৩-বছরের চক্র প্রশিক্ষক নিযুক্তি সূচি",
-  "showcase.cycleSub": "কাঠামোগত অগ্রগামী কোচিং মডেল যা ১ জন প্রশিক্ষককে ৩ বছরে ১০টি সম্প্রদায়ে (৫০০ পরিবার) প্রভাব ফেলতে সক্ষম করে।",
+  "showcase.cycleSub":
+    "কাঠামোগত অগ্রগামী কোচিং মডেল যা ১ জন প্রশিক্ষককে ৩ বছরে ১০টি সম্প্রদায়ে (৫০০ পরিবার) প্রভাব ফেলতে সক্ষম করে।",
   "showcase.submitForCountry": "আপনার দেশের জন্য প্রস্তাব জমা দিন",
   "showcase.year1.label": "বছর ১ (Y1)",
   "showcase.year1.badge": "৪টি সম্প্রদায়",
-  "showcase.year1.item1": "প্রশিক্ষক সাপ্তাহিক <strong>৪টি সম্প্রদায়</strong>কে কোচিং দেন (সোম, মঙ্গল, বুধ, বৃহস্পতি) ৪৮ সপ্তাহের জন্য।",
+  "showcase.year1.item1":
+    "প্রশিক্ষক সাপ্তাহিক <strong>৪টি সম্প্রদায়</strong>কে কোচিং দেন (সোম, মঙ্গল, বুধ, বৃহস্পতি) ৪৮ সপ্তাহের জন্য।",
   "showcase.year1.item2": "প্রতি সম্প্রদায়ে ৫০টি পরিবার প্রতিশ্রুতিপত্র স্বাক্ষরসহ নিবন্ধিত।",
   "showcase.year1.item3": "প্রতি সম্প্রদায়ে &ge; ৪০টি পরিবারে ভিত্তি-স্তর জরিপ পরিচালিত।",
-  "showcase.year1.item4": "বছর-শেষ মূল্যায়ন যাতে সম্পূর্ণ FARM STEW মানদণ্ড পূরণকারী পরিবার সনদপ্রদান করা যায়।",
+  "showcase.year1.item4":
+    "বছর-শেষ মূল্যায়ন যাতে সম্পূর্ণ FARM STEW মানদণ্ড পূরণকারী পরিবার সনদপ্রদান করা যায়।",
   "showcase.year2.label": "বছর ২ (Y2)",
   "showcase.year2.badge": "মোট ৭টি সম্প্রদায়",
-  "showcase.year2.item1": "Y1-এর <strong>৪টি সম্প্রদায়কে মাসে ১ দিন</strong> কোচিং চালিয়ে যান (স্বেচ্ছাসেবকরা সাপ্তাহিক ফলো-আপ পরিচালনা করেন)।",
-  "showcase.year2.item2": "<strong>৩টি নতুন সম্প্রদায়</strong> (E, F, G) সাপ্তাহিক প্রশিক্ষণ শুরু (প্রতিটিতে বছরে ৪৮ ভিজিট)।",
+  "showcase.year2.item1":
+    "Y1-এর <strong>৪টি সম্প্রদায়কে মাসে ১ দিন</strong> কোচিং চালিয়ে যান (স্বেচ্ছাসেবকরা সাপ্তাহিক ফলো-আপ পরিচালনা করেন)।",
+  "showcase.year2.item2":
+    "<strong>৩টি নতুন সম্প্রদায়</strong> (E, F, G) সাপ্তাহিক প্রশিক্ষণ শুরু (প্রতিটিতে বছরে ৪৮ ভিজিট)।",
   "showcase.year2.item3": "তত্ত্বাবধানের অধীনে মোট সক্রিয় সম্প্রদায় ৭টিতে পরিণত হয়।",
   "showcase.year3.label": "বছর ৩ (Y3)",
   "showcase.year3.badge": "মোট ১০টি সম্প্রদায়",
   "showcase.year3.item1": "Y1 সম্প্রদায়গুলি টেকসইতা পরীক্ষার জন্য প্রতি ৩ মাসে একবার পরিদর্শন।",
   "showcase.year3.item2": "Y2 সম্প্রদায়গুলি মাসে ১ দিন পরিদর্শন।",
-  "showcase.year3.item3": "<strong>শেষ ৩টি সম্প্রদায়</strong> (H, I, J) ৪৮টি সাপ্তাহিক প্রশিক্ষণে শুরু।",
-  "showcase.year3.item4": "অন্তিম প্রভাব মূল্যায়ন ও আনুষ্ঠানিক <strong>৮০% সামুদায়িক সনদপ্রদান</strong> পুরস্কার।",
+  "showcase.year3.item3":
+    "<strong>শেষ ৩টি সম্প্রদায়</strong> (H, I, J) ৪৮টি সাপ্তাহিক প্রশিক্ষণে শুরু।",
+  "showcase.year3.item4":
+    "অন্তিম প্রভাব মূল্যায়ন ও আনুষ্ঠানিক <strong>৮০% সামুদায়িক সনদপ্রদান</strong> পুরস্কার।",
   "showcase.outputsHeading": "সনদপ্রাপ্ত ঘর ও সম্প্রদায়ের জন্য ৯টি মূল ফলাফল",
-  "showcase.outputsSub": "প্রশিক্ষণ রেকর্ড ও সনদপ্রদান নিরীক্ষার মাধ্যমে সংগৃহীত সুস্পষ্ট, যাচাইযোগ্য মাইলফল।",
+  "showcase.outputsSub":
+    "প্রশিক্ষণ রেকর্ড ও সনদপ্রদান নিরীক্ষার মাধ্যমে সংগৃহীত সুস্পষ্ট, যাচাইযোগ্য মাইলফল।",
   "showcase.output1.title": "উৎপাদনশীল রান্নাঘর বাগান ও খামার",
-  "showcase.output1.desc": "কম্পোস্ট স্তূপ, মালচিং, বীজ সংরক্ষণ, জৈব ফসল নার্সারি এবং দ্বৈত-খনন বিছানা।",
+  "showcase.output1.desc":
+    "কম্পোস্ট স্তূপ, মালচিং, বীজ সংরক্ষণ, জৈব ফসল নার্সারি এবং দ্বৈত-খনন বিছানা।",
   "showcase.output2.title": "শিশু পুষ্টি ও স্বাস্থ্যকর ওজন",
-  "showcase.output2.desc": "স্বাভাবিক MUAC, দ্বিপাক্ষিক ইডিমার অনুপস্থিতি, সমৃদ্ধ জাউ এবং দুই বছর বয়স পর্যন্ত স্তন্যপান।",
+  "showcase.output2.desc":
+    "স্বাভাবিক MUAC, দ্বিপাক্ষিক ইডিমার অনুপস্থিতি, সমৃদ্ধ জাউ এবং দুই বছর বয়স পর্যন্ত স্তন্যপান।",
   "showcase.output3.title": "উন্নত গৃহস্থ স্বাস্থ্যবিধি",
-  "showcase.output3.desc": "সাবানসহ কার্যকর টিপি-ট্যাপ, আবর্জনা গর্ত, শক্তি-সাশ্রয়ী চুলা, থালা-বাসন র‍্যাক এবং পরিচ্ছন্ন শৌচাগার।",
+  "showcase.output3.desc":
+    "সাবানসহ কার্যকর টিপি-ট্যাপ, আবর্জনা গর্ত, শক্তি-সাশ্রয়ী চুলা, থালা-বাসন র‍্যাক এবং পরিচ্ছন্ন শৌচাগার।",
   "showcase.output4.title": "নিরাপদ জল শোধন",
-  "showcase.output4.desc": "সিদ্ধকরণ, সৌর নির্স্রাবন (SODIS), চারকোল পরিশ্রাবন এবং ঢাকা জল সংরক্ষণ।",
+  "showcase.output4.desc":
+    "সিদ্ধকরণ, সৌর নির্স্রাবন (SODIS), চারকোল পরিশ্রাবন এবং ঢাকা জল সংরক্ষণ।",
   "showcase.output5.title": "গ্রামীণ সঞ্চয় ও ঋণ (VSLA)",
-  "showcase.output5.desc": "আনুষ্ঠানিক সামুদায়িক সঞ্চয় গোষ্ঠী, অংশীদারি বিনিয়োগ তহবিল এবং স্বচ্ছ হিসাব সংরক্ষণ।",
+  "showcase.output5.desc":
+    "আনুষ্ঠানিক সামুদায়িক সঞ্চয় গোষ্ঠী, অংশীদারি বিনিয়োগ তহবিল এবং স্বচ্ছ হিসাব সংরক্ষণ।",
   "showcase.output6.title": "গৃহস্থ উদ্যোগ (IGA)",
-  "showcase.output6.desc": "সয়াবিন প্রক্রিয়াজাতকরণ, কৃষি মূল্য-সংযোজন, ক্ষুদ্র পশুপালন এবং পারিবারিক ব্যবসা।",
+  "showcase.output6.desc":
+    "সয়াবিন প্রক্রিয়াজাতকরণ, কৃষি মূল্য-সংযোজন, ক্ষুদ্র পশুপালন এবং পারিবারিক ব্যবসা।",
   "showcase.output7.title": "ঋতুস্রাব স্বাস্থ্যবিধি ব্যবস্থাপনা",
-  "showcase.output7.desc": "মাতা ও বিদ্যালয়ের ছাত্রীদের (১১–১৫ বছর) জন্য পুনঃব্যবহারযোগ্য ধোয়া প্যাড কিট যা নিরবচ্ছিন্ন শিক্ষা নিশ্চিত করে।",
+  "showcase.output7.desc":
+    "মাতা ও বিদ্যালয়ের ছাত্রীদের (১১–১৫ বছর) জন্য পুনঃব্যবহারযোগ্য ধোয়া প্যাড কিট যা নিরবচ্ছিন্ন শিক্ষা নিশ্চিত করে।",
   "showcase.output8.title": "পারিবারিক কল্যাণ ও শান্তি",
   "showcase.output8.desc": "সাপ্তাহিক বিশ্বাস সভা, সংযম, মাদকমুক্ত গৃহ এবং ইতিবাচক দ্বন্দ্ব নিরসন।",
   "showcase.output9.title": "টেকসই আত্মনির্ভরতা",
-  "showcase.output9.desc": "ত্রৈমাসিক চলমান পর্যবেক্ষণ যা স্নাতকোত্তর ২ বছর পরও সনদপ্রদান সম্মতি বজায় রাখে প্রদর্শন করে।",
+  "showcase.output9.desc":
+    "ত্রৈমাসিক চলমান পর্যবেক্ষণ যা স্নাতকোত্তর ২ বছর পরও সনদপ্রদান সম্মতি বজায় রাখে প্রদর্শন করে।",
   "showcase.cat.hunger": "ক্ষুধার বিরুদ্ধে লড়াই",
   "showcase.cat.disease": "রোগ প্রতিরোধ",
   "showcase.cat.poverty": "দারিদ্র্য লাঘব",
@@ -135,24 +168,30 @@ export const bn: Dict = {
   "showcase.cat.selfreliance": "আত্মনির্ভরতা প্রচার",
   "showcase.methodologyHeading": "আচরণ পরিবর্তন ও সামুদায়িক সম্পৃক্ততা",
   "showcase.methodTot": "প্রশিক্ষকদের প্রশিক্ষণ (TOT):",
-  "showcase.methodTotDesc": "Recipe for Abundant Life ম্যানুয়াল, শিক্ষাবিজ্ঞান দক্ষতা এবং ক্ষেত্র ব্যবস্থাপনার উপর গভীর সনদপ্রদান।",
+  "showcase.methodTotDesc":
+    "Recipe for Abundant Life ম্যানুয়াল, শিক্ষাবিজ্ঞান দক্ষতা এবং ক্ষেত্র ব্যবস্থাপনার উপর গভীর সনদপ্রদান।",
   "showcase.methodVolunteer": "স্বেচ্ছাসেবক অংশগ্রহণ:",
-  "showcase.methodVolunteerDesc": "প্রতি সম্প্রদায়ে দুইজন স্থানীয় স্বেচ্ছাসেবক প্রশিক্ষক ভিজিটের মধ্যবর্তী সময়ে সাপ্তাহিক কোচিং বজায় রাখতে সক্রিয়।",
+  "showcase.methodVolunteerDesc":
+    "প্রতি সম্প্রদায়ে দুইজন স্থানীয় স্বেচ্ছাসেবক প্রশিক্ষক ভিজিটের মধ্যবর্তী সময়ে সাপ্তাহিক কোচিং বজায় রাখতে সক্রিয়।",
   "showcase.methodEngagement": "সম্পূর্ণ সামুদায়িক সম্পৃক্ততা:",
-  "showcase.methodEngagementDesc": "স্বাক্ষরিত অংশীদার MoU-এর অধীনে ধর্ম, জাতি, লিঙ্গ বা বৈবাহিক অবস্থা নির্বিশেষে সকল মানুষের সেবা।",
+  "showcase.methodEngagementDesc":
+    "স্বাক্ষরিত অংশীদার MoU-এর অধীনে ধর্ম, জাতি, লিঙ্গ বা বৈবাহিক অবস্থা নির্বিশেষে সকল মানুষের সেবা।",
   "showcase.incentivesHeading": "৮০% সনদপ্রদান সীমা ও পুরস্কার",
-  "showcase.incentivesDesc": "যখন <strong>&ge; ৮০%</strong> নিবন্ধিত পরিবার সনদপ্রাপ্ত FARM STEW হোমে পরিণত হয়, তখন সম্প্রদায়টি আনুষ্ঠানিক স্বীকৃতি অর্জন করে এবং মূলধন উন্নয়ন উৎসাহের যোগ্য হয়:",
+  "showcase.incentivesDesc":
+    "যখন <strong>&ge; ৮০%</strong> নিবন্ধিত পরিবার সনদপ্রাপ্ত FARM STEW হোমে পরিণত হয়, তখন সম্প্রদায়টি আনুষ্ঠানিক স্বীকৃতি অর্জন করে এবং মূলধন উন্নয়ন উৎসাহের যোগ্য হয়:",
   "showcase.incentive1": "সুরক্ষিত বোরহোল",
   "showcase.incentive2": "চারা গাছ ও নার্সারি",
   "showcase.incentive3": "মাড়াই মেঝে",
   "showcase.incentive4": "ক্ষুদ্র উদ্যোগ",
   "showcase.ctaHeading": "Boots on the Ground প্রোগ্রাম প্রস্তাব জমা দিতে প্রস্তুত?",
-  "showcase.ctaDesc": "প্রতিটি সম্প্রদায়ের জন্য GPS পিংসহ ইন্টারঅ্যাক্টিভ মাল্টি-স্টেপ প্রস্তাব ফর্ম, বার্ষিক পরিবার লক্ষ্য প্রক্ষেপণ এবং তাৎক্ষণিক সনদপ্রাপ্ত PDF/Word এক্সপোর্ট পূরণ করুন।",
+  "showcase.ctaDesc":
+    "প্রতিটি সম্প্রদায়ের জন্য GPS পিংসহ ইন্টারঅ্যাক্টিভ মাল্টি-স্টেপ প্রস্তাব ফর্ম, বার্ষিক পরিবার লক্ষ্য প্রক্ষেপণ এবং তাৎক্ষণিক সনদপ্রাপ্ত PDF/Word এক্সপোর্ট পূরণ করুন।",
   "showcase.ctaButton": "আবেদন ফর্ম খুলুন",
   "wizard.step": "ধাপ",
   "wizard.of": "এর",
   "wizard.autoSaved": "স্বয়ংক্রিয় সংরক্ষণ:",
-  "wizard.submitError": "অনুগ্রহ করে প্রয়োজনীয় ক্ষেত্রগুলি পূরণ করুন (শিরোনাম, রেফারেন্স, যোগাযোগ ইমেল)।",
+  "wizard.submitError":
+    "অনুগ্রহ করে প্রয়োজনীয় ক্ষেত্রগুলি পূরণ করুন (শিরোনাম, রেফারেন্স, যোগাযোগ ইমেল)।",
   "wizard.submitSuccess": "প্রস্তাব সফলভাবে জমা দেওয়া হয়েছে!",
   "wizard.submitFailed": "প্রস্তাব জমা দিতে ব্যর্থ।",
   "wizard.s1.title": "বিভাগ ১: প্রতিষ্ঠান তথ্য",
@@ -174,7 +213,8 @@ export const bn: Dict = {
   "wizard.s2.projectTitle": "প্রকল্প শিরোনাম",
   "wizard.s2.projectTitle.ph": "e.g. Three-Year Boots on the Ground Community Resilience Programme",
   "wizard.s2.description": "প্রকল্প বিবরণ",
-  "wizard.s2.description.ph": "প্রোগ্রাম প্রেক্ষাপট, লক্ষ্য সম্প্রদায় এবং সামগ্রিক হস্তক্ষেপ বর্ণনা করুন...",
+  "wizard.s2.description.ph":
+    "প্রোগ্রাম প্রেক্ষাপট, লক্ষ্য সম্প্রদায় এবং সামগ্রিক হস্তক্ষেপ বর্ণনা করুন...",
   "wizard.s2.objectives": "প্রোগ্রাম উদ্দেশ্য",
   "wizard.s2.objectives.ph": "নির্দিষ্ট, পরিমাপযোগ্য প্রোগ্রাম উদ্দেশ্য লিখুন...",
   "wizard.s2.startYear": "শুরুর বছর",
@@ -210,20 +250,26 @@ export const bn: Dict = {
   "wizard.s6.exportWord": "Word এক্সপোর্ট",
   "wizard.s6.edit": "প্রস্তাব সম্পাদনা",
   "wizard.s6.success": "প্রস্তাব জমা দেওয়া হয়েছে",
-  "wizard.s6.successDesc": "আপনার তিন বছরের প্রোগ্রাম প্রস্তাব গৃহীত হয়েছে। একটি আনুষ্ঠানিক কপি এক্সপোর্ট করতে নিচের বোতাম ব্যবহার করুন।",
+  "wizard.s6.successDesc":
+    "আপনার তিন বছরের প্রোগ্রাম প্রস্তাব গৃহীত হয়েছে। একটি আনুষ্ঠানিক কপি এক্সপোর্ট করতে নিচের বোতাম ব্যবহার করুন।",
   "wizard.next": "পরবর্তী",
   "wizard.previous": "পূর্ববর্তী",
   "wizard.completeStep": "অগ্রসর হওয়ার পূর্বে অনুগ্রহ করে ধাপ {step} সম্পূর্ণ করুন।",
-  "wizard.negativeBudget": "বাজেট মান ঋণাত্মক হতে পারে না। অনুগ্রহ করে শূন্য বা ধনাত্মক পরিমাণ লিখুন।",
+  "wizard.negativeBudget":
+    "বাজেট মান ঋণাত্মক হতে পারে না। অনুগ্রহ করে শূন্য বা ধনাত্মক পরিমাণ লিখুন।",
   "wizard.s1.required": "অনুগ্রহ করে সকল প্রয়োজনীয় প্রতিষ্ঠান ক্ষেত্র পূরণ করুন।",
   "wizard.s2.required": "অনুগ্রহ করে প্রকল্প শিরোনাম, বিবরণ এবং উদ্দেশ্য পূরণ করুন।",
-  "wizard.s3.required": "অনুগ্রহ করে বৈধ (শূন্য বা ধনাত্মক) বাজেট মান এবং তহবিলের প্রয়োজনীয়তা লিখুন।",
-  "wizard.s4.required": "অনুগ্রহ করে নিশ্চিত করুন যে প্রতিটি লক্ষ্য অবস্থানে দেশ, জেলা এবং সম্প্রদায় পূরণ করা হয়েছে।",
+  "wizard.s3.required":
+    "অনুগ্রহ করে বৈধ (শূন্য বা ধনাত্মক) বাজেট মান এবং তহবিলের প্রয়োজনীয়তা লিখুন।",
+  "wizard.s4.required":
+    "অনুগ্রহ করে নিশ্চিত করুন যে প্রতিটি লক্ষ্য অবস্থানে দেশ, জেলা এবং সম্প্রদায় পূরণ করা হয়েছে।",
   "wizard.s3.totalCostHint": "মোট প্রোগ্রাম ব্যয় তিনটি বার্ষিক বাজেটের যোগফলের সমান হওয়া উচিত।",
   "wizard.s4.loadingMap": "ইন্টারঅ্যাকটিভ মানচিত্র লোড হচ্ছে...",
   "wizard.s4.communityDesc": "সম্প্রদায়ের বিবরণ (আর্থ-সামাজিক প্রেক্ষাপট ও যৌক্তিকতা)",
-  "wizard.s4.communityDescPh": "এই সম্প্রদায়ের সাধারণ দারিদ্র্য পরিস্থিতি, প্রধান আর্থ-সামাজিক চ্যালেঞ্জ, নির্দিষ্ট চাহিদা ও দুর্বলতা এবং কেন FARM STEW হস্তক্ষেপ প্রয়োজন তা বর্ণনা করুন...",
-  "wizard.s4.communityDescHint": "এই প্রেক্ষাপট এই সম্প্রদায়ের জন্য পৃষ্ঠপোষকতা, তহবিল সংগ্রহ এবং সম্পদ সংগ্রহণকে সমর্থন করে।",
+  "wizard.s4.communityDescPh":
+    "এই সম্প্রদায়ের সাধারণ দারিদ্র্য পরিস্থিতি, প্রধান আর্থ-সামাজিক চ্যালেঞ্জ, নির্দিষ্ট চাহিদা ও দুর্বলতা এবং কেন FARM STEW হস্তক্ষেপ প্রয়োজন তা বর্ণনা করুন...",
+  "wizard.s4.communityDescHint":
+    "এই প্রেক্ষাপট এই সম্প্রদায়ের জন্য পৃষ্ঠপোষকতা, তহবিল সংগ্রহ এবং সম্পদ সংগ্রহণকে সমর্থন করে।",
   "wizard.submitting": "প্রস্তাব জমা দেওয়া হচ্ছে...",
   "wizard.submitProposal": "আনুষ্ঠানিক প্রস্তাব জমা দিন",
   "wizard.s6.pdfTitle": "আনুষ্ঠানিক FARM STEW PDF",
@@ -248,7 +294,8 @@ export const bn: Dict = {
   "nav.settings": "সেটিংস",
   "nav.search": "প্রস্তাব, সম্প্রদায়, পরিবার অনুসন্ধান...",
   "dash.title": "নির্বাহী ড্যাশবোর্ড",
-  "dash.subtitle": "FARM STEW International — ৬টি দেশজুড়ে সমন্বিত প্রোগ্রাম ব্যবস্থাপনা ও সামুদায়িক প্রভাব সিস্টেম।",
+  "dash.subtitle":
+    "FARM STEW International — ৬টি দেশজুড়ে সমন্বিত প্রোগ্রাম ব্যবস্থাপনা ও সামুদায়িক প্রভাব সিস্টেম।",
   "dash.generateReports": "প্রতিবেদন তৈরি করুন",
   "dash.newProposal": "নতুন প্রস্তাব",
   "dash.activeProgrammes": "সক্রিয় প্রোগ্রাম",
@@ -342,7 +389,8 @@ export const bn: Dict = {
   "reports.exporting": "এক্সপোর্ট হচ্ছে",
   "reports.downloadDesc": "ফাইল ডাউনলোড স্বয়ংক্রিয়ভাবে শুরু হবে।",
   "users.title": "ব্যবহারকারী ও ভূমিকা ব্যবস্থাপনা",
-  "users.subtitle2": "সিস্টেম অ্যাক্সেস ব্যবস্থাপনা, আন্তর্জাতিক পরিচালনাগত ভূমিকা বরাদ্দ এবং দেশ নিয়োগ নিয়ন্ত্রণ।",
+  "users.subtitle2":
+    "সিস্টেম অ্যাক্সেস ব্যবস্থাপনা, আন্তর্জাতিক পরিচালনাগত ভূমিকা বরাদ্দ এবং দেশ নিয়োগ নিয়ন্ত্রণ।",
   "users.roles": "৯টি সিস্টেম ভূমিকা",
   "users.add": "ব্যবহারকারী যোগ / আমন্ত্রণ",
   "users.totalUsers": "মোট ব্যবহারকারী",
@@ -358,7 +406,8 @@ export const bn: Dict = {
   "users.filterRole2": "ভূমিকা অনুযায়ী ফিল্টার:",
   "users.allRoles": "সকল ভূমিকা",
   "users.systemUsers": "সিস্টেম ব্যবহারকারী",
-  "users.youFullPriv2": "আপনার কাছে যেকোনো ব্যবহারকারী অ্যাকাউন্ট যোগ, আপডেট, সক্রিয় বা অপসারণের জন্য সম্পূর্ণ সুপারঅ্যাডমিন সুযোগ রয়েছে।",
+  "users.youFullPriv2":
+    "আপনার কাছে যেকোনো ব্যবহারকারী অ্যাকাউন্ট যোগ, আপডেট, সক্রিয় বা অপসারণের জন্য সম্পূর্ণ সুপারঅ্যাডমিন সুযোগ রয়েছে।",
   "users.showingTeam": "FARM STEW দেশসমূহে নিবন্ধিত অনুমোদিত দলের সদস্যদের প্রদর্শন।",
   "users.initialSuperadmin": "প্রাথমিক সুপারঅ্যাডমিন",
   "users.active": "সক্রিয়",
@@ -369,7 +418,8 @@ export const bn: Dict = {
   "users.noUsers": "আপনার অনুসন্ধান মানদণ্ডে কোনো ব্যবহারকারী মেলেনি।",
   "users.editUser": "ব্যবহারকারী ও ভূমিকা সম্পাদনা",
   "users.addNew": "নতুন সিস্টেম ব্যবহারকারী যোগ",
-  "users.dialogDesc": "ব্যবহারকারী অ্যাকাউন্ট বিবরণ কনফিগার করুন, ৯টি FARM STEW ভূমিকার একটি বরাদ্দ করুন এবং দেশ এখতিয়ার নিয়োগ করুন।",
+  "users.dialogDesc":
+    "ব্যবহারকারী অ্যাকাউন্ট বিবরণ কনফিগার করুন, ৯টি FARM STEW ভূমিকার একটি বরাদ্দ করুন এবং দেশ এখতিয়ার নিয়োগ করুন।",
   "users.fullName": "পুরো নাম",
   "users.fullNamePh": "যেমন গ্রেস মওয়ালে",
   "users.emailAddress": "ইমেল ঠিকানা",
@@ -393,8 +443,10 @@ export const bn: Dict = {
   "users.saveFailed": "ব্যবহারকারী সংরক্ষণ ব্যর্থ",
   "users.removeFailed": "ব্যবহারকারী অপসারণ ব্যর্থ",
   "users.statusFailed": "অবস্থা আপডেট ব্যর্থ",
-  "role.Superadmin": "সম্পূর্ণ সিস্টেম কর্তৃপক্ষ, সকল ব্যবহারকারী, বৈশ্বিক সেটিংস ও অনুমোদন ব্যবস্থাপনা",
-  "role.System Administrator2": "প্রযুক্তিগত প্রশাসন, কনফিগারেশন, ব্যবহারকারী অ্যাকাউন্ট ও নিরীক্ষা",
+  "role.Superadmin":
+    "সম্পূর্ণ সিস্টেম কর্তৃপক্ষ, সকল ব্যবহারকারী, বৈশ্বিক সেটিংস ও অনুমোদন ব্যবস্থাপনা",
+  "role.System Administrator2":
+    "প্রযুক্তিগত প্রশাসন, কনফিগারেশন, ব্যবহারকারী অ্যাকাউন্ট ও নিরীক্ষা",
   "role.Country Coordinator2": "জাতীয় প্রোগ্রাম তত্ত্বাবধান, সামুদায়িক প্রস্তাব ও অনুমোদন",
   "role.Project Coordinator": "প্রকল্প সম্পাদন, পরিচালনাগত লক্ষ্য ও প্রশিক্ষক তত্ত্বাবধান",
   "role.Programme Officer": "ক্ষেত্র কার্যকলাপ ট্র্যাকিং, সামুদায়িক সম্পৃক্ততা ও প্রশিক্ষণ প্রদান",
@@ -435,7 +487,8 @@ export const bn: Dict = {
   "surveys.pendingSync": "সিঙ্ক অপেক্ষমাণ",
   "surveys.fieldSources": "ক্ষেত্র উৎস",
   "surveys.connectedForms": "সংযুক্ত জরিপ ফর্ম",
-  "surveys.connectedFormsDesc": "অফলাইন পরিবার ও সামুদায়িক তথ্য সংগ্রহের জন্য ক্ষেত্র গণকদের কাছে মোতায়েন করা ফর্ম।",
+  "surveys.connectedFormsDesc":
+    "অফলাইন পরিবার ও সামুদায়িক তথ্য সংগ্রহের জন্য ক্ষেত্র গণকদের কাছে মোতায়েন করা ফর্ম।",
   "surveys.formIdLabel": "ফর্ম ID",
   "surveys.submissions": "জমা দেওয়া",
   "surveys.program": "প্রোগ্রাম",
@@ -453,10 +506,12 @@ export const bn: Dict = {
   "surveys.syncedBadge": "সিঙ্ক হয়েছে",
   "surveys.pendingBadge": "অপেক্ষমাণ",
   "reminders.title": "SMS ও WhatsApp স্মারক",
-  "reminders.subtitle": "পরিবার কোচিং ভিজিট, VSLA সভা এবং প্রশিক্ষণ সেশনের জন্য স্বয়ংক্রিয় স্মারক।",
+  "reminders.subtitle":
+    "পরিবার কোচিং ভিজিট, VSLA সভা এবং প্রশিক্ষণ সেশনের জন্য স্বয়ংক্রিয় স্মারক।",
   "reminders.schedule": "স্মারক নির্ধারণ",
   "reminders.scheduleTitle": "একটি স্মারক নির্ধারণ করুন",
-  "reminders.scheduleDesc2": "একটি পরিবার বা সামুদায়িক গোষ্ঠীকে স্বয়ংক্রিয় SMS বা WhatsApp বার্তা পাঠান।",
+  "reminders.scheduleDesc2":
+    "একটি পরিবার বা সামুদায়িক গোষ্ঠীকে স্বয়ংক্রিয় SMS বা WhatsApp বার্তা পাঠান।",
   "reminders.channel": "চ্যানেল",
   "reminders.relatedTo": "সম্পর্কিত",
   "reminders.recipientName": "প্রাপকের নাম",
@@ -477,7 +532,8 @@ export const bn: Dict = {
   "reminders.failed": "ব্যর্থ",
   "reminders.channels": "চ্যানেল",
   "reminders.queue": "স্মারক সারি",
-  "reminders.queueDesc": "প্রোগ্রাম জুড়ে সকল নির্ধারিত ও প্রেরিত স্মারক। উৎপাদনে এগুলি Twilio / Africa's Talking / WhatsApp Cloud API-এর মাধ্যমে প্রেরিত হয়।",
+  "reminders.queueDesc":
+    "প্রোগ্রাম জুড়ে সকল নির্ধারিত ও প্রেরিত স্মারক। উৎপাদনে এগুলি Twilio / Africa's Talking / WhatsApp Cloud API-এর মাধ্যমে প্রেরিত হয়।",
   "reminders.provider": "প্রদানকারী",
   "reminders.sent": "প্রেরিত",
   "reminders.sentToast": "স্মারক প্রেরিত",
@@ -485,13 +541,16 @@ export const bn: Dict = {
   "reminders.sendFailed": "প্রেরণ ব্যর্থ",
   "reminders.sendNow": "এখন পাঠান",
   "reminders.deleted2": "স্মারক মুছে ফেলা হয়েছে",
-  "reminders.defaultMessage": "FARM STEW স্মারক: আপনার পরিবার কোচিং ভিজিট নির্ধারিত। অনুগ্রহ করে উপস্থিত থাকুন।",
+  "reminders.defaultMessage":
+    "FARM STEW স্মারক: আপনার পরিবার কোচিং ভিজিট নির্ধারিত। অনুগ্রহ করে উপস্থিত থাকুন।",
   "lang.label": "ভাষা",
   "lang.switch": "ভাষা পরিবর্তন",
   "session.lockedTitle": "সেশন লক করা হয়েছে",
-  "session.lockedDesc": "নিষ্ক্রিয়তার কারণে আপনি সাইন আউট হয়েছেন। চালিয়ে যেতে অনুগ্রহ করে আবার সাইন ইন করুন।",
+  "session.lockedDesc":
+    "নিষ্ক্রিয়তার কারণে আপনি সাইন আউট হয়েছেন। চালিয়ে যেতে অনুগ্রহ করে আবার সাইন ইন করুন।",
   "session.signInAgain": "আবার সাইন ইন করুন",
-  "session.timeoutWarning": "নিষ্ক্রিয়তার কারণে আপনার সেশন {minutes} মিনিটে মেয়াদ শেষ হবে। সাইন ইন অবস্থায় থাকতে কাজ চালিয়ে যান।",
+  "session.timeoutWarning":
+    "নিষ্ক্রিয়তার কারণে আপনার সেশন {minutes} মিনিটে মেয়াদ শেষ হবে। সাইন ইন অবস্থায় থাকতে কাজ চালিয়ে যান।",
   "session.timeoutWarningTitle": "আপনি কি এখনও আছেন?",
   "session.extend": "সাইন ইন অবস্থায় থাকুন",
   "communities.title": "সম্প্রদায় ও পরিবার",
@@ -503,27 +562,32 @@ export const bn: Dict = {
   "communities.implYear": "বাস্তবায়ন বছর",
   "communities.year": "বছর",
   "communities.empty": "এখনও কোনো সম্প্রদায় নিবন্ধিত নেই",
-  "communities.emptyDesc": "প্রস্তাব অনুমোদিত এবং বাস্তবায়ন শুরু হলে সম্প্রদায়গুলি এখানে উপস্থিত হবে।",
+  "communities.emptyDesc":
+    "প্রস্তাব অনুমোদিত এবং বাস্তবায়ন শুরু হলে সম্প্রদায়গুলি এখানে উপস্থিত হবে।",
   "communities.loading": "সম্প্রদায় লোড হচ্ছে…",
+  "proposals.archived": "আর্কাইভকৃত",
+  "proposals.locationsCount": "অবস্থান",
   "detect.bannerTitle": "আমরা আপনার পছন্দের ভাষা শনাক্ত করেছি",
-  "detect.bannerDesc": "আপনার ব্রাউজার {language} এ সেট করা। আপনি কি প্ল্যাটফর্মটিকে এই ভাষায় পরিবর্তন করতে চান?",
+  "detect.bannerDesc":
+    "আপনার ব্রাউজার {language} এ সেট করা। আপনি কি প্ল্যাটফর্মটিকে এই ভাষায় পরিবর্তন করতে চান?",
   "detect.useLanguage": "{language} ব্যবহার করুন",
   "detect.keepCurrent": "{language} রাখুন",
   "detect.detected": "শনাক্ত",
   "offline.ready": "ভাষা প্যাক অফলাইনে উপলব্ধ",
-  "offline.readyDesc": "সক্রিয় অভিধানটি কম-ব্যান্ডউইথ ক্ষেত্র ব্যবহারের জন্য এই ডিভাইসে ক্যাশ করা হয়েছে।",
+  "offline.readyDesc":
+    "সক্রিয় অভিধানটি কম-ব্যান্ডউইথ ক্ষেত্র ব্যবহারের জন্য এই ডিভাইসে ক্যাশ করা হয়েছে।",
   "offline.caching": "ভাষা প্যাক ক্যাশ হচ্ছে…",
   "offline.cachedAt": "{date} এ অফলাইন ক্যাশ করা হয়েছে",
   "offline.refresh": "অফলাইন ক্যাশ রিফ্রেশ করুন",
   "reports.preview": "প্রিভিউ",
   "reports.previewTitle": "পাশাপাশি অনুবাদ প্রিভিউ",
-  "reports.previewDesc": "PDF বা Word এ এক্সপোর্ট করার আগে ইংরেজি এবং নির্বাচিত ভাষায় প্রতিবেদন বিষয়বস্তু পর্যালোচনা করুন।",
+  "reports.previewDesc":
+    "PDF বা Word এ এক্সপোর্ট করার আগে ইংরেজি এবং নির্বাচিত ভাষায় প্রতিবেদন বিষয়বস্তু পর্যালোচনা করুন।",
   "reports.englishColumn": "ইংরেজি (উৎস)",
   "reports.translatedColumn": "{language} (অনুবাদ)",
   "reports.closePreview": "প্রিভিউ বন্ধ",
   "reports.exportPdf": "PDF এক্সপোর্ট",
   "reports.exportWord": "Word এক্সপোর্ট",
-  "reports.exportExcel": "Excel",
   "reports.reportType": "ধরন",
   "reports.generating": "নথি তৈরি হচ্ছে…",
   "reports.generated": "প্রতিবেদন এক্সপোর্ট হয়েছে",
@@ -546,16 +610,14 @@ export const bn: Dict = {
   "reports.trainer": "ক্ষেত্র প্রশিক্ষক কর্মক্ষমতা প্রতিবেদন",
   "reports.trainerDesc": "প্রশিক্ষক সম্পৃক্ততা, সামুদায়িক ভিজিট এবং কার্যকলাপ মেট্রিক্স।",
   "reports.typeOperational": "পরিচালনাগত",
-  "reports.typeME": "M&E",
   "reports.typeAnnual": "বার্ষিক",
   "reports.typeFinancial": "আর্থিক",
   "reports.typeCertification": "সনদপ্রদান",
-  "reports.typeHR": "HR",
   "notifications.unread": "অপঠিত",
-  "notifications.subtitle": "সকল সিস্টেম কার্যকলাপ সতর্কতা — প্রস্তাব অনুমোদন, জরিপ সিঙ্ক, স্মারক এবং ব্যবহারকারী আমন্ত্রণ।",
-  "notifications.feedDesc": "রিয়েল-টাইম কার্যকলাপ ফিড। প্রস্তাব, জরিপ এবং স্মারক প্রক্রিয়াকৃত হওয়ার সাথে সাথে নতুন এন্ট্রি স্বয়ংক্রিয়ভাবে উপস্থিত হয়।",
-  "proposals.archived": "আর্কাইভকৃত",
-  "proposals.locationsCount": "অবস্থান",
+  "notifications.subtitle":
+    "সকল সিস্টেম কার্যকলাপ সতর্কতা — প্রস্তাব অনুমোদন, জরিপ সিঙ্ক, স্মারক এবং ব্যবহারকারী আমন্ত্রণ।",
+  "notifications.feedDesc":
+    "রিয়েল-টাইম কার্যকলাপ ফিড। প্রস্তাব, জরিপ এবং স্মারক প্রক্রিয়াকৃত হওয়ার সাথে সাথে নতুন এন্ট্রি স্বয়ংক্রিয়ভাবে উপস্থিত হয়।",
   "np.createTitle": "নতুন প্রোগ্রাম প্রস্তাব তৈরি",
   "np.documentSubtitle": "ডিজিটাইজড FARM STEW তিন বছরের প্রস্তাব নথি",
   "np.saving": "সংরক্ষণ হচ্ছে...",
@@ -579,18 +641,16 @@ export const bn: Dict = {
   "np.country": "দেশ",
   "np.district": "জেলা",
   "np.community": "সম্প্রদায়",
-  "np.gpsMapPicker": "GPS Map Picker",
   "np.loadingMap": "মানচিত্র লোড হচ্ছে...",
   "np.generalObjective": "সাধারণ প্রোগ্রাম উদ্দেশ্য",
   "np.targetPopulation": "লক্ষ্য জনগোষ্ঠী বিবরণ",
-  "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
   "shell.tagline": "সমন্বিত প্রোগ্রাম ব্যবস্থাপনা",
   "shell.openMenu": "মেনু খুলুন",
   "shell.toggleTheme": "থিম পরিবর্তন",
   "shell.loginPortal": "সিস্টেম পোর্টালে লগইন",
   "shell.portalLoginRequired": "FARM STEW পোর্টাল লগইন আবশ্যক",
-  "shell.portalLoginDesc": "ড্যাশবোর্ড, পরিচালনা মডিউল এবং ব্যবহারকারী নিয়ন্ত্রণ সুরক্ষিত। আপনার অনুমোদিত প্রমাণপত্র দিয়ে সাইন ইন করুন।",
+  "shell.portalLoginDesc":
+    "ড্যাশবোর্ড, পরিচালনা মডিউল এবং ব্যবহারকারী নিয়ন্ত্রণ সুরক্ষিত। আপনার অনুমোদিত প্রমাণপত্র দিয়ে সাইন ইন করুন।",
   "shell.proceedLogin": "লগইনে এগিয়ে যান",
   "shell.returnPublic": "← প্রতিষ্ঠানিক আবেদনে ফিরে যান",
   "impl.activeActivitiesTitle": "সক্রিয় ক্ষেত্র কার্যকলাপ",
@@ -644,19 +704,20 @@ export const bn: Dict = {
   "np.startYear": "শুরুর বছর",
   "np.endYear": "শেষ বছর",
   "reminders.scheduleTitle2": "একটি স্মারক নির্ধারণ করুন",
-  "reminders.scheduleDesc3": "একটি পরিবার বা সামুদায়িক গোষ্ঠীকে স্বয়ংক্রিয় SMS বা WhatsApp বার্তা পাঠান।",
+  "reminders.scheduleDesc3":
+    "একটি পরিবার বা সামুদায়িক গোষ্ঠীকে স্বয়ংক্রিয় SMS বা WhatsApp বার্তা পাঠান।",
   "reminders.channelLabel": "চ্যানেল",
   "reminders.relatedLabel": "সম্পর্কিত",
   "reminders.communityLabel": "সম্প্রদায় (ঐচ্ছিক)",
   "reminders.messageLabel": "বার্তা",
   "reminders.queueTitle": "স্মারক সারি",
-  "reminders.queueDesc2": "প্রোগ্রাম জুড়ে সকল নির্ধারিত ও প্রেরিত স্মারক। উৎপাদনে এগুলি Twilio / Africa's Talking / WhatsApp Cloud API-এর মাধ্যমে প্রেরিত হয়।",
+  "reminders.queueDesc2":
+    "প্রোগ্রাম জুড়ে সকল নির্ধারিত ও প্রেরিত স্মারক। উৎপাদনে এগুলি Twilio / Africa's Talking / WhatsApp Cloud API-এর মাধ্যমে প্রেরিত হয়।",
   "reminders.coachingVisit": "কোচিং ভিজিট",
   "reminders.vslaMeeting": "VSLA সভা",
   "reminders.trainingSession": "প্রশিক্ষণ সেশন",
   "reminders.certification": "সনদপ্রদান",
   "reminders.other": "অন্যান্য",
-  "reminders.communityPh2": "Chinsapo",
   "surveys.connectTitle2": "KoboToolbox / ODK ফর্ম সংযোগ",
   "surveys.connectDesc2": "অফলাইন গণকদের জন্য একটি বিদ্যমান ক্ষেত্র সংগ্রহ ফর্ম সিঙ্ক করুন।",
   "surveys.surveyNameLabel": "জরিপের নাম",
@@ -669,7 +730,8 @@ export const bn: Dict = {
   "surveys.descLabel": "বিবরণ (ঐচ্ছিক)",
   "surveys.descPh3": "এই ফর্ম কী সংগ্রহ করে?",
   "surveys.connectedFormsTitle": "সংযুক্ত জরিপ ফর্ম",
-  "surveys.connectedFormsDesc2": "অফলাইন পরিবার ও সামুদায়িক তথ্য সংগ্রহের জন্য ক্ষেত্র গণকদের কাছে মোতায়েন করা ফর্ম।",
+  "surveys.connectedFormsDesc2":
+    "অফলাইন পরিবার ও সামুদায়িক তথ্য সংগ্রহের জন্য ক্ষেত্র গণকদের কাছে মোতায়েন করা ফর্ম।",
   "surveys.recentSubsTitle": "সাম্প্রতিক জরিপ জমা",
   "surveys.recentSubsDesc2": "ক্ষেত্র ডিভাইস থেকে সিঙ্ক করা সর্বশেষ রেকর্ড",
   "surveys.programLabel": "প্রোগ্রাম:",

@@ -17,8 +17,7 @@ export const omShowcaseOverrides: Dict = {
   "showcase.sectionMethodology": "Kutaa 13: Madaala hojii",
   "showcase.sectionIncentives": "Kutaa 13.7: Minjiirotuu hawaasa certify",
   "showcase.outcomesHeading": "Pilaroota 5 jijjiirama jiruu ta'e",
-  "showcase.outcomesSub":
-    "Galmee baseline fi endline rigorous manaa hunda registered.",
+  "showcase.outcomesSub": "Galmee baseline fi endline rigorous manaa hunda registered.",
   "showcase.problemLabel": "Rakko:",
   "showcase.outcomeLabel": "Bu'aa:",
   "showcase.outcome1.title": "1. Beela qabsoo",
@@ -31,10 +30,8 @@ export const omShowcaseOverrides: Dict = {
   "showcase.outcome2.result":
     "100% populeshii target ni jiraata, ijoollee waggaa 5, tippy-tap, bishaan qulqulleessuu fi qulqullina.",
   "showcase.outcome3.title": "3. Haa-bahee haquu",
-  "showcase.outcome3.problem":
-    "Kilata baay'ee haa-bahee qonna baadiyyaa-limt'i save.",
-  "showcase.outcome3.result":
-    "100% maatii registered VSLA fi daldalaa xiqqaa qarshii.",
+  "showcase.outcome3.problem": "Kilata baay'ee haa-bahee qonna baadiyyaa-limt'i save.",
+  "showcase.outcome3.result": "100% maatii registered VSLA fi daldalaa xiqqaa qarshii.",
   "showcase.outcome4.title": "4. Rajeffannoo deebisi",
   "showcase.outcome4.problem":
     "Depressii, abuse mana, addiction substance fi stigma health menstrual.",
@@ -68,8 +65,7 @@ export const omShowcaseOverrides: Dict = {
   "showcase.year3.badge": "Hawaasa 10 waluma",
   "showcase.year3.item1": "Hawaasa Y1 ji'a 3 fiixee guyyaa tokko sustainability check.",
   "showcase.year3.item2": "Hawaasa Y2 guyyaa 1/ji'a ziyaa.",
-  "showcase.year3.item3":
-    "<strong>Hawaasa dheessaa 3</strong> (H, I, J) 48 torantuu hojii.",
+  "showcase.year3.item3": "<strong>Hawaasa dheessaa 3</strong> (H, I, J) 48 torantuu hojii.",
   "showcase.year3.item4":
     "Endline asessment fi minjiirotuu <strong>certification hawaasa 80%</strong> official.",
   "showcase.outputsHeading": "Galmee bu'aa 9 mana fi hawaasa certify godhamaniif",

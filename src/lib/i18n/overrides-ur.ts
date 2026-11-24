@@ -17,8 +17,7 @@ export const urShowcaseOverrides: Dict = {
   "showcase.sectionMethodology": "حصہ 13: طریقہ کار",
   "showcase.sectionIncentives": "حصہ 13.7: تصدیق شدہ برادری کے مراعات",
   "showcase.outcomesHeading": "پائیدار تبدیلی کے 5 بنیادی ستون",
-  "showcase.outcomesSub":
-    "ہر اندراج شدہ گھرانے میں سخت بنیادی اور اختتامی جائزوں سے ماپا گیا۔",
+  "showcase.outcomesSub": "ہر اندراج شدہ گھرانے میں سخت بنیادی اور اختتامی جائزوں سے ماپا گیا۔",
   "showcase.problemLabel": "مسئلہ:",
   "showcase.outcomeLabel": "نتیجہ:",
   "showcase.outcome1.title": "1. بھوک سے لڑیں",
@@ -36,8 +35,7 @@ export const urShowcaseOverrides: Dict = {
   "showcase.outcome3.result":
     "اندراج شدہ خاندانوں کا 100٪ گاؤں کی بچت اور قرض ایسوسی ایشنز (VSLA) اور منافع بخش مائیکرو انٹرپرائزز میں شریک ہوتے ہیں۔",
   "showcase.outcome4.title": "4. امید بحال کریں",
-  "showcase.outcome4.problem":
-    "ڈپریشن، گھریلو استحصال، مادے کی لت، اور ماہواری صحت کے کلنک۔",
+  "showcase.outcome4.problem": "ڈپریشن، گھریلو استحصال، مادے کی لت، اور ماہواری صحت کے کلنک۔",
   "showcase.outcome4.result":
     "تشدد سے پاک گھر، ہفتہ وار صحبت، اسکول کی لڑکیوں کے لیے دوبارہ استعمال ہونے والے ماہواری صفائی کٹس، اور کم لت۔",
   "showcase.outcome5.title": "5. خود انحصاری کو فروغ دیں",
@@ -68,13 +66,10 @@ export const urShowcaseOverrides: Dict = {
   "showcase.year3.badge": "کل 10 برادریاں",
   "showcase.year3.item1": "Y1 برادریاں ہر 3 ماہ میں ایک بار پائیداری چیک کے لیے دیکھی جاتی ہیں۔",
   "showcase.year3.item2": "Y2 برادریاں 1 دن/ماہ دیکھی جاتی ہیں۔",
-  "showcase.year3.item3":
-    "<strong>آخر 3 برادریوں</strong> (H, I, J) کا آغاز، 48 ہفتہ وار تربیت۔",
-  "showcase.year3.item4":
-    "اختتامی اثر جائزہ اور سرکاری <strong>80٪ برادری تصدیق</strong> ایوارڈز۔",
+  "showcase.year3.item3": "<strong>آخر 3 برادریوں</strong> (H, I, J) کا آغاز، 48 ہفتہ وار تربیت۔",
+  "showcase.year3.item4": "اختتامی اثر جائزہ اور سرکاری <strong>80٪ برادری تصدیق</strong> ایوارڈز۔",
   "showcase.outputsHeading": "تصدیق شدہ گھروں اور برادریوں کے لیے 9 بنیادی آؤٹ پٹس",
-  "showcase.outputsSub":
-    "تربیتی ریکارڈ اور تصدیق آڈٹس سے اکٹھے کیے گئے واضح، قابل تصدیق سنگ میل۔",
+  "showcase.outputsSub": "تربیتی ریکارڈ اور تصدیق آڈٹس سے اکٹھے کیے گئے واضح، قابل تصدیق سنگ میل۔",
   "showcase.output1.title": "پیداواری باورچی خانہ باغات اور کھیت",
   "showcase.output1.desc":
     "کمپوسٹ ڈھیر، ملچنگ، بیج بچت، نامیاتی فصلوں کی نرسریاں، اور دوہری کھدی ہوئی سیجھیں۔",
@@ -88,8 +83,7 @@ export const urShowcaseOverrides: Dict = {
   "showcase.output4.desc":
     "ابالنا، شمسی صفائی (SODIS)، کوئلے کی فلٹریشن، اور ڈھکا ہوا پانی کا ذخیرہ۔",
   "showcase.output5.title": "گاؤں کی بچت اور قرض (VSLA)",
-  "showcase.output5.desc":
-    "رسمی برادری بچت گروپس، مشترکہ سرمایہ کاری فنڈز، اور شفاف حساب کتاب۔",
+  "showcase.output5.desc": "رسمی برادری بچت گروپس، مشترکہ سرمایہ کاری فنڈز، اور شفاف حساب کتاب۔",
   "showcase.output6.title": "گھریلو کاروبار (IGA)",
   "showcase.output6.desc":
     "سویا بین پروسیسنگ، زرعی قدر کا اضافہ، چھوٹے جانوروں کی پرورش، اور خاندانی کاروبار۔",
@@ -97,8 +91,7 @@ export const urShowcaseOverrides: Dict = {
   "showcase.output7.desc":
     "ماں اور اسکول لڑکیوں (11–15 سال) کے لیے دوبارہ استعمال ہونے والے دھلنے کٹس، مسلسل تعلیم یقینی۔",
   "showcase.output8.title": "خاندان کی بہبود اور امن",
-  "showcase.output8.desc":
-    "ہفتہ وار ایمان کی صحبت، اعتدال، مادے سے پاک گھر، اور مثبت تنازع حل۔",
+  "showcase.output8.desc": "ہفتہ وار ایمان کی صحبت، اعتدال، مادے سے پاک گھر، اور مثبت تنازع حل۔",
   "showcase.output9.title": "پائیدار خود انحصاری",
   "showcase.output9.desc":
     "سہ ماہی جاری نگرانی جو گریجویشن کے 2 سال بعد مستقل تصدیق تعمیل دکھاتی ہے۔",

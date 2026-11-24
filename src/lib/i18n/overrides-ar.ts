@@ -31,8 +31,7 @@ export const arShowcaseOverrides: Dict = {
   "showcase.outcome2.result":
     "100% من السكان المستهدفين ينجون، خاصة الأطفال حتى سن 5، من خلال صنابير التنقيط وتنقية المياه والصحة.",
   "showcase.outcome3.title": "3. تخفيف الفقر",
-  "showcase.outcome3.problem":
-    "ثلثا الفقراء المدقعين مزارعون معيشيون بأدوات ادخار محدودة.",
+  "showcase.outcome3.problem": "ثلثا الفقراء المدقعين مزارعون معيشيون بأدوات ادخار محدودة.",
   "showcase.outcome3.result":
     "100% من الأسر المسجلة تشارك في جمعيات الادخار والإقراض الريفية (VSLA) ومشاريع صغيرة مربحة.",
   "showcase.outcome4.title": "4. استعادة الأمل",
@@ -55,8 +54,7 @@ export const arShowcaseOverrides: Dict = {
     "يدرّب المدرّب <strong>4 مجتمعات</strong> أسبوعياً (الاثنين، الثلاثاء، الأربعاء، الخميس) لمدة 48 أسبوعاً.",
   "showcase.year1.item2": "50 أسرة مسجلة لكل مجتمع مع نماذج التزام موقعة.",
   "showcase.year1.item3": "مسح الخط الأساسي لـ &ge; 40 أسرة لكل مجتمع.",
-  "showcase.year1.item4":
-    "تقييم نهاية السنة لاعتماد الأسر التي تستوفي معايير FARM STEW الكاملة.",
+  "showcase.year1.item4": "تقييم نهاية السنة لاعتماد الأسر التي تستوفي معايير FARM STEW الكاملة.",
   "showcase.year2.label": "السنة 2 (Y2)",
   "showcase.year2.badge": "إجمالي 7 مجتمعات",
   "showcase.year2.item1":
@@ -68,13 +66,11 @@ export const arShowcaseOverrides: Dict = {
   "showcase.year3.badge": "إجمالي 10 مجتمعات",
   "showcase.year3.item1": "مجتمعات السنة الأولى تُزار مرة كل 3 أشهر لفحوصات الاستدامة.",
   "showcase.year3.item2": "مجتمعات السنة الثانية تُزار يوماً/شهراً.",
-  "showcase.year3.item3":
-    "يطلق <strong>آخر 3 مجتمعات</strong> (H، I، J) مع 48 تدريباً أسبوعياً.",
+  "showcase.year3.item3": "يطلق <strong>آخر 3 مجتمعات</strong> (H، I، J) مع 48 تدريباً أسبوعياً.",
   "showcase.year3.item4":
     "تقييم الأثر النهائي ومكافآت <strong>اعتماد 80% للمجتمعات</strong> الرسمية.",
   "showcase.outputsHeading": "9 مخرجات أساسية للبيوت والمجتمعات المعتمدة",
-  "showcase.outputsSub":
-    "معالم واضحة قابلة للتحقق تُجمع من خلال سجلات التدريب ومراجعات الاعتماد.",
+  "showcase.outputsSub": "معالم واضحة قابلة للتحقق تُجمع من خلال سجلات التدريب ومراجعات الاعتماد.",
   "showcase.output1.title": "حدائق مطابخ ومزارع منتجة",
   "showcase.output1.desc":
     "أكوام السماد والتغطية وحفظ البذور ومشتلات المحاصيل العضوية والأسرة المزدوجة الحفر.",
@@ -85,11 +81,9 @@ export const arShowcaseOverrides: Dict = {
   "showcase.output3.desc":
     "صنابير تنقيط عاملة بالصابون وحفر القمامة ومواقد موفرة للطاقة وأرفف الأطباق ومراحيض نظيفة.",
   "showcase.output4.title": "تنقية آمنة للمياه",
-  "showcase.output4.desc":
-    "الغلي والتعقيم الشمسي (SODIS) والترشيح بالفحم وتخزين المياه المغطى.",
+  "showcase.output4.desc": "الغلي والتعقيم الشمسي (SODIS) والترشيح بالفحم وتخزين المياه المغطى.",
   "showcase.output5.title": "ادخار وإقراض ريفي (VSLA)",
-  "showcase.output5.desc":
-    "مجموعات ادخار مجتمعية رسمية وصناديق استثمار مشتركة ومحاسبة شفافة.",
+  "showcase.output5.desc": "مجموعات ادخار مجتمعية رسمية وصناديق استثمار مشتركة ومحاسبة شفافة.",
   "showcase.output6.title": "مشاريع الأسر (IGA)",
   "showcase.output6.desc":
     "معالجة فول الصويا والقيمة المضافة الزراعية وتربية الحيوانات الصغيرة وأعمال العائلة.",
