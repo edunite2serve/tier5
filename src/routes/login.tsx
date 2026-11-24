@@ -85,31 +85,30 @@ function LoginPage() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <p className="font-display text-2xl font-black leading-tight text-white">FARM STEW</p>
+              <p className="font-display text-2xl font-black leading-tight text-white">
+                {t("brand.farmstew")}
+              </p>
               <span className="rounded bg-white/20 px-1.5 py-0.5 text-xs font-bold text-white tracking-wide">
-                IMPACT360
+                {t("brand.impact360")}
               </span>
             </div>
-            <p className="text-xs text-white/90">Integrated Program Management</p>
+            <p className="text-xs text-white/90">{t("brand.tagline.short")}</p>
           </div>
         </div>
         <div className="max-w-md space-y-6">
           <h1 className="font-display text-3xl lg:text-4xl font-bold leading-tight">
-            Fighting Hunger.
+            {t("auth.heroLine1")}
             <br />
-            Saving Lives.
+            {t("auth.heroLine2")}
             <br />
-            Restoring Hope.
+            {t("auth.heroLine3")}
           </h1>
-          <p className="text-sm text-white/80">
-            Manage three-year programme proposals, community engagement, household certification,
-            monitoring, budgets and reporting — across countries, districts and communities.
-          </p>
+          <p className="text-sm text-white/80">{t("auth.heroDesc")}</p>
           <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-6">
             {[
-              ["5", "Countries"],
-              ["24", "Communities"],
-              ["1,200", "Households"],
+              ["5", t("auth.statCountries")],
+              ["24", t("auth.statCommunities")],
+              ["1,200", t("auth.statHouseholds")],
             ].map(([n, l]) => (
               <div key={l} className="rounded-xl bg-white/10 p-4 backdrop-blur">
                 <p className="font-display text-2xl font-bold">{n}</p>
@@ -118,9 +117,7 @@ function LoginPage() {
             ))}
           </div>
         </div>
-        <p className="text-xs text-white/60">
-          Fight Hunger · Save Lives · Alleviate Poverty · Restore Hope · Promote Self-reliance
-        </p>
+        <p className="text-xs text-white/60">{t("brand.outcomes")}</p>
       </div>
 
       {/* Form panel */}
@@ -136,24 +133,24 @@ function LoginPage() {
                 />
               </div>
               <div>
-                <p className="font-display text-lg font-bold text-foreground">FARM STEW</p>
-                <p className="text-xs text-muted-foreground">Program Management</p>
+                <p className="font-display text-lg font-bold text-foreground">
+                  {t("brand.farmstew")}
+                </p>
+                <p className="text-xs text-muted-foreground">{t("brand.tagline.short")}</p>
               </div>
             </div>
           </div>
 
           <h2 className="font-display text-2xl font-bold text-foreground">
-            {resetMode ? "Reset your password" : "Sign in to your account"}
+            {resetMode ? t("auth.resetPassword") : t("auth.signInAccount")}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            {resetMode
-              ? "Enter your email and we'll send a secure reset link."
-              : "Enter your credentials to access the management system."}
+            {resetMode ? t("auth.resetSubtitle") : t("auth.signInSubtitle")}
           </p>
 
           {timedOut && !resetMode && (
             <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-700 dark:text-amber-300">
-              Your session was signed out due to inactivity. Please sign in again to continue.
+              {t("session.lockedDesc")}
             </div>
           )}
 
@@ -162,7 +159,7 @@ function LoginPage() {
               <form onSubmit={onSubmit} className="space-y-4">
                 <div className="space-y-2">
                   <label htmlFor="email" className="text-sm font-medium text-foreground">
-                    Email address
+                    {t("auth.email")}
                   </label>
                   <div className="relative">
                     <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -182,7 +179,7 @@ function LoginPage() {
                   <>
                     <div className="space-y-2">
                       <label htmlFor="password" className="text-sm font-medium text-foreground">
-                        Password
+                        {t("auth.password")}
                       </label>
                       <div className="relative">
                         <Lock className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -199,7 +196,7 @@ function LoginPage() {
                           type="button"
                           onClick={() => setShow((s) => !s)}
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                          aria-label={show ? "Hide password" : "Show password"}
+                          aria-label={show ? t("auth.hidePassword") : t("auth.showPassword")}
                         >
                           {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                         </button>
@@ -213,7 +210,7 @@ function LoginPage() {
                           onCheckedChange={(v) => setRemember(Boolean(v))}
                         />
                         <label htmlFor="remember" className="text-sm text-muted-foreground">
-                          Remember me
+                          {t("auth.rememberMe")}
                         </label>
                       </div>
                       <button
@@ -221,7 +218,7 @@ function LoginPage() {
                         onClick={() => setResetMode(true)}
                         className="text-sm font-medium text-primary hover:underline"
                       >
-                        Forgot password?
+                        {t("auth.forgotPassword")}
                       </button>
                     </div>
                   </>
@@ -229,7 +226,7 @@ function LoginPage() {
 
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {resetMode ? "Send reset link" : "Sign in"}
+                  {resetMode ? t("auth.sendResetLink") : t("auth.signIn")}
                 </Button>
 
                 {resetMode && (
@@ -238,7 +235,7 @@ function LoginPage() {
                     onClick={() => setResetMode(false)}
                     className="w-full text-center text-sm text-muted-foreground hover:text-foreground"
                   >
-                    Back to sign in
+                    {t("auth.backToSignIn")}
                   </button>
                 )}
               </form>

@@ -5,6 +5,7 @@ import { getAppData } from "@/lib/store.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tractor, MapPin, Users, CheckCircle2 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/implementation")({
   head: () => ({
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/implementation")({
 
 function ImplementationPage() {
   const fetchData = useServerFn(getAppData);
+  const { t } = useTranslation();
 
   const { data: appData, isLoading } = useQuery({
     queryKey: ["appData"],
@@ -48,29 +50,27 @@ function ImplementationPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          Programme Implementation
+          {t("impl.title")}
         </h1>
-        <p className="text-sm text-muted-foreground">
-          Field activities, weekly training sessions and community implementation progress.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("impl.subtitle")}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Engaged Communities</p>
+            <p className="text-xs text-muted-foreground">{t("impl.engagedCommunities")}</p>
             <p className="font-display text-2xl font-bold">{appData.communities.length}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Registered Households</p>
+            <p className="text-xs text-muted-foreground">{t("impl.registeredHouseholds")}</p>
             <p className="font-display text-2xl font-bold">{appData.households.length}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Active Trainers</p>
+            <p className="text-xs text-muted-foreground">{t("impl.activeTrainers")}</p>
             <p className="font-display text-2xl font-bold">{appData.trainers.length}</p>
           </CardContent>
         </Card>
@@ -78,8 +78,8 @@ function ImplementationPage() {
 
       <Card className="card-elevated">
         <CardHeader>
-          <CardTitle>Active Field Activities</CardTitle>
-          <CardDescription>Scheduled activities across all programmes</CardDescription>
+          <CardTitle>{t("impl.activeActivitiesTitle")}</CardTitle>
+          <CardDescription>{t("impl.activeActivitiesDesc")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
@@ -90,7 +90,8 @@ function ImplementationPage() {
                   <div>
                     <p className="font-bold text-sm">{a.title}</p>
                     <p className="text-xs text-muted-foreground">
-                      Responsible: {a.responsible} · Start: {a.startDate} · End: {a.endDate}
+                      {t("impl.responsible")}: {a.responsible} · {t("impl.start")}: {a.startDate} ·{" "}
+                      {t("impl.end")}: {a.endDate}
                     </p>
                   </div>
                   <Badge variant={a.status === "Completed" ? "default" : "outline"}>

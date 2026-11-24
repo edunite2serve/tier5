@@ -5,6 +5,7 @@ import { getAppData } from "@/lib/store.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { BarChart3 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/monitoring")({
   head: () => ({
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/monitoring")({
 
 function MonitoringPage() {
   const fetchData = useServerFn(getAppData);
+  const { t } = useTranslation();
 
   const { data: appData, isLoading } = useQuery({
     queryKey: ["appData"],
@@ -48,11 +50,9 @@ function MonitoringPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          Monitoring & Evaluation
+          {t("me.title")}
         </h1>
-        <p className="text-sm text-muted-foreground">
-          Target indicators, baselines, achievements and outcome tracking.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("me.subtitle")}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -65,12 +65,18 @@ function MonitoringPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>Baseline: {ind.baseline}</span>
-                  <span>Target: {ind.target}</span>
+                  <span>
+                    {t("me.baselineLabel")} {ind.baseline}
+                  </span>
+                  <span>
+                    {t("me.targetLabel")} {ind.target}
+                  </span>
                 </div>
                 <div className="flex items-baseline justify-between">
                   <span className="font-display text-2xl font-bold">{ind.actual}</span>
-                  <span className="text-xs font-semibold text-primary">{pct}% achieved</span>
+                  <span className="text-xs font-semibold text-primary">
+                    {pct}% {t("me.achieved")}
+                  </span>
                 </div>
                 <Progress value={pct} />
               </CardContent>

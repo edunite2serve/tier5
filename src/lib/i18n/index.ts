@@ -65,20 +65,4 @@ export function getDict(locale: Locale): Dict {
   return mergedDictionaries[locale] ?? enFull;
 }
 
-export {
-  en,
-  enExtra,
-  fr,
-  es,
-  pt,
-  sw,
-  om,
-  ar,
-  mg,
-  ur,
-  tl,
-  tpi,
-  bn,
-  rn,
-  rawDictionaries,
-};
+export { en, enExtra, fr, es, pt, sw, om, ar, mg, ur, tl, tpi, bn, rn, rawDictionaries };

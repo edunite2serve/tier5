@@ -50,9 +50,9 @@ function CommunitiesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          {t("communities.title")}
+          {t("comm.title")}
         </h1>
-        <p className="text-sm text-muted-foreground">{t("communities.desc")}</p>
+        <p className="text-sm text-muted-foreground">{t("comm.subtitle")}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -61,7 +61,7 @@ function CommunitiesPage() {
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between">
                 <Badge variant={c.certified ? "default" : "outline"}>
-                  {c.certified ? t("communities.certified") : t("communities.inProgress")}
+                  {c.certified ? t("comm.certified") : t("comm.inProgress")}
                 </Badge>
                 <MapPin className="h-4 w-4 text-muted-foreground" />
               </div>
@@ -73,13 +73,17 @@ function CommunitiesPage() {
             <CardContent>
               <div className="space-y-1 text-xs text-muted-foreground">
                 <p>
-                  Households: <strong className="text-foreground">{c.households}</strong>
+                  {t("comm.households")}:{" "}
+                  <strong className="text-foreground">{c.households}</strong>
                 </p>
                 <p>
-                  Trainer: <strong className="text-foreground">{c.trainer}</strong>
+                  {t("comm.trainer")}: <strong className="text-foreground">{c.trainer}</strong>
                 </p>
                 <p>
-                  Implementation Year: <strong className="text-foreground">Year {c.year}</strong>
+                  {t("comm.implYear")}:{" "}
+                  <strong className="text-foreground">
+                    {t("comm.year")} {c.year}
+                  </strong>
                 </p>
               </div>
             </CardContent>

@@ -40,6 +40,7 @@ import {
   Filter,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/users")({
   head: () => ({
@@ -83,6 +84,7 @@ function UsersPage() {
   const fetchData = useServerFn(getAppData);
   const saveUserFn = useServerFn(saveUser);
   const deleteUserFn = useServerFn(deleteUser);
+  const { t } = useTranslation();
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingUser, setEditingUser] = useState<User | null>(null);
@@ -238,21 +240,18 @@ function UsersPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
-              User & Role Management
+              {t("users.title")}
             </h1>
             <Badge className="bg-primary/10 text-primary border-primary/20 font-bold uppercase text-[11px]">
-              9 System Roles
+              {t("users.roles")}
             </Badge>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Manage system access, assign international operational roles and control country
-            assignments.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("users.subtitle2")}</p>
         </div>
 
         {canManage && (
           <Button onClick={handleOpenCreate} className="gap-2 font-bold shadow-md">
-            <UserPlus className="h-4 w-4" /> Add / Invite User
+            <UserPlus className="h-4 w-4" /> {t("users.add")}
           </Button>
         )}
       </div>
@@ -262,20 +261,20 @@ function UsersPage() {
         <Card className="card-elevated border-l-4 border-l-primary">
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-              Total Users
+              {t("users.totalUsers")}
             </p>
             <p className="font-display text-2xl font-bold mt-1 text-foreground">
               {appData.users.length}
             </p>
             <p className="text-[11px] text-muted-foreground mt-0.5">
-              {appData.users.filter((u) => u.active).length} active accounts
+              {appData.users.filter((u) => u.active).length} {t("users.activeAccounts")}
             </p>
           </CardContent>
         </Card>
         <Card className="card-elevated border-l-4 border-l-emerald-600">
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-              Superadmin
+              {t("users.superadmin")}
             </p>
             <p className="font-display text-2xl font-bold mt-1 text-foreground">
               {appData.users.filter((u) => u.role === "Superadmin").length}
@@ -286,34 +285,38 @@ function UsersPage() {
         <Card className="card-elevated border-l-4 border-l-blue-600">
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-              Coordinators
+              {t("users.coordinators")}
             </p>
             <p className="font-display text-2xl font-bold mt-1 text-foreground">
               {appData.users.filter((u) => u.role.includes("Coordinator")).length}
             </p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Country & Project leads</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              {t("users.countryProjectLeads")}
+            </p>
           </CardContent>
         </Card>
         <Card className="card-elevated border-l-4 border-l-amber-600">
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-              Officers & M&E
+              {t("users.officers")}
             </p>
             <p className="font-display text-2xl font-bold mt-1 text-foreground">
               {appData.users.filter((u) => u.role.includes("Officer")).length}
             </p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Programme, M&E, Finance</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">{t("users.progMefinance")}</p>
           </CardContent>
         </Card>
         <Card className="card-elevated border-l-4 border-l-indigo-600">
           <CardContent className="p-4">
             <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-              Field Trainers
+              {t("users.fieldTrainers2")}
             </p>
             <p className="font-display text-2xl font-bold mt-1 text-foreground">
               {appData.users.filter((u) => u.role === "Field Trainer").length}
             </p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">Community coaches</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              {t("users.communityCoaches")}
+            </p>
           </CardContent>
         </Card>
       </div>
@@ -322,7 +325,7 @@ function UsersPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-card p-3 rounded-xl border border-border">
         <div className="flex-1 max-w-sm">
           <Input
-            placeholder="Search by name, email or country..."
+            placeholder={t("users.searchPh2")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="h-9"
@@ -330,13 +333,17 @@ function UsersPage() {
         </div>
         <div className="flex items-center gap-2">
           <Filter className="h-4 w-4 text-muted-foreground" />
-          <span className="text-xs font-semibold text-muted-foreground">Filter by Role:</span>
+          <span className="text-xs font-semibold text-muted-foreground">
+            {t("users.filterRole2")}
+          </span>
           <Select value={roleFilter} onValueChange={setRoleFilter}>
             <SelectTrigger className="w-[200px] h-9 text-xs">
-              <SelectValue placeholder="All Roles" />
+              <SelectValue placeholder={t("users.allRolesPlaceholder")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="ALL">All Roles ({appData.users.length})</SelectItem>
+              <SelectItem value="ALL">
+                {t("users.allRolesCount", { count: appData.users.length })}
+              </SelectItem>
               {ALL_ROLES.map((r) => (
                 <SelectItem key={r} value={r}>
                   {r} ({appData.users.filter((u) => u.role === r).length})
@@ -350,11 +357,11 @@ function UsersPage() {
       {/* Users Table / Card List */}
       <Card className="card-elevated">
         <CardHeader className="pb-3 border-b border-border">
-          <CardTitle className="text-lg">System Users ({users.length})</CardTitle>
+          <CardTitle className="text-lg">
+            {t("users.systemUsers")} ({users.length})
+          </CardTitle>
           <CardDescription>
-            {isSuperadmin
-              ? "You have full Superadmin privileges to add, update, activate or remove any user account."
-              : "Showing authorized team members registered across FARM STEW countries."}
+            {isSuperadmin ? t("users.youFullPriv2") : t("users.showingTeam")}
           </CardDescription>
         </CardHeader>
         <CardContent className="p-0">
@@ -380,7 +387,7 @@ function UsersPage() {
                         <p className="font-bold text-sm text-foreground">{u.name}</p>
                         {isSuper && (
                           <Badge className="bg-emerald-600 text-white text-[10px] gap-1 font-bold">
-                            <ShieldCheck className="h-3 w-3" /> Initial Superadmin
+                            <ShieldCheck className="h-3 w-3" /> {t("users.initialSuperadmin")}
                           </Badge>
                         )}
                         <Badge
@@ -393,7 +400,7 @@ function UsersPage() {
                           variant={u.active ? "default" : "secondary"}
                           className={`text-[10px] ${u.active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}
                         >
-                          {u.active ? "Active" : "Inactive"}
+                          {u.active ? t("users.active") : t("users.inactive2")}
                         </Badge>
                       </div>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
@@ -434,7 +441,7 @@ function UsersPage() {
                           onClick={() => handleOpenEdit(u)}
                           className="h-8 text-xs font-semibold"
                         >
-                          Edit Role
+                          {t("users.editRole")}
                         </Button>
                         {!isSuper && (
                           <>
@@ -444,7 +451,7 @@ function UsersPage() {
                               onClick={() => handleToggleActive(u)}
                               className="h-8 text-xs"
                             >
-                              {u.active ? "Deactivate" : "Activate"}
+                              {u.active ? t("users.deactivate") : t("users.activate")}
                             </Button>
                             <Button
                               variant="ghost"
@@ -465,7 +472,7 @@ function UsersPage() {
 
             {users.length === 0 && (
               <div className="p-8 text-center text-sm text-muted-foreground">
-                No users matched your search criteria.
+                {t("users.noUsers")}
               </div>
             )}
           </div>
@@ -479,20 +486,17 @@ function UsersPage() {
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <UserPlus className="h-5 w-5 text-primary" />
-                {editingUser ? "Edit User & Role" : "Add New System User"}
+                {editingUser ? t("users.editUser") : t("users.addNew")}
               </DialogTitle>
-              <DialogDescription>
-                Configure user account details, assign one of the 9 FARM STEW roles and assign
-                country jurisdiction.
-              </DialogDescription>
+              <DialogDescription>{t("users.dialogDesc")}</DialogDescription>
             </DialogHeader>
 
             <div className="space-y-4 py-4 text-xs">
               <div>
-                <label className="font-bold text-foreground">Full Name *</label>
+                <label className="font-bold text-foreground">{t("users.fullName")} *</label>
                 <Input
                   required
-                  placeholder="e.g. Grace Mwale"
+                  placeholder={t("users.fullNamePh")}
                   value={formData.name}
                   onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
                   className="mt-1"
@@ -500,12 +504,12 @@ function UsersPage() {
               </div>
 
               <div>
-                <label className="font-bold text-foreground">Email Address *</label>
+                <label className="font-bold text-foreground">{t("users.emailAddress")} *</label>
                 <Input
                   required
                   type="email"
                   disabled={editingUser?.role === "Superadmin"}
-                  placeholder="e.g. user@farmstew.org"
+                  placeholder={t("users.emailPh")}
                   value={formData.email}
                   onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
                   className="mt-1"
@@ -514,7 +518,7 @@ function UsersPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold text-foreground">System Role *</label>
+                  <label className="font-bold text-foreground">{t("users.systemRole")} *</label>
                   <Select
                     disabled={editingUser?.role === "Superadmin"}
                     value={formData.role}
@@ -538,7 +542,9 @@ function UsersPage() {
                 </div>
 
                 <div>
-                  <label className="font-bold text-foreground">Country Jurisdiction *</label>
+                  <label className="font-bold text-foreground">
+                    {t("users.countryJurisdiction")} *
+                  </label>
                   <Select
                     value={formData.country}
                     onValueChange={(val) => setFormData((p) => ({ ...p, country: val }))}
@@ -558,9 +564,9 @@ function UsersPage() {
               </div>
 
               <div>
-                <label className="font-bold text-foreground">Phone Number</label>
+                <label className="font-bold text-foreground">{t("users.phoneNumber")}</label>
                 <Input
-                  placeholder="e.g. +265 999 000 000"
+                  placeholder={t("users.phonePh")}
                   value={formData.phone}
                   onChange={(e) => setFormData((p) => ({ ...p, phone: e.target.value }))}
                   className="mt-1"
@@ -626,20 +632,22 @@ function UsersPage() {
 
               <div className="p-3 rounded-lg border border-border bg-muted/20">
                 <p className="font-bold text-foreground text-[11px] uppercase tracking-wide">
-                  Role Description & Permissions
+                  {t("users.rolePermissions")}
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  {ROLE_DESCRIPTIONS[formData.role]}
+                  {t(
+                    `role.${formData.role === "System Administrator" ? "System Administrator2" : formData.role === "Country Coordinator" ? "Country Coordinator2" : formData.role}`,
+                  )}
                 </p>
               </div>
             </div>
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
-                Cancel
+                {t("proposals.cancel")}
               </Button>
               <Button type="submit" className="font-bold">
-                {editingUser ? "Save Changes" : "Create & Provision User"}
+                {editingUser ? t("users.saveChanges") : t("users.createProvision")}
               </Button>
             </DialogFooter>
           </form>

@@ -36,6 +36,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/notifications")({
   head: () => ({
@@ -92,6 +93,7 @@ function formatRelativeTime(isoString?: string) {
 }
 
 function NotificationsPage() {
+  const { t } = useTranslation();
   const fetchData = useServerFn(getAppData);
   const markReadFn = useServerFn(markNotificationRead);
   const markAllReadFn = useServerFn(markAllNotificationsRead);
@@ -196,18 +198,15 @@ function NotificationsPage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
-              Notifications
+              {t("nav.notifications")}
             </h1>
             {unreadCount > 0 && (
               <Badge className="bg-primary text-primary-foreground font-bold gap-1">
-                <Bell className="h-3 w-3" /> {unreadCount} unread
+                <Bell className="h-3 w-3" /> {unreadCount} {t("notifications.unread")}
               </Badge>
             )}
           </div>
-          <p className="text-sm text-muted-foreground">
-            All system activity alerts — proposal approvals, survey syncs, reminders and user
-            invites.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("notifications.subtitle")}</p>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -295,11 +294,10 @@ function NotificationsPage() {
       {/* List */}
       <Card className="card-elevated">
         <CardHeader className="pb-3 border-b border-border">
-          <CardTitle className="text-lg">All Notifications ({filtered.length})</CardTitle>
-          <CardDescription>
-            Real-time activity feed. New entries appear automatically as proposals, surveys and
-            reminders are processed.
-          </CardDescription>
+          <CardTitle className="text-lg">
+            {t("notif.allTitle")} ({filtered.length})
+          </CardTitle>
+          <CardDescription>{t("notifications.feedDesc")}</CardDescription>
         </CardHeader>
         <CardContent className="p-0">
           <ScrollArea className="max-h-[600px]">

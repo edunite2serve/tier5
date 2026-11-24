@@ -41,6 +41,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/surveys")({
   head: () => ({
@@ -87,6 +88,7 @@ const STATUS_VARIANT: Record<string, "default" | "secondary" | "outline"> = {
 };
 
 function SurveysPage() {
+  const { t } = useTranslation();
   const fetchData = useServerFn(getAppData);
   const sync = useServerFn(syncSurvey);
   const importSubs = useServerFn(importSurveySubmissions);
@@ -217,37 +219,33 @@ function SurveysPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-            Field Surveys & Data Collection
+            {t("surveys.title")}
           </h1>
-          <p className="text-sm text-muted-foreground">
-            KoboToolbox & ODK mobile survey sync for offline field enumerators.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("surveys.subtitle")}</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button className="gap-2 font-semibold">
-              <Plus className="h-4 w-4" /> Connect Survey Form
+              <Plus className="h-4 w-4" /> {t("surveys.connect")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-lg">
             <DialogHeader>
-              <DialogTitle>Connect KoboToolbox / ODK Form</DialogTitle>
-              <CardDescription>
-                Sync an existing field collection form for offline enumerators.
-              </CardDescription>
+              <DialogTitle>{t("surveys.connectTitle2")}</DialogTitle>
+              <CardDescription>{t("surveys.connectDesc2")}</CardDescription>
             </DialogHeader>
             <div className="space-y-4 py-2">
               <div>
-                <label className="text-xs font-bold">Survey Name</label>
+                <label className="text-xs font-bold">{t("surveys.surveyNameLabel")}</label>
                 <Input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Household Baseline Survey"
+                  placeholder={t("surveys.surveyNamePh2")}
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold">Source Platform</label>
+                  <label className="text-xs font-bold">{t("surveys.sourceLabel")}</label>
                   <Select
                     value={source}
                     onValueChange={(v) => setSource(v as "KoboToolbox" | "ODK")}
@@ -262,7 +260,7 @@ function SurveysPage() {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold">Form ID / Asset UID</label>
+                  <label className="text-xs font-bold">{t("surveys.formIdLabel2")}</label>
                   <Input
                     value={formId}
                     onChange={(e) => setFormId(e.target.value)}
@@ -271,7 +269,7 @@ function SurveysPage() {
                 </div>
               </div>
               <div>
-                <label className="text-xs font-bold">Server URL</label>
+                <label className="text-xs font-bold">{t("surveys.serverUrlLabel")}</label>
                 <Input
                   value={serverUrl}
                   onChange={(e) => setServerUrl(e.target.value)}
@@ -279,20 +277,20 @@ function SurveysPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold">Linked Programme (optional)</label>
+                <label className="text-xs font-bold">{t("surveys.linkedProgramLabel")}</label>
                 <Input
                   value={programTitle}
                   onChange={(e) => setProgramTitle(e.target.value)}
-                  placeholder="Programme title"
+                  placeholder={t("surveys.programPh2")}
                 />
               </div>
               <div>
-                <label className="text-xs font-bold">Description (optional)</label>
+                <label className="text-xs font-bold">{t("surveys.descLabel")}</label>
                 <Textarea
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="What does this form collect?"
+                  placeholder={t("surveys.descPh3")}
                 />
               </div>
               <Button
@@ -404,10 +402,8 @@ function SurveysPage() {
       {/* Surveys list */}
       <Card className="card-elevated">
         <CardHeader>
-          <CardTitle>Connected Survey Forms</CardTitle>
-          <CardDescription>
-            Forms deployed to field enumerators for offline household & community data collection.
-          </CardDescription>
+          <CardTitle>{t("surveys.connectedFormsTitle")}</CardTitle>
+          <CardDescription>{t("surveys.connectedFormsDesc2")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {appData.surveys.map((s) => {
@@ -440,7 +436,11 @@ function SurveysPage() {
                         {s.submissionsCount.toLocaleString()}
                       </strong>
                     </span>
-                    {s.programTitle && <span>Programme: {s.programTitle}</span>}
+                    {s.programTitle && (
+                      <span>
+                        {t("surveys.programLabel")} {s.programTitle}
+                      </span>
+                    )}
                     <span>
                       Last sync:{" "}
                       {s.lastSyncedAt ? new Date(s.lastSyncedAt).toLocaleString() : "Never"}
@@ -481,8 +481,8 @@ function SurveysPage() {
       {/* Recent submissions */}
       <Card className="card-elevated">
         <CardHeader>
-          <CardTitle>Recent Survey Submissions</CardTitle>
-          <CardDescription>Latest records synced from field devices</CardDescription>
+          <CardTitle>{t("surveys.recentSubsTitle")}</CardTitle>
+          <CardDescription>{t("surveys.recentSubsDesc2")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="overflow-x-auto">

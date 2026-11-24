@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Settings } from "lucide-react";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/settings")({
 
 function SettingsPage() {
   const fetchData = useServerFn(getAppData);
+  const { t } = useTranslation();
 
   const { data: appData, isLoading } = useQuery({
     queryKey: ["appData"],
@@ -49,34 +51,32 @@ function SettingsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-          System Settings
+          {t("settings.title")}
         </h1>
-        <p className="text-sm text-muted-foreground">
-          Superadmin configuration, organisation branding and global preferences.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("settings.subtitle2")}</p>
       </div>
 
       <Card className="card-elevated">
         <CardHeader>
-          <CardTitle>Organisation Profile</CardTitle>
-          <CardDescription>Global organisation settings</CardDescription>
+          <CardTitle>{t("settings.orgProfileTitle")}</CardTitle>
+          <CardDescription>{t("settings.orgProfileDesc2")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 max-w-xl">
           <div>
-            <label className="text-sm font-medium">Organisation Name</label>
+            <label className="text-sm font-medium">{t("settings.orgNameLabel")}</label>
             <Input defaultValue={appData.settings.organisation} />
           </div>
           <div>
-            <label className="text-sm font-medium">Tagline</label>
+            <label className="text-sm font-medium">{t("settings.taglineLabel")}</label>
             <Input defaultValue={appData.settings.tagline} />
           </div>
           <div>
-            <label className="text-sm font-medium">Supported Currencies</label>
+            <label className="text-sm font-medium">{t("settings.currenciesLabel")}</label>
             <p className="text-xs text-muted-foreground">
               {appData.settings.currencies.join(", ")}
             </p>
           </div>
-          <Button>Save Settings</Button>
+          <Button>{t("settings.save2Btn")}</Button>
         </CardContent>
       </Card>
     </div>

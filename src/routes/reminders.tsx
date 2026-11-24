@@ -29,6 +29,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/reminders")({
   head: () => ({
@@ -67,6 +68,7 @@ function statusTone(status: string) {
 }
 
 function RemindersPage() {
+  const { t } = useTranslation();
   const fetchData = useServerFn(getAppData);
   const schedule = useServerFn(scheduleReminderFn);
   const send = useServerFn(sendReminderFn);
@@ -147,29 +149,25 @@ function RemindersPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-            SMS & WhatsApp Reminders
+            {t("reminders.title")}
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Automated reminders for household coaching visits, VSLA meetings and training sessions.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("reminders.subtitle")}</p>
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
             <Button className="gap-2 font-semibold">
-              <Plus className="h-4 w-4" /> Schedule Reminder
+              <Plus className="h-4 w-4" /> {t("reminders.schedule")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-lg">
             <DialogHeader>
-              <DialogTitle>Schedule a Reminder</DialogTitle>
-              <CardDescription>
-                Send an automated SMS or WhatsApp message to a household or community group.
-              </CardDescription>
+              <DialogTitle>{t("reminders.scheduleTitle2")}</DialogTitle>
+              <CardDescription>{t("reminders.scheduleDesc3")}</CardDescription>
             </DialogHeader>
             <div className="space-y-4 py-2">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold">Channel</label>
+                  <label className="text-xs font-bold">{t("reminders.channelLabel")}</label>
                   <Select
                     value={channel}
                     onValueChange={(v) => setChannel(v as "SMS" | "WhatsApp")}
@@ -184,7 +182,7 @@ function RemindersPage() {
                   </Select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold">Related To</label>
+                  <label className="text-xs font-bold">{t("reminders.relatedLabel")}</label>
                   <Select
                     value={relatedType}
                     onValueChange={(v) =>
@@ -202,11 +200,13 @@ function RemindersPage() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Coaching Visit">Coaching Visit</SelectItem>
-                      <SelectItem value="VSLA Meeting">VSLA Meeting</SelectItem>
-                      <SelectItem value="Training Session">Training Session</SelectItem>
-                      <SelectItem value="Certification">Certification</SelectItem>
-                      <SelectItem value="Other">Other</SelectItem>
+                      <SelectItem value="Coaching Visit">{t("reminders.coachingVisit")}</SelectItem>
+                      <SelectItem value="VSLA Meeting">{t("reminders.vslaMeeting")}</SelectItem>
+                      <SelectItem value="Training Session">
+                        {t("reminders.trainingSession")}
+                      </SelectItem>
+                      <SelectItem value="Certification">{t("reminders.certification")}</SelectItem>
+                      <SelectItem value="Other">{t("reminders.other")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -228,15 +228,15 @@ function RemindersPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-bold">Community (optional)</label>
+                <label className="text-xs font-bold">{t("reminders.communityLabel")}</label>
                 <Input
                   value={communityName}
                   onChange={(e) => setCommunityName(e.target.value)}
-                  placeholder="Chinsapo"
+                  placeholder={t("reminders.communityPh2")}
                 />
               </div>
               <div>
-                <label className="text-xs font-bold">Message</label>
+                <label className="text-xs font-bold">{t("reminders.messageLabel")}</label>
                 <Textarea
                   rows={3}
                   value={message}
@@ -309,11 +309,8 @@ function RemindersPage() {
       {/* Reminders list */}
       <Card className="card-elevated">
         <CardHeader>
-          <CardTitle>Reminder Queue</CardTitle>
-          <CardDescription>
-            All scheduled and sent reminders across programmes. In production these are dispatched
-            via Twilio / Africa's Talking / WhatsApp Cloud API.
-          </CardDescription>
+          <CardTitle>{t("reminders.queueTitle")}</CardTitle>
+          <CardDescription>{t("reminders.queueDesc2")}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           {appData.reminders.map((r) => (

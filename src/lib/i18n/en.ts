@@ -655,4 +655,11 @@ export const en: Dict = {
   "reports.typeFinancial": "Financial",
   "reports.typeCertification": "Certification",
   "reports.typeHR": "HR",
+
+  // Notifications page
+  "notifications.unread": "unread",
+  "notifications.subtitle":
+    "All system activity alerts — proposal approvals, survey syncs, reminders and user invites.",
+  "notifications.feedDesc":
+    "Real-time activity feed. New entries appear automatically as proposals, surveys and reminders are processed.",
 };
