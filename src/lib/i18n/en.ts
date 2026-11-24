@@ -662,4 +662,37 @@ export const en: Dict = {
     "All system activity alerts — proposal approvals, survey syncs, reminders and user invites.",
   "notifications.feedDesc":
     "Real-time activity feed. New entries appear automatically as proposals, surveys and reminders are processed.",
+
+  // Proposal list extras
+  "proposals.archived": "Archived",
+  "proposals.locationsCount": "locations",
+
+  // New proposal form extras
+  "np.createTitle": "Create New Programme Proposal",
+  "np.documentSubtitle": "Digitised FARM STEW Three-Year Proposal Document",
+  "np.saving": "Saving...",
+  "np.saveDraft": "Save Proposal Draft",
+  "np.titleRefRequired": "Please enter a title and reference code.",
+  "np.draftCreated": "Created new proposal draft.",
+  "np.createdSuccess": "Proposal created successfully",
+  "np.createFailed": "Failed to create proposal",
+  "np.tabS1": "1. Organisation",
+  "np.tabS2": "2. Project Info",
+  "np.tabS3": "3. Funding Summary",
+  "np.tabS4": "4. Locations",
+  "np.tabS5": "5. Targets & Context",
+  "np.currency": "Currency",
+  "np.totalCost": "Total Programme Cost",
+  "np.year1Budget": "Year 1 Budget",
+  "np.year2Budget": "Year 2 Budget",
+  "np.year3Budget": "Year 3 Budget",
+  "np.fundingRequirements": "Funding Requirements",
+  "np.addLocation": "Add Location",
+  "np.country": "Country",
+  "np.district": "District",
+  "np.community": "Community",
+  "np.gpsMapPicker": "GPS Map Picker",
+  "np.loadingMap": "Loading Map...",
+  "np.generalObjective": "General Programme Objective",
+  "np.targetPopulation": "Target Population Description",
 };

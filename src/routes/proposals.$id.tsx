@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { exportProposalToPdf, exportProposalToWord } from "@/lib/export-document";
 import { CurrencyConverter } from "@/components/currency-converter";
+import { useTranslation } from "@/lib/i18n-provider";
 
 export const Route = createFileRoute("/proposals/$id")({
   head: () => ({
@@ -30,6 +31,7 @@ export const Route = createFileRoute("/proposals/$id")({
 
 function ProposalDetailPage() {
   const { id } = Route.useParams();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const fetchData = useServerFn(getAppData);
 
@@ -52,9 +54,9 @@ function ProposalDetailPage() {
     return (
       <Card className="p-12 text-center">
         <FileText className="mx-auto h-12 w-12 text-muted-foreground" />
-        <h3 className="mt-4 text-lg font-semibold">Proposal not found</h3>
+        <h3 className="mt-4 text-lg font-semibold">{t("propDetail.notFound")}</h3>
         <Button className="mt-4" onClick={() => navigate({ to: "/proposals" })}>
-          Back to Proposals
+          {t("propDetail.backToProposals")}
         </Button>
       </Card>
     );
@@ -85,7 +87,7 @@ function ProposalDetailPage() {
             onClick={() => exportProposalToWord(proposal)}
             className="gap-1.5"
           >
-            <Download className="h-4 w-4" /> Word (.doc)
+            <Download className="h-4 w-4" /> {t("propDetail.word")}
           </Button>
           <Button
             variant="default"
@@ -93,7 +95,7 @@ function ProposalDetailPage() {
             onClick={() => exportProposalToPdf(proposal)}
             className="gap-1.5"
           >
-            <Download className="h-4 w-4" /> Official PDF
+            <Download className="h-4 w-4" /> {t("propDetail.officialPdf")}
           </Button>
         </div>
       </div>
@@ -102,7 +104,7 @@ function ProposalDetailPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Total Budget</p>
+            <p className="text-xs text-muted-foreground">{t("propDetail.totalBudget")}</p>
             <p className="font-display text-2xl font-bold">
               ${proposal.totalCost.toLocaleString()} {proposal.currency}
             </p>
@@ -110,7 +112,7 @@ function ProposalDetailPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Implementation Period</p>
+            <p className="text-xs text-muted-foreground">{t("propDetail.implementationPeriod")}</p>
             <p className="font-display text-2xl font-bold">
               {proposal.startYear} – {proposal.endYear}
             </p>
@@ -118,8 +120,10 @@ function ProposalDetailPage() {
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Target Communities</p>
-            <p className="font-display text-2xl font-bold">{proposal.locations.length} Locations</p>
+            <p className="text-xs text-muted-foreground">{t("propDetail.targetCommunities")}</p>
+            <p className="font-display text-2xl font-bold">
+              {proposal.locations.length} {t("propDetail.locations")}
+            </p>
           </CardContent>
         </Card>
       </div>
@@ -127,38 +131,40 @@ function ProposalDetailPage() {
       {/* Document Sections */}
       <Tabs defaultValue="s1_s3" className="space-y-4">
         <TabsList className="flex flex-wrap h-auto gap-1">
-          <TabsTrigger value="s1_s3">Organisation & Budget</TabsTrigger>
-          <TabsTrigger value="s4_s5">Locations & Targets</TabsTrigger>
-          <TabsTrigger value="s6_s8">Context & Objective</TabsTrigger>
-          <TabsTrigger value="s9_s10">Outcomes & Outputs</TabsTrigger>
-          <TabsTrigger value="s11_s15">Activities & Budget Detail</TabsTrigger>
+          <TabsTrigger value="s1_s3">{t("propDetail.tabS1")}</TabsTrigger>
+          <TabsTrigger value="s4_s5">{t("propDetail.tabS2")}</TabsTrigger>
+          <TabsTrigger value="s6_s8">{t("propDetail.tabS3")}</TabsTrigger>
+          <TabsTrigger value="s9_s10">{t("propDetail.tabS4")}</TabsTrigger>
+          <TabsTrigger value="s11_s15">{t("propDetail.tabS5")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="s1_s3">
           <Card className="card-elevated">
             <CardHeader>
-              <CardTitle>Section 1 & 3: Organisation & Funding Summary</CardTitle>
+              <CardTitle>{t("propDetail.s1s3")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs text-muted-foreground">Organisation</p>
+                  <p className="text-xs text-muted-foreground">{t("propDetail.organisation")}</p>
                   <p className="font-semibold">{proposal.organisation}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Contact Person</p>
+                  <p className="text-xs text-muted-foreground">{t("propDetail.contactPerson")}</p>
                   <p className="font-semibold">
                     {proposal.contactPerson} ({proposal.contactPosition})
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Email / Phone</p>
+                  <p className="text-xs text-muted-foreground">{t("propDetail.emailPhone")}</p>
                   <p className="font-semibold">
                     {proposal.contactEmail} · {proposal.contactPhone}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Funding Requirements</p>
+                  <p className="text-xs text-muted-foreground">
+                    {t("propDetail.fundingRequirements")}
+                  </p>
                   <p className="font-semibold">{proposal.fundingRequirements}</p>
                 </div>
               </div>
@@ -169,10 +175,10 @@ function ProposalDetailPage() {
         <TabsContent value="s4_s5">
           <Card className="card-elevated">
             <CardHeader>
-              <CardTitle>Section 4 & 5: Locations & Target Households</CardTitle>
+              <CardTitle>{t("propDetail.s4s5")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <h4 className="font-bold">Project Locations</h4>
+              <h4 className="font-bold">{t("propDetail.projectLocations")}</h4>
               <div className="grid gap-3 sm:grid-cols-2">
                 {proposal.locations.map((loc) => (
                   <div key={loc.id} className="p-3 border rounded-lg">
@@ -192,19 +198,19 @@ function ProposalDetailPage() {
         <TabsContent value="s6_s8">
           <Card className="card-elevated">
             <CardHeader>
-              <CardTitle>Section 6 & 8: Context & General Objective</CardTitle>
+              <CardTitle>{t("propDetail.s6s8")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <p className="text-xs text-muted-foreground">General Objective</p>
+                <p className="text-xs text-muted-foreground">{t("propDetail.generalObjective")}</p>
                 <p className="font-semibold">{proposal.generalObjective}</p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Target Population</p>
+                <p className="text-xs text-muted-foreground">{t("propDetail.targetPopulation")}</p>
                 <p className="text-sm">{proposal.targetPopulation}</p>
               </div>
               <div>
-                <p className="text-xs text-muted-foreground">Poverty Situation</p>
+                <p className="text-xs text-muted-foreground">{t("propDetail.povertySituation")}</p>
                 <p className="text-sm">{proposal.povertySituation}</p>
               </div>
             </CardContent>
@@ -214,10 +220,10 @@ function ProposalDetailPage() {
         <TabsContent value="s9_s10">
           <Card className="card-elevated">
             <CardHeader>
-              <CardTitle>Section 9 & 10: 5 Outcomes & 9 Outputs</CardTitle>
+              <CardTitle>{t("propDetail.s9s10")}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <h4 className="font-bold">5 FARM STEW Outcomes</h4>
+              <h4 className="font-bold">{t("propDetail.outcomes")}</h4>
               <div className="grid gap-3 sm:grid-cols-2">
                 {proposal.outcomes.map((o) => (
                   <div key={o.id} className="p-3 border rounded-lg">
@@ -234,19 +240,21 @@ function ProposalDetailPage() {
           <div className="space-y-4">
             <Card className="card-elevated">
               <CardHeader>
-                <CardTitle>Section 14: Three-Year Budget ({proposal.currency})</CardTitle>
+                <CardTitle>
+                  {t("propDetail.s14")} ({proposal.currency})
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead>
                       <tr className="border-b bg-muted/50">
-                        <th className="p-2">Category</th>
-                        <th className="p-2">Description</th>
-                        <th className="p-2">Year 1</th>
-                        <th className="p-2">Year 2</th>
-                        <th className="p-2">Year 3</th>
-                        <th className="p-2">Expenditure</th>
+                        <th className="p-2">{t("propDetail.colCategory")}</th>
+                        <th className="p-2">{t("propDetail.colDescription")}</th>
+                        <th className="p-2">{t("propDetail.colYear1")}</th>
+                        <th className="p-2">{t("propDetail.colYear2")}</th>
+                        <th className="p-2">{t("propDetail.colYear3")}</th>
+                        <th className="p-2">{t("propDetail.colExpenditure")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -264,7 +272,7 @@ function ProposalDetailPage() {
                       ))}
                       <tr className="border-b-2 font-bold bg-muted/30">
                         <td className="p-2" colSpan={2}>
-                          Total ({proposal.currency})
+                          {t("propDetail.total")} ({proposal.currency})
                         </td>
                         <td className="p-2">
                           {proposal.budget.reduce((s, b) => s + b.year1, 0).toLocaleString()}

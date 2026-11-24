@@ -5,6 +5,7 @@ import { saveProposal, getAppData } from "@/lib/store.functions";
 import { postTrackingEvent, buildTrackingPayload } from "@/lib/tracking";
 import type { Proposal, ProjectLocation, AnnualTarget, BudgetItem } from "@/lib/types";
 import { useAuth } from "@/lib/auth";
+import { useTranslation } from "@/lib/i18n-provider";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -39,6 +40,7 @@ export const Route = createFileRoute("/proposals/new")({
 
 function NewProposalPage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const saveFn = useServerFn(saveProposal);
 
@@ -86,7 +88,7 @@ function NewProposalPage() {
 
   async function onSave() {
     if (!title || !reference) {
-      toast.error("Please enter a title and reference code.");
+      toast.error(t("np.titleRefRequired"));
       return;
     }
     setSaving(true);
@@ -261,7 +263,7 @@ function NewProposalPage() {
             id: `apv_1`,
             status: "Draft",
             by: user?.name ?? "User",
-            comment: "Created new proposal draft.",
+            comment: t("np.draftCreated"),
             at: new Date().toISOString(),
           },
         ],
@@ -287,8 +289,8 @@ function NewProposalPage() {
         title,
       };
       trackingPayload.formLabels = {
-        email: "Email",
-        phone: "Phone",
+        email: "Email Address",
+        phone: "Phone Number",
         first_name: "First Name",
         last_name: "Last Name",
         company_name: "Organisation",
@@ -296,10 +298,10 @@ function NewProposalPage() {
       };
       postTrackingEvent(trackingPayload);
 
-      toast.success("Proposal created successfully");
+      toast.success(t("np.createdSuccess"));
       navigate({ to: "/proposals" });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to create proposal");
+      toast.error(err instanceof Error ? err.message : t("np.createFailed"));
     } finally {
       setSaving(false);
     }
@@ -314,63 +316,59 @@ function NewProposalPage() {
           </Button>
           <div>
             <h1 className="font-display text-2xl font-bold text-foreground">
-              Create New Programme Proposal
+              {t("np.createTitle")}
             </h1>
-            <p className="text-sm text-muted-foreground">
-              Digitised FARM STEW Three-Year Proposal Document
-            </p>
+            <p className="text-sm text-muted-foreground">{t("np.documentSubtitle")}</p>
           </div>
         </div>
         <Button onClick={onSave} disabled={saving} className="gap-2">
           <Save className="h-4 w-4" />
-          {saving ? "Saving..." : "Save Proposal Draft"}
+          {saving ? t("np.saving") : t("np.saveDraft")}
         </Button>
       </div>
 
       <Tabs value={tab} onValueChange={setTab} className="space-y-4">
         <TabsList className="flex flex-wrap h-auto p-1 gap-1">
-          <TabsTrigger value="s1">1. Organisation</TabsTrigger>
-          <TabsTrigger value="s2">2. Project Info</TabsTrigger>
-          <TabsTrigger value="s3">3. Funding Summary</TabsTrigger>
-          <TabsTrigger value="s4">4. Locations</TabsTrigger>
-          <TabsTrigger value="s5">5. Targets & Context</TabsTrigger>
+          <TabsTrigger value="s1">{t("np.tabS1")}</TabsTrigger>
+          <TabsTrigger value="s2">{t("np.tabS2")}</TabsTrigger>
+          <TabsTrigger value="s3">{t("np.tabS3")}</TabsTrigger>
+          <TabsTrigger value="s4">{t("np.tabS4")}</TabsTrigger>
+          <TabsTrigger value="s5">{t("np.tabS5")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="s1">
           <Card className="card-elevated">
             <CardHeader>
-              <CardTitle>Section 1: Organisation Information</CardTitle>
-              <CardDescription>
-                Details of the implementing organisation and contact person
-              </CardDescription>
+              <CardTitle>{t("np.s1.title")}</CardTitle>
+              <CardDescription>{t("np.s1.desc")}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-sm font-medium">Implementing Organisation</label>
+                  <label className="text-sm font-medium">{t("np.implementingOrg")}</label>
                   <Input value={organisation} onChange={(e) => setOrganisation(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Proposal Reference Code</label>
+                  <label className="text-sm font-medium">{t("np.referenceCode")}</label>
                   <Input value={reference} onChange={(e) => setReference(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Main Contact Person</label>
+                  <label className="text-sm font-medium">{t("np.mainContact")}</label>
                   <Input value={contactPerson} onChange={(e) => setContactPerson(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Position</label>
+                  <label className="text-sm font-medium">{t("np.position")}</label>
                   <Input
                     value={contactPosition}
                     onChange={(e) => setContactPosition(e.target.value)}
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Telephone Number</label>
+                  <label className="text-sm font-medium">{t("np.phone")}</label>
                   <Input value={contactPhone} onChange={(e) => setContactPhone(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Email Address</label>
+                  <label className="text-sm font-medium">{t("np.email")}</label>
                   <Input value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} />
                 </div>
               </div>
@@ -381,16 +379,16 @@ function NewProposalPage() {
         <TabsContent value="s2">
           <Card className="card-elevated">
             <CardHeader>
-              <CardTitle>Section 2: Project Information</CardTitle>
-              <CardDescription>Title, description and implementation dates</CardDescription>
+              <CardTitle>{t("np.s2.title")}</CardTitle>
+              <CardDescription>{t("np.s2.desc")}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label className="text-sm font-medium">Project Title</label>
+                <label className="text-sm font-medium">{t("np.projectTitle")}</label>
                 <Input value={title} onChange={(e) => setTitle(e.target.value)} />
               </div>
               <div>
-                <label className="text-sm font-medium">Project Description</label>
+                <label className="text-sm font-medium">{t("np.projectDesc")}</label>
                 <Textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -398,7 +396,7 @@ function NewProposalPage() {
                 />
               </div>
               <div>
-                <label className="text-sm font-medium">Programme Objectives</label>
+                <label className="text-sm font-medium">{t("np.objectives")}</label>
                 <Textarea
                   value={objectives}
                   onChange={(e) => setObjectives(e.target.value)}
@@ -407,7 +405,7 @@ function NewProposalPage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-sm font-medium">Start Year</label>
+                  <label className="text-sm font-medium">{t("np.startYear")}</label>
                   <Input
                     type="number"
                     value={startYear}
@@ -415,7 +413,7 @@ function NewProposalPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">End Year</label>
+                  <label className="text-sm font-medium">{t("np.endYear")}</label>
                   <Input
                     type="number"
                     value={endYear}
@@ -430,50 +428,54 @@ function NewProposalPage() {
         <TabsContent value="s3">
           <Card className="card-elevated">
             <CardHeader>
-              <CardTitle>Section 3: Funding Summary</CardTitle>
-              <CardDescription>Three-year budget total and currency selection</CardDescription>
+              <CardTitle>{t("np.s3.title")}</CardTitle>
+              <CardDescription>{t("np.s3.desc")}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-sm font-medium">Currency</label>
+                  <label className="text-sm font-medium">{t("np.currency")}</label>
                   <Input value={currency} onChange={(e) => setCurrency(e.target.value)} />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Total Programme Cost</label>
+                  <label className="text-sm font-medium">{t("np.totalCost")}</label>
                   <Input
                     type="number"
+                    min={0}
                     value={totalCost}
-                    onChange={(e) => setTotalCost(Number(e.target.value))}
+                    onChange={(e) => setTotalCost(Math.max(0, Number(e.target.value)))}
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Year 1 Budget</label>
+                  <label className="text-sm font-medium">{t("np.year1Budget")}</label>
                   <Input
                     type="number"
+                    min={0}
                     value={year1Budget}
-                    onChange={(e) => setYear1Budget(Number(e.target.value))}
+                    onChange={(e) => setYear1Budget(Math.max(0, Number(e.target.value)))}
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Year 2 Budget</label>
+                  <label className="text-sm font-medium">{t("np.year2Budget")}</label>
                   <Input
                     type="number"
+                    min={0}
                     value={year2Budget}
-                    onChange={(e) => setYear2Budget(Number(e.target.value))}
+                    onChange={(e) => setYear2Budget(Math.max(0, Number(e.target.value)))}
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Year 3 Budget</label>
+                  <label className="text-sm font-medium">{t("np.year3Budget")}</label>
                   <Input
                     type="number"
+                    min={0}
                     value={year3Budget}
-                    onChange={(e) => setYear3Budget(Number(e.target.value))}
+                    onChange={(e) => setYear3Budget(Math.max(0, Number(e.target.value)))}
                   />
                 </div>
               </div>
               <div>
-                <label className="text-sm font-medium">Funding Requirements</label>
+                <label className="text-sm font-medium">{t("np.fundingRequirements")}</label>
                 <Textarea
                   value={fundingRequirements}
                   onChange={(e) => setFundingRequirements(e.target.value)}
@@ -488,10 +490,8 @@ function NewProposalPage() {
           <Card className="card-elevated">
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
-                <CardTitle>Section 4: Project Locations</CardTitle>
-                <CardDescription>
-                  Register target countries, districts and communities
-                </CardDescription>
+                <CardTitle>{t("np.s4.title")}</CardTitle>
+                <CardDescription>{t("np.s4.desc")}</CardDescription>
               </div>
               <Button
                 size="sm"
@@ -501,18 +501,18 @@ function NewProposalPage() {
                     ...prev,
                     {
                       id: `loc_${Date.now()}`,
-                      country: user?.country ?? "Malawi",
-                      district: "Dedza",
-                      traditionalAuthority: "Kaphuka",
-                      community: "New Community",
-                      lat: -14.2,
-                      lng: 34.3,
+                      country: user?.country ?? "",
+                      district: "",
+                      traditionalAuthority: "",
+                      community: "",
+                      lat: 0,
+                      lng: 0,
                       year: 1,
                     },
                   ])
                 }
               >
-                <Plus className="mr-1 h-4 w-4" /> Add Location
+                <Plus className="mr-1 h-4 w-4" /> {t("np.addLocation")}
               </Button>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -522,7 +522,7 @@ function NewProposalPage() {
                   className="grid gap-3 p-4 rounded-lg border border-border sm:grid-cols-3"
                 >
                   <div>
-                    <label className="text-xs font-medium">Country</label>
+                    <label className="text-xs font-medium">{t("np.country")}</label>
                     <Input
                       value={loc.country}
                       onChange={(e) =>
@@ -533,7 +533,7 @@ function NewProposalPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium">District</label>
+                    <label className="text-xs font-medium">{t("np.district")}</label>
                     <Input
                       value={loc.district}
                       onChange={(e) =>
@@ -544,7 +544,7 @@ function NewProposalPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium">Community</label>
+                    <label className="text-xs font-medium">{t("np.community")}</label>
                     <Input
                       value={loc.community}
                       onChange={(e) =>
@@ -557,7 +557,7 @@ function NewProposalPage() {
                   <div className="sm:col-span-3">
                     <label className="text-xs font-semibold flex items-center justify-between mb-1">
                       <span className="flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-primary" /> GPS Map Picker
+                        <MapPin className="h-3.5 w-3.5 text-primary" /> {t("np.gpsMapPicker")}
                       </span>
                       <span className="font-mono text-muted-foreground">
                         {loc.lat}, {loc.lng}
@@ -566,14 +566,14 @@ function NewProposalPage() {
                     <ClientOnly
                       fallback={
                         <div className="h-48 bg-muted animate-pulse rounded flex items-center justify-center text-xs">
-                          Loading Map...
+                          {t("np.loadingMap")}
                         </div>
                       }
                     >
                       <React.Suspense
                         fallback={
                           <div className="h-48 bg-muted animate-pulse rounded flex items-center justify-center text-xs">
-                            Loading Map...
+                            {t("np.loadingMap")}
                           </div>
                         }
                       >
@@ -599,12 +599,12 @@ function NewProposalPage() {
         <TabsContent value="s5">
           <Card className="card-elevated">
             <CardHeader>
-              <CardTitle>Section 5 & 8: Targets and General Objective</CardTitle>
-              <CardDescription>Target population, general objective and context</CardDescription>
+              <CardTitle>{t("np.s5.title")}</CardTitle>
+              <CardDescription>{t("np.s5.desc")}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label className="text-sm font-medium">General Programme Objective</label>
+                <label className="text-sm font-medium">{t("np.generalObjective")}</label>
                 <Textarea
                   value={generalObjective}
                   onChange={(e) => setGeneralObjective(e.target.value)}
@@ -612,7 +612,7 @@ function NewProposalPage() {
                 />
               </div>
               <div>
-                <label className="text-sm font-medium">Target Population Description</label>
+                <label className="text-sm font-medium">{t("np.targetPopulation")}</label>
                 <Textarea
                   value={targetPopulation}
                   onChange={(e) => setTargetPopulation(e.target.value)}

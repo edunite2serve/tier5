@@ -21,6 +21,7 @@ import {
 import { getAppData, updateProposalStatus } from "@/lib/store.functions";
 import type { Proposal, ProposalStatus } from "@/lib/types";
 import { useAuth } from "@/lib/auth";
+import { useTranslation } from "@/lib/i18n-provider";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -64,24 +65,9 @@ export const Route = createFileRoute("/proposals/")({
   component: ProposalsIndexPage,
 });
 
-const STATUS_BADGES: Record<ProposalStatus, { bg: string; text: string }> = {
-  Draft: { bg: "bg-muted text-muted-foreground", text: "Draft" },
-  "Submitted for review": {
-    bg: "bg-warning/20 text-warning-foreground border-warning",
-    text: "Submitted",
-  },
-  "Under review": { bg: "bg-info/20 text-info border-info", text: "Under Review" },
-  "Revision requested": {
-    bg: "bg-destructive/20 text-destructive border-destructive",
-    text: "Revision Requested",
-  },
-  Approved: { bg: "bg-success/20 text-success border-success", text: "Approved" },
-  Rejected: { bg: "bg-destructive text-destructive-foreground", text: "Rejected" },
-  Archived: { bg: "bg-muted text-muted-foreground", text: "Archived" },
-};
-
 function ProposalsIndexPage() {
   const { user } = useAuth();
+  const { t } = useTranslation();
   const fetchData = useServerFn(getAppData);
   const updateStatusFn = useServerFn(updateProposalStatus);
   const queryClient = useQueryClient();
@@ -102,14 +88,14 @@ function ProposalsIndexPage() {
   const statusMutation = useMutation({
     mutationFn: updateStatusFn,
     onSuccess: () => {
-      toast.success("Proposal status updated");
+      toast.success(t("proposals.statusUpdated"));
       queryClient.invalidateQueries({ queryKey: ["appData"] });
       setSelectedProposal(null);
       setActionStatus(null);
       setComment("");
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "Update failed");
+      toast.error(err instanceof Error ? err.message : t("proposals.updateFailed"));
     },
   });
 
@@ -139,21 +125,29 @@ function ProposalsIndexPage() {
     user?.role === "System Administrator" ||
     user?.role === "Country Coordinator";
 
+  const statusBadgeText: Record<ProposalStatus, string> = {
+    Draft: t("proposals.draft"),
+    "Submitted for review": t("proposals.submitted"),
+    "Under review": t("proposals.underReview"),
+    "Revision requested": t("proposals.revisionRequested"),
+    Approved: t("proposals.approve"),
+    Rejected: t("proposals.rejected"),
+    Archived: t("proposals.archived"),
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-foreground">
-            Programme Proposals
+            {t("proposals.title")}
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Digitised three-year programme proposal documents and approval workflows.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("proposals.subtitle")}</p>
         </div>
         <Button asChild className="gap-2">
           <Link to="/proposals/new">
-            <Plus className="h-4 w-4" /> New Proposal
+            <Plus className="h-4 w-4" /> {t("proposals.new")}
           </Link>
         </Button>
       </div>
@@ -164,7 +158,7 @@ function ProposalsIndexPage() {
           <div className="relative flex-1 max-w-md">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search by title, reference, contact person..."
+              placeholder={t("proposals.searchPlaceholder")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-9"
@@ -173,30 +167,37 @@ function ProposalsIndexPage() {
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
               <Filter className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium text-muted-foreground">Status:</span>
+              <span className="text-xs font-medium text-muted-foreground">
+                {t("proposals.statusLabel")}
+              </span>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-36">
-                  <SelectValue placeholder="All status" />
+                  <SelectValue placeholder={t("proposals.allStatusPlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="Draft">Draft</SelectItem>
-                  <SelectItem value="Submitted for review">Submitted</SelectItem>
-                  <SelectItem value="Under review">Under Review</SelectItem>
-                  <SelectItem value="Revision requested">Revision Requested</SelectItem>
-                  <SelectItem value="Approved">Approved</SelectItem>
-                  <SelectItem value="Rejected">Rejected</SelectItem>
+                  <SelectItem value="all">{t("proposals.allStatus")}</SelectItem>
+                  <SelectItem value="Draft">{t("proposals.draft")}</SelectItem>
+                  <SelectItem value="Submitted for review">{t("proposals.submitted")}</SelectItem>
+                  <SelectItem value="Under review">{t("proposals.underReview")}</SelectItem>
+                  <SelectItem value="Revision requested">
+                    {t("proposals.revisionRequested")}
+                  </SelectItem>
+                  <SelectItem value="Approved">{t("proposals.approve")}</SelectItem>
+                  <SelectItem value="Rejected">{t("proposals.rejected")}</SelectItem>
+                  <SelectItem value="Archived">{t("proposals.archived")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-muted-foreground">Country:</span>
+              <span className="text-xs font-medium text-muted-foreground">
+                {t("proposals.countryLabel")}
+              </span>
               <Select value={countryFilter} onValueChange={setCountryFilter}>
                 <SelectTrigger className="w-36">
-                  <SelectValue placeholder="All countries" />
+                  <SelectValue placeholder={t("proposals.allCountriesPlaceholder")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Countries</SelectItem>
+                  <SelectItem value="all">{t("proposals.allCountries")}</SelectItem>
                   {appData.settings.countries.map((c) => (
                     <SelectItem key={c} value={c}>
                       {c}
@@ -214,10 +215,10 @@ function ProposalsIndexPage() {
         {proposals.length === 0 ? (
           <Card className="p-12 text-center">
             <FileText className="mx-auto h-12 w-12 text-muted-foreground" />
-            <h3 className="mt-4 text-lg font-semibold text-foreground">No proposals found</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Try adjusting your search or filter parameters.
-            </p>
+            <h3 className="mt-4 text-lg font-semibold text-foreground">
+              {t("proposals.noResults")}
+            </h3>
+            <p className="mt-1 text-sm text-muted-foreground">{t("proposals.noResultsDesc")}</p>
           </Card>
         ) : (
           proposals.map((p) => {
@@ -232,10 +233,10 @@ function ProposalsIndexPage() {
                           {p.reference}
                         </Badge>
                         <Badge variant="outline" className={badge.bg}>
-                          {badge.text}
+                          {statusBadgeText[p.status]}
                         </Badge>
                         <span className="text-xs text-muted-foreground">
-                          {p.startYear} – {p.endYear} (3 Years)
+                          {p.startYear ?? "—"} – {p.endYear ?? "—"} ({((p.endYear ?? 0) - (p.startYear ?? 0) + 1)} {t("proposals.years")})
                         </span>
                       </div>
                       <h3 className="font-display text-xl font-bold text-foreground">{p.title}</h3>
@@ -243,7 +244,7 @@ function ProposalsIndexPage() {
                       <div className="flex flex-wrap gap-4 text-xs text-muted-foreground pt-1">
                         <span className="flex items-center gap-1">
                           <Globe2 className="h-3.5 w-3.5" />
-                          {p.locations[0]?.country ?? "Global"} ({p.locations.length} locations)
+                          {p.locations[0]?.country ?? t("proposals.global")} ({p.locations.length} {t("proposals.locationsCount")})
                         </span>
                         <span className="flex items-center gap-1">
                           <Building className="h-3.5 w-3.5" />
@@ -259,7 +260,7 @@ function ProposalsIndexPage() {
                     <div className="flex flex-wrap items-center gap-2 pt-2 lg:pt-0">
                       <Button asChild variant="outline" size="sm">
                         <Link to="/proposals/$id" params={{ id: p.id } as never}>
-                          <Eye className="mr-1 h-4 w-4" /> View Document
+                          <Eye className="mr-1 h-4 w-4" /> {t("proposals.viewDocument")}
                         </Link>
                       </Button>
 
@@ -272,7 +273,7 @@ function ProposalsIndexPage() {
                           }}
                           className="bg-success text-success-foreground hover:bg-success/90"
                         >
-                          <CheckCircle className="mr-1 h-4 w-4" /> Approve
+                          <CheckCircle className="mr-1 h-4 w-4" /> {t("proposals.approve")}
                         </Button>
                       )}
 
@@ -285,7 +286,7 @@ function ProposalsIndexPage() {
                             setActionStatus("Revision requested");
                           }}
                         >
-                          <Clock className="mr-1 h-4 w-4" /> Request Revision
+                          <Clock className="mr-1 h-4 w-4" /> {t("proposals.requestRevision")}
                         </Button>
                       )}
                     </div>
@@ -308,19 +309,21 @@ function ProposalsIndexPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {actionStatus === "Approved" ? "Approve Proposal" : "Request Revisions"}
+              {actionStatus === "Approved"
+                ? t("proposals.approveProposal")
+                : t("proposals.requestRevisions")}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <p className="text-sm text-muted-foreground">
-              You are updating the status for{" "}
+              {t("proposals.youUpdatingPrefix")}{" "}
               <strong className="text-foreground">{selectedProposal?.title}</strong> (
               {selectedProposal?.reference}).
             </p>
             <div className="space-y-2">
-              <label className="text-sm font-medium">Comments & Feedback</label>
+              <label className="text-sm font-medium">{t("proposals.commentsLabel")}</label>
               <Textarea
-                placeholder="Enter review comments or reason for approval/revision..."
+                placeholder={t("proposals.commentsPh")}
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 rows={4}
@@ -335,7 +338,7 @@ function ProposalsIndexPage() {
                 setActionStatus(null);
               }}
             >
-              Cancel
+              {t("proposals.cancel")}
             </Button>
             <Button
               disabled={statusMutation.isPending}
@@ -352,7 +355,7 @@ function ProposalsIndexPage() {
                 }
               }}
             >
-              Confirm {actionStatus}
+              {t("proposals.confirm")} {actionStatus}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -360,3 +363,19 @@ function ProposalsIndexPage() {
     </div>
   );
 }
+
+const STATUS_BADGES: Record<ProposalStatus, { bg: string; text: string }> = {
+  Draft: { bg: "bg-muted text-muted-foreground", text: "Draft" },
+  "Submitted for review": {
+    bg: "bg-warning/20 text-warning-foreground border-warning",
+    text: "Submitted",
+  },
+  "Under review": { bg: "bg-info/20 text-info border-info", text: "Under Review" },
+  "Revision requested": {
+    bg: "bg-destructive/20 text-destructive border-destructive",
+    text: "Revision Requested",
+  },
+  Approved: { bg: "bg-success/20 text-success border-success", text: "Approved" },
+  Rejected: { bg: "bg-destructive text-destructive-foreground", text: "Rejected" },
+  Archived: { bg: "bg-muted text-muted-foreground", text: "Archived" },
+};
