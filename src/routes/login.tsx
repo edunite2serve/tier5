@@ -127,13 +127,13 @@ function LoginPage() {
             </div>
           </div>
 
-          {/* Title and Subtitle matching reference */}
+          {/* Title and Subtitle branded to FARM STEW IMPACT360 */}
           <div className="text-center mb-6">
             <h1 className="font-serif font-bold text-2xl sm:text-[1.75rem] text-[#0f3d2e] dark:text-emerald-200 tracking-tight">
-              FSVLC Track
+              FARM STEW IMPACT360
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal">
-              Statistical Intelligence Platform
+              {t("brand.tagline") || "Integrated Program Management & Community Impact System"}
             </p>
           </div>
 
@@ -212,7 +212,7 @@ function LoginPage() {
                   {loading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
                   {resetMode
                     ? t("auth.sendResetLink") || "Send Reset Link"
-                    : "Sign in to FSVLC Track"}
+                    : t("auth.signIn") || "Sign in to System Portal"}
                 </Button>
               </div>
 
