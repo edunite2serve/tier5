@@ -10,6 +10,8 @@ export interface ProposalFormState {
   contactEmail: string;
   description: string;
   objectives: string;
+  startDate: string; // YYYY-MM-DD (full date including day & month)
+  endDate: string; // YYYY-MM-DD (full date including day & month)
   startYear: number;
   endYear: number;
   currency: string;
@@ -48,16 +50,18 @@ export function buildProposalFromState(state: ProposalFormState): Proposal {
     title: state.title,
     description: state.description,
     objectives: state.objectives,
-    startYear: state.startYear,
-    endYear: state.endYear,
+    startDate: state.startDate || `${state.startYear || new Date().getFullYear()}-01-01`,
+    endDate: state.endDate || `${state.endYear || new Date().getFullYear() + 2}-12-31`,
+    startYear: state.startDate
+      ? new Date(state.startDate).getFullYear() || state.startYear
+      : state.startYear,
+    endYear: state.endDate ? new Date(state.endDate).getFullYear() || state.endYear : state.endYear,
     currency: state.currency,
     totalCost: state.totalCost,
     year1Budget: state.year1Budget,
     year2Budget: state.year2Budget,
     year3Budget: state.year3Budget,
     fundingRequirements: state.fundingRequirements,
-    startDate: `${state.startYear}-01-01`,
-    endDate: `${state.endYear}-12-31`,
     locations: state.locations,
     targets: [
       {

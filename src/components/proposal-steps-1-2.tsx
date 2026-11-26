@@ -147,20 +147,50 @@ export function StepProjectInfo({
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-bold">{t("wizard.s2.startYear")}</label>
+            <label className="text-xs font-bold">
+              {t("wizard.s2.startDate") || "Start Date (Day, Month & Year)"} *
+            </label>
             <Input
-              type="number"
-              value={form.startYear}
-              onChange={(e) => setForm((p) => ({ ...p, startYear: Number(e.target.value) }))}
+              type="date"
+              required
+              value={form.startDate || (form.startYear ? `${form.startYear}-01-01` : "")}
+              onChange={(e) => {
+                const val = e.target.value;
+                const parsedYear = val ? new Date(val).getFullYear() : form.startYear;
+                setForm((p) => ({
+                  ...p,
+                  startDate: val,
+                  startYear: !Number.isNaN(parsedYear) ? parsedYear : p.startYear,
+                }));
+              }}
             />
+            <p className="text-[11px] text-muted-foreground mt-1">
+              {t("wizard.s2.startDateHelp") ||
+                "Country-specific launch date (exact day, month and year)"}
+            </p>
           </div>
           <div>
-            <label className="text-xs font-bold">{t("wizard.s2.endYear")}</label>
+            <label className="text-xs font-bold">
+              {t("wizard.s2.endDate") || "End Date (Day, Month & Year)"} *
+            </label>
             <Input
-              type="number"
-              value={form.endYear}
-              onChange={(e) => setForm((p) => ({ ...p, endYear: Number(e.target.value) }))}
+              type="date"
+              required
+              value={form.endDate || (form.endYear ? `${form.endYear}-12-31` : "")}
+              onChange={(e) => {
+                const val = e.target.value;
+                const parsedYear = val ? new Date(val).getFullYear() : form.endYear;
+                setForm((p) => ({
+                  ...p,
+                  endDate: val,
+                  endYear: !Number.isNaN(parsedYear) ? parsedYear : p.endYear,
+                }));
+              }}
             />
+            <p className="text-[11px] text-muted-foreground mt-1">
+              {t("wizard.s2.endDateHelp") ||
+                "Scheduled 3-year completion date (exact day, month and year)"}
+            </p>
           </div>
         </div>
         <div className="flex justify-between pt-4">

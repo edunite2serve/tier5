@@ -60,6 +60,8 @@ function NewProposalPage() {
 
   const [description, setDescription] = useState("");
   const [objectives, setObjectives] = useState("");
+  const [startDate, setStartDate] = useState(`${new Date().getFullYear()}-01-01`);
+  const [endDate, setEndDate] = useState(`${new Date().getFullYear() + 2}-12-31`);
   const [startYear, setStartYear] = useState(new Date().getFullYear());
   const [endYear, setEndYear] = useState(new Date().getFullYear() + 2);
 
@@ -111,16 +113,16 @@ function NewProposalPage() {
         title,
         description,
         objectives,
-        startYear,
-        endYear,
+        startDate: startDate || `${startYear}-01-01`,
+        endDate: endDate || `${endYear}-12-31`,
+        startYear: startDate ? new Date(startDate).getFullYear() || startYear : startYear,
+        endYear: endDate ? new Date(endDate).getFullYear() || endYear : endYear,
         currency,
         totalCost,
         year1Budget,
         year2Budget,
         year3Budget,
         fundingRequirements,
-        startDate: `${startYear}-01-01`,
-        endDate: `${endYear}-12-31`,
         locations,
         targets: [
           {
@@ -405,20 +407,48 @@ function NewProposalPage() {
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-sm font-medium">{t("np.startYear")}</label>
+                  <label className="text-sm font-medium">
+                    {t("wizard.s2.startDate") || "Start Date (Day, Month & Year)"} *
+                  </label>
                   <Input
-                    type="number"
-                    value={startYear}
-                    onChange={(e) => setStartYear(Number(e.target.value))}
+                    type="date"
+                    required
+                    value={startDate}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setStartDate(val);
+                      if (val) {
+                        const y = new Date(val).getFullYear();
+                        if (!Number.isNaN(y)) setStartYear(y);
+                      }
+                    }}
                   />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {t("wizard.s2.startDateHelp") ||
+                      "Country-specific launch date (exact day, month and year)"}
+                  </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">{t("np.endYear")}</label>
+                  <label className="text-sm font-medium">
+                    {t("wizard.s2.endDate") || "End Date (Day, Month & Year)"} *
+                  </label>
                   <Input
-                    type="number"
-                    value={endYear}
-                    onChange={(e) => setEndYear(Number(e.target.value))}
+                    type="date"
+                    required
+                    value={endDate}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setEndDate(val);
+                      if (val) {
+                        const y = new Date(val).getFullYear();
+                        if (!Number.isNaN(y)) setEndYear(y);
+                      }
+                    }}
                   />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {t("wizard.s2.endDateHelp") ||
+                      "Scheduled 3-year completion date (exact day, month and year)"}
+                  </p>
                 </div>
               </div>
             </CardContent>

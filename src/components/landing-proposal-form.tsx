@@ -44,6 +44,8 @@ export function LandingProposalForm() {
     contactEmail: "",
     description: "",
     objectives: "",
+    startDate: `${new Date().getFullYear()}-01-01`,
+    endDate: `${new Date().getFullYear() + 2}-12-31`,
     startYear: new Date().getFullYear(),
     endYear: new Date().getFullYear() + 2,
     currency: "USD",

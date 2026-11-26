@@ -76,6 +76,10 @@ export const enExtra: Dict = {
   "np.objectives": "Programme Objectives",
   "np.startYear": "Start Year",
   "np.endYear": "End Year",
+  "wizard.s2.startDate": "Start Date",
+  "wizard.s2.endDate": "End Date",
+  "wizard.s2.startDateHelp": "Country-specific launch date (day, month and year)",
+  "wizard.s2.endDateHelp": "Scheduled 3-year completion date (day, month and year)",
 
   // Reminders
   "reminders.scheduleTitle2": "Schedule a Reminder",
