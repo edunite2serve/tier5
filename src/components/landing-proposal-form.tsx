@@ -220,28 +220,28 @@ export function LandingProposalForm() {
       case 1:
         return Boolean(
           form.organisation?.trim() &&
-            form.reference?.trim() &&
-            form.contactPerson?.trim() &&
-            form.contactPosition?.trim() &&
-            form.contactPhone?.trim() &&
-            form.contactEmail?.trim(),
+          form.reference?.trim() &&
+          form.contactPerson?.trim() &&
+          form.contactPosition?.trim() &&
+          form.contactPhone?.trim() &&
+          form.contactEmail?.trim(),
         );
       case 2:
         return Boolean(form.title?.trim() && form.description?.trim() && form.objectives?.trim());
       case 3:
         return Boolean(
           form.currency?.trim() &&
-            Number(form.annualBudget) >= 0 &&
-            form.budgetPlanFileName?.trim() &&
-            form.budgetPlanFileUrl?.trim(),
+          Number(form.annualBudget) >= 0 &&
+          form.budgetPlanFileName?.trim() &&
+          form.budgetPlanFileUrl?.trim(),
         );
       case 4:
         return Boolean(
           form.locations &&
-            form.locations.length > 0 &&
-            form.locations.every(
-              (loc) => loc.country?.trim() && loc.district?.trim() && loc.community?.trim(),
-            ),
+          form.locations.length > 0 &&
+          form.locations.every(
+            (loc) => loc.country?.trim() && loc.district?.trim() && loc.community?.trim(),
+          ),
         );
       case 5:
         return Boolean(form.generalObjective?.trim() && form.targetPopulation?.trim());

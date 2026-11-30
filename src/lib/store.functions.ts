@@ -168,7 +168,10 @@ export const uploadBudgetPlan = createServerFn({ method: "POST" })
     z
       .object({
         fileName: z.string().min(1).max(255),
-        fileSize: z.number().min(1).max(10 * 1024 * 1024),
+        fileSize: z
+          .number()
+          .min(1)
+          .max(10 * 1024 * 1024),
       })
       .parse(d),
   )

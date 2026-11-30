@@ -243,7 +243,7 @@ export const en: Dict = {
   "wizard.s4.unnamed": "Unnamed",
   "wizard.s4.country": "Country",
   "wizard.s4.district": "District",
-  "wizard.s4.ta": "Traditional Authority",
+  "wizard.s4.ta": "Local Authority",
   "wizard.s4.community": "Community",
   "wizard.s4.year": "Year",
   "wizard.s4.lat": "Latitude",
@@ -697,10 +697,12 @@ export const en: Dict = {
   "np.targetPopulation": "Target Population Description",
   // --- v3 keys: annual budget, auth-first, local authority ---
   "wizard.authRequired": "Authentication Required",
-  "wizard.authRequiredDesc": "You must create an account or sign in before completing your programme proposal. This keeps your progress safe and associated with your account.",
+  "wizard.authRequiredDesc":
+    "You must create an account or sign in before completing your programme proposal. This keeps your progress safe and associated with your account.",
   "wizard.loginOrCreate": "Sign In or Create Account",
   "wizard.s3.annualBudget": "Annual Programme Budget",
-  "wizard.s3.annualBudgetHint": "Total cost of implementing the proposed programme for one year only.",
+  "wizard.s3.annualBudgetHint":
+    "Total cost of implementing the proposed programme for one year only.",
   "wizard.s3.budgetPlan": "Budget Implementation Plan",
   "wizard.budget.dragDrop": "Click to upload or drag and drop your Budget Implementation Plan",
   "wizard.budget.formats": "PDF, DOC, DOCX, XLS or XLSX — max 10 MB",
@@ -710,13 +712,7 @@ export const en: Dict = {
   "wizard.budget.invalidType": "Invalid file type. Allowed: PDF, DOC, DOCX, XLS, XLSX.",
   "wizard.budget.tooLarge": "File is too large. Maximum size is 10 MB.",
   "wizard.budget.required": "Please upload your Budget Implementation Plan before submitting.",
-  "wizard.dateRangeError": "The implementation period must not exceed one year. Please adjust your end date.",
-  "wizard.s4.ta": "Local Authority",
-  "wizard.s4.taHint": "Enter the relevant local administrative authority (may be left blank if not applicable)",
+  "wizard.dateRangeError":
+    "The implementation period must not exceed one year. Please adjust your end date.",
   "showcase.outputLabel": "Output",
-  "showcase.cat.hunger": "Fight Hunger",
-  "showcase.cat.disease": "Prevent Disease",
-  "showcase.cat.poverty": "Alleviate Poverty",
-  "showcase.cat.hope": "Restore Hope",
-  "showcase.cat.selfreliance": "Promote Self-reliance",
 };

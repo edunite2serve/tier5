@@ -73,7 +73,9 @@ export function StepFunding({
               setForm((p) => ({ ...p, annualBudget: sanitizeBudget(Number(e.target.value)) }))
             }
           />
-          <p className="text-[11px] text-muted-foreground mt-1">{t("wizard.s3.annualBudgetHint")}</p>
+          <p className="text-[11px] text-muted-foreground mt-1">
+            {t("wizard.s3.annualBudgetHint")}
+          </p>
         </div>
 
         {/* Budget Implementation Plan — mandatory document upload */}
