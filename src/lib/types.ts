@@ -37,6 +37,7 @@ export interface User {
   temporaryPassword?: string;
   inviteSent?: boolean;
   invitedBy?: string;
+  emailVerified?: boolean;
 }
 
 export type ProposalStatus =
@@ -60,7 +61,8 @@ export interface ProjectLocation {
   id: string;
   country: string;
   district: string;
-  traditionalAuthority: string;
+  traditionalAuthority: string; // legacy field — kept for backward compat
+  localAuthority?: string; // international-friendly administrative authority
   community: string;
   lat: number;
   lng: number;
@@ -156,11 +158,15 @@ export interface Proposal {
   endYear?: number;
   // Section 3: Summary of funds requested
   totalCost: number;
-  year1Budget: number;
-  year2Budget: number;
-  year3Budget: number;
+  year1Budget: number; // legacy — preserved for historical records
+  year2Budget: number; // legacy — preserved for historical records
+  year3Budget: number; // legacy — preserved for historical records
+  annualBudget?: number; // NEW — one-year annual programme budget
   currency: string;
-  fundingRequirements: string;
+  fundingRequirements: string; // legacy — preserved for historical records
+  budgetPlanFileName?: string; // NEW — Budget Implementation Plan attachment
+  budgetPlanFileUrl?: string; // NEW — storage URL for the uploaded plan
+  budgetPlanFileSize?: number; // NEW — bytes
   // Section 4: Time Period for the Project
   startDate: string;
   endDate: string;
@@ -209,6 +215,8 @@ export interface Proposal {
   status: ProposalStatus;
   approvalHistory: ApprovalEvent[];
   createdBy: string;
+  createdByUserId?: string; // authenticated applicant ownership
+  // Auth & workflow metadata
   createdAt: string;
   updatedAt: string;
 }

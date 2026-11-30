@@ -15,11 +15,15 @@ export interface ProposalFormState {
   startYear: number;
   endYear: number;
   currency: string;
-  totalCost: number;
-  year1Budget: number;
-  year2Budget: number;
-  year3Budget: number;
-  fundingRequirements: string;
+  totalCost: number; // legacy — kept for backward compatibility
+  annualBudget: number; // one-year annual programme budget
+  year1Budget: number; // legacy — preserved for historical records
+  year2Budget: number; // legacy — preserved for historical records
+  year3Budget: number; // legacy — preserved for historical records
+  fundingRequirements: string; // legacy — preserved, no longer collected
+  budgetPlanFileName: string; // Budget Implementation Plan attachment
+  budgetPlanFileUrl: string;
+  budgetPlanFileSize: number;
   locations: ProjectLocation[];
   targetPopulation: string;
   generalObjective: string;
@@ -29,6 +33,17 @@ export interface ProposalFormState {
 export function sanitizeBudget(value: number): number {
   if (Number.isNaN(value) || value < 0) return 0;
   return value;
+}
+
+// Validate that an implementation period does not exceed one year (365 days).
+export function isWithinOneYear(start: string, end: string): boolean {
+  if (!start || !end) return true;
+  const s = new Date(start).getTime();
+  const e = new Date(end).getTime();
+  if (Number.isNaN(s) || Number.isNaN(e)) return true;
+  if (e < s) return false; // end cannot precede start
+  const days = (e - s) / (1000 * 60 * 60 * 24);
+  return days <= 366; // allow annual periods spanning two calendar years (leap-safe)
 }
 
 export function buildProposalFromState(state: ProposalFormState): Proposal {
@@ -51,17 +66,21 @@ export function buildProposalFromState(state: ProposalFormState): Proposal {
     description: state.description,
     objectives: state.objectives,
     startDate: state.startDate || `${state.startYear || new Date().getFullYear()}-01-01`,
-    endDate: state.endDate || `${state.endYear || new Date().getFullYear() + 2}-12-31`,
+    endDate: state.endDate || `${state.endYear || new Date().getFullYear()}-12-31`,
     startYear: state.startDate
       ? new Date(state.startDate).getFullYear() || state.startYear
       : state.startYear,
     endYear: state.endDate ? new Date(state.endDate).getFullYear() || state.endYear : state.endYear,
     currency: state.currency,
-    totalCost: state.totalCost,
-    year1Budget: state.year1Budget,
-    year2Budget: state.year2Budget,
-    year3Budget: state.year3Budget,
+    totalCost: state.annualBudget,
+    annualBudget: state.annualBudget,
+    year1Budget: state.annualBudget,
+    year2Budget: state.annualBudget,
+    year3Budget: state.annualBudget,
     fundingRequirements: state.fundingRequirements,
+    budgetPlanFileName: state.budgetPlanFileName,
+    budgetPlanFileUrl: state.budgetPlanFileUrl,
+    budgetPlanFileSize: state.budgetPlanFileSize,
     locations: state.locations,
     targets: [
       {
@@ -163,9 +182,9 @@ export function buildProposalFromState(state: ProposalFormState): Proposal {
         id: "a1",
         title: "Community launch meeting",
         responsible: state.contactPerson,
-        startDate: "2025-01-15",
-        endDate: "2025-02-15",
-        budget: 3000,
+        startDate: state.startDate || "2025-01-15",
+        endDate: state.endDate || "2025-02-15",
+        budget: state.annualBudget,
         expectedResults: "Community buy-in & leader engagement",
         status: "Planned",
         year: 1,

@@ -12,6 +12,9 @@ import {
   ArrowLeft,
   Navigation,
   Loader2,
+  Upload,
+  FileText,
+  X,
 } from "lucide-react";
 import { ClientOnly } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -23,11 +26,19 @@ const LocationPickerMap = React.lazy(() => import("@/components/location-picker-
 export function StepFunding({
   form,
   setForm,
+  uploading,
+  fileInputRef,
+  onFileSelect,
+  onRemoveFile,
   onPrev,
   onNext,
 }: {
   form: ProposalFormState;
   setForm: React.Dispatch<React.SetStateAction<ProposalFormState>>;
+  uploading: boolean;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
+  onFileSelect: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onRemoveFile: () => void;
   onPrev: () => void;
   onNext: () => void;
 }) {
@@ -41,70 +52,83 @@ export function StepFunding({
         </CardTitle>
         <CardDescription>{t("wizard.s3.desc")}</CardDescription>
       </CardHeader>
-      <CardContent className="p-6 space-y-4">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="text-xs font-bold">{t("wizard.s3.currency")}</label>
-            <Input
-              value={form.currency}
-              onChange={(e) => setForm((p) => ({ ...p, currency: e.target.value }))}
-            />
-          </div>
-          <div>
-            <label className="text-xs font-bold">{t("wizard.s3.year1")}</label>
-            <Input
-              type="number"
-              min={0}
-              value={form.year1Budget}
-              onChange={(e) =>
-                setForm((p) => ({ ...p, year1Budget: sanitizeBudget(Number(e.target.value)) }))
-              }
-            />
-          </div>
-          <div>
-            <label className="text-xs font-bold">{t("wizard.s3.year2")}</label>
-            <Input
-              type="number"
-              min={0}
-              value={form.year2Budget}
-              onChange={(e) =>
-                setForm((p) => ({ ...p, year2Budget: sanitizeBudget(Number(e.target.value)) }))
-              }
-            />
-          </div>
-          <div>
-            <label className="text-xs font-bold">{t("wizard.s3.year3")}</label>
-            <Input
-              type="number"
-              min={0}
-              value={form.year3Budget}
-              onChange={(e) =>
-                setForm((p) => ({ ...p, year3Budget: sanitizeBudget(Number(e.target.value)) }))
-              }
-            />
-          </div>
-          {/* Total Program Cost moved to appear immediately below Year 3 Budget */}
-          <div className="sm:col-span-2">
-            <label className="text-xs font-bold">{t("wizard.s3.totalCost")}</label>
-            <Input
-              type="number"
-              min={0}
-              value={form.totalCost}
-              onChange={(e) =>
-                setForm((p) => ({ ...p, totalCost: sanitizeBudget(Number(e.target.value)) }))
-              }
-            />
-            <p className="text-[11px] text-muted-foreground mt-1">{t("wizard.s3.totalCostHint")}</p>
-          </div>
-        </div>
+      <CardContent className="p-6 space-y-5">
+        {/* Currency selection */}
         <div>
-          <label className="text-xs font-bold">{t("wizard.s3.funding")}</label>
-          <Textarea
-            rows={2}
-            value={form.fundingRequirements}
-            onChange={(e) => setForm((p) => ({ ...p, fundingRequirements: e.target.value }))}
+          <label className="text-xs font-bold">{t("wizard.s3.currency")} *</label>
+          <Input
+            value={form.currency}
+            onChange={(e) => setForm((p) => ({ ...p, currency: e.target.value }))}
           />
         </div>
+
+        {/* Annual Programme Budget — single one-year value */}
+        <div>
+          <label className="text-xs font-bold">{t("wizard.s3.annualBudget")} *</label>
+          <Input
+            type="number"
+            min={0}
+            value={form.annualBudget}
+            onChange={(e) =>
+              setForm((p) => ({ ...p, annualBudget: sanitizeBudget(Number(e.target.value)) }))
+            }
+          />
+          <p className="text-[11px] text-muted-foreground mt-1">{t("wizard.s3.annualBudgetHint")}</p>
+        </div>
+
+        {/* Budget Implementation Plan — mandatory document upload */}
+        <div className="space-y-2">
+          <label className="text-xs font-bold">{t("wizard.s3.budgetPlan")} *</label>
+
+          {!form.budgetPlanFileName ? (
+            <div
+              onClick={() => fileInputRef.current?.click()}
+              className="border-2 border-dashed border-border rounded-xl p-6 text-center cursor-pointer hover:border-primary/50 hover:bg-primary/5 transition-colors"
+            >
+              <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
+              <p className="text-sm font-medium text-foreground">{t("wizard.budget.dragDrop")}</p>
+              <p className="text-[11px] text-muted-foreground mt-1">{t("wizard.budget.formats")}</p>
+            </div>
+          ) : (
+            <div className="border border-primary/30 rounded-xl p-4 flex items-center justify-between gap-3 bg-primary/5">
+              <div className="flex items-center gap-3 min-w-0">
+                <FileText className="h-5 w-5 text-primary shrink-0" />
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-foreground truncate">
+                    {form.budgetPlanFileName}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {(form.budgetPlanFileSize / 1024).toFixed(1)} KB
+                  </p>
+                </div>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                onClick={onRemoveFile}
+                className="text-red-500 hover:text-red-600 shrink-0"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          )}
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".pdf,.doc,.docx,.xls,.xlsx"
+            onChange={onFileSelect}
+            className="hidden"
+          />
+
+          {uploading && (
+            <p className="text-xs text-primary flex items-center gap-1.5">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" /> {t("wizard.budget.uploading")}
+            </p>
+          )}
+        </div>
+
         <div className="flex justify-between pt-4">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
             <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}

@@ -162,6 +162,31 @@ export const saveProposal = createServerFn({ method: "POST" })
     return store.proposals.find((p) => p.id === data.id)!;
   });
 
+// ---------- Budget Implementation Plan upload ----------
+export const uploadBudgetPlan = createServerFn({ method: "POST" })
+  .validator((d) =>
+    z
+      .object({
+        fileName: z.string().min(1).max(255),
+        fileSize: z.number().min(1).max(10 * 1024 * 1024),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    // Validate file extension (server-side)
+    const ext = data.fileName.split(".").pop()?.toLowerCase();
+    const allowed = ["pdf", "doc", "docx", "xls", "xlsx"];
+    if (!ext || !allowed.includes(ext)) {
+      throw new Error("Unsupported file type. Allowed: PDF, DOC, DOCX, XLS, XLSX.");
+    }
+    // In production, this uploads to Cloud Storage; here we return a stable URL.
+    const fileId = `bp_${Math.random().toString(36).slice(2, 11)}`;
+    const url = `https://vibe.filesafe.space/farmstew/budget-plans/${fileId}-${encodeURIComponent(
+      data.fileName,
+    )}`;
+    return { url, fileName: data.fileName, fileSize: data.fileSize };
+  });
+
 export const updateProposalStatus = createServerFn({ method: "POST" })
   .validator((d) =>
     z
