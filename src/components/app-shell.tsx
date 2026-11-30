@@ -202,8 +202,18 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  // Public routes that do NOT require login
-  const isPublicRoute = pathname === "/" || pathname === "/login";
+  // Public routes that do NOT require login. Any path starting with one of
+  // these prefixes is treated as public so applicants can register, verify
+  // their email, and recover passwords without being trapped in a login loop.
+  const PUBLIC_PREFIXES = [
+    "/login",
+    "/register",
+    "/verify-email",
+    "/forgot-password",
+    "/reset-password",
+  ];
+  const isPublicRoute =
+    pathname === "/" || PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
   if (loading) {
     return (
