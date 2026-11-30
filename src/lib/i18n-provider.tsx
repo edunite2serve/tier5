@@ -213,8 +213,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback(
     (key: string, vars?: Record<string, string | number>) => {
-      let str = dict[key] ?? key;
-      if (vars) {
+      // Missing keys return "" (not the raw key) so `t(key) || "Default"` works.
+      let str = dict[key] ?? "";
+      if (str && vars) {
         for (const [k, v] of Object.entries(vars)) {
           str = str.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
         }
