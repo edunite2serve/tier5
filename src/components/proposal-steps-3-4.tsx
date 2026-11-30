@@ -198,6 +198,7 @@ export function StepLocations({
           country: "",
           district: "",
           traditionalAuthority: "",
+          localAuthority: "",
           community: "",
           lat: 0,
           lng: 0,
@@ -312,14 +313,14 @@ export function StepLocations({
                   {t("wizard.s4.ta")}
                 </label>
                 <Input
-                  placeholder="e.g. TA Liwonde"
-                  value={loc.traditionalAuthority}
+                  placeholder="e.g. Local Authority / TA Liwonde"
+                  value={loc.localAuthority ?? loc.traditionalAuthority ?? ""}
                   onChange={(e) => {
                     const val = e.target.value;
                     setForm((prev) => ({
                       ...prev,
                       locations: prev.locations.map((l, i) =>
-                        i === idx ? { ...l, traditionalAuthority: val } : l,
+                        i === idx ? { ...l, localAuthority: val, traditionalAuthority: val } : l,
                       ),
                     }));
                   }}

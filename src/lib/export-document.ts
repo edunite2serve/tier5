@@ -153,7 +153,7 @@ export function exportProposalToPdf(proposal: Proposal) {
     <div><strong>Contact Email:</strong> ${proposal.email || proposal.contactEmail}</div>
     <div><strong>Contact Phone:</strong> ${proposal.phone || proposal.contactPhone}</div>
     <div><strong>Implementation Period:</strong> ${proposal.startDate} to ${proposal.endDate} (${proposal.startYear} - ${proposal.endYear})</div>
-    <div><strong>Total Budget:</strong> ${proposal.currency} ${proposal.totalCost?.toLocaleString()}</div>
+    <div><strong>Total Budget:</strong> ${proposal.currency} ${(proposal.annualBudget ?? proposal.totalCost ?? 0).toLocaleString()} (Annual Programme Budget)</div>
     <div><strong>Date Generated:</strong> ${new Date().toLocaleDateString()}</div>
   </div>
 
@@ -162,43 +162,10 @@ export function exportProposalToPdf(proposal: Proposal) {
   <p><strong>Programme Objectives:</strong> ${proposal.objectives || "N/A"}</p>
   <p><strong>General Objective:</strong> ${proposal.generalObjective || "N/A"}</p>
 
-  <h2>Section 3: Funding Summary</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Year</th>
-        <th>Budget Allocated</th>
-        <th>Currency</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Year 1</td>
-        <td>${proposal.currency} ${(proposal.year1Budget || 0).toLocaleString()}</td>
-        <td>${proposal.currency}</td>
-        <td>Planned</td>
-      </tr>
-      <tr>
-        <td>Year 2</td>
-        <td>${proposal.currency} ${(proposal.year2Budget || 0).toLocaleString()}</td>
-        <td>${proposal.currency}</td>
-        <td>Planned</td>
-      </tr>
-      <tr>
-        <td>Year 3</td>
-        <td>${proposal.currency} ${(proposal.year3Budget || 0).toLocaleString()}</td>
-        <td>${proposal.currency}</td>
-        <td>Planned</td>
-      </tr>
-      <tr style="font-weight:700; background:#f8fafc;">
-        <td>Total Programme Cost</td>
-        <td>${proposal.currency} ${(proposal.totalCost || 0).toLocaleString()}</td>
-        <td>${proposal.currency}</td>
-        <td>${proposal.status}</td>
-      </tr>
-    </tbody>
-  </table>
+  <h2>Section 3: Funding Summary (Annual Programme Budget)</h2>
+  <p><strong>Currency:</strong> ${proposal.currency}</p>
+  <p><strong>Annual Programme Budget:</strong> ${proposal.currency} ${(proposal.annualBudget ?? proposal.totalCost ?? 0).toLocaleString()}</p>
+  <p><strong>Budget Implementation Plan:</strong> ${proposal.budgetPlanFileName || "Not uploaded"}</p>
 
   <h2>Section 4: Project Locations & GPS Coordinates</h2>
   <table>
@@ -207,7 +174,7 @@ export function exportProposalToPdf(proposal: Proposal) {
         <th>#</th>
         <th>Country</th>
         <th>District</th>
-        <th>Trad. Authority</th>
+        <th>Local Authority</th>
         <th>Community Name</th>
         <th>Year</th>
         <th>GPS Coordinates</th>
@@ -222,7 +189,7 @@ export function exportProposalToPdf(proposal: Proposal) {
             <td>${i + 1}</td>
             <td>${loc.country}</td>
             <td>${loc.district}</td>
-            <td>${loc.traditionalAuthority}</td>
+            <td>${loc.localAuthority ?? loc.traditionalAuthority ?? ""}</td>
             <td><strong>${loc.community}</strong></td>
             <td>Year ${loc.year}</td>
             <td>${loc.lat}, ${loc.lng}</td>
@@ -310,31 +277,29 @@ export function exportProposalToWord(proposal: Proposal) {
       <p><strong>Programme Objectives:</strong> ${proposal.objectives || "N/A"}</p>
       <p><strong>General Objective:</strong> ${proposal.generalObjective || "N/A"}</p>
 
-      <h2>Section 3: Funding Summary</h2>
-      <table>
-        <tr><th>Year</th><th>Budget</th><th>Currency</th></tr>
-        <tr><td>Year 1</td><td>${(proposal.year1Budget || 0).toLocaleString()}</td><td>${proposal.currency}</td></tr>
-        <tr><td>Year 2</td><td>${(proposal.year2Budget || 0).toLocaleString()}</td><td>${proposal.currency}</td></tr>
-        <tr><td>Year 3</td><td>${(proposal.year3Budget || 0).toLocaleString()}</td><td>${proposal.currency}</td></tr>
-        <tr><td><strong>Total</strong></td><td><strong>${(proposal.totalCost || 0).toLocaleString()}</strong></td><td><strong>${proposal.currency}</strong></td></tr>
-      </table>
+      <h2>Section 3: Funding Summary (Annual Programme Budget)</h2>
+      <p><strong>Currency:</strong> ${proposal.currency}</p>
+      <p><strong>Annual Programme Budget:</strong> ${proposal.currency} ${(proposal.annualBudget ?? proposal.totalCost ?? 0).toLocaleString()}</p>
+      <p><strong>Budget Implementation Plan:</strong> ${proposal.budgetPlanFileName || "Not uploaded"}</p>
 
       <h2>Section 4: Project Locations</h2>
       <table>
-        <tr><th>#</th><th>Country</th><th>District</th><th>T/A</th><th>Community</th><th>Year</th><th>GPS</th></tr>
+        <tr><th>#</th><th>Country</th><th>District</th><th>Local Authority</th><th>Community</th><th>Year</th><th>GPS</th></tr>
         ${(proposal.locations || [])
           .map(
             (loc, i) =>
-              `<tr><td>${i + 1}</td><td>${loc.country}</td><td>${loc.district}</td><td>${loc.traditionalAuthority}</td><td>${loc.community}</td><td>${loc.year}</td><td>${loc.lat}, ${loc.lng}</td></tr>`,
+              `<tr><td>${i + 1}</td><td>${loc.country}</td><td>${loc.district}</td><td>${loc.localAuthority ?? loc.traditionalAuthority ?? ""}</td><td>${loc.community}</td><td>${loc.year}</td><td>${loc.lat}, ${loc.lng}</td></tr>`,
           )
           .join("")}
       </table>
 
-      <h2>Section 5: Context & Demographics</h2>
+      <h2>Section 5: Context &amp; Demographics</h2>
       <p><strong>Target Population:</strong> ${proposal.targetPopulation || "N/A"}</p>
       <p><strong>Demographics:</strong> ${proposal.demographics || "N/A"}</p>
       <p><strong>Poverty Situation:</strong> ${proposal.povertySituation || "N/A"}</p>
       <p><strong>Justification:</strong> ${proposal.justification || "N/A"}</p>
+      <p><strong>Annual Programme Budget:</strong> ${proposal.currency} ${(proposal.annualBudget ?? proposal.totalCost ?? 0).toLocaleString()}</p>
+      <p><strong>Budget Implementation Plan:</strong> ${proposal.budgetPlanFileName || "Not uploaded"}</p>
 
       <hr/>
       <p style="font-size:9pt; color:#64748b;">Generated from FARM STEW Program Management System on ${new Date().toLocaleDateString()}</p>
@@ -342,7 +307,7 @@ export function exportProposalToWord(proposal: Proposal) {
     </html>
   `;
 
-  const blob = new Blob([content], { type: "application/msword" });
+  const blob = new Blob([content], { type: "application/msword;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
