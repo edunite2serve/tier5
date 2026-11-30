@@ -22,7 +22,8 @@ export const Route = createFileRoute("/verify-email")({
       { title: "Verify Your Email — FARM STEW IMPACT360" },
       {
         name: "description",
-        content: "Verify your email address to unlock annual program proposal submissions in FARM STEW IMPACT360.",
+        content:
+          "Verify your email address to unlock annual program proposal submissions in FARM STEW IMPACT360.",
       },
     ],
   }),
@@ -76,7 +77,10 @@ function VerifyEmailPage() {
         });
       }
 
-      toast.success(t("auth.emailVerifiedSuccess") || "Email successfully verified! You may now complete your proposal.");
+      toast.success(
+        t("auth.emailVerifiedSuccess") ||
+          "Email successfully verified! You may now complete your proposal.",
+      );
       navigate({ to: "/", search: { apply: "now" } });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Verification failed.");
@@ -94,7 +98,9 @@ function VerifyEmailPage() {
     try {
       const res = await resendFn({ data: { email: email.trim() } });
       if (res.code) setCode(res.code);
-      toast.success(t("auth.verificationResent") || "A new 6-digit code has been sent to your email!");
+      toast.success(
+        t("auth.verificationResent") || "A new 6-digit code has been sent to your email!",
+      );
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to resend code.");
     } finally {
@@ -106,10 +112,18 @@ function VerifyEmailPage() {
     <div className="min-h-screen bg-background flex flex-col justify-between py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto w-full flex justify-between items-center mb-6">
         <Link to="/" className="flex items-center gap-2">
-          <img src={FARM_STEW_LOGO_URL} alt="FARM STEW" className="h-9 sm:h-11 w-auto object-contain" />
+          <img
+            src={FARM_STEW_LOGO_URL}
+            alt="FARM STEW"
+            className="h-9 sm:h-11 w-auto object-contain"
+          />
           <div className="hidden sm:block">
-            <span className="font-display font-black text-primary tracking-tight uppercase text-sm block">FARM STEW</span>
-            <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">IMPACT360</span>
+            <span className="font-display font-black text-primary tracking-tight uppercase text-sm block">
+              FARM STEW
+            </span>
+            <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+              IMPACT360
+            </span>
           </div>
         </Link>
       </div>
@@ -124,7 +138,8 @@ function VerifyEmailPage() {
               {t("auth.verifyEmailTitle") || "Verify Your Email"}
             </CardTitle>
             <CardDescription className="text-sm text-muted-foreground">
-              {t("auth.verifyEmailDesc") || "We sent a 6-digit verification code to your email address. Enter it below to activate your proposal form."}
+              {t("auth.verifyEmailDesc") ||
+                "We sent a 6-digit verification code to your email address. Enter it below to activate your proposal form."}
             </CardDescription>
           </CardHeader>
 
@@ -160,8 +175,14 @@ function VerifyEmailPage() {
                 />
               </div>
 
-              <Button type="submit" disabled={verifying} className="w-full font-bold gap-2 py-5 text-sm">
-                {verifying ? "Verifying..." : t("auth.verifyAndProceed") || "Verify & Open Application"}
+              <Button
+                type="submit"
+                disabled={verifying}
+                className="w-full font-bold gap-2 py-5 text-sm"
+              >
+                {verifying
+                  ? "Verifying..."
+                  : t("auth.verifyAndProceed") || "Verify & Open Application"}
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </form>

@@ -113,13 +113,8 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
 
 export const registerApplicant = createServerFn({ method: "POST" })
   .validator(
-    (d: {
-      name: string;
-      email: string;
-      country: string;
-      organization: string;
-      password: string;
-    }) => d,
+    (d: { name: string; email: string; country: string; organization: string; password: string }) =>
+      d,
   )
   .handler(async ({ data }) => {
     const emailNorm = data.email.trim().toLowerCase();

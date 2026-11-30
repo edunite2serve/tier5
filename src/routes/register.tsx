@@ -10,7 +10,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { toast } from "sonner";
 import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 import { useTranslation } from "@/lib/i18n-provider";
-import { Eye, EyeOff, Lock, Mail, User, Globe2, Building2, CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  User,
+  Globe2,
+  Building2,
+  CheckCircle2,
+  ShieldCheck,
+  ArrowRight,
+} from "lucide-react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useTheme } from "@/lib/theme";
 import { Sun, Moon } from "lucide-react";
@@ -21,7 +32,8 @@ export const Route = createFileRoute("/register")({
       { title: "Create Applicant Account — FARM STEW IMPACT360" },
       {
         name: "description",
-        content: "Register a FARM STEW applicant account to prepare, draft, and submit annual program proposals.",
+        content:
+          "Register a FARM STEW applicant account to prepare, draft, and submit annual program proposals.",
       },
     ],
   }),
@@ -131,10 +143,18 @@ function RegisterPage() {
     <div className="min-h-screen bg-background flex flex-col justify-between py-6 px-4 sm:px-6 lg:px-8">
       <div className="flex justify-between items-center max-w-5xl mx-auto w-full mb-4">
         <Link to="/" className="flex items-center gap-2">
-          <img src={FARM_STEW_LOGO_URL} alt="FARM STEW" className="h-9 sm:h-11 w-auto object-contain" />
+          <img
+            src={FARM_STEW_LOGO_URL}
+            alt="FARM STEW"
+            className="h-9 sm:h-11 w-auto object-contain"
+          />
           <div className="hidden sm:block">
-            <span className="font-display font-black text-primary tracking-tight uppercase text-sm block">FARM STEW</span>
-            <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">IMPACT360</span>
+            <span className="font-display font-black text-primary tracking-tight uppercase text-sm block">
+              FARM STEW
+            </span>
+            <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+              IMPACT360
+            </span>
           </div>
         </Link>
         <div className="flex items-center gap-2">
@@ -155,7 +175,8 @@ function RegisterPage() {
               {t("auth.createAccount") || "Create an Account"}
             </CardTitle>
             <CardDescription className="text-sm text-muted-foreground">
-              {t("auth.registerSubtitle") || "Register as an applicant to submit your country proposal"}
+              {t("auth.registerSubtitle") ||
+                "Register as an applicant to submit your country proposal"}
             </CardDescription>
           </CardHeader>
 
@@ -267,10 +288,18 @@ function RegisterPage() {
                       <span className="font-semibold text-foreground">{strength.label}</span>
                     </div>
                     <div className="grid grid-cols-4 gap-1 h-1.5 w-full bg-muted rounded-full overflow-hidden">
-                      <div className={`h-full ${strength.score >= 1 ? strength.color : "bg-muted"}`} />
-                      <div className={`h-full ${strength.score >= 2 ? strength.color : "bg-muted"}`} />
-                      <div className={`h-full ${strength.score >= 3 ? strength.color : "bg-muted"}`} />
-                      <div className={`h-full ${strength.score >= 4 ? strength.color : "bg-muted"}`} />
+                      <div
+                        className={`h-full ${strength.score >= 1 ? strength.color : "bg-muted"}`}
+                      />
+                      <div
+                        className={`h-full ${strength.score >= 2 ? strength.color : "bg-muted"}`}
+                      />
+                      <div
+                        className={`h-full ${strength.score >= 3 ? strength.color : "bg-muted"}`}
+                      />
+                      <div
+                        className={`h-full ${strength.score >= 4 ? strength.color : "bg-muted"}`}
+                      />
                     </div>
                   </div>
                 )}
@@ -296,13 +325,23 @@ function RegisterPage() {
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
                   >
-                    {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    {showConfirmPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
               </div>
 
-              <Button type="submit" disabled={submitting} className="w-full font-bold gap-2 py-5 text-sm mt-2">
-                {submitting ? "Creating Account..." : t("auth.createAccountBtn") || "Create Account"}
+              <Button
+                type="submit"
+                disabled={submitting}
+                className="w-full font-bold gap-2 py-5 text-sm mt-2"
+              >
+                {submitting
+                  ? "Creating Account..."
+                  : t("auth.createAccountBtn") || "Create Account"}
                 <ArrowRight className="h-4 w-4" />
               </Button>
 
