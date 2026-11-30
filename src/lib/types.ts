@@ -9,7 +9,8 @@ export type Role =
   | "Monitoring and Evaluation Officer"
   | "Finance Officer"
   | "Field Trainer"
-  | "Read-only Viewer";
+  | "Read-only Viewer"
+  | "Applicant";
 
 export const ALL_ROLES: Role[] = [
   "Superadmin",
@@ -29,15 +30,17 @@ export interface User {
   email: string;
   role: Role;
   country: string;
-  phone?: string;
+  phone?: string | undefined;
+  organization?: string | undefined;
   active: boolean;
-  lastLogin?: string;
+  lastLogin?: string | undefined;
   createdAt: string;
-  avatarColor?: string;
-  temporaryPassword?: string;
-  inviteSent?: boolean;
-  invitedBy?: string;
-  emailVerified?: boolean;
+  avatarColor?: string | undefined;
+  temporaryPassword?: string | undefined;
+  inviteSent?: boolean | undefined;
+  invitedBy?: string | undefined;
+  emailVerified?: boolean | undefined;
+  verificationCode?: string | undefined;
 }
 
 export type ProposalStatus =

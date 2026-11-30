@@ -9,6 +9,8 @@ export interface SessionUser {
   email: string;
   role: Role;
   country: string;
+  organization?: string | undefined;
+  emailVerified?: boolean | undefined;
   avatarColor?: string | undefined;
 }
 
@@ -18,6 +20,7 @@ interface AuthContextValue {
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => void;
   resetPassword: (email: string) => Promise<void>;
+  updateUserSession: (u: SessionUser) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -117,8 +120,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await reset({ data: { email } });
   };
 
+  const updateUserSession = (updated: SessionUser) => {
+    setUser(updated);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signOut, resetPassword }}>
+    <AuthContext.Provider value={{ user, loading, signIn, signOut, resetPassword, updateUserSession }}>
       {children}
     </AuthContext.Provider>
   );

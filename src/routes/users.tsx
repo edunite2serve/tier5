@@ -74,6 +74,7 @@ const ROLE_DESCRIPTIONS: Record<Role, string> = {
   "Finance Officer": "Budget allocations, multi-currency conversion & expenditure tracking",
   "Field Trainer": "Direct community trainer, household coaching & attendance tracking",
   "Read-only Viewer": "Read-only access to proposals, indicators, dashboards & reports",
+  Applicant: "Program proposal creation, draft saving and annual application submission",
 };
 
 const COUNTRIES = ["Malawi", "Uganda", "Kenya", "Tanzania", "Zambia", "Zimbabwe", "Global"];

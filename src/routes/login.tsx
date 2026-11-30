@@ -243,6 +243,20 @@ function LoginPage() {
                 )}
               </div>
             </form>
+
+            <div className="pt-2 text-center text-xs text-muted-foreground border-t border-border/60 mt-4 space-y-2">
+              <div>
+                <span>{t("auth.dontHaveAccount") || "Don't have an account?"} </span>
+                <Link to="/register" className="font-bold text-primary hover:underline">
+                  {t("auth.createAnAccount") || "Create an account"}
+                </Link>
+              </div>
+              <div>
+                <Link to="/" className="text-muted-foreground hover:text-foreground text-[11px]">
+                  ← Back to Public Website
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </main>

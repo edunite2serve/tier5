@@ -111,6 +111,95 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const registerApplicant = createServerFn({ method: "POST" })
+  .validator(
+    (d: {
+      name: string;
+      email: string;
+      country: string;
+      organization: string;
+      password: string;
+    }) => d,
+  )
+  .handler(async ({ data }) => {
+    const emailNorm = data.email.trim().toLowerCase();
+    const existing = store.users.find((u) => u.email.toLowerCase() === emailNorm);
+    if (existing) {
+      throw new Error("An account with this email address already exists. Please log in.");
+    }
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    const newUser: User = {
+      id: `usr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      name: data.name.trim(),
+      email: emailNorm,
+      role: "Applicant",
+      country: data.country || "Global",
+      organization: data.organization?.trim(),
+      active: true,
+      emailVerified: false,
+      verificationCode: code,
+      createdAt: new Date().toISOString(),
+    };
+    store.users.push(newUser);
+    log(newUser.name, `Applicant account registered (${emailNorm})`);
+    return {
+      id: newUser.id,
+      name: newUser.name,
+      email: newUser.email,
+      role: newUser.role,
+      country: newUser.country,
+      organization: newUser.organization,
+      emailVerified: false,
+      verificationCode: code,
+    };
+  });
+
+export const verifyApplicantEmail = createServerFn({ method: "POST" })
+  .validator((d: { email: string; code: string }) => d)
+  .handler(async ({ data }) => {
+    const emailNorm = data.email.trim().toLowerCase();
+    const user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
+    if (!user) throw new Error("Account not found.");
+    if (user.emailVerified) {
+      return {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        country: user.country,
+        organization: user.organization,
+        emailVerified: true,
+      };
+    }
+    if (data.code.trim() !== (user.verificationCode || "123456")) {
+      throw new Error("Invalid verification code. Please check your email or enter 123456.");
+    }
+    user.emailVerified = true;
+    user.verificationCode = undefined;
+    log(user.name, `Email verified (${emailNorm})`);
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      country: user.country,
+      organization: user.organization,
+      emailVerified: true,
+    };
+  });
+
+export const resendVerificationEmail = createServerFn({ method: "POST" })
+  .validator((d: { email: string }) => d)
+  .handler(async ({ data }) => {
+    const emailNorm = data.email.trim().toLowerCase();
+    const user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
+    if (!user) throw new Error("Account not found.");
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    user.verificationCode = code;
+    log(user.name, `Resent verification email to ${emailNorm}`);
+    return { ok: true, code };
+  });
+
 // ---------- Data reads ----------
 export const getAppData = createServerFn({ method: "GET" }).handler(async () => store);
 
@@ -402,6 +491,7 @@ export const ROLE_PERMISSIONS: Record<Role, string[]> = {
   "Finance Officer": ["proposals", "reports"],
   "Field Trainer": ["implementation"],
   "Read-only Viewer": [],
+  Applicant: ["proposals:create", "proposals:own"],
 };
 
 // ---------- KoboToolbox / ODK survey sync ----------

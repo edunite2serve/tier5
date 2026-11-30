@@ -17,11 +17,13 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MonitoringRouteImport } from './routes/monitoring'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as ProposalsRouteImport } from './routes/proposals'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RemindersRouteImport } from './routes/reminders'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SurveysRouteImport } from './routes/surveys'
 import { Route as UsersRouteImport } from './routes/users'
+import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as ProposalsIndexRouteImport } from './routes/proposals.index'
 import { Route as ProposalsIdRouteImport } from './routes/proposals.$id'
 import { Route as ProposalsNewRouteImport } from './routes/proposals.new'
@@ -66,6 +68,11 @@ const ProposalsRoute = ProposalsRouteImport.update({
   path: '/proposals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RemindersRoute = RemindersRouteImport.update({
   id: '/reminders',
   path: '/reminders',
@@ -89,6 +96,11 @@ const SurveysRoute = SurveysRouteImport.update({
 const UsersRoute = UsersRouteImport.update({
   id: '/users',
   path: '/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyEmailRoute = VerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProposalsIndexRoute = ProposalsIndexRouteImport.update({
@@ -116,11 +128,13 @@ export interface FileRoutesByFullPath {
   '/monitoring': typeof MonitoringRoute
   '/notifications': typeof NotificationsRoute
   '/proposals': typeof ProposalsRouteWithChildren
+  '/register': typeof RegisterRoute
   '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
   '/proposals/': typeof ProposalsIndexRoute
@@ -133,11 +147,13 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/monitoring': typeof MonitoringRoute
   '/notifications': typeof NotificationsRoute
+  '/register': typeof RegisterRoute
   '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
   '/proposals': typeof ProposalsIndexRoute
@@ -152,11 +168,13 @@ export interface FileRoutesById {
   '/monitoring': typeof MonitoringRoute
   '/notifications': typeof NotificationsRoute
   '/proposals': typeof ProposalsRouteWithChildren
+  '/register': typeof RegisterRoute
   '/reminders': typeof RemindersRoute
   '/reports': typeof ReportsRoute
   '/settings': typeof SettingsRoute
   '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
   '/proposals/': typeof ProposalsIndexRoute
@@ -172,11 +190,13 @@ export interface FileRouteTypes {
     | '/monitoring'
     | '/notifications'
     | '/proposals'
+    | '/register'
     | '/reminders'
     | '/reports'
     | '/settings'
     | '/surveys'
     | '/users'
+    | '/verify-email'
     | '/proposals/$id'
     | '/proposals/new'
     | '/proposals/'
@@ -189,11 +209,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/monitoring'
     | '/notifications'
+    | '/register'
     | '/reminders'
     | '/reports'
     | '/settings'
     | '/surveys'
     | '/users'
+    | '/verify-email'
     | '/proposals/$id'
     | '/proposals/new'
     | '/proposals'
@@ -207,11 +229,13 @@ export interface FileRouteTypes {
     | '/monitoring'
     | '/notifications'
     | '/proposals'
+    | '/register'
     | '/reminders'
     | '/reports'
     | '/settings'
     | '/surveys'
     | '/users'
+    | '/verify-email'
     | '/proposals/$id'
     | '/proposals/new'
     | '/proposals/'
@@ -226,11 +250,13 @@ export interface RootRouteChildren {
   MonitoringRoute: typeof MonitoringRoute
   NotificationsRoute: typeof NotificationsRoute
   ProposalsRoute: typeof ProposalsRouteWithChildren
+  RegisterRoute: typeof RegisterRoute
   RemindersRoute: typeof RemindersRoute
   ReportsRoute: typeof ReportsRoute
   SettingsRoute: typeof SettingsRoute
   SurveysRoute: typeof SurveysRoute
   UsersRoute: typeof UsersRoute
+  VerifyEmailRoute: typeof VerifyEmailRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -291,6 +317,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProposalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reminders': {
       id: '/reminders'
       path: '/reminders'
@@ -324,6 +357,13 @@ declare module '@tanstack/react-router' {
       path: '/users'
       fullPath: '/users'
       preLoaderRoute: typeof UsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify-email': {
+      id: '/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/proposals/': {
@@ -375,11 +415,13 @@ const rootRouteChildren: RootRouteChildren = {
   MonitoringRoute: MonitoringRoute,
   NotificationsRoute: NotificationsRoute,
   ProposalsRoute: ProposalsRouteWithChildren,
+  RegisterRoute: RegisterRoute,
   RemindersRoute: RemindersRoute,
   ReportsRoute: ReportsRoute,
   SettingsRoute: SettingsRoute,
   SurveysRoute: SurveysRoute,
   UsersRoute: UsersRoute,
+  VerifyEmailRoute: VerifyEmailRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
