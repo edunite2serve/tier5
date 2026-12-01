@@ -79,7 +79,10 @@ function LoginPage() {
           description:
             t("auth.emailNotVerifiedDesc") || "Please verify your email address before signing in.",
         });
-        navigate({ to: "/verify-email", search: { email: email.trim().toLowerCase() } });
+        navigate({
+          to: "/verify-email",
+          search: { email: email.trim().toLowerCase(), verified: "" },
+        });
       } else {
         toast.error(t("auth.signInFailed") || "Sign in failed", {
           description: msg,

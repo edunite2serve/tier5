@@ -826,11 +826,17 @@ export const fr: Dict = {
   "auth.dontHaveAccount": "Vous n'avez pas de compte ?",
   "auth.verifyEmailTitle": "Verifiez votre e-mail",
   "auth.verifyEmailDesc":
-    "Saisissez le code de verification a 6 chiffres envoye a votre adresse e-mail.",
-  "auth.verificationCode": "Code de verification a 6 chiffres",
-  "auth.enterVerificationCode": "Veuillez saisir le code de verification.",
-  "auth.verifyAndProceed": "Verifier et ouvrir la demande",
-  "auth.resendCode": "Renvoyer le code",
-  "auth.emailVerifiedSuccess": "E-mail verifie avec succes ! Ouverture de votre demande...",
-  "auth.verificationResent": "Un nouveau code a 6 chiffres a ete envoye a votre e-mail !",
+    "Nous avons envoye un lien de verification a votre adresse e-mail. Cliquez sur le lien dans votre boite de reception pour verifier votre compte, puis connectez-vous.",
+  "auth.verificationCode": "Lien de verification",
+  "auth.enterVerificationCode":
+    "Veuillez cliquer sur le lien de verification envoye a votre e-mail.",
+  "auth.verifyAndProceed": "J'ai verifie mon e-mail \u2014 Se connecter",
+  "auth.resendCode": "Renvoyer le lien de verification",
+  "auth.emailVerifiedSuccess":
+    "E-mail verifie avec succes ! Vous pouvez maintenant vous connecter.",
+  "auth.verificationResent": "Un nouveau lien de verification a ete envoye a votre e-mail !",
+  "auth.checkInbox":
+    "Verifiez votre boite de reception et cliquez sur le lien de verification pour activer votre compte.",
+  "auth.openEmailApp": "Ouvrir l'application e-mail",
+  "auth.alreadyVerified": "Deja verifie ? Connectez-vous pour continuer.",
 };

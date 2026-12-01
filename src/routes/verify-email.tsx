@@ -11,13 +11,14 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { toast } from "sonner";
 import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 import { useTranslation } from "@/lib/i18n-provider";
-import { MailCheck, RefreshCw, ArrowRight, ShieldCheck, Sun, Moon } from "lucide-react";
+import { MailCheck, RefreshCw, ArrowRight, ShieldCheck, Sun, Moon, Mail } from "lucide-react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useTheme } from "@/lib/theme";
 
 export const Route = createFileRoute("/verify-email")({
   validateSearch: (search: Record<string, unknown>) => ({
     email: (search["email"] as string) || "",
+    verified: (search["verified"] as string) || "",
   }),
   head: () => ({
     meta: [
@@ -40,62 +41,39 @@ function VerifyEmailPage() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState(search.email || "");
-  const [code, setCode] = useState("");
-  const [verifying, setVerifying] = useState(false);
   const [resending, setResending] = useState(false);
 
   const markVerified = useServerFn(markEmailVerified);
 
-  const handleVerify = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !code.trim()) {
-      toast.error(t("auth.enterVerificationCode") || "Please enter the verification code.");
+  // If Cloud Auth redirected back here with a verified token (email link click),
+  // the session is now established and email_confirmed_at is set.
+  const justVerified = search.verified === "1";
+
+  const handleConfirmVerified = async () => {
+    // The user clicked the verification link in their email and landed here.
+    // Mark the app-level user as verified, then go to login.
+    if (!email.trim()) {
+      navigate({ to: "/login" });
       return;
     }
-
-    setVerifying(true);
     try {
-      // Verify the OTP code through Cloud Auth's browser client — this is the
-      // real verification that talks to Cloud's email OTP service.
-      const { error } = await supabase.auth.verifyOtp({
-        email: email.trim().toLowerCase(),
-        token: code.trim(),
-        type: "email",
+      const verified = await markVerified({ data: { email: email.trim().toLowerCase() } });
+      updateUserSession({
+        id: verified.id,
+        name: verified.name,
+        email: verified.email,
+        role: verified.role,
+        country: verified.country,
+        organization: verified.organization,
+        emailVerified: true,
       });
-
-      if (error) {
-        throw new Error(
-          "Invalid or expired verification code. Please check your email and enter the 6-digit code that was sent to you.",
-        );
-      }
-
-      // Mark the app-level user as verified
-      try {
-        const verified = await markVerified({ data: { email: email.trim().toLowerCase() } });
-        updateUserSession({
-          id: verified.id,
-          name: verified.name,
-          email: verified.email,
-          role: verified.role,
-          country: verified.country,
-          organization: verified.organization,
-          emailVerified: true,
-        });
-      } catch {
-        // App user record may not exist yet — that's OK, Cloud Auth is verified
-      }
-
-      toast.success(
-        t("auth.emailVerifiedSuccess") ||
-          "Email successfully verified! You may now sign in to complete your proposal.",
-      );
-      // Redirect to login so the applicant can sign in with their verified credentials
-      navigate({ to: "/login", search: { verified: "1" } });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Verification failed.");
-    } finally {
-      setVerifying(false);
+    } catch {
+      // App user record may not exist yet — that's OK, Cloud Auth is verified
     }
+    toast.success(
+      t("auth.emailVerifiedSuccess") || "Email verified successfully! You can now sign in.",
+    );
+    navigate({ to: "/login" });
   };
 
   const handleResend = async () => {
@@ -105,24 +83,38 @@ function VerifyEmailPage() {
     }
     setResending(true);
     try {
-      // Resend OTP through the browser client — Cloud's SMTP delivers the code
+      // Resend the confirmation link through the browser client — Cloud's SMTP
+      // delivers the verification email with a clickable link.
       const { error } = await supabase.auth.resend({
         type: "signup",
         email: email.trim().toLowerCase(),
+        options: {
+          emailRedirectTo:
+            typeof window !== "undefined"
+              ? `${window.location.origin}/verify-email?verified=1&email=${encodeURIComponent(
+                  email.trim().toLowerCase(),
+                )}`
+              : `/verify-email?verified=1&email=${encodeURIComponent(email.trim().toLowerCase())}`,
+        },
       });
 
       if (error) {
-        throw new Error("We could not resend the verification code. Please try again shortly.");
+        throw new Error("We could not resend the verification email. Please try again shortly.");
       }
 
       toast.success(
-        t("auth.verificationResent") || "A new verification code has been sent to your email!",
+        t("auth.verificationResent") || "A new verification link has been sent to your email!",
       );
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to resend code.");
+      toast.error(err instanceof Error ? err.message : "Failed to resend verification email.");
     } finally {
       setResending(false);
     }
+  };
+
+  const openMail = () => {
+    if (typeof window === "undefined") return;
+    window.open("https://mail.google.com", "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -162,63 +154,75 @@ function VerifyEmailPage() {
             </CardTitle>
             <CardDescription className="text-sm text-muted-foreground">
               {t("auth.verifyEmailDesc") ||
-                "We sent a 6-digit verification code to your email address. Enter it below to activate your account."}
+                "We sent a verification link to your email address. Click the link in your inbox to verify your account, then sign in."}
             </CardDescription>
           </CardHeader>
 
           <CardContent className="space-y-4">
-            <form onSubmit={handleVerify} className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="vEmail" className="text-xs font-semibold text-foreground">
-                  {t("auth.emailAddress") || "Email Address"}
-                </Label>
-                <Input
-                  id="vEmail"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="applicant@organisation.org"
-                  required
-                />
+            {justVerified ? (
+              <div className="space-y-4">
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-center">
+                  <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                    {t("auth.emailVerifiedSuccess") ||
+                      "Email verified successfully! You can now sign in."}
+                  </p>
+                </div>
+                <Button
+                  onClick={handleConfirmVerified}
+                  className="w-full font-bold gap-2 py-5 text-sm"
+                >
+                  {t("auth.verifyAndProceed") || "I've Verified My Email — Sign In"}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
               </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="space-y-1.5">
+                  <Label htmlFor="vEmail" className="text-xs font-semibold text-foreground">
+                    {t("auth.emailAddress") || "Email Address"}
+                  </Label>
+                  <Input
+                    id="vEmail"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="applicant@organisation.org"
+                    required
+                  />
+                </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="vCode" className="text-xs font-semibold text-foreground">
-                  {t("auth.verificationCode") || "6-Digit Verification Code"}
-                </Label>
-                <Input
-                  id="vCode"
-                  type="text"
-                  maxLength={6}
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-                  placeholder="e.g. 582194"
-                  className="font-mono text-center text-lg tracking-widest"
-                  required
-                />
+                <div className="rounded-xl border border-border bg-muted/40 px-4 py-3 flex items-start gap-3">
+                  <Mail className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {t("auth.checkInbox") ||
+                      "Check your inbox and click the verification link to activate your account."}
+                  </p>
+                </div>
+
+                <Button onClick={openMail} variant="outline" className="w-full gap-2 py-4 text-sm">
+                  {t("auth.openEmailApp") || "Open Email App"}
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+
+                <div className="border-t border-border pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+                  <span>{t("auth.didntReceive") || "Didn't receive the email?"}</span>
+                  <button
+                    type="button"
+                    onClick={handleResend}
+                    disabled={resending}
+                    className="font-bold text-primary hover:underline inline-flex items-center gap-1"
+                  >
+                    <RefreshCw className={`h-3 w-3 ${resending ? "animate-spin" : ""}`} />
+                    {t("auth.resendCode") || "Resend Verification Link"}
+                  </button>
+                </div>
               </div>
+            )}
 
-              <Button
-                type="submit"
-                disabled={verifying}
-                className="w-full font-bold gap-2 py-5 text-sm"
-              >
-                {verifying ? "Verifying..." : t("auth.verifyAndProceed") || "Verify & Continue"}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </form>
-
-            <div className="border-t border-border pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span>{t("auth.didntReceive") || "Didn't receive the email?"}</span>
-              <button
-                type="button"
-                onClick={handleResend}
-                disabled={resending}
-                className="font-bold text-primary hover:underline inline-flex items-center gap-1"
-              >
-                <RefreshCw className={`h-3 w-3 ${resending ? "animate-spin" : ""}`} />
-                {t("auth.resendCode") || "Resend Code"}
-              </button>
+            <div className="pt-2 text-center text-xs text-muted-foreground">
+              <Link to="/login" className="font-bold text-primary hover:underline">
+                {t("auth.alreadyVerified") || "Already verified? Sign in to continue."}
+              </Link>
             </div>
           </CardContent>
         </Card>

@@ -781,11 +781,16 @@ export const rn: Dict = {
   "auth.logIn": "Kwinjira",
   "auth.dontHaveAccount": "Nta konte ufite?",
   "auth.verifyEmailTitle": "Emeza imeri yawe",
-  "auth.verifyEmailDesc": "Andika ikode y'emeza 6 yoherejwe kuri imeri yawe.",
-  "auth.verificationCode": "Ikode y'emeza 6",
-  "auth.enterVerificationCode": "Wandike ikode y'emeza.",
-  "auth.verifyAndProceed": "Emeza ugufungura byifuzo",
-  "auth.resendCode": "Ohereze kandi ikode",
-  "auth.emailVerifiedSuccess": "Imeri yemejwe neza! Hifungura byifuzo bye...",
-  "auth.verificationResent": "Ikode nshya 6 yoherejwe kuri imeri yawe!",
+  "auth.verifyEmailDesc":
+    "Twohereje urubuga rwo kemeza kuri imeri yawe. Kanda kuri urwo rubuga mu kubikoze, hanyuma winjire.",
+  "auth.verificationCode": "Urubuga rwo kemeza",
+  "auth.enterVerificationCode": "Kanda kuri urubuga rwo kemeza rwoherejwe kuri imeri yawe.",
+  "auth.verifyAndProceed": "Naremeye imeri yanjye \u2014 Injira",
+  "auth.resendCode": "Ohereze kandi urubuga rwo kemeza",
+  "auth.emailVerifiedSuccess": "Imeri yemejwe neza! Ushobora noneho kwinjira.",
+  "auth.verificationResent": "Urubuga rwo kemeza rushya rwoherejwe kuri imeri yawe!",
+  "auth.checkInbox":
+    "Reba mu kibanza cyawe cy'imeri ukande urubuga rwo kemeza ngo wemeze konti yawe.",
+  "auth.openEmailApp": "Fungura porogorame y'imeri",
+  "auth.alreadyVerified": "Waremeye? Injira ukomeze.",
 };

@@ -239,11 +239,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     country: string;
     organization: string;
   }) => {
-    // 1. Create the Cloud Auth account — this sends a verification email
+    const emailNorm = data.email.trim().toLowerCase();
+    // Build the redirect URL the verification email link points back to.
+    const emailRedirectTo =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/verify-email?verified=1&email=${encodeURIComponent(emailNorm)}`
+        : `${"/verify-email?verified=1&email="}${encodeURIComponent(emailNorm)}`;
+    // 1. Create the Cloud Auth account — this sends a verification email with a
+    //    clickable confirmation link (not a code).
     const { error } = await supabase.auth.signUp({
-      email: data.email.trim().toLowerCase(),
+      email: emailNorm,
       password: data.password,
       options: {
+        emailRedirectTo,
         data: {
           name: data.name.trim(),
           country: data.country,

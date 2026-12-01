@@ -607,11 +607,17 @@ export const mg: Dict = {
   "auth.logIn": "Hiditra",
   "auth.dontHaveAccount": "Tsy manana kaonty ve ianao?",
   "auth.verifyEmailTitle": "Hamarino ny mailakao",
-  "auth.verifyEmailDesc": "Ampidiro ny kaody fanamarinana 6 isa nalefa any amin'ny mailakao.",
-  "auth.verificationCode": "Kaody fanamarinana 6 isa",
-  "auth.enterVerificationCode": "Ampidiro azafady ny kaody fanamarinana.",
-  "auth.verifyAndProceed": "Hamarino ary sokafy ny fangatahana",
-  "auth.resendCode": "Avereno ny kaody",
-  "auth.emailVerifiedSuccess": "Voamarina soa aman-tsara ny mailaka! Sokafana ny fangatahanao...",
-  "auth.verificationResent": "Nalefa kaody vaovao 6 isa any amin'ny mailakao!",
+  "auth.verifyEmailDesc":
+    "Nanefa rohy fanamarinana tany amin'ny mailakao izahay. Tsindrio ilay rohy ao amin'ny mailakao mba hanamarinanao ny kaontinao, avy eo midira.",
+  "auth.verificationCode": "Rohy fanamarinana",
+  "auth.enterVerificationCode":
+    "Tsindrio azafady ny rohy fanamarinana nalefa any amin'ny mailakao.",
+  "auth.verifyAndProceed": "Voamarina ny mailako \u2014 Midira",
+  "auth.resendCode": "Avereno alefa ny rohy fanamarinana",
+  "auth.emailVerifiedSuccess": "Voamarina soa aman-tsara ny mailaka! Afaka midira ianao izao.",
+  "auth.verificationResent": "Nalefa rohy fanamarinana vaovao any amin'ny mailakao!",
+  "auth.checkInbox":
+    "Jereo ny mailakao ary tsindrio ny rohy fanamarinana mba hampavitrika ny kaontinao.",
+  "auth.openEmailApp": "Sokafy ny fampiharana mailaka",
+  "auth.alreadyVerified": "Efa voamarina? Midira mba hanohizana.",
 };
