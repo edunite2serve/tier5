@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — i18n provider & useTranslation hook
+// FARM STEW Tier 5 — i18n provider & useTranslation hook
 // Features: browser language auto-detection with one-click confirmation,
 // offline caching of the active dictionary for low-bandwidth field enumerators.
 import {

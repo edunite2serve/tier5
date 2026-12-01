@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — Urdu showcase overrides (fixes English-valued keys)
+// FARM STEW Tier 5 — Urdu showcase overrides (fixes English-valued keys)
 import type { Dict } from "./types";
 
 export const urShowcaseOverrides: Dict = {

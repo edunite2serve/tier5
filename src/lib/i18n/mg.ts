@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — mg dictionary (Malagasy, full coverage)
+// FARM STEW Tier 5 — mg dictionary (Malagasy, full coverage)
 // Auto-generated from scripts/translations/mg-patch.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const mg: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Sistemam-pitantanana Programme Entimierana sy Lantan'ny Vondrona",
   "brand.tagline.short": "Sistemam-pitantanana Entimierana",
   "brand.international": "FARM STEW International",
@@ -583,7 +583,7 @@ export const mg: Dict = {
   "communities.loading": "Mampiakatra fiombonana...",
   "reports.exportExcel": "Excel",
   "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
+  "shell.product": "Tier 5",
   "reminders.communityPh2": "Chinsapo",
   "auth.createAccount": "Hamorona kaonty",
   "auth.createAnAccount": "Hamorona kaonty",

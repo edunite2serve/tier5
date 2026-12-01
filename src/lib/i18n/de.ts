@@ -1,9 +1,9 @@
-// FARM STEW IMPACT360 — de dictionary (auto-generated, full coverage)
+// FARM STEW Tier 5 — de dictionary (auto-generated, full coverage)
 import type { Dict } from "./types";
 
 export const de: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Integriertes System für Programmverwaltung und Gemeindeentwicklung",
   "brand.tagline.short": "Integrierte Programmverwaltung",
   "brand.international": "FARM STEW International",

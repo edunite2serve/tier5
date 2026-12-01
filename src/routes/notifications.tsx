@@ -41,17 +41,17 @@ import { useTranslation } from "@/lib/i18n-provider";
 export const Route = createFileRoute("/notifications")({
   head: () => ({
     meta: [
-      { title: "Notifications — FARM STEW IMPACT360" },
+      { title: "Notifications — FARM STEW Tier 5" },
       {
         name: "description",
         content:
-          "All system notifications: proposal approvals, survey syncs, reminders and user invites in FARM STEW IMPACT360.",
+          "All system notifications: proposal approvals, survey syncs, reminders and user invites in FARM STEW Tier 5.",
       },
-      { property: "og:title", content: "Notifications — FARM STEW IMPACT360" },
+      { property: "og:title", content: "Notifications — FARM STEW Tier 5" },
       {
         property: "og:description",
         content:
-          "All system notifications: proposal approvals, survey syncs, reminders and user invites in FARM STEW IMPACT360.",
+          "All system notifications: proposal approvals, survey syncs, reminders and user invites in FARM STEW Tier 5.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

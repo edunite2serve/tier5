@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — Malagasy overrides (v3 keys appended for full coverage)
+// FARM STEW Tier 5 — Malagasy overrides (v3 keys appended for full coverage)
 import type { Dict } from "./types";
 
 export const overridesMg: Dict = {
@@ -32,7 +32,7 @@ export const overridesMg: Dict = {
   "reports.sectionNarrative": "Fehin-dahatsoratra",
   "reports.reportPeriod": "Vanimpotoan'ny tatitra",
   "reports.preparedBy": "Voavoakan'i",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — Tatitra tsiambaratelo momba ny programa",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — Tatitra tsiambaratelo momba ny programa",
   "reports.monthly": "Tatitra isam-bolana momba ny fandrosoan'ny programa",
   "reports.monthlyDesc": "Fitsidihana tokatrano, fampianarana ary hetsika ao amin'ny vondrona.",
   "reports.quarterly": "Tatitra isan-telovolana momba ny fahombiazan'ny fanaraha-maso",
@@ -158,7 +158,7 @@ export const overridesMg: Dict = {
   "wizard.s2.endDateHelp": "Tsy mahazo mialoha ny daty fanombohana ny daty farany",
   "showcase.outputLabel": "Vokatra",
   "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
+  "shell.product": "Tier 5",
   "shell.tagline": "Fitantanana Programme Entimierana",
   "shell.openMenu": "Hanokatra tolotra",
   "shell.toggleTheme": "Hiova endrika",

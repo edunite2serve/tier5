@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — om dictionary (Oromo, full coverage)
+// FARM STEW Tier 5 — om dictionary (Oromo, full coverage)
 // Auto-generated from scripts/translations/om-patch.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const om: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Integrated Program Management & Community Impact System",
   "brand.tagline.short": "Integrated Program Management",
   "brand.international": "FARM STEW International",
@@ -555,7 +555,7 @@ export const om: Dict = {
   "proposals.archived": "Qusatame",
   "proposals.locationsCount": "Iddoo",
   "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
+  "shell.product": "Tier 5",
   "reminders.communityPh2": "Chinsapo",
   "auth.createAccount": "Acconti uumi",
   "auth.createAnAccount": "Acconti uumi",

@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — bn dictionary (Bengali, full coverage)
+// FARM STEW Tier 5 — bn dictionary (Bengali, full coverage)
 // Auto-generated from scripts/translations/bn-full.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const bn: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "সমন্বিত প্রোগ্রাম ব্যবস্থাপনা ও সামুদায়িক প্রভাব সিস্টেম",
   "brand.tagline.short": "সমন্বিত প্রোগ্রাম ব্যবস্থাপনা",
   "brand.international": "FARM STEW International",
@@ -596,7 +596,7 @@ export const bn: Dict = {
   "reports.sectionNarrative": "বর্ণনামূলক সারসংক্ষেপ",
   "reports.reportPeriod": "প্রতিবেদন সময়কাল",
   "reports.preparedBy": "প্রস্তুতকারক",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — গোপন প্রোগ্রাম প্রতিবেদন",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — গোপন প্রোগ্রাম প্রতিবেদন",
   "reports.monthly": "মাসিক প্রোগ্রাম অগ্রগতি প্রতিবেদন",
   "reports.monthlyDesc": "পরিবার ভিজিট, প্রশিক্ষণ সেশন এবং সামুদায়িক ইভেন্ট।",
   "reports.quarterly": "ত্রৈমাসিক এমঅ্যান্ডই কর্মক্ষমতা প্রতিবেদন",

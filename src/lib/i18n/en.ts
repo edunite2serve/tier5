@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — English (base) dictionary
+// FARM STEW Tier 5 — English (base) dictionary
 import type { Dict } from "./types";
 
 export const en: Dict = {
   // Brand / common
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Integrated Program Management & Community Impact System",
   "brand.tagline.short": "Integrated Program Management",
   "brand.international": "FARM STEW International",
@@ -670,7 +670,7 @@ export const en: Dict = {
   "reports.sectionNarrative": "Narrative Summary",
   "reports.reportPeriod": "Reporting Period",
   "reports.preparedBy": "Prepared by",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — Confidential Programme Report",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — Confidential Programme Report",
   "reports.monthly": "Monthly Programme Progress Report",
   "reports.monthlyDesc": "Household visits, training sessions and community events.",
   "reports.quarterly": "Quarterly M&E Performance Report",

@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — ar dictionary (Arabic, full coverage)
+// FARM STEW Tier 5 — ar dictionary (Arabic, full coverage)
 // Auto-generated from scripts/translations/ar-full.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const ar: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "نظام إدارة البرامج المتكامل وتأثير المجتمع",
   "brand.tagline.short": "إدارة البرامج المتكاملة",
   "brand.international": "FARM STEW International",
@@ -579,7 +579,7 @@ export const ar: Dict = {
   "reports.sectionNarrative": "ملخص سردي",
   "reports.reportPeriod": "فترة التقرير",
   "reports.preparedBy": "أعدّه",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — تقرير برنامج سرّي",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — تقرير برنامج سرّي",
   "reports.monthly": "تقرير تقدم البرنامج الشهري",
   "reports.monthlyDesc": "زيارات الأسر وجلسات التدريب والأحداث المجتمعية.",
   "reports.quarterly": "تقرير أداء الم&E ربع السنوي",

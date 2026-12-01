@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — ur dictionary (Urdu, full coverage)
+// FARM STEW Tier 5 — ur dictionary (Urdu, full coverage)
 // Auto-generated from scripts/translations/ur-full.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const ur: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "مربوط پروگرام مینجمنٹ اور کمیونٹی اثر سسٹم",
   "brand.tagline.short": "مربوط پروگرام مینجمنٹ",
   "brand.international": "FARM STEW International",
@@ -585,7 +585,7 @@ export const ur: Dict = {
   "reports.sectionNarrative": "بیانی خلاصہ",
   "reports.reportPeriod": "رپورٹنگ مدت",
   "reports.preparedBy": "تیار کردہ",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — خفیہ پروگرام رپورٹ",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — خفیہ پروگرام رپورٹ",
   "reports.monthly": "ماہانہ پروگرام پیش رفت رپورٹ",
   "reports.monthlyDesc": "گھریلو وزٹس، تربیتی سیشنز اور کمیونٹی ایونٹس۔",
   "reports.quarterly": "سہ ماہی M&E کارکردگی رپورٹ",

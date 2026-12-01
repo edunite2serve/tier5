@@ -10,17 +10,17 @@ import { useTranslation } from "@/lib/i18n-provider";
 export const Route = createFileRoute("/monitoring")({
   head: () => ({
     meta: [
-      { title: "Monitoring & Evaluation — FARM STEW IMPACT360" },
+      { title: "Monitoring & Evaluation — FARM STEW Tier 5" },
       {
         name: "description",
         content:
-          "Track 5 outcomes, 9 outputs, targets, baselines and certification metrics in FARM STEW IMPACT360.",
+          "Track 5 outcomes, 9 outputs, targets, baselines and certification metrics in FARM STEW Tier 5.",
       },
-      { property: "og:title", content: "Monitoring & Evaluation — FARM STEW IMPACT360" },
+      { property: "og:title", content: "Monitoring & Evaluation — FARM STEW Tier 5" },
       {
         property: "og:description",
         content:
-          "Track 5 outcomes, 9 outputs, targets, baselines and certification metrics in FARM STEW IMPACT360.",
+          "Track 5 outcomes, 9 outputs, targets, baselines and certification metrics in FARM STEW Tier 5.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

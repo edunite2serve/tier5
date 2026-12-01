@@ -45,17 +45,17 @@ import { useTranslation } from "@/lib/i18n-provider";
 export const Route = createFileRoute("/users")({
   head: () => ({
     meta: [
-      { title: "User Management & Role Permissions — FARM STEW IMPACT360" },
+      { title: "User Management & Role Permissions — FARM STEW Tier 5" },
       {
         name: "description",
         content:
-          "Manage system users, assign the 9 organizational roles and configure permissions in FARM STEW IMPACT360.",
+          "Manage system users, assign the 9 organizational roles and configure permissions in FARM STEW Tier 5.",
       },
-      { property: "og:title", content: "User Management — FARM STEW IMPACT360" },
+      { property: "og:title", content: "User Management — FARM STEW Tier 5" },
       {
         property: "og:description",
         content:
-          "Manage system users, assign the 9 organizational roles and configure permissions in FARM STEW IMPACT360.",
+          "Manage system users, assign the 9 organizational roles and configure permissions in FARM STEW Tier 5.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — browser language auto-detection banner & offline cache indicator
+// FARM STEW Tier 5 — browser language auto-detection banner & offline cache indicator
 import { useEffect, useState } from "react";
 import { useTranslation } from "@/lib/i18n-provider";
 import { LOCALE_META } from "@/lib/i18n/types";

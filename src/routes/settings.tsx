@@ -11,17 +11,17 @@ import { useTranslation } from "@/lib/i18n-provider";
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "System Settings — FARM STEW IMPACT360" },
+      { title: "System Settings — FARM STEW Tier 5" },
       {
         name: "description",
         content:
-          "Configure organisation info, currencies and system preferences in FARM STEW IMPACT360.",
+          "Configure organisation info, currencies and system preferences in FARM STEW Tier 5.",
       },
-      { property: "og:title", content: "System Settings — FARM STEW IMPACT360" },
+      { property: "og:title", content: "System Settings — FARM STEW Tier 5" },
       {
         property: "og:description",
         content:
-          "Configure organisation info, currencies and system preferences in FARM STEW IMPACT360.",
+          "Configure organisation info, currencies and system preferences in FARM STEW Tier 5.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

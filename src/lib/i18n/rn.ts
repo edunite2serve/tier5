@@ -1,9 +1,9 @@
-// FARM STEW IMPACT360 — rn dictionary (auto-generated, full coverage)
+// FARM STEW Tier 5 — rn dictionary (auto-generated, full coverage)
 import type { Dict } from "./types";
 
 export const rn: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Sisiteme yimirwe mu kuyobora inkomezwa n'impuguka z'umuryango",
   "brand.tagline.short": "Kuyobora amakuru y'umuryango",
   "brand.international": "FARM STEW International",
@@ -592,7 +592,7 @@ export const rn: Dict = {
   "reports.sectionNarrative": "Incamake y'ibiganiro",
   "reports.reportPeriod": "Igihe cya raporo",
   "reports.preparedBy": "Byateguwe na",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — Raporo y'ibanga ya gahunda",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — Raporo y'ibanga ya gahunda",
 
   // --- appended portal + report keys ---
   "reports.monthly": "Inkuru y'ukwezi ku majyambere ya gahunda",
@@ -619,7 +619,7 @@ export const rn: Dict = {
   "notifications.feedDesc":
     "Igaragara ku buryo bwihuse. Inyandiko nshya zigaragara ku buryo bwikora ibyifuzo, ibibazo n'ibyibutsa bikorwa.",
   "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
+  "shell.product": "Tier 5",
   "shell.tagline": "Kuyobora gahunda z'umuryango",
   "shell.openMenu": "Fungura ibikubiyemo",
   "shell.toggleTheme": "Hindura insanganyamatsiko",

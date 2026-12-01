@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — tl dictionary (Tagalog, full coverage)
+// FARM STEW Tier 5 — tl dictionary (Tagalog, full coverage)
 // Auto-generated from scripts/translations/tl-patch.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const tl: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Integrated Program Management & Community Impact System",
   "brand.tagline.short": "Integrated Program Management",
   "brand.international": "FARM STEW International",
@@ -585,7 +585,7 @@ export const tl: Dict = {
   "proposals.archived": "Naka-archive",
   "proposals.locationsCount": "Mga Lokasyon",
   "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
+  "shell.product": "Tier 5",
   "reminders.communityPh2": "Chinsapo",
   "auth.createAccount": "Gumawa ng Account",
   "auth.createAnAccount": "Gumawa ng account",

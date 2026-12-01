@@ -29,7 +29,7 @@ import { Sun, Moon } from "lucide-react";
 export const Route = createFileRoute("/register")({
   head: () => ({
     meta: [
-      { title: "Create Applicant Account — FARM STEW IMPACT360" },
+      { title: "Create Applicant Account — FARM STEW Tier 5" },
       {
         name: "description",
         content:
@@ -338,7 +338,7 @@ function RegisterPage() {
               FARM STEW
             </span>
             <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
-              IMPACT360
+              Tier 5
             </span>
           </div>
         </Link>

@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — Oromo showcase overrides (fixes English-valued keys)
+// FARM STEW Tier 5 — Oromo showcase overrides (fixes English-valued keys)
 import type { Dict } from "./types";
 
 export const omShowcaseOverrides: Dict = {

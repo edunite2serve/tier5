@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — i18n locale types & metadata
+// FARM STEW Tier 5 — i18n locale types & metadata
 // Single unified English + regional & national languages:
 // English, Kirundi-French, Malagasy, Oceania (Tok Pisin), Oromic, South Sudan,
 // Swahili, Tagalog (Filipino), Español, Français, Português, عربي, বাংলা, اردو

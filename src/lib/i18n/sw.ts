@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — sw dictionary (Swahili, full coverage)
+// FARM STEW Tier 5 — sw dictionary (Swahili, full coverage)
 // Auto-generated from scripts/translations/sw.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const sw: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Integrated Program Management & Community Impact System",
   "brand.tagline.short": "Integrated Program Management",
   "brand.international": "FARM STEW International",
@@ -619,7 +619,7 @@ export const sw: Dict = {
   "reports.sectionNarrative": "Muhtasari wa kinidhamini",
   "reports.reportPeriod": "Kipindi cha ripoti",
   "reports.preparedBy": "Imeandaliwa na",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — Ripoti ya siri ya programu",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — Ripoti ya siri ya programu",
   "reports.monthly": "Ripoti ya Kila Mwezi ya Maendeleo ya Programu",
   "reports.monthlyDesc": "Matembezi ya kaya, vikao vya mafunzo na matukio ya jamii.",
   "reports.quarterly": "Ripoti ya Kila Robo Mwaka ya Utendaji wa T&M",
@@ -643,7 +643,7 @@ export const sw: Dict = {
   "notifications.feedDesc":
     "Mtokuo wa shughuli wa wakati halisi. Maingizo mapya hujitokeza moja kwa moja kadiri pendekezo, tafiti na vikumbusho vinaposhughulikiwa.",
   "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
+  "shell.product": "Tier 5",
   "shell.tagline": "Usimamizi wa Programu Jumuishi",
   "shell.openMenu": "Fungua menyu",
   "shell.toggleTheme": "Badilisha mandhari",

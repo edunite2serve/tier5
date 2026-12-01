@@ -34,13 +34,13 @@ import { useTranslation } from "@/lib/i18n-provider";
 export const Route = createFileRoute("/reminders")({
   head: () => ({
     meta: [
-      { title: "Reminders — FARM STEW IMPACT360" },
+      { title: "Reminders — FARM STEW Tier 5" },
       {
         name: "description",
         content:
           "Automated SMS and WhatsApp reminders for household coaching visits, VSLA meetings and training sessions.",
       },
-      { property: "og:title", content: "Reminders — FARM STEW IMPACT360" },
+      { property: "og:title", content: "Reminders — FARM STEW Tier 5" },
       {
         property: "og:description",
         content:

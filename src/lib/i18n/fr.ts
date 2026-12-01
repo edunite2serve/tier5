@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — fr dictionary (French, full coverage)
+// FARM STEW Tier 5 — fr dictionary (French, full coverage)
 // Auto-generated from scripts/translations/fr.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const fr: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Système intégré de gestion des programmes et d'impact communautaire",
   "brand.tagline.short": "Integrated Program Management",
   "brand.international": "FARM STEW International",
@@ -625,7 +625,7 @@ export const fr: Dict = {
   "reports.sectionNarrative": "Résumé narratif",
   "reports.reportPeriod": "Période du rapport",
   "reports.preparedBy": "Préparé par",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — Rapport de programme confidentiel",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — Rapport de programme confidentiel",
   "reports.monthly": "Rapport mensuel de progression du programme",
   "reports.monthlyDesc": "Visites de ménages, sessions de formation et événements communautaires.",
   "reports.quarterly": "Rapport trimestriel de performance S&E",
@@ -649,7 +649,7 @@ export const fr: Dict = {
   "notifications.feedDesc":
     "Flux d'activité en temps réel. Les nouvelles entrées apparaissent automatiquement au fur et à mesure du traitement des propositions, enquêtes et rappels.",
   "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
+  "shell.product": "Tier 5",
   "shell.tagline": "Gestion de programme intégrée",
   "shell.openMenu": "Ouvrir le menu",
   "shell.toggleTheme": "Changer de thème",

@@ -46,17 +46,15 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/proposals/")({
   head: () => ({
     meta: [
-      { title: "Programme Proposals — FARM STEW IMPACT360" },
+      { title: "Programme Proposals — FARM STEW Tier 5" },
       {
         name: "description",
-        content:
-          "Manage, review and approve FARM STEW three-year programme proposals in IMPACT360.",
+        content: "Manage, review and approve FARM STEW three-year programme proposals in Tier 5.",
       },
-      { property: "og:title", content: "Programme Proposals — FARM STEW IMPACT360" },
+      { property: "og:title", content: "Programme Proposals — FARM STEW Tier 5" },
       {
         property: "og:description",
-        content:
-          "Manage, review and approve FARM STEW three-year programme proposals in IMPACT360.",
+        content: "Manage, review and approve FARM STEW three-year programme proposals in Tier 5.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — additional English keys for portal hardcoded strings
+// FARM STEW Tier 5 — additional English keys for portal hardcoded strings
 import type { Dict } from "./types";
 
 export const enExtra: Dict = {
   // Shell / portal
   "shell.brand": "FARM STEW",
-  "shell.product": "IMPACT360",
+  "shell.product": "Tier 5",
   "shell.tagline": "Integrated Program Management",
   "shell.openMenu": "Open menu",
   "shell.toggleTheme": "Toggle theme",

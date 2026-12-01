@@ -1,10 +1,10 @@
-// FARM STEW IMPACT360 — pt dictionary (Portuguese, full coverage)
+// FARM STEW Tier 5 — pt dictionary (Portuguese, full coverage)
 // Auto-generated from scripts/translations/pt.json. English fallback for untranslated keys.
 import type { Dict } from "./types";
 
 export const pt: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Integrated Program Management & Community Impact System",
   "brand.tagline.short": "Integrated Program Management",
   "brand.international": "FARM STEW International",
@@ -618,7 +618,7 @@ export const pt: Dict = {
   "reports.sectionNarrative": "Resumo narrativo",
   "reports.reportPeriod": "Período do relatório",
   "reports.preparedBy": "Preparado por",
-  "reports.farmstewConfidential": "FARM STEW IMPACT360 — Relatório confidencial de programa",
+  "reports.farmstewConfidential": "FARM STEW Tier 5 — Relatório confidencial de programa",
   "reports.monthly": "Relatório mensal de progresso do programa",
   "reports.monthlyDesc": "Visitas a agregados, sessões de formação e eventos comunitários.",
   "reports.quarterly": "Relatório trimestral de desempenho M&E",

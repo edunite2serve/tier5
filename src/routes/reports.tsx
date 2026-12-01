@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — Reporting Centre with bilingual side-by-side translation preview
+// FARM STEW Tier 5 — Reporting Centre with bilingual side-by-side translation preview
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -22,15 +22,15 @@ import { getDict } from "@/lib/i18n";
 export const Route = createFileRoute("/reports")({
   head: () => ({
     meta: [
-      { title: "Reporting Centre — FARM STEW IMPACT360" },
+      { title: "Reporting Centre — FARM STEW Tier 5" },
       {
         name: "description",
-        content: "Generate and export programme, financial and M&E reports in FARM STEW IMPACT360.",
+        content: "Generate and export programme, financial and M&E reports in FARM STEW Tier 5.",
       },
-      { property: "og:title", content: "Reporting Centre — FARM STEW IMPACT360" },
+      { property: "og:title", content: "Reporting Centre — FARM STEW Tier 5" },
       {
         property: "og:description",
-        content: "Generate and export programme, financial and M&E reports in FARM STEW IMPACT360.",
+        content: "Generate and export programme, financial and M&E reports in FARM STEW Tier 5.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

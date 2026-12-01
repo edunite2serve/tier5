@@ -1,9 +1,9 @@
-// FARM STEW IMPACT360 — pa dictionary (auto-generated, full coverage)
+// FARM STEW Tier 5 — pa dictionary (auto-generated, full coverage)
 import type { Dict } from "./types";
 
 export const pa: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "ਪ੍ਰੋਗਰਾਮ ਪ੍ਰਬੰਧ ਅਤੇ ਭਾਈਚਾਰਕ ਪ੍ਰਭਾਵ ਦੀ ਏਕੀਕ੍ਰਿਤ ਪ੍ਰਣਾਲੀ",
   "brand.tagline.short": "ਏਕੀਕ੍ਰਿਤ ਪ੍ਰੋਗਰਾਮ ਪ੍ਰਬੰਧ",
   "brand.international": "FARM STEW International",

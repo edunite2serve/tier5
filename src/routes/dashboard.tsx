@@ -41,13 +41,13 @@ import { useTranslation } from "@/lib/i18n-provider";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — FARM STEW IMPACT360" },
+      { title: "Dashboard — FARM STEW Tier 5" },
       {
         name: "description",
         content:
           "Executive overview of FARM STEW active programmes, proposals, communities, budgets and impact metrics.",
       },
-      { property: "og:title", content: "Dashboard — FARM STEW IMPACT360" },
+      { property: "og:title", content: "Dashboard — FARM STEW Tier 5" },
       {
         property: "og:description",
         content:
@@ -154,7 +154,7 @@ function DashboardPage() {
               {t("dash.title")}
             </h1>
             <Badge className="bg-primary/10 text-primary border-primary/20 font-bold uppercase text-[10px] sm:text-[11px]">
-              IMPACT360
+              Tier 5
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground mt-1">{t("dash.subtitle")}</p>

@@ -1,9 +1,9 @@
-// FARM STEW IMPACT360 — zh dictionary (auto-generated, full coverage)
+// FARM STEW Tier 5 — zh dictionary (auto-generated, full coverage)
 import type { Dict } from "./types";
 
 export const zh: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "综合项目管理与社区影响系统",
   "brand.tagline.short": "综合项目管理",
   "brand.international": "FARM STEW International",

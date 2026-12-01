@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — Language switcher dropdown
+// FARM STEW Tier 5 — Language switcher dropdown
 // Clean, professional design: no globe icons, single English option, instant full-site translation
 import { Check, ChevronDown } from "lucide-react";
 import { useTranslation } from "@/lib/i18n-provider";

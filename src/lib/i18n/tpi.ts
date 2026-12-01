@@ -1,9 +1,9 @@
-// FARM STEW IMPACT360 — tpi dictionary (auto-generated, full coverage)
+// FARM STEW Tier 5 — tpi dictionary (auto-generated, full coverage)
 import type { Dict } from "./types";
 
 export const tpi: Dict = {
   "brand.farmstew": "FARM STEW",
-  "brand.impact360": "IMPACT360",
+  "brand.impact360": "Tier 5",
   "brand.tagline": "Integretiden sistem bilong managim program na community impak",
   "brand.tagline.short": "Integretid program managmen",
   "brand.international": "FARM STEW International",

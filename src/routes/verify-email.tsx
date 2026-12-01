@@ -22,11 +22,11 @@ export const Route = createFileRoute("/verify-email")({
   }),
   head: () => ({
     meta: [
-      { title: "Verify Your Email — FARM STEW IMPACT360" },
+      { title: "Verify Your Email — FARM STEW Tier 5" },
       {
         name: "description",
         content:
-          "Verify your email address to unlock annual program proposal submissions in FARM STEW IMPACT360.",
+          "Verify your email address to unlock annual program proposal submissions in FARM STEW Tier 5.",
       },
     ],
   }),
@@ -142,7 +142,7 @@ function VerifyEmailPage() {
               FARM STEW
             </span>
             <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
-              IMPACT360
+              Tier 5
             </span>
           </div>
         </Link>

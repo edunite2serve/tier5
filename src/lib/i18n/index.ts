@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — i18n index (dictionaries + helpers)
+// FARM STEW Tier 5 — i18n index (dictionaries + helpers)
 import type { Dict, Locale } from "./types";
 import { en } from "./en";
 import { enExtra } from "./en-extra";

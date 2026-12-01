@@ -16,17 +16,17 @@ export const Route = createFileRoute("/login")({
   },
   head: () => ({
     meta: [
-      { title: "Portal Sign In — FARM STEW IMPACT360" },
+      { title: "Portal Sign In — FARM STEW Tier 5" },
       {
         name: "description",
         content:
-          "Secure sign in to FARM STEW IMPACT360 — Integrated Program Management & Statistical Intelligence Platform.",
+          "Secure sign in to FARM STEW Tier 5 — Integrated Program Management & Statistical Intelligence Platform.",
       },
-      { property: "og:title", content: "Portal Sign In — FARM STEW IMPACT360" },
+      { property: "og:title", content: "Portal Sign In — FARM STEW Tier 5" },
       {
         property: "og:description",
         content:
-          "Secure sign in to FARM STEW IMPACT360 — Integrated Program Management & Statistical Intelligence Platform.",
+          "Secure sign in to FARM STEW Tier 5 — Integrated Program Management & Statistical Intelligence Platform.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -144,10 +144,10 @@ function LoginPage() {
             </div>
           </div>
 
-          {/* Title and Subtitle branded to FARM STEW IMPACT360 */}
+          {/* Title and Subtitle branded to FARM STEW Tier 5 */}
           <div className="text-center mb-6">
             <h1 className="font-serif font-bold text-2xl sm:text-[1.75rem] text-[#0f3d2e] dark:text-emerald-200 tracking-tight">
-              FARM STEW IMPACT360
+              FARM STEW Tier 5
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-normal">
               {t("brand.tagline") || "Integrated Program Management & Community Impact System"}
@@ -280,7 +280,7 @@ function LoginPage() {
 
       {/* Subtle footer */}
       <footer className="relative z-10 w-full py-4 text-center text-[11px] text-slate-400 dark:text-slate-500">
-        FARM STEW International • IMPACT360 System
+        FARM STEW International • Tier 5 System
       </footer>
     </div>
   );

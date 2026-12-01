@@ -10,13 +10,13 @@ import { useTranslation } from "@/lib/i18n-provider";
 export const Route = createFileRoute("/communities")({
   head: () => ({
     meta: [
-      { title: "Communities — FARM STEW IMPACT360" },
+      { title: "Communities — FARM STEW Tier 5" },
       {
         name: "description",
         content:
           "Target communities, GPS mapping, household registrations and 80% certification status.",
       },
-      { property: "og:title", content: "Communities — FARM STEW IMPACT360" },
+      { property: "og:title", content: "Communities — FARM STEW Tier 5" },
       {
         property: "og:description",
         content:

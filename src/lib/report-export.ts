@@ -1,4 +1,4 @@
-// FARM STEW IMPACT360 — bilingual report export (PDF + Word) with side-by-side translation preview
+// FARM STEW Tier 5 — bilingual report export (PDF + Word) with side-by-side translation preview
 import { FARM_STEW_LOGO_URL } from "./export-document";
 import type { Dict, Locale } from "./i18n/types";
 import { LOCALE_META } from "./i18n/types";
@@ -59,7 +59,7 @@ export function buildBilingualPreviewHtml(
 <body>
   <div class="letterhead">
     <img src="${FARM_STEW_LOGO_URL}" alt="FARM STEW Logo" />
-    <div class="org"><b>FARM STEW IMPACT360</b><br/>Bilingual Report Translation Preview</div>
+    <div class="org"><b>FARM STEW Tier 5</b><br/>Bilingual Report Translation Preview</div>
   </div>
   <h1>${en.title}</h1>
   <div class="meta"><span class="badge">${en.type}</span> &nbsp; Period: ${en.period} &nbsp; • &nbsp; Prepared by ${en.preparedBy}</div>
@@ -98,7 +98,7 @@ export function exportReportToPdf(content: ReportContent, dict: Dict): void {
 <html>
 <head>
 <meta charset="utf-8"/>
-<title>${content.title} — FARM STEW IMPACT360</title>
+<title>${content.title} — FARM STEW Tier 5</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
   body { font-family:'Inter',sans-serif; margin:0; padding:40px; color:#0f172a; line-height:1.5; }
@@ -121,7 +121,7 @@ export function exportReportToPdf(content: ReportContent, dict: Dict): void {
 <body>
   <div class="letterhead">
     <img src="${FARM_STEW_LOGO_URL}" alt="FARM STEW Logo" />
-    <div class="org"><b>FARM STEW IMPACT360</b><br/>${dict["reports.farmstewConfidential"] ?? "Confidential Programme Report"}</div>
+    <div class="org"><b>FARM STEW Tier 5</b><br/>${dict["reports.farmstewConfidential"] ?? "Confidential Programme Report"}</div>
   </div>
   <span class="badge">${content.type}</span>
   <h1>${content.title}</h1>
@@ -137,7 +137,7 @@ export function exportReportToPdf(content: ReportContent, dict: Dict): void {
   <table><thead><tr><th>${dict["reports.reportType"] ?? "Indicator"}</th><th>Value</th></tr></thead><tbody>${rows}</tbody></table>
   <h2>${dict["reports.sectionNarrative"] ?? "Narrative Summary"}</h2>
   <p>${content.narrative}</p>
-  <div class="footer"><div>FARM STEW IMPACT360 • ${dict["reports.farmstewConfidential"] ?? ""}</div><div>Generated ${new Date().toLocaleDateString()}</div></div>
+  <div class="footer"><div>FARM STEW Tier 5 • ${dict["reports.farmstewConfidential"] ?? ""}</div><div>Generated ${new Date().toLocaleDateString()}</div></div>
   <div class="no-print" style="margin-top:20px;text-align:center;">
     <button onclick="window.print()" style="background:#4F8A3D;color:#fff;border:none;padding:10px 24px;border-radius:6px;font-weight:700;cursor:pointer;">Print / Save as PDF</button>
   </div>
@@ -166,7 +166,7 @@ export function exportReportToWord(content: ReportContent, dict: Dict): void {
 </style></head>
 <body>
   <div style="border-bottom:2pt solid #4F8A3D; padding-bottom:8pt;">
-    <h1 style="margin:0;color:#14532D;">FARM STEW IMPACT360</h1>
+    <h1 style="margin:0;color:#14532D;">FARM STEW Tier 5</h1>
     <p style="margin:2pt 0;font-size:10pt;color:#475569;">${dict["reports.farmstewConfidential"] ?? "Confidential Programme Report"}</p>
   </div>
   <h1>${content.title}</h1>
@@ -176,7 +176,7 @@ export function exportReportToWord(content: ReportContent, dict: Dict): void {
   <h2>${dict["reports.sectionMetrics"] ?? "Key Metrics"}</h2>
   <table><tr><th>${dict["reports.reportType"] ?? "Indicator"}</th><th>Value</th></tr>${rows}</table>
   <h2>${dict["reports.sectionNarrative"] ?? "Narrative Summary"}</h2><p>${content.narrative}</p>
-  <hr/><p style="font-size:9pt;color:#64748b;">Generated from FARM STEW IMPACT360 on ${new Date().toLocaleDateString()}</p>
+  <hr/><p style="font-size:9pt;color:#64748b;">Generated from FARM STEW Tier 5 on ${new Date().toLocaleDateString()}</p>
 </body></html>`;
   const blob = new Blob([html], { type: "application/msword" });
   const url = URL.createObjectURL(blob);
