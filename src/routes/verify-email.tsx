@@ -97,17 +97,16 @@ function VerifyEmailPage() {
     try {
       // Resend the confirmation link through the browser client — Cloud's SMTP
       // delivers the verification email with a clickable link.
+      const redirectUrl =
+        typeof window !== "undefined"
+          ? `${window.location.origin}/verify-email?verified=1&email=${encodeURIComponent(
+              email.trim().toLowerCase(),
+            )}`
+          : `/verify-email?verified=1&email=${encodeURIComponent(email.trim().toLowerCase())}`;
       const { error } = await supabase.auth.resend({
         type: "signup",
         email: email.trim().toLowerCase(),
-        options: {
-          emailRedirectTo:
-            typeof window !== "undefined"
-              ? `${window.location.origin}/verify-email?verified=1&email=${encodeURIComponent(
-                  email.trim().toLowerCase(),
-                )}`
-              : `/verify-email?verified=1&email=${encodeURIComponent(email.trim().toLowerCase())}`,
-        },
+        options: { emailRedirectTo: redirectUrl },
       });
 
       if (error) {

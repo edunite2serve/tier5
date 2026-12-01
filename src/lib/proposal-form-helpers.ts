@@ -46,6 +46,20 @@ export function isWithinOneYear(start: string, end: string): boolean {
   return days <= 366; // allow annual periods spanning two calendar years (leap-safe)
 }
 
+// Calculate the 3-year end date from a start date (YYYY-MM-DD).
+// Adds exactly 3 years and subtracts 1 day so the period covers 3 full years.
+export function calculateThreeYearEndDate(startDate: string): string {
+  if (!startDate) return "";
+  const start = new Date(startDate);
+  if (Number.isNaN(start.getTime())) return "";
+  const end = new Date(start);
+  end.setFullYear(end.getFullYear() + 3);
+  end.setDate(end.getDate() - 1);
+  const iso = end.toISOString();
+  const datePart = iso.split("T")[0];
+  return datePart ?? "";
+}
+
 export function buildProposalFromState(state: ProposalFormState): Proposal {
   return {
     id: `prop_${Math.random().toString(36).slice(2, 9)}`,

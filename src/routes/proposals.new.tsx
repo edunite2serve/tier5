@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { saveProposal, getAppData } from "@/lib/store.functions";
+import { calculateThreeYearEndDate } from "@/lib/proposal-form-helpers";
 import { postTrackingEvent, buildTrackingPayload } from "@/lib/tracking";
 import type { Proposal, ProjectLocation, AnnualTarget, BudgetItem } from "@/lib/types";
 import { useAuth } from "@/lib/auth";
@@ -75,7 +76,9 @@ function NewProposalPage() {
   const [description, setDescription] = useState("");
   const [objectives, setObjectives] = useState("");
   const [startDate, setStartDate] = useState(`${new Date().getFullYear()}-01-01`);
-  const [endDate, setEndDate] = useState(`${new Date().getFullYear() + 2}-12-31`);
+  const [endDate, setEndDate] = useState(
+    calculateThreeYearEndDate(`${new Date().getFullYear()}-01-01`),
+  );
   const [startYear, setStartYear] = useState(new Date().getFullYear());
   const [endYear, setEndYear] = useState(new Date().getFullYear() + 2);
 
@@ -434,6 +437,11 @@ function NewProposalPage() {
                       if (val) {
                         const y = new Date(val).getFullYear();
                         if (!Number.isNaN(y)) setStartYear(y);
+                        const autoEnd = calculateThreeYearEndDate(val);
+                        if (autoEnd) {
+                          setEndDate(autoEnd);
+                          setEndYear(new Date(autoEnd).getFullYear());
+                        }
                       }
                     }}
                   />
@@ -461,7 +469,7 @@ function NewProposalPage() {
                   />
                   <p className="text-xs text-muted-foreground mt-1">
                     {t("wizard.s2.endDateHelp") ||
-                      "Scheduled 3-year completion date (exact day, month and year)"}
+                      "Auto-calculated 3 years from the start date. Adjust only if needed."}
                   </p>
                 </div>
               </div>
