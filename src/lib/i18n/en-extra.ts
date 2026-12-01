@@ -137,4 +137,9 @@ export const enExtra: Dict = {
   "users.searchPh2": "Search by name, email or country...",
   "users.resetTempPassword": "Reset Temporary Password",
   "users.tempPasswordPh": "Leave blank to keep existing password",
+
+  // Annual budget inputs
+  "wizard.s3.annualBudgetPh": "Enter required amount (e.g. 50000)",
+  "wizard.budget.requiredAmount":
+    "Please enter your annual programme budget (must be greater than 0).",
 };

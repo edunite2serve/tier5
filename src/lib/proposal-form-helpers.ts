@@ -16,7 +16,7 @@ export interface ProposalFormState {
   endYear: number;
   currency: string;
   totalCost: number; // legacy — kept for backward compatibility
-  annualBudget: number; // one-year annual programme budget
+  annualBudget: number | ""; // one-year annual programme budget (empty string when unentered)
   year1Budget: number; // legacy — preserved for historical records
   year2Budget: number; // legacy — preserved for historical records
   year3Budget: number; // legacy — preserved for historical records
@@ -72,11 +72,11 @@ export function buildProposalFromState(state: ProposalFormState): Proposal {
       : state.startYear,
     endYear: state.endDate ? new Date(state.endDate).getFullYear() || state.endYear : state.endYear,
     currency: state.currency,
-    totalCost: state.annualBudget,
-    annualBudget: state.annualBudget,
-    year1Budget: state.annualBudget,
-    year2Budget: state.annualBudget,
-    year3Budget: state.annualBudget,
+    totalCost: Number(state.annualBudget) || 0,
+    annualBudget: Number(state.annualBudget) || 0,
+    year1Budget: Number(state.annualBudget) || 0,
+    year2Budget: Number(state.annualBudget) || 0,
+    year3Budget: Number(state.annualBudget) || 0,
     fundingRequirements: state.fundingRequirements,
     budgetPlanFileName: state.budgetPlanFileName,
     budgetPlanFileUrl: state.budgetPlanFileUrl,
@@ -184,7 +184,7 @@ export function buildProposalFromState(state: ProposalFormState): Proposal {
         responsible: state.contactPerson,
         startDate: state.startDate || "2025-01-15",
         endDate: state.endDate || "2025-02-15",
-        budget: state.annualBudget,
+        budget: Number(state.annualBudget) || 0,
         expectedResults: "Community buy-in & leader engagement",
         status: "Planned",
         year: 1,

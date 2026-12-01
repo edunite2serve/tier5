@@ -75,7 +75,7 @@ export function LandingProposalForm({
     endYear: new Date().getFullYear(),
     currency: "USD",
     totalCost: 0,
-    annualBudget: 0,
+    annualBudget: "" as unknown as number,
     year1Budget: 0,
     year2Budget: 0,
     year3Budget: 0,
@@ -167,8 +167,10 @@ export function LandingProposalForm({
       toast.error(t("wizard.submitError"));
       return;
     }
-    if (form.annualBudget < 0) {
-      toast.error(t("wizard.negativeBudget"));
+    if (form.annualBudget === "" || Number(form.annualBudget) <= 0) {
+      toast.error(
+        t("wizard.budget.requiredAmount") || "Please enter your annual programme budget.",
+      );
       return;
     }
     if (!isWithinOneYear(form.startDate, form.endDate)) {
@@ -235,7 +237,8 @@ export function LandingProposalForm({
       case 3:
         return Boolean(
           form.currency?.trim() &&
-          Number(form.annualBudget) >= 0 &&
+          form.annualBudget !== "" &&
+          Number(form.annualBudget) > 0 &&
           form.budgetPlanFileName?.trim() &&
           form.budgetPlanFileUrl?.trim(),
         );

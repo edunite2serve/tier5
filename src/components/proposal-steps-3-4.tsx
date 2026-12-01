@@ -67,11 +67,19 @@ export function StepFunding({
           <label className="text-xs font-bold">{t("wizard.s3.annualBudget")} *</label>
           <Input
             type="number"
-            min={0}
-            value={form.annualBudget}
-            onChange={(e) =>
-              setForm((p) => ({ ...p, annualBudget: sanitizeBudget(Number(e.target.value)) }))
-            }
+            min={1}
+            required
+            placeholder={t("wizard.s3.annualBudgetPh") || "e.g. 50000"}
+            value={form.annualBudget === 0 ? "" : form.annualBudget}
+            onChange={(e) => {
+              const raw = e.target.value;
+              if (raw === "") {
+                setForm((p) => ({ ...p, annualBudget: "" }));
+              } else {
+                const parsed = Number(raw);
+                setForm((p) => ({ ...p, annualBudget: sanitizeBudget(parsed) }));
+              }
+            }}
           />
           <p className="text-[11px] text-muted-foreground mt-1">
             {t("wizard.s3.annualBudgetHint")}
