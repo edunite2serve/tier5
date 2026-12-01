@@ -1,7 +1,15 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { authenticate, requestPasswordReset } from "./store.functions";
+import {
+  authenticate,
+  requestPasswordReset,
+  getAppUserByEmail,
+  ensureSuperadminAccount,
+} from "./store.functions";
+import { supabase } from "@/integrations/supabase/client";
 import type { Role } from "./types";
+
+const SUPERADMIN_EMAIL = "yohanechepe@gmail.com";
 
 export interface SessionUser {
   id: string;
@@ -17,8 +25,15 @@ export interface SessionUser {
 interface AuthContextValue {
   user: SessionUser | null;
   loading: boolean;
-  signIn: (email: string, password: string) => Promise<void>;
-  signOut: () => void;
+  signIn: (email: string, password: string) => Promise<SessionUser>;
+  signUp: (data: {
+    email: string;
+    password: string;
+    name: string;
+    country: string;
+    organization: string;
+  }) => Promise<void>;
+  signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   updateUserSession: (u: SessionUser) => void;
 }
@@ -34,17 +49,78 @@ const WARNING_AT_MS = 5 * 60 * 1000; // warn 5 min before lockout
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const auth = useServerFn(authenticate);
+  const authFn = useServerFn(authenticate);
   const reset = useServerFn(requestPasswordReset);
+  const getAppUser = useServerFn(getAppUserByEmail);
+  const ensureSuperadmin = useServerFn(ensureSuperadminAccount);
 
+  // On initial load, restore a Cloud Auth session if one exists.
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setUser(JSON.parse(raw) as SessionUser);
-    } catch {
-      /* ignore */
+    let cancelled = false;
+    async function restore() {
+      try {
+        // Check for existing Cloud Auth session
+        const { data } = await supabase.auth.getUser();
+        if (data.user && !cancelled) {
+          // Restore app-level user metadata from the server store
+          try {
+            const appUser = await getAppUser({ data: { email: data.user.email ?? "" } });
+            if (!cancelled && appUser) {
+              setUser(appUser);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appUser));
+            }
+          } catch {
+            // Cloud session exists but no app-level user — use fallback
+            if (!cancelled) {
+              const meta = data.user.user_metadata ?? {};
+              const fallback: SessionUser = {
+                id: data.user.id,
+                name: (meta["name"] as string) ?? data.user.email ?? "User",
+                email: data.user.email ?? "",
+                role: "Applicant",
+                country: (meta["country"] as string) ?? "Global",
+                organization: meta["organization"] as string | undefined,
+                emailVerified: !!data.user.email_confirmed_at,
+              };
+              setUser(fallback);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+            }
+          }
+        } else {
+          // No Cloud session — try localStorage fallback (for SSR / dev)
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw && !cancelled) setUser(JSON.parse(raw) as SessionUser);
+          } catch {
+            /* ignore */
+          }
+        }
+      } catch {
+        // Cloud not available — fall back to localStorage
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw && !cancelled) setUser(JSON.parse(raw) as SessionUser);
+        } catch {
+          /* ignore */
+        }
+      }
+      if (!cancelled) setLoading(false);
     }
-    setLoading(false);
+    restore();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Listen for Cloud Auth session changes (e.g. sign-out from another tab)
+  useEffect(() => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        setUser(null);
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    });
+    return () => sub.subscription.unsubscribe();
   }, []);
 
   // --- Session inactivity tracking ---
@@ -69,7 +145,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const last = Number(localStorage.getItem(ACTIVITY_KEY) ?? Date.now());
         const idle = Date.now() - last;
         if (idle >= SESSION_TIMEOUT_MS) {
-          // Auto sign-out
+          // Auto sign-out via Cloud Auth
+          supabase.auth.signOut();
           setUser(null);
           localStorage.removeItem(STORAGE_KEY);
           localStorage.removeItem(ACTIVITY_KEY);
@@ -99,18 +176,100 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user]);
 
   const signIn = async (email: string, password: string) => {
-    if (!password) throw new Error("Please enter your password.");
-    const u = await auth({ data: { email, password } });
-    setUser(u);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(u));
+    if (!email || !password) throw new Error("Please enter your email and password.");
+
+    const emailNorm = email.trim().toLowerCase();
+
+    // For the provisioned Superadmin, ensure the Cloud Auth account exists
+    // with the bootstrap password before attempting sign-in.
+    if (emailNorm === SUPERADMIN_EMAIL.toLowerCase()) {
+      try {
+        await ensureSuperadmin({ data: { email: emailNorm } });
+      } catch {
+        // Best-effort — proceed with sign-in regardless
+      }
+    }
+
+    // 1. Validate credentials against Cloud Auth (real password validation)
+    const { data: authData, error } = await supabase.auth.signInWithPassword({
+      email: emailNorm,
+      password,
+    });
+    if (error || !authData.user) {
+      throw new Error("Invalid email address or password.");
+    }
+
+    // 2. Check email verification status
+    if (!authData.user.email_confirmed_at) {
+      // Sign out the unverified session immediately
+      await supabase.auth.signOut();
+      throw new Error("EMAIL_NOT_VERIFIED");
+    }
+
+    // 3. Get or create the app-level user record (role, country, org)
+    const meta2 = authData.user.user_metadata ?? {};
+    let appUser: SessionUser;
+    try {
+      appUser = await authFn({ data: { email: authData.user.email ?? email } });
+    } catch {
+      // If the app store doesn't have this user, create a fallback Applicant
+      appUser = {
+        id: authData.user.id,
+        name: (meta2["name"] as string) ?? authData.user.email ?? "User",
+        email: authData.user.email ?? email,
+        role: "Applicant",
+        country: (meta2["country"] as string) ?? "Global",
+        organization: meta2["organization"] as string | undefined,
+        emailVerified: true,
+        avatarColor: "#0f1b3d",
+      };
+    }
+
+    setUser(appUser);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appUser));
     try {
       localStorage.setItem(ACTIVITY_KEY, String(Date.now()));
     } catch {
       /* ignore */
     }
+    return appUser;
   };
 
-  const signOut = () => {
+  const signUp = async (data: {
+    email: string;
+    password: string;
+    name: string;
+    country: string;
+    organization: string;
+  }) => {
+    // 1. Create the Cloud Auth account — this sends a verification email
+    const { error } = await supabase.auth.signUp({
+      email: data.email.trim().toLowerCase(),
+      password: data.password,
+      options: {
+        data: {
+          name: data.name.trim(),
+          country: data.country,
+          organization: data.organization.trim(),
+        },
+      },
+    });
+    if (error) {
+      // If user already exists, throw a clear message
+      if (error.message.toLowerCase().includes("already")) {
+        throw new Error("An account with this email address already exists. Please log in.");
+      }
+      throw new Error(error.message);
+    }
+  };
+
+  const signOut = async () => {
+    // Sign out from Cloud Auth (invalidates the session server-side)
+    try {
+      await supabase.auth.signOut();
+    } catch {
+      /* ignore */
+    }
     setUser(null);
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(ACTIVITY_KEY);
@@ -127,7 +286,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, signIn, signOut, resetPassword, updateUserSession }}
+      value={{ user, loading, signIn, signUp, signOut, resetPassword, updateUserSession }}
     >
       {children}
     </AuthContext.Provider>

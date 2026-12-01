@@ -1,4 +1,4 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, Lock, Mail, Loader2, ArrowLeft, Sun, Moon } from "lucide-react";
 import { useAuth } from "@/lib/auth";
@@ -39,6 +39,7 @@ function LoginPage() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
   const { signIn, resetPassword } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
@@ -62,15 +63,28 @@ function LoginPage() {
         });
         setResetMode(false);
       } else {
-        await signIn(email, password);
+        const user = await signIn(email, password);
         toast.success(t("auth.welcomeBack") || "Welcome back");
-        window.location.assign("/dashboard");
+        // Redirect applicants to the proposal form; admins to dashboard
+        if (user.role === "Applicant") {
+          navigate({ to: "/proposals/new" });
+        } else {
+          navigate({ to: "/dashboard" });
+        }
       }
     } catch (err) {
-      toast.error(t("auth.signInFailed") || "Sign in failed", {
-        description:
-          err instanceof Error ? err.message : "Please check your credentials and try again.",
-      });
+      const msg = err instanceof Error ? err.message : "Sign in failed";
+      if (msg === "EMAIL_NOT_VERIFIED") {
+        toast.error(t("auth.emailNotVerified") || "Email not verified", {
+          description:
+            t("auth.emailNotVerifiedDesc") || "Please verify your email address before signing in.",
+        });
+        navigate({ to: "/verify-email", search: { email: email.trim().toLowerCase() } });
+      } else {
+        toast.error(t("auth.signInFailed") || "Sign in failed", {
+          description: msg,
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -268,5 +282,3 @@ function LoginPage() {
     </div>
   );
 }
-
-void redirect;

@@ -60,7 +60,7 @@ const COUNTRIES = [
 function RegisterPage() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
-  const { updateUserSession } = useAuth();
+  const { signUp } = useAuth();
   const navigate = useNavigate();
   const registerFn = useServerFn(registerApplicant);
 
@@ -96,8 +96,8 @@ function RegisterPage() {
       toast.error(t("auth.fillAllFields") || "Please complete all required fields.");
       return;
     }
-    if (password.length < 8) {
-      toast.error(t("auth.passwordTooShort") || "Password must be at least 8 characters long.");
+    if (password.length < 12) {
+      toast.error(t("auth.passwordTooShort") || "Password must be at least 12 characters long.");
       return;
     }
     if (password !== confirmPassword) {
@@ -107,30 +107,32 @@ function RegisterPage() {
 
     setSubmitting(true);
     try {
-      const res = await registerFn({
+      // 1. Create the app-level user record (role, country, org metadata)
+      await registerFn({
         data: {
           name: fullName.trim(),
           email: email.trim(),
           country,
           organization: organization.trim(),
-          password,
         },
       });
 
-      updateUserSession({
-        id: res.id,
-        name: res.name,
-        email: res.email,
-        role: res.role,
-        country: res.country,
-        organization: res.organization,
-        emailVerified: false,
+      // 2. Create the Cloud Auth account — this sends a verification email
+      await signUp({
+        email: email.trim(),
+        password,
+        name: fullName.trim(),
+        country,
+        organization: organization.trim(),
       });
 
-      toast.success(t("auth.registerSuccess") || "Account created! Please verify your email.");
+      toast.success(
+        t("auth.registerSuccess") ||
+          "Account created! A verification email has been sent to your inbox.",
+      );
       navigate({
         to: "/verify-email",
-        search: { email: res.email },
+        search: { email: email.trim().toLowerCase() },
       });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Registration failed.");

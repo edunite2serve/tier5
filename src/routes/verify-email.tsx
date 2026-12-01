@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { verifyApplicantEmail, resendVerificationEmail } from "@/lib/store.functions";
+import { markEmailVerified } from "@/lib/store.functions";
 import { useAuth } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,7 +11,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { toast } from "sonner";
 import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 import { useTranslation } from "@/lib/i18n-provider";
-import { MailCheck, RefreshCw, ArrowRight, ShieldCheck } from "lucide-react";
+import { MailCheck, RefreshCw, ArrowRight, ShieldCheck, Sun, Moon } from "lucide-react";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { useTheme } from "@/lib/theme";
 
 export const Route = createFileRoute("/verify-email")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -31,17 +34,17 @@ export const Route = createFileRoute("/verify-email")({
 
 function VerifyEmailPage() {
   const { t } = useTranslation();
+  const { theme, toggleTheme } = useTheme();
+  const { updateUserSession } = useAuth();
   const search = Route.useSearch();
-  const { user, updateUserSession } = useAuth();
   const navigate = useNavigate();
 
-  const [email, setEmail] = useState(search.email || user?.email || "");
+  const [email, setEmail] = useState(search.email || "");
   const [code, setCode] = useState("");
   const [verifying, setVerifying] = useState(false);
   const [resending, setResending] = useState(false);
 
-  const verifyFn = useServerFn(verifyApplicantEmail);
-  const resendFn = useServerFn(resendVerificationEmail);
+  const markVerified = useServerFn(markEmailVerified);
 
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,19 +55,23 @@ function VerifyEmailPage() {
 
     setVerifying(true);
     try {
-      const verified = await verifyFn({
-        data: {
-          email: email.trim(),
-          code: code.trim(),
-        },
+      // Verify the OTP code through Cloud Auth's browser client — this is the
+      // real verification that talks to Cloud's email OTP service.
+      const { error } = await supabase.auth.verifyOtp({
+        email: email.trim().toLowerCase(),
+        token: code.trim(),
+        type: "email",
       });
 
-      if (user) {
-        updateUserSession({
-          ...user,
-          emailVerified: true,
-        });
-      } else {
+      if (error) {
+        throw new Error(
+          "Invalid or expired verification code. Please check your email and enter the 6-digit code that was sent to you.",
+        );
+      }
+
+      // Mark the app-level user as verified
+      try {
+        const verified = await markVerified({ data: { email: email.trim().toLowerCase() } });
         updateUserSession({
           id: verified.id,
           name: verified.name,
@@ -74,13 +81,16 @@ function VerifyEmailPage() {
           organization: verified.organization,
           emailVerified: true,
         });
+      } catch {
+        // App user record may not exist yet — that's OK, Cloud Auth is verified
       }
 
       toast.success(
         t("auth.emailVerifiedSuccess") ||
-          "Email successfully verified! You may now complete your proposal.",
+          "Email successfully verified! You may now sign in to complete your proposal.",
       );
-      navigate({ to: "/", search: { apply: "now" } });
+      // Redirect to login so the applicant can sign in with their verified credentials
+      navigate({ to: "/login", search: { verified: "1" } });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Verification failed.");
     } finally {
@@ -95,14 +105,19 @@ function VerifyEmailPage() {
     }
     setResending(true);
     try {
-      const res = await resendFn({ data: { email: email.trim() } });
-      if (res?.ok) {
-        toast.success(
-          t("auth.verificationResent") || "A new 6-digit code has been sent to your email!",
-        );
-      } else {
-        toast.error("We could not resend the code. Please try again.");
+      // Resend OTP through the browser client — Cloud's SMTP delivers the code
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: email.trim().toLowerCase(),
+      });
+
+      if (error) {
+        throw new Error("We could not resend the verification code. Please try again shortly.");
       }
+
+      toast.success(
+        t("auth.verificationResent") || "A new verification code has been sent to your email!",
+      );
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to resend code.");
     } finally {
@@ -128,6 +143,12 @@ function VerifyEmailPage() {
             </span>
           </div>
         </Link>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <Button variant="ghost" size="icon" onClick={toggleTheme} className="h-9 w-9">
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </Button>
+        </div>
       </div>
 
       <div className="max-w-md mx-auto w-full my-auto">
@@ -141,7 +162,7 @@ function VerifyEmailPage() {
             </CardTitle>
             <CardDescription className="text-sm text-muted-foreground">
               {t("auth.verifyEmailDesc") ||
-                "We sent a 6-digit verification code to your email address. Enter it below to activate your proposal form."}
+                "We sent a 6-digit verification code to your email address. Enter it below to activate your account."}
             </CardDescription>
           </CardHeader>
 
@@ -170,7 +191,7 @@ function VerifyEmailPage() {
                   type="text"
                   maxLength={6}
                   value={code}
-                  onChange={(e) => setCode(e.target.value)}
+                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
                   placeholder="e.g. 582194"
                   className="font-mono text-center text-lg tracking-widest"
                   required
@@ -182,15 +203,13 @@ function VerifyEmailPage() {
                 disabled={verifying}
                 className="w-full font-bold gap-2 py-5 text-sm"
               >
-                {verifying
-                  ? "Verifying..."
-                  : t("auth.verifyAndProceed") || "Verify & Open Application"}
+                {verifying ? "Verifying..." : t("auth.verifyAndProceed") || "Verify & Continue"}
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </form>
 
             <div className="border-t border-border pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span>Didn't receive the email?</span>
+              <span>{t("auth.didntReceive") || "Didn't receive the email?"}</span>
               <button
                 type="button"
                 onClick={handleResend}

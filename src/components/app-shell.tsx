@@ -202,9 +202,7 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-  // Public routes that do NOT require login. Any path starting with one of
-  // these prefixes is treated as public so applicants can register, verify
-  // their email, and recover passwords without being trapped in a login loop.
+  // Public routes that do NOT require login.
   const PUBLIC_PREFIXES = [
     "/login",
     "/register",
@@ -228,7 +226,7 @@ export function AuthenticatedLayout({ children }: { children: ReactNode }) {
     return <>{children}</>;
   }
 
-  // If accessing portal routes while not logged in, show access barrier with clean login redirect
+  // If accessing portal routes while not logged in, show access barrier
   if (!user) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-muted/20 px-4 text-center">

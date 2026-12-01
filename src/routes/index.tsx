@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useRef } from "react";
 import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 import { LandingProposalForm } from "@/components/landing-proposal-form";
@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Globe, LogIn, Sun, Moon, FileText, LayoutGrid, X } from "lucide-react";
 import { useTranslation } from "@/lib/i18n-provider";
 import { useTheme } from "@/lib/theme";
+import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,10 +35,20 @@ export const Route = createFileRoute("/")({
 function LandingPage() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [showApplicationForm, setShowApplicationForm] = useState(false);
   const formSectionRef = useRef<HTMLDivElement>(null);
 
   const handleApplyClick = () => {
+    if (!user) {
+      navigate({ to: "/login" });
+      return;
+    }
+    if (!user.emailVerified) {
+      navigate({ to: "/verify-email", search: { email: user.email } });
+      return;
+    }
     setShowApplicationForm(true);
     setTimeout(() => {
       formSectionRef.current?.scrollIntoView({ behavior: "smooth" });

@@ -55,31 +55,21 @@ function notify(n: Omit<Notification, "id" | "at" | "read">) {
   });
 }
 
-// ---------- Auth ----------
+// Returns app-level user metadata (role, country, organization) by email.
+// Password validation is handled by Cloud Auth (signInWithPassword) on the
+// client — this server fn only looks up the in-app user record for session
+// hydration. It never validates or stores passwords.
 export const authenticate = createServerFn({ method: "POST" })
-  .validator((d) => z.object({ email: z.string().email(), password: z.string() }).parse(d))
+  .validator((d) => z.object({ email: z.string().email() }).parse(d))
   .handler(async ({ data }) => {
     const user = store.users.find((u) => u.email.toLowerCase() === data.email.toLowerCase());
     if (!user || !user.active) {
-      throw new Error("Invalid credentials or inactive account.");
+      throw new Error("Account not found or inactive.");
     }
     const isSuperadmin = data.email.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase();
-
-    if (isSuperadmin) {
-      if (
-        data.password !== "Mw@1p0p0" &&
-        (!user.temporaryPassword || data.password !== user.temporaryPassword)
-      ) {
-        throw new Error("Invalid password for Superadmin account.");
-      }
-    } else {
-      if (user.temporaryPassword && data.password === user.temporaryPassword) {
-        // Logged in with temporary password
-      } else if (!data.password || data.password.length < 3) {
-        throw new Error("Please enter a valid password.");
-      }
+    if (isSuperadmin && user.role !== "Superadmin") {
+      user.role = "Superadmin";
     }
-
     user.lastLogin = new Date().toISOString();
     log(user.name, "Signed in");
     return {
@@ -88,6 +78,28 @@ export const authenticate = createServerFn({ method: "POST" })
       email: user.email,
       role: user.role,
       country: user.country,
+      organization: user.organization,
+      emailVerified: user.emailVerified ?? true,
+      avatarColor: user.avatarColor,
+    };
+  });
+
+// Look up an app-level user by email (for session restoration from Cloud Auth).
+export const getAppUserByEmail = createServerFn({ method: "GET" })
+  .validator((d) => z.object({ email: z.string().email() }).parse(d))
+  .handler(async ({ data }) => {
+    const user = store.users.find((u) => u.email.toLowerCase() === data.email.toLowerCase());
+    if (!user) {
+      throw new Error("App user not found.");
+    }
+    return {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      country: user.country,
+      organization: user.organization,
+      emailVerified: user.emailVerified ?? true,
       avatarColor: user.avatarColor,
     };
   });
@@ -111,11 +123,54 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+// Ensure the provisioned Superadmin has a Cloud Auth account with the
+// bootstrap password. Called on login attempt for the superadmin email.
+export const ensureSuperadminAccount = createServerFn({ method: "POST" })
+  .validator((d) => z.object({ email: z.string().email() }).parse(d))
+  .handler(async ({ data }) => {
+    if (data.email.toLowerCase() !== SUPERADMIN_EMAIL.toLowerCase()) {
+      throw new Error("Not authorized.");
+    }
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      // Try to create the admin user with the bootstrap password.
+      // If the user already exists, this will error — that's expected.
+      await supabaseAdmin.auth.admin.createUser({
+        email: SUPERADMIN_EMAIL,
+        password: "Mw@1p0p0",
+        email_confirm: true,
+        user_metadata: {
+          name: "Yohane Chepe",
+          role: "Superadmin",
+          country: "Malawi",
+        },
+      });
+    } catch (err) {
+      // User may already exist — update the password instead
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { data: users } = await supabaseAdmin.auth.admin.listUsers();
+        const found = users?.users?.find(
+          (u) => u.email?.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase(),
+        );
+        if (found) {
+          await supabaseAdmin.auth.admin.updateUserById(found.id, {
+            password: "Mw@1p0p0",
+            email_confirm: true,
+          });
+        }
+      } catch {
+        // Best-effort — if Cloud is unreachable, fall back to app store
+      }
+    }
+    return { ok: true };
+  });
+
+// Creates the app-level user record only. The Cloud Auth account (email +
+// password + verification email) is created by the browser client via
+// supabase.auth.signUp, which sends the confirmation email automatically.
 export const registerApplicant = createServerFn({ method: "POST" })
-  .validator(
-    (d: { name: string; email: string; country: string; organization: string; password: string }) =>
-      d,
-  )
+  .validator((d: { name: string; email: string; country: string; organization: string }) => d)
   .handler(async ({ data }) => {
     const emailNorm = data.email.trim().toLowerCase();
     const existing = store.users.find((u) => u.email.toLowerCase() === emailNorm);
@@ -135,27 +190,6 @@ export const registerApplicant = createServerFn({ method: "POST" })
     };
     store.users.push(newUser);
     log(newUser.name, `Applicant account registered (${emailNorm})`);
-
-    // Provision a real Cloud Auth account so the email/password exist in the
-    // backend. The 6-digit verification CODE is delivered to the applicant's
-    // email inbox by Cloud's own SMTP through the email OTP flow on the
-    // client (see /register + /verify-email). It is never returned here.
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      await supabaseAdmin.auth.admin.createUser({
-        email: emailNorm,
-        password: data.password,
-        email_confirm: false,
-        user_metadata: {
-          name: data.name.trim(),
-          organization: data.organization?.trim() ?? "",
-          country: data.country ?? "",
-        },
-      });
-    } catch (err) {
-      console.warn("[registerApplicant] Cloud account provisioning notice:", err);
-    }
-
     return {
       id: newUser.id,
       name: newUser.name,
@@ -167,47 +201,15 @@ export const registerApplicant = createServerFn({ method: "POST" })
     };
   });
 
-export const verifyApplicantEmail = createServerFn({ method: "POST" })
-  .validator((d: { email: string; code: string }) => d)
+// Marks the app-level user as email-verified. The actual OTP verification is
+// done by the browser client (supabase.auth.verifyOtp) which talks directly
+// to Cloud Auth. This server fn just updates the local record.
+export const markEmailVerified = createServerFn({ method: "POST" })
+  .validator((d: { email: string }) => d)
   .handler(async ({ data }) => {
     const emailNorm = data.email.trim().toLowerCase();
     const user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
     if (!user) throw new Error("Account not found.");
-    if (user.emailVerified) {
-      return {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        country: user.country,
-        organization: user.organization,
-        emailVerified: true,
-      };
-    }
-    // Verify the 6-digit code against Cloud Auth's email OTP. Cloud's SMTP
-    // delivered the code to the applicant's inbox; we never hold it in the
-    // app store or return it to the browser.
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { error } = await supabaseAdmin.auth.verifyOtp({
-        email: emailNorm,
-        token: data.code.trim(),
-        type: "email",
-      });
-      if (error) {
-        throw new Error(
-          "Invalid or expired verification code. Please check your email and enter the 6-digit code that was sent to you.",
-        );
-      }
-    } catch (err) {
-      if (err instanceof Error && err.message.startsWith("Invalid or expired")) {
-        throw err;
-      }
-      console.warn("[verifyApplicantEmail] Cloud OTP verification notice:", err);
-      throw new Error(
-        "We could not verify your code right now. Please try resending a new code to your email.",
-      );
-    }
     user.emailVerified = true;
     log(user.name, `Email verified (${emailNorm})`);
     return {
@@ -219,36 +221,6 @@ export const verifyApplicantEmail = createServerFn({ method: "POST" })
       organization: user.organization,
       emailVerified: true,
     };
-  });
-
-export const resendVerificationEmail = createServerFn({ method: "POST" })
-  .validator((d: { email: string }) => d)
-  .handler(async ({ data }) => {
-    const emailNorm = data.email.trim().toLowerCase();
-    const user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
-    if (!user) throw new Error("Account not found.");
-    // Cloud Auth's email OTP sends a fresh 6-digit code to the applicant's
-    // email inbox via Cloud SMTP. The code is NOT returned to the browser.
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { error } = await supabaseAdmin.auth.signInWithOtp({
-        email: emailNorm,
-        options: { shouldCreateUser: false },
-      });
-      if (error) {
-        throw new Error("We could not resend the verification code. Please try again shortly.");
-      }
-    } catch (err) {
-      if (err instanceof Error && err.message.startsWith("We could not resend")) {
-        throw err;
-      }
-      console.warn("[resendVerificationEmail] Cloud OTP send notice:", err);
-      throw new Error(
-        "We could not resend the verification code right now. Please try again shortly.",
-      );
-    }
-    log(user.name, `Resent verification email to ${emailNorm}`);
-    return { ok: true };
   });
 
 // ---------- Data reads ----------
