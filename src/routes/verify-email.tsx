@@ -15,7 +15,6 @@ import { MailCheck, RefreshCw, ArrowRight, ShieldCheck } from "lucide-react";
 export const Route = createFileRoute("/verify-email")({
   validateSearch: (search: Record<string, unknown>) => ({
     email: (search["email"] as string) || "",
-    code: (search["code"] as string) || "",
   }),
   head: () => ({
     meta: [
@@ -37,7 +36,7 @@ function VerifyEmailPage() {
   const navigate = useNavigate();
 
   const [email, setEmail] = useState(search.email || user?.email || "");
-  const [code, setCode] = useState(search.code || "");
+  const [code, setCode] = useState("");
   const [verifying, setVerifying] = useState(false);
   const [resending, setResending] = useState(false);
 
@@ -97,10 +96,13 @@ function VerifyEmailPage() {
     setResending(true);
     try {
       const res = await resendFn({ data: { email: email.trim() } });
-      if (res.code) setCode(res.code);
-      toast.success(
-        t("auth.verificationResent") || "A new 6-digit code has been sent to your email!",
-      );
+      if (res?.ok) {
+        toast.success(
+          t("auth.verificationResent") || "A new 6-digit code has been sent to your email!",
+        );
+      } else {
+        toast.error("We could not resend the code. Please try again.");
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to resend code.");
     } finally {

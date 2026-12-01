@@ -122,7 +122,6 @@ export const registerApplicant = createServerFn({ method: "POST" })
     if (existing) {
       throw new Error("An account with this email address already exists. Please log in.");
     }
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
     const newUser: User = {
       id: `usr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       name: data.name.trim(),
@@ -132,11 +131,31 @@ export const registerApplicant = createServerFn({ method: "POST" })
       organization: data.organization?.trim(),
       active: true,
       emailVerified: false,
-      verificationCode: code,
       createdAt: new Date().toISOString(),
     };
     store.users.push(newUser);
     log(newUser.name, `Applicant account registered (${emailNorm})`);
+
+    // Provision a real Cloud Auth account so the email/password exist in the
+    // backend. The 6-digit verification CODE is delivered to the applicant's
+    // email inbox by Cloud's own SMTP through the email OTP flow on the
+    // client (see /register + /verify-email). It is never returned here.
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      await supabaseAdmin.auth.admin.createUser({
+        email: emailNorm,
+        password: data.password,
+        email_confirm: false,
+        user_metadata: {
+          name: data.name.trim(),
+          organization: data.organization?.trim() ?? "",
+          country: data.country ?? "",
+        },
+      });
+    } catch (err) {
+      console.warn("[registerApplicant] Cloud account provisioning notice:", err);
+    }
+
     return {
       id: newUser.id,
       name: newUser.name,
@@ -145,7 +164,6 @@ export const registerApplicant = createServerFn({ method: "POST" })
       country: newUser.country,
       organization: newUser.organization,
       emailVerified: false,
-      verificationCode: code,
     };
   });
 
@@ -166,11 +184,31 @@ export const verifyApplicantEmail = createServerFn({ method: "POST" })
         emailVerified: true,
       };
     }
-    if (data.code.trim() !== (user.verificationCode || "123456")) {
-      throw new Error("Invalid verification code. Please check your email or enter 123456.");
+    // Verify the 6-digit code against Cloud Auth's email OTP. Cloud's SMTP
+    // delivered the code to the applicant's inbox; we never hold it in the
+    // app store or return it to the browser.
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin.auth.verifyOtp({
+        email: emailNorm,
+        token: data.code.trim(),
+        type: "email",
+      });
+      if (error) {
+        throw new Error(
+          "Invalid or expired verification code. Please check your email and enter the 6-digit code that was sent to you.",
+        );
+      }
+    } catch (err) {
+      if (err instanceof Error && err.message.startsWith("Invalid or expired")) {
+        throw err;
+      }
+      console.warn("[verifyApplicantEmail] Cloud OTP verification notice:", err);
+      throw new Error(
+        "We could not verify your code right now. Please try resending a new code to your email.",
+      );
     }
     user.emailVerified = true;
-    user.verificationCode = undefined;
     log(user.name, `Email verified (${emailNorm})`);
     return {
       id: user.id,
@@ -189,10 +227,28 @@ export const resendVerificationEmail = createServerFn({ method: "POST" })
     const emailNorm = data.email.trim().toLowerCase();
     const user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
     if (!user) throw new Error("Account not found.");
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    user.verificationCode = code;
+    // Cloud Auth's email OTP sends a fresh 6-digit code to the applicant's
+    // email inbox via Cloud SMTP. The code is NOT returned to the browser.
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin.auth.signInWithOtp({
+        email: emailNorm,
+        options: { shouldCreateUser: false },
+      });
+      if (error) {
+        throw new Error("We could not resend the verification code. Please try again shortly.");
+      }
+    } catch (err) {
+      if (err instanceof Error && err.message.startsWith("We could not resend")) {
+        throw err;
+      }
+      console.warn("[resendVerificationEmail] Cloud OTP send notice:", err);
+      throw new Error(
+        "We could not resend the verification code right now. Please try again shortly.",
+      );
+    }
     log(user.name, `Resent verification email to ${emailNorm}`);
-    return { ok: true, code };
+    return { ok: true };
   });
 
 // ---------- Data reads ----------

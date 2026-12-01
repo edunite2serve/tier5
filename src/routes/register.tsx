@@ -130,7 +130,7 @@ function RegisterPage() {
       toast.success(t("auth.registerSuccess") || "Account created! Please verify your email.");
       navigate({
         to: "/verify-email",
-        search: { email: res.email, code: res.verificationCode },
+        search: { email: res.email },
       });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Registration failed.");
