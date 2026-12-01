@@ -31,6 +31,7 @@ export interface User {
   role: Role;
   country: string;
   phone?: string | undefined;
+  position?: string | undefined;
   organization?: string | undefined;
   active: boolean;
   lastLogin?: string | undefined;

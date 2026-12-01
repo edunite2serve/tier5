@@ -68,6 +68,8 @@ export function StepOrganisation({
             <label className="text-xs font-bold">{t("wizard.s1.phone")} *</label>
             <Input
               required
+              type="tel"
+              pattern="^[+]?[\d\s\-()]{5,30}$"
               placeholder={t("wizard.s1.phone.ph")}
               value={form.contactPhone}
               onChange={(e) => setForm((p) => ({ ...p, contactPhone: e.target.value }))}

@@ -181,7 +181,7 @@ function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="h-11 rounded-lg border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/40 px-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-[#0e6341]"
-                    placeholder="you@farmstew.org"
+                    placeholder="name@organization.org"
                     autoComplete="email"
                   />
                 </div>

@@ -98,10 +98,25 @@ function UsersPage() {
     role: "Programme Officer" as Role,
     country: "Malawi",
     phone: "",
+    position: "",
     active: true,
     temporaryPassword: "",
     sendInvite: true,
   });
+
+  // Role-appropriate position suggestions (typed but free-form)
+  const ROLE_POSITIONS: Record<Role, string[]> = {
+    Superadmin: ["Executive Director", "System Administrator"],
+    "System Administrator": ["IT Manager", "Systems Administrator"],
+    "Country Coordinator": ["Country Director", "National Coordinator"],
+    "Project Coordinator": ["Program Manager", "Project Lead"],
+    "Programme Officer": ["Program Officer", "Programs Manager"],
+    "Monitoring and Evaluation Officer": ["M&E Officer", "M&E Manager"],
+    "Finance Officer": ["Finance Manager", "Accountant"],
+    "Field Trainer": ["Senior Field Trainer", "Community Trainer"],
+    "Read-only Viewer": ["Observer", "Auditor"],
+    Applicant: ["Applicant", "Country Leader"],
+  };
 
   const { data: appData, isLoading } = useQuery({
     queryKey: ["appData"],
@@ -119,6 +134,7 @@ function UsersPage() {
       role: "Programme Officer",
       country: currentUser?.country || "Malawi",
       phone: "",
+      position: "",
       active: true,
       temporaryPassword: "",
       sendInvite: true,
@@ -134,6 +150,7 @@ function UsersPage() {
       role: u.role,
       country: u.country,
       phone: u.phone || "",
+      position: u.position || "",
       active: u.active,
       temporaryPassword: "",
       sendInvite: false,
@@ -145,6 +162,17 @@ function UsersPage() {
     e.preventDefault();
     if (!formData.name || !formData.email) {
       toast.error("Please enter a name and email");
+      return;
+    }
+    // Validate email format
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
+    if (!emailOk) {
+      toast.error("Please enter a valid email address");
+      return;
+    }
+    // Validate phone format if provided
+    if (formData.phone && !/^[+]?[\d\s\-()]{5,30}$/.test(formData.phone)) {
+      toast.error("Please enter a valid phone number (digits, spaces, +, -)");
       return;
     }
     if (!editingUser && formData.sendInvite && !formData.temporaryPassword) {
@@ -163,6 +191,7 @@ function UsersPage() {
         createdAt: editingUser?.createdAt || new Date().toISOString(),
         avatarColor: editingUser?.avatarColor || "#14532D",
         ...(formData.phone ? { phone: formData.phone } : {}),
+        ...(formData.position ? { position: formData.position } : {}),
         ...(editingUser?.lastLogin ? { lastLogin: editingUser.lastLogin } : {}),
       };
       if (formData.temporaryPassword) payload.temporaryPassword = formData.temporaryPassword;

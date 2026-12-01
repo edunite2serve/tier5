@@ -375,7 +375,7 @@ function RegisterPage() {
                   <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="fullName"
-                    placeholder="e.g. Yohane Chepe"
+                    placeholder="Enter full name"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     className="pl-9"
@@ -393,7 +393,7 @@ function RegisterPage() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="applicant@organisation.org"
+                    placeholder="name@organization.org"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="pl-9"
@@ -432,7 +432,7 @@ function RegisterPage() {
                     <Building2 className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="organization"
-                      placeholder="e.g. FARM STEW Malawi"
+                      placeholder="Enter organization name"
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
                       className="pl-9"
