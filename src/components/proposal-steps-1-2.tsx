@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Building2, FileText, ArrowRight, ArrowLeft } from "lucide-react";
 import { useTranslation } from "@/lib/i18n-provider";
 import type { ProposalFormState } from "@/lib/proposal-form-helpers";
-import { calculateThreeYearEndDate } from "@/lib/proposal-form-helpers";
 
 export function StepOrganisation({
   form,
@@ -160,13 +159,10 @@ export function StepProjectInfo({
               onChange={(e) => {
                 const val = e.target.value;
                 const parsedYear = val ? new Date(val).getFullYear() : form.startYear;
-                const autoEnd = calculateThreeYearEndDate(val);
                 setForm((p) => ({
                   ...p,
                   startDate: val,
                   startYear: !Number.isNaN(parsedYear) ? parsedYear : p.startYear,
-                  endDate: autoEnd || p.endDate,
-                  endYear: autoEnd ? new Date(autoEnd).getFullYear() : p.endYear,
                 }));
               }}
             />
@@ -195,7 +191,7 @@ export function StepProjectInfo({
             />
             <p className="text-[11px] text-muted-foreground mt-1">
               {t("wizard.s2.endDateHelp") ||
-                "Auto-calculated 3 years from the start date. Adjust only if needed."}
+                "Scheduled completion date (exact day, month and year)"}
             </p>
           </div>
         </div>
