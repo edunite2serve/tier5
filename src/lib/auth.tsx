@@ -87,22 +87,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             }
           }
         } else {
-          // No Cloud session — try localStorage fallback (for SSR / dev)
+          // No Cloud session — clear any stale localStorage ghost so the user
+          // is properly treated as unauthenticated (no ghost session).
           try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw && !cancelled) setUser(JSON.parse(raw) as SessionUser);
+            localStorage.removeItem(STORAGE_KEY);
           } catch {
             /* ignore */
           }
+          if (!cancelled) setUser(null);
         }
       } catch {
-        // Cloud not available — fall back to localStorage
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw && !cancelled) setUser(JSON.parse(raw) as SessionUser);
-        } catch {
-          /* ignore */
-        }
+        // Cloud not available — do NOT restore a ghost from localStorage.
+        // An unauthenticated user must be treated as such.
+        if (!cancelled) setUser(null);
       }
       if (!cancelled) setLoading(false);
     }
