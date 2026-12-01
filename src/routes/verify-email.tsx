@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { markEmailVerified } from "@/lib/store.functions";
 import { useAuth } from "@/lib/auth";
@@ -42,6 +42,7 @@ function VerifyEmailPage() {
 
   const [email, setEmail] = useState(search.email || "");
   const [resending, setResending] = useState(false);
+  const [autoRedirecting, setAutoRedirecting] = useState(false);
 
   const markVerified = useServerFn(markEmailVerified);
 
@@ -75,6 +76,17 @@ function VerifyEmailPage() {
     );
     navigate({ to: "/login" });
   };
+
+  // When the user clicks the confirmation link in their email, Cloud Auth
+  // redirects back here with ?verified=1 and an established session.
+  // Auto-navigate to the login page immediately so the user doesn't have
+  // to click anything — their email is already verified by the link click.
+  useEffect(() => {
+    if (!justVerified || autoRedirecting) return;
+    setAutoRedirecting(true);
+    void handleConfirmVerified();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [justVerified, autoRedirecting]);
 
   const handleResend = async () => {
     if (!email.trim()) {
