@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { ArrowLeft, Save, Plus, Trash2, MapPin } from "lucide-react";
 import React from "react";
 import { ClientOnly } from "@tanstack/react-router";
+import { LandingProposalForm } from "@/components/landing-proposal-form";
 
 const LocationPickerMap = React.lazy(() => import("@/components/location-picker-map"));
 
@@ -40,6 +41,19 @@ export const Route = createFileRoute("/proposals/new")({
 
 function NewProposalPage() {
   const { user } = useAuth();
+
+  // If the logged-in user is an Applicant / Beneficiary, render the full
+  // interactive LandingProposalForm with all 6 multi-step sections, budget upload,
+  // GPS map picking, draft-saving, document export, and submit-to-the-end workflow.
+  // When submitted, they see the success screen with a reference code and an option to sign out / leave.
+  if (user?.role === "Applicant") {
+    return (
+      <div className="py-2">
+        <LandingProposalForm onBackToLanding={() => {}} />
+      </div>
+    );
+  }
+
   const { t } = useTranslation();
   const navigate = useNavigate();
   const saveFn = useServerFn(saveProposal);

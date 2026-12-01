@@ -42,7 +42,11 @@ const ALLOWED_FILE_TYPES = [
 ];
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 
-export function LandingProposalForm() {
+export function LandingProposalForm({
+  onBackToLanding,
+}: {
+  onBackToLanding?: () => void;
+} = {}) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();

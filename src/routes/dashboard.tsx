@@ -1,6 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useAuth } from "@/lib/auth";
 import {
   Tractor,
   FileText,
@@ -75,7 +77,18 @@ function fmtCurr(amount: number, curr = "USD") {
 }
 
 function DashboardPage() {
+  const { user } = useAuth();
   const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  // If a Beneficiary/Applicant accesses the dashboard, redirect them directly
+  // to their proposal application form — the dashboard is for trainers/staff.
+  useEffect(() => {
+    if (user && user.role === "Applicant") {
+      navigate({ to: "/proposals/new" });
+    }
+  }, [user, navigate]);
+
   const fetchStats = useServerFn(getDashboardStats);
   const fetchData = useServerFn(getAppData);
 
