@@ -76,17 +76,16 @@ export const rn: Dict = {
   "showcase.sectionMethodology": "Icigwa 13: Urugendo",
   "showcase.sectionIncentives": "Icigwa 13.7: Impamvu z'Abemewe b'Umuryango",
   "showcase.outcomesHeading": "Intumbero 5 Nkuru zo Guhindura Ubuzima",
-  "showcase.outcomesSub":
-    "Bipimwa hakoreswe ibipimo vy'itangwa n'isohehe mu mazu yose yanditwe.",
+  "showcase.outcomesSub": "Bipimwa hakoreswe ibipimo vy'itangwa n'isohehe mu mazu yose yanditwe.",
   "showcase.problemLabel": "Ibibazo:",
   "showcase.outcomeLabel": "Ibyifuzo:",
   "showcase.outcome1.title": "1. Gukiza Nzara",
-  "showcase.outcome1.problem": "Umwe muri 5 bana bari munsi y'imyaka 5, afise uburwayi bwo kugwa mu bisambo.",
+  "showcase.outcome1.problem":
+    "Umwe muri 5 bana bari munsi y'imyaka 5, afise uburwayi bwo kugwa mu bisambo.",
   "showcase.outcome1.result":
     "Muwaka wa 3, 100% b'abugenge bagaburiwe neza, bakoreshe amasaka y'ibimera n'ingabisha z'amase.",
   "showcase.outcome2.title": "2. Kurokora Ubuzima",
-  "showcase.outcome2.problem":
-    "Indwara z'ivuka mu mazi n'iz'isukura zibangamiye ubuzima bwa bana.",
+  "showcase.outcome2.problem": "Indwara z'ivuka mu mazi n'iz'isukura zibangamiye ubuzima bwa bana.",
   "showcase.outcome2.result":
     "100% b'abugenge babaho, cyane bana bari mu myaka 5, hakoreshe ibitonyabishwa, ukwongereza amazi n'isukara.",
   "showcase.outcome3.title": "3. Kugabanya Ubukene",
@@ -95,8 +94,7 @@ export const rn: Dict = {
   "showcase.outcome3.result":
     "100% y'amazu yanditwe yitabira mu Muryango w'Ikigega n'Inguzanyo (VSLA) n'ubucurize bungana.",
   "showcase.outcome4.title": "4. Kugarura Ibizigiro",
-  "showcase.outcome4.problem":
-    "Agahinda, indeshyi mu rugo, gukoresha ibintu n'ubutumwa bugwa.",
+  "showcase.outcome4.problem": "Agahinda, indeshyi mu rugo, gukoresha ibintu n'ubutumwa bugwa.",
   "showcase.outcome4.result":
     "Amazu atagenzwe, inama z'ukwizera, ibikingwa vy'isukara y'abigendera ku ishuri, n'ibintu bingana.",
   "showcase.outcome5.title": "5. Gushimangira Ubwibomere",
