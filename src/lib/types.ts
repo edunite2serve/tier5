@@ -75,6 +75,15 @@ export interface ProjectLocation {
   description?: string; // per-community socioeconomic context / justification
 }
 
+export interface CommunityAssessment {
+  locationId: string;
+  povertySituation: string;
+  keyChallenges: string;
+  selectionJustification: string;
+  interventionJustification: string;
+  expectedBenefits: string;
+}
+
 export interface AnnualTarget {
   registeredHouseholds: number;
   certifiedHouseholds: number;
@@ -194,6 +203,10 @@ export interface Proposal {
   outcomes: ProgrammeOutcome[];
   // Section 11: Program Outputs
   outputs: ProgrammeOutput[];
+  // Community Needs Assessment & Financial Intervention Justification
+  communityAssessments?: CommunityAssessment[];
+  // Submitted timestamp
+  submittedAt?: string | undefined;
   // Section 12: Activities & Implementation Plan
   activities: Activity[];
   implementationPlanLink?: string;

@@ -22,13 +22,16 @@ export function StepTargets({
   setForm,
   saving,
   onPrev,
+  onNext,
 }: {
   form: ProposalFormState;
   setForm: React.Dispatch<React.SetStateAction<ProposalFormState>>;
   saving: boolean;
   onPrev: () => void;
+  onNext?: () => void;
 }) {
   const { t } = useTranslation();
+  // onNext used by parent wizard to advance to the next step
 
   return (
     <Card className="card-elevated">

@@ -27,6 +27,40 @@ export interface ProposalFormState {
   locations: ProjectLocation[];
   targetPopulation: string;
   generalObjective: string;
+  // Community Needs Assessment & Financial Intervention Justification (per community)
+  communityAssessments: CommunityAssessment[];
+  // Section acknowledgements — applicant must check each before continuing
+  acknowledgements: Record<number, boolean>;
+}
+
+export interface CommunityAssessment {
+  locationId: string;
+  povertySituation: string;
+  keyChallenges: string;
+  selectionJustification: string;
+  interventionJustification: string;
+  expectedBenefits: string;
+}
+
+// Maximum character limits by field category.
+export const CHAR_LIMITS = {
+  names: 150,
+  shortDescription: 500,
+  communityChallenges: 1000,
+  programmeDescription: 2000,
+  povertyAssessment: 2000,
+  interventionJustification: 2000,
+  expectedBenefits: 1500,
+  additionalComments: 1000,
+} as const;
+
+// A reusable live character counter helper.
+export function charCount(value: string | undefined): number {
+  return (value ?? "").length;
+}
+
+export function withinLimit(value: string | undefined, limit: number): boolean {
+  return charCount(value) <= limit;
 }
 
 // Sanitize numeric inputs: reject negative values, allow zero & positive.
@@ -230,5 +264,7 @@ export function buildProposalFromState(state: ProposalFormState): Proposal {
     createdBy: state.contactPerson || "Applicant",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
+    communityAssessments: state.communityAssessments ?? [],
+    submittedAt: undefined as string | undefined,
   };
 }

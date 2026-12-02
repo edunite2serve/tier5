@@ -9,7 +9,11 @@ import {
   buildProposalFromState,
   sanitizeBudget,
   isWithinOneYear,
+  CHAR_LIMITS,
+  charCount,
+  withinLimit,
   type ProposalFormState,
+  type CommunityAssessment,
 } from "@/lib/proposal-form-helpers";
 import { useAuth } from "@/lib/auth";
 import { toast } from "sonner";
@@ -26,11 +30,16 @@ import {
   X,
   LogIn,
   CheckCircle2,
+  ClipboardList,
+  Send,
+  AlertTriangle,
 } from "lucide-react";
 import { useTranslation } from "@/lib/i18n-provider";
 import { StepOrganisation, StepProjectInfo } from "./proposal-steps-1-2";
 import { StepFunding, StepLocations } from "./proposal-steps-3-4";
 import { StepTargets, StepReviewExport } from "./proposal-steps-5-6";
+import { StepCommunityAssessment } from "./proposal-steps-7";
+import { StepFinalReview } from "./proposal-steps-8";
 
 const DRAFT_STORAGE_KEY = "farmstew_proposal_draft_v3";
 const ALLOWED_FILE_TYPES = [
@@ -99,6 +108,17 @@ export function LandingProposalForm({
     ],
     targetPopulation: "",
     generalObjective: "",
+    communityAssessments: [
+      {
+        locationId: "loc_1",
+        povertySituation: "",
+        keyChallenges: "",
+        selectionJustification: "",
+        interventionJustification: "",
+        expectedBenefits: "",
+      },
+    ],
+    acknowledgements: {} as Record<number, boolean>,
   });
 
   const [submittedProposal, setSubmittedProposal] = useState<Proposal | null>(null);
@@ -185,6 +205,17 @@ export function LandingProposalForm({
     try {
       const newProp = buildProposalFromState(form);
       if (user?.id) newProp.createdByUserId = user.id;
+      newProp.status = "Submitted for review";
+      newProp.submittedAt = new Date().toISOString();
+      newProp.approvalHistory = [
+        {
+          id: `apv_${Math.random().toString(36).slice(2, 9)}`,
+          status: "Submitted for review",
+          by: form.contactPerson || user?.email || "Applicant",
+          comment: "Submitted via online proposal portal after final review.",
+          at: new Date().toISOString(),
+        },
+      ];
       await saveFn({ data: newProp });
 
       const nameParts = form.contactPerson.trim().split(/\s+/);
@@ -213,7 +244,6 @@ export function LandingProposalForm({
       setSubmittedProposal(newProp);
       localStorage.removeItem(DRAFT_STORAGE_KEY);
       toast.success(t("wizard.submitSuccess"));
-      setActiveStep(6);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("wizard.submitFailed"));
     } finally {
@@ -230,17 +260,27 @@ export function LandingProposalForm({
           form.contactPerson?.trim() &&
           form.contactPosition?.trim() &&
           form.contactPhone?.trim() &&
-          form.contactEmail?.trim(),
+          form.contactEmail?.trim() &&
+          !!form.acknowledgements[1],
         );
       case 2:
-        return Boolean(form.title?.trim() && form.description?.trim() && form.objectives?.trim());
+        return Boolean(
+          form.title?.trim() &&
+          form.description?.trim() &&
+          form.objectives?.trim() &&
+          withinLimit(form.title, CHAR_LIMITS.names) &&
+          withinLimit(form.description, CHAR_LIMITS.programmeDescription) &&
+          withinLimit(form.objectives, CHAR_LIMITS.programmeDescription) &&
+          !!form.acknowledgements[2],
+        );
       case 3:
         return Boolean(
           form.currency?.trim() &&
           form.annualBudget !== "" &&
           Number(form.annualBudget) > 0 &&
           form.budgetPlanFileName?.trim() &&
-          form.budgetPlanFileUrl?.trim(),
+          form.budgetPlanFileUrl?.trim() &&
+          !!form.acknowledgements[3],
         );
       case 4:
         return Boolean(
@@ -248,12 +288,38 @@ export function LandingProposalForm({
           form.locations.length > 0 &&
           form.locations.every(
             (loc) => loc.country?.trim() && loc.district?.trim() && loc.community?.trim(),
-          ),
+          ) &&
+          !!form.acknowledgements[4],
         );
       case 5:
-        return Boolean(form.generalObjective?.trim() && form.targetPopulation?.trim());
+        return Boolean(
+          form.generalObjective?.trim() &&
+          form.targetPopulation?.trim() &&
+          withinLimit(form.generalObjective, CHAR_LIMITS.shortDescription) &&
+          withinLimit(form.targetPopulation, CHAR_LIMITS.programmeDescription) &&
+          !!form.acknowledgements[5],
+        );
       case 6:
-        return true;
+        // Community needs assessment — all communities must have justification
+        return Boolean(
+          form.communityAssessments.length > 0 &&
+          form.communityAssessments.every(
+            (a) =>
+              a.povertySituation?.trim() &&
+              a.keyChallenges?.trim() &&
+              a.selectionJustification?.trim() &&
+              a.interventionJustification?.trim() &&
+              a.expectedBenefits?.trim() &&
+              withinLimit(a.povertySituation, CHAR_LIMITS.povertyAssessment) &&
+              withinLimit(a.keyChallenges, CHAR_LIMITS.communityChallenges) &&
+              withinLimit(a.selectionJustification, CHAR_LIMITS.additionalComments) &&
+              withinLimit(a.interventionJustification, CHAR_LIMITS.interventionJustification) &&
+              withinLimit(a.expectedBenefits, CHAR_LIMITS.expectedBenefits),
+          ) &&
+          !!form.acknowledgements[6],
+        );
+      case 7:
+        return true; // final review
       default:
         return true;
     }
@@ -280,7 +346,8 @@ export function LandingProposalForm({
     { num: 3, label: t("wizard.s3.title"), icon: DollarSign },
     { num: 4, label: t("wizard.s4.title"), icon: MapPin },
     { num: 5, label: t("wizard.s5.title"), icon: Target },
-    { num: 6, label: t("wizard.s6.title"), icon: Download },
+    { num: 6, label: t("wizard.s6a.title") || "Community Needs", icon: ClipboardList },
+    { num: 7, label: t("wizard.s7.title") || "Review & Submit", icon: Download },
   ];
 
   // Auth-first gate: if not signed in, prompt to create account or log in.
@@ -312,7 +379,7 @@ export function LandingProposalForm({
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs sm:text-sm font-medium text-muted-foreground">
           <span>
-            {t("wizard.step")} {activeStep} {t("wizard.of")} 6:{" "}
+            {t("wizard.step")} {activeStep} {t("wizard.of")} 7:{" "}
             <strong className="text-foreground">{steps[activeStep - 1]?.label}</strong>
           </span>
           {autoSaveNotice && (
@@ -322,7 +389,7 @@ export function LandingProposalForm({
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
           {steps.map((s) => {
             const Icon = s.icon;
             const isCurrent = activeStep === s.num;
@@ -414,6 +481,24 @@ export function LandingProposalForm({
               toast.error(t("wizard.s4.required"));
               return;
             }
+            // Sync community assessments array with current locations
+            setForm((p) => {
+              const existing = p.communityAssessments ?? [];
+              const synced = p.locations.map((loc) => {
+                const found = existing.find((a) => a.locationId === loc.id);
+                return (
+                  found ?? {
+                    locationId: loc.id,
+                    povertySituation: "",
+                    keyChallenges: "",
+                    selectionJustification: "",
+                    interventionJustification: "",
+                    expectedBenefits: "",
+                  }
+                );
+              });
+              return { ...p, communityAssessments: synced };
+            });
             setActiveStep(5);
           }}
         />
@@ -425,14 +510,38 @@ export function LandingProposalForm({
           setForm={setForm}
           saving={saving}
           onPrev={() => setActiveStep(4)}
+          onNext={() => {
+            if (!isStepValid(5)) {
+              toast.error(t("wizard.s5.required") || "Please complete this section.");
+              return;
+            }
+            setActiveStep(6);
+          }}
         />
       )}
 
       {activeStep === 6 && (
-        <StepReviewExport
+        <StepCommunityAssessment
+          form={form}
+          setForm={setForm}
+          onPrev={() => setActiveStep(5)}
+          onNext={() => {
+            if (!isStepValid(6)) {
+              toast.error(t("wizard.s6a.required") || "Please complete all community assessments.");
+              return;
+            }
+            setActiveStep(7);
+          }}
+        />
+      )}
+
+      {activeStep === 7 && (
+        <StepFinalReview
           form={form}
           submittedProposal={submittedProposal}
-          onEdit={() => setActiveStep(1)}
+          onEdit={(step: number) => setActiveStep(step)}
+          onSubmit={handleSubmit}
+          saving={saving}
         />
       )}
     </form>
