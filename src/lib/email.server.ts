@@ -84,7 +84,9 @@ export async function sendEmail(
         !fromEmail.includes("resend.dev") &&
         (errMsg.toLowerCase().includes("domain") || errMsg.toLowerCase().includes("verify"))
       ) {
-        console.warn(`[Resend] Domain ${fromEmail} not verified yet, retrying with onboarding@resend.dev...`);
+        console.warn(
+          `[Resend] Domain ${fromEmail} not verified yet, retrying with onboarding@resend.dev...`,
+        );
         const fallbackFrom = `${fromName} <onboarding@resend.dev>`;
         res = await doSend(fallbackFrom);
         if (res.ok) {

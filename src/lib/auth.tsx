@@ -6,7 +6,6 @@ import {
   getAppUserByEmail,
   ensureSuperadminAccount,
 } from "./store.functions";
-import { sendVerificationEmail } from "./email.functions";
 import { supabase } from "@/integrations/supabase/client";
 import type { Role } from "./types";
 
@@ -54,7 +53,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const reset = useServerFn(requestPasswordReset);
   const getAppUser = useServerFn(getAppUserByEmail);
   const ensureSuperadmin = useServerFn(ensureSuperadminAccount);
-  const sendVerification = useServerFn(sendVerificationEmail);
 
   // On initial load, restore a Cloud Auth session if one exists.
   useEffect(() => {
@@ -262,13 +260,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     organization: string;
   }) => {
     const emailNorm = data.email.trim().toLowerCase();
-    // Build the redirect URL the verification email link points back to.
+    // Cloud Auth sends the real verification email. The link returns to the
+    // verify page, where the session is established by Cloud Auth itself.
     const emailRedirectTo =
       typeof window !== "undefined"
         ? `${window.location.origin}/verify-email?verified=1&email=${encodeURIComponent(emailNorm)}`
-        : `${"/verify-email?verified=1&email="}${encodeURIComponent(emailNorm)}`;
-    // 1. Create the Cloud Auth account — this sends a verification email with a
-    //    clickable confirmation link (not a code).
+        : `/verify-email?verified=1&email=${encodeURIComponent(emailNorm)}`;
     const { error } = await supabase.auth.signUp({
       email: emailNorm,
       password: data.password,
@@ -283,13 +280,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     if (error) {
       const msg = error.message.toLowerCase();
-      // If the account already exists, resend the verification link so the
-      // user can still complete verification (handles retry / re-registration).
-      if (
-        msg.includes("already") ||
-        msg.includes("registered") ||
-        msg.includes("been registered")
-      ) {
+      if (msg.includes("already") || msg.includes("registered")) {
         const { error: resendError } = await supabase.auth.resend({
           type: "signup",
           email: emailNorm,
@@ -300,36 +291,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             "An account with this email already exists. Please check your inbox for the verification link, or try signing in.",
           );
         }
-        // Also send a branded Resend verification email as a backup delivery.
-        try {
-          await sendVerification({
-            data: {
-              email: emailNorm,
-              name: data.name.trim(),
-              verificationLink: emailRedirectTo,
-            },
-          });
-        } catch {
-          // Resend delivery is best-effort; Cloud Auth email is the primary path.
-        }
-        return; // verification email resent successfully
+        return;
       }
       throw new Error(error.message);
-    }
-
-    // Cloud Auth signUp succeeded — also send a branded verification email via
-    // Resend so the applicant receives a professional, FARM STEW-branded
-    // confirmation link (in addition to Cloud's built-in email).
-    try {
-      await sendVerification({
-        data: {
-          email: emailNorm,
-          name: data.name.trim(),
-          verificationLink: emailRedirectTo,
-        },
-      });
-    } catch {
-      // Resend delivery is best-effort; Cloud Auth email is the primary path.
     }
   };
 
