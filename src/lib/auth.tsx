@@ -64,12 +64,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Check for existing Cloud Auth session
         const { data } = await supabase.auth.getUser();
         if (data.user && !cancelled) {
+          const isEmailConfirmed = !!data.user.email_confirmed_at;
           // Restore app-level user metadata from the server store
           try {
             const appUser = await getAppUser({ data: { email: data.user.email ?? "" } });
             if (!cancelled && appUser) {
-              setUser(appUser);
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(appUser));
+              const resolved: SessionUser = {
+                ...appUser,
+                emailVerified: isEmailConfirmed || (appUser.emailVerified ?? true),
+              };
+              setUser(resolved);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(resolved));
             }
           } catch {
             // Cloud session exists but no app-level user — use fallback
@@ -82,7 +87,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 role: "Applicant",
                 country: (meta["country"] as string) ?? "Global",
                 organization: meta["organization"] as string | undefined,
-                emailVerified: !!data.user.email_confirmed_at,
+                emailVerified: isEmailConfirmed,
               };
               setUser(fallback);
               localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
@@ -221,6 +226,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let appUser: SessionUser;
     try {
       appUser = await authFn({ data: { email: authData.user.email ?? email } });
+      appUser = {
+        ...appUser,
+        emailVerified: true,
+      };
     } catch {
       // If the app store doesn't have this user, create a fallback Applicant
       appUser = {

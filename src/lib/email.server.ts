@@ -50,20 +50,24 @@ export async function sendEmail(
   const fromName = input.fromName || process.env["RESEND_FROM_NAME"] || DEFAULT_FROM_NAME;
   const from = `${fromName} <${fromEmail}>`;
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
+  const doSend = async (fromAddress: string) => {
+    return fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from,
+        from: fromAddress,
         to: [input.to],
         subject: input.subject,
         html: input.html,
       }),
     });
+  };
+
+  try {
+    let res = await doSend(from);
 
     if (!res.ok) {
       const text = await res.text();
@@ -74,6 +78,21 @@ export async function sendEmail(
       } catch {
         if (text) errMsg = text;
       }
+
+      // If domain is not verified yet, fallback to Resend's default onboarding sender
+      if (
+        !fromEmail.includes("resend.dev") &&
+        (errMsg.toLowerCase().includes("domain") || errMsg.toLowerCase().includes("verify"))
+      ) {
+        console.warn(`[Resend] Domain ${fromEmail} not verified yet, retrying with onboarding@resend.dev...`);
+        const fallbackFrom = `${fromName} <onboarding@resend.dev>`;
+        res = await doSend(fallbackFrom);
+        if (res.ok) {
+          const data = await res.json();
+          return { ok: true, id: data?.id };
+        }
+      }
+
       return { ok: false, error: errMsg };
     }
 
