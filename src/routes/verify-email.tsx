@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { markEmailVerified } from "@/lib/store.functions";
+import { checkEmailStatus, type EmailStatusResult } from "@/lib/auth-status.functions";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { toast } from "sonner";
 import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 import { useTranslation } from "@/lib/i18n-provider";
-import { MailCheck, RefreshCw, ArrowRight, ShieldCheck, Sun, Moon, Mail } from "lucide-react";
+import {
+  MailCheck,
+  RefreshCw,
+  ArrowRight,
+  Sun,
+  Moon,
+  Mail,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  HelpCircle,
+} from "lucide-react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useTheme } from "@/lib/theme";
 
@@ -43,8 +55,12 @@ function VerifyEmailPage() {
   const [email, setEmail] = useState(search.email || "");
   const [resending, setResending] = useState(false);
   const [autoRedirecting, setAutoRedirecting] = useState(false);
+  const [emailStatus, setEmailStatus] = useState<EmailStatusResult | null>(null);
+  const [checkingStatus, setCheckingStatus] = useState(false);
+  const [hashError, setHashError] = useState<string | null>(null);
 
   const markVerified = useServerFn(markEmailVerified);
+  const checkStatus = useServerFn(checkEmailStatus);
 
   // If Cloud Auth redirected back here with a verified token (email link click),
   // the session is now established and email_confirmed_at is set.
@@ -82,8 +98,21 @@ function VerifyEmailPage() {
     navigate({ to: "/login", search: { email: e } });
   };
 
-  // Detect email link confirmation either via search query or hash fragment
+  // Detect email link confirmation via search query, hash fragment, or session
   useEffect(() => {
+    // Check URL hash for Supabase auth redirect errors
+    if (typeof window !== "undefined" && window.location.hash) {
+      try {
+        const hashParams = new URLSearchParams(window.location.hash.substring(1));
+        const errDesc = hashParams.get("error_description");
+        if (errDesc) {
+          setHashError(decodeURIComponent(errDesc.replace(/\+/g, " ")));
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+
     // 1. Check if Supabase session is established from link click
     supabase.auth.getUser().then(({ data }) => {
       if (data?.user?.email) {
@@ -113,36 +142,70 @@ function VerifyEmailPage() {
     return () => sub.subscription.unsubscribe();
   }, [justVerified, autoRedirecting]);
 
+  // Check Cloud Auth status for the current email (confirm state, typo check)
+  useEffect(() => {
+    const target = email.trim().toLowerCase();
+    if (!target || !target.includes("@")) {
+      setEmailStatus(null);
+      return;
+    }
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setCheckingStatus(true);
+      try {
+        const res = await checkStatus({ data: { email: target } });
+        if (!cancelled) setEmailStatus(res);
+      } catch {
+        if (!cancelled) setEmailStatus(null);
+      } finally {
+        if (!cancelled) setCheckingStatus(false);
+      }
+    }, 400);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [email]);
+
   const handleResend = async () => {
-    if (!email.trim()) {
+    const targetEmail = email.trim().toLowerCase();
+    if (!targetEmail) {
       toast.error("Please provide your registered email address.");
       return;
     }
     setResending(true);
+    setHashError(null);
     try {
-      // Resend the confirmation link through the browser client — Cloud's SMTP
-      // delivers the verification email with a clickable link.
       const redirectUrl =
         typeof window !== "undefined"
           ? `${window.location.origin}/verify-email?verified=1&email=${encodeURIComponent(
-              email.trim().toLowerCase(),
+              targetEmail,
             )}`
-          : `/verify-email?verified=1&email=${encodeURIComponent(email.trim().toLowerCase())}`;
+          : `/verify-email?verified=1&email=${encodeURIComponent(targetEmail)}`;
       const { error } = await supabase.auth.resend({
         type: "signup",
-        email: email.trim().toLowerCase(),
+        email: targetEmail,
         options: { emailRedirectTo: redirectUrl },
       });
 
       if (error) {
-        throw new Error("We could not resend the verification email. Please try again shortly.");
+        throw error;
       }
 
       toast.success(
         t("auth.verificationResent") || "A new verification link has been sent to your email!",
       );
+      // Refresh status after resending
+      try {
+        const res = await checkStatus({ data: { email: targetEmail } });
+        setEmailStatus(res);
+      } catch {
+        /* ignore */
+      }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to resend verification email.");
+      const msg = err instanceof Error ? err.message : "Failed to resend verification email.";
+      toast.error(msg);
     } finally {
       setResending(false);
     }
@@ -195,6 +258,19 @@ function VerifyEmailPage() {
           </CardHeader>
 
           <CardContent className="space-y-4">
+            {hashError && (
+              <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs space-y-1">
+                <div className="flex items-center gap-1.5 font-bold text-red-700 dark:text-red-300">
+                  <AlertTriangle className="h-4 w-4 shrink-0" />
+                  <span>Verification Link Notice</span>
+                </div>
+                <p className="text-red-600 dark:text-red-400 leading-relaxed">{hashError}</p>
+                <p className="text-[11px] text-muted-foreground pt-1">
+                  Click "Resend Verification Link" below to receive a fresh link.
+                </p>
+              </div>
+            )}
+
             {justVerified ? (
               <div className="space-y-4">
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-center">
@@ -227,11 +303,67 @@ function VerifyEmailPage() {
                   />
                 </div>
 
+                {emailStatus?.typoWarning && (
+                  <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 space-y-1.5 text-xs">
+                    <div className="flex items-center gap-2 font-bold text-amber-800 dark:text-amber-200">
+                      <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+                      <span>Possible Email Typo Detected</span>
+                    </div>
+                    <p className="text-amber-800 dark:text-amber-300 leading-relaxed">
+                      {emailStatus.typoWarning}
+                    </p>
+                    <div className="pt-1">
+                      <Link
+                        to="/register"
+                        className="font-bold underline text-amber-900 dark:text-amber-100 hover:text-foreground"
+                      >
+                        Register with correct email address →
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
+                {emailStatus?.emailConfirmed && (
+                  <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 space-y-2 text-xs">
+                    <div className="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-200">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                      <span>Email Already Verified!</span>
+                    </div>
+                    <p className="text-emerald-700 dark:text-emerald-300">
+                      Your email address is already confirmed in Cloud Auth. You can proceed
+                      directly to sign in.
+                    </p>
+                    <Button
+                      onClick={() => navigate({ to: "/login", search: { email } })}
+                      className="w-full text-xs font-bold py-2.5 gap-1.5"
+                    >
+                      Proceed to Sign In
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
+                )}
+
+                {emailStatus?.exists && !emailStatus?.emailConfirmed && (
+                  <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3 space-y-1 text-xs text-blue-900 dark:text-blue-200">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <Clock className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
+                      <span>Awaiting Confirmation Click</span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed opacity-90">
+                      Verification link was sent
+                      {emailStatus.confirmationSentAt
+                        ? ` on ${new Date(emailStatus.confirmationSentAt).toLocaleTimeString()}`
+                        : ""}
+                      . Please check your inbox and spam folder.
+                    </p>
+                  </div>
+                )}
+
                 <div className="rounded-xl border border-border bg-muted/40 px-4 py-3 flex items-start gap-3">
                   <Mail className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     {t("auth.checkInbox") ||
-                      "Check your inbox and click the verification link, or click below to activate your account immediately and sign in."}
+                      "Check your inbox (and spam/junk folder) and click the verification link to activate your account."}
                   </p>
                 </div>
 
@@ -253,15 +385,36 @@ function VerifyEmailPage() {
                     className="font-bold text-primary hover:underline inline-flex items-center gap-1"
                   >
                     <RefreshCw className={`h-3 w-3 ${resending ? "animate-spin" : ""}`} />
-                    {t("auth.resendCode") || "Resend Verification Link"}
+                    {resending ? "Sending..." : t("auth.resendCode") || "Resend Verification Link"}
                   </button>
+                </div>
+
+                {/* Helpful troubleshooting tips */}
+                <div className="rounded-lg bg-muted/30 p-2.5 text-[11px] text-muted-foreground space-y-1">
+                  <div className="flex items-center gap-1 font-semibold text-foreground">
+                    <HelpCircle className="h-3 w-3" />
+                    <span>Troubleshooting Email Delivery:</span>
+                  </div>
+                  <ul className="list-disc pl-4 space-y-0.5">
+                    <li>
+                      Check your <strong>Spam / Junk</strong> folder.
+                    </li>
+                    <li>Verify there are no typos in the email address (e.g. @farmstew.org).</li>
+                    <li>Built-in email delivery can take 1–3 minutes to arrive.</li>
+                  </ul>
                 </div>
               </div>
             )}
 
-            <div className="pt-2 text-center text-xs text-muted-foreground">
+            <div className="pt-2 text-center text-xs text-muted-foreground flex items-center justify-between gap-2">
+              <Link
+                to="/register"
+                className="text-muted-foreground hover:text-foreground underline"
+              >
+                ← Register with another email
+              </Link>
               <Link to="/login" className="font-bold text-primary hover:underline">
-                {t("auth.alreadyVerified") || "Already verified? Sign in to continue."}
+                {t("auth.alreadyVerified") || "Sign in to continue"}
               </Link>
             </div>
           </CardContent>

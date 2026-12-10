@@ -407,6 +407,17 @@ function RegisterPage() {
                     required
                   />
                 </div>
+                {email.toLowerCase().includes("@famstew.org") && (
+                  <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                    ⚠️ Did you mean <strong>@farmstew.org</strong>? (Notice the missing 'r' in
+                    "famstew").
+                  </p>
+                )}
+                {email.toLowerCase().endsWith(".con") && (
+                  <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                    ⚠️ Did you mean <strong>.com</strong>? (The email ends in '.con').
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
