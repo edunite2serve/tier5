@@ -5,6 +5,7 @@ import {
   requestPasswordReset,
   getAppUserByEmail,
   ensureSuperadminAccount,
+  markEmailVerified,
 } from "./store.functions";
 import { supabase } from "@/integrations/supabase/client";
 import type { Role } from "./types";
@@ -53,6 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const reset = useServerFn(requestPasswordReset);
   const getAppUser = useServerFn(getAppUserByEmail);
   const ensureSuperadmin = useServerFn(ensureSuperadminAccount);
+  const markVerifiedServer = useServerFn(markEmailVerified);
 
   // On initial load, restore a Cloud Auth session if one exists.
   useEffect(() => {
@@ -188,19 +190,56 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     // 1. Validate credentials against Cloud Auth (real password validation)
-    const { data: authData, error } = await supabase.auth.signInWithPassword({
+    let authData: { user: any } | null = null;
+    const { data: initialAuth, error } = await supabase.auth.signInWithPassword({
       email: emailNorm,
       password,
     });
-    if (error || !authData.user) {
+
+    if (error) {
+      const errMsg = error.message?.toLowerCase() ?? "";
+      if (
+        errMsg.includes("not confirmed") ||
+        errMsg.includes("email_not_confirmed") ||
+        errMsg.includes("unconfirmed")
+      ) {
+        // If password was correct but email was unconfirmed in Cloud Auth,
+        // auto-confirm it now via the server admin client and retry sign-in.
+        try {
+          await markVerifiedServer({ data: { email: emailNorm } });
+          const retry = await supabase.auth.signInWithPassword({
+            email: emailNorm,
+            password,
+          });
+          if (retry.data?.user) {
+            authData = retry.data;
+          } else {
+            throw new Error("EMAIL_NOT_VERIFIED");
+          }
+        } catch {
+          throw new Error("EMAIL_NOT_VERIFIED");
+        }
+      } else {
+        throw new Error("Invalid email address or password.");
+      }
+    } else if (initialAuth?.user) {
+      authData = initialAuth;
+    }
+
+    if (!authData?.user) {
       throw new Error("Invalid email address or password.");
     }
 
     // 2. Check email verification status
     if (!authData.user.email_confirmed_at) {
-      // Sign out the unverified session immediately
-      await supabase.auth.signOut();
-      throw new Error("EMAIL_NOT_VERIFIED");
+      // Auto-confirm via server if session was established
+      try {
+        await markVerifiedServer({ data: { email: emailNorm } });
+      } catch {
+        // Sign out unverified session
+        await supabase.auth.signOut();
+        throw new Error("EMAIL_NOT_VERIFIED");
+      }
     }
 
     // 3. Get or create the app-level user record (role, country, org)

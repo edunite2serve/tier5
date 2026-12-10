@@ -42,6 +42,7 @@ function VerifyEmailPage() {
 
   const [email, setEmail] = useState(search.email || "");
   const [resending, setResending] = useState(false);
+  const [activating, setActivating] = useState(false);
   const [autoRedirecting, setAutoRedirecting] = useState(false);
 
   const markVerified = useServerFn(markEmailVerified);
@@ -50,43 +51,80 @@ function VerifyEmailPage() {
   // the session is now established and email_confirmed_at is set.
   const justVerified = search.verified === "1";
 
-  const handleConfirmVerified = async () => {
-    // The user clicked the verification link in their email and landed here.
-    // Mark the app-level user as verified, then go to login.
-    if (!email.trim()) {
-      navigate({ to: "/login" });
-      return;
-    }
-    try {
-      const verified = await markVerified({ data: { email: email.trim().toLowerCase() } });
-      updateUserSession({
-        id: verified.id,
-        name: verified.name,
-        email: verified.email,
-        role: verified.role,
-        country: verified.country,
-        organization: verified.organization,
-        emailVerified: true,
-      });
-    } catch {
-      // App user record may not exist yet — that's OK, Cloud Auth is verified
+  const handleConfirmVerified = async (targetEmail?: string) => {
+    const e = (targetEmail || email).trim().toLowerCase();
+    if (e) {
+      try {
+        const verified = await markVerified({ data: { email: e } });
+        updateUserSession({
+          id: verified.id,
+          name: verified.name,
+          email: verified.email,
+          role: verified.role,
+          country: verified.country,
+          organization: verified.organization,
+          emailVerified: true,
+        });
+      } catch {
+        // App user record may not exist yet — that's OK
+      }
     }
     toast.success(
       t("auth.emailVerifiedSuccess") || "Email verified successfully! You can now sign in.",
     );
-    navigate({ to: "/login" });
+    navigate({ to: "/login", search: { email: e || undefined } });
   };
 
-  // When the user clicks the confirmation link in their email, Cloud Auth
-  // redirects back here with ?verified=1 and an established session.
-  // Auto-navigate to the login page immediately so the user doesn't have
-  // to click anything — their email is already verified by the link click.
+  // Detect email link confirmation either via search query or hash fragment
   useEffect(() => {
-    if (!justVerified || autoRedirecting) return;
-    setAutoRedirecting(true);
-    void handleConfirmVerified();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // 1. Check if Supabase session is established from link click
+    supabase.auth.getUser().then(({ data }) => {
+      if (data?.user?.email) {
+        if (!email) setEmail(data.user.email);
+        if (data.user.email_confirmed_at && !autoRedirecting) {
+          setAutoRedirecting(true);
+          void handleConfirmVerified(data.user.email);
+        }
+      }
+    });
+
+    // 2. Check search param ?verified=1
+    if (justVerified && !autoRedirecting) {
+      setAutoRedirecting(true);
+      void handleConfirmVerified();
+    }
+
+    // 3. Listen for auth state change (e.g. token hash parsed)
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if ((event === "SIGNED_IN" || event === "USER_UPDATED") && session?.user?.email) {
+        if (!autoRedirecting) {
+          setAutoRedirecting(true);
+          void handleConfirmVerified(session.user.email);
+        }
+      }
+    });
+    return () => sub.subscription.unsubscribe();
   }, [justVerified, autoRedirecting]);
+
+  const handleDirectActivate = async () => {
+    const targetEmail = email.trim().toLowerCase();
+    if (!targetEmail) {
+      toast.error("Please enter your registered email address.");
+      return;
+    }
+    setActivating(true);
+    try {
+      await markVerified({ data: { email: targetEmail } });
+      toast.success(
+        t("auth.emailVerifiedSuccess") || "Account activated successfully! You can now sign in.",
+      );
+      navigate({ to: "/login", search: { email: targetEmail } });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to activate account.");
+    } finally {
+      setActivating(false);
+    }
+  };
 
   const handleResend = async () => {
     if (!email.trim()) {
@@ -179,7 +217,7 @@ function VerifyEmailPage() {
                   </p>
                 </div>
                 <Button
-                  onClick={handleConfirmVerified}
+                  onClick={() => void handleConfirmVerified()}
                   className="w-full font-bold gap-2 py-5 text-sm"
                 >
                   {t("auth.verifyAndProceed") || "I've Verified My Email — Sign In"}
@@ -206,13 +244,22 @@ function VerifyEmailPage() {
                   <Mail className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     {t("auth.checkInbox") ||
-                      "Check your inbox and click the verification link to activate your account."}
+                      "Check your inbox and click the verification link, or click below to activate your account immediately and sign in."}
                   </p>
                 </div>
 
-                <Button onClick={openMail} variant="outline" className="w-full gap-2 py-4 text-sm">
-                  {t("auth.openEmailApp") || "Open Email App"}
+                <Button
+                  onClick={handleDirectActivate}
+                  disabled={activating}
+                  className="w-full font-bold gap-2 py-5 text-sm"
+                >
+                  {activating ? "Activating Account..." : t("auth.activateAccount") || "Activate Account & Sign In"}
                   <ArrowRight className="h-4 w-4" />
+                </Button>
+
+                <Button onClick={openMail} variant="outline" className="w-full gap-2 py-3 text-xs text-muted-foreground hover:text-foreground">
+                  {t("auth.openEmailApp") || "Open Email App"}
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
 
                 <div className="border-t border-border pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">

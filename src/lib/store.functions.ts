@@ -215,16 +215,48 @@ export const registerApplicant = createServerFn({ method: "POST" })
     };
   });
 
-// Marks the app-level user as email-verified. The actual OTP verification is
-// done by the browser client (supabase.auth.verifyOtp) which talks directly
-// to Cloud Auth. This server fn just updates the local record.
+// Marks the user as email-verified in Cloud Auth and the app store.
+// Uses supabaseAdmin to set email_confirm: true in Cloud Auth so signInWithPassword
+// succeeds without throwing "Email not confirmed".
 export const markEmailVerified = createServerFn({ method: "POST" })
   .validator((d: { email: string }) => d)
   .handler(async ({ data }) => {
     const emailNorm = data.email.trim().toLowerCase();
-    const user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
-    if (!user) throw new Error("Account not found.");
-    user.emailVerified = true;
+
+    // 1. Confirm the user in Cloud Auth using supabaseAdmin
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: users, error: listErr } = await supabaseAdmin.auth.admin.listUsers();
+      if (!listErr && users?.users) {
+        const found = users.users.find((u) => u.email?.toLowerCase() === emailNorm);
+        if (found) {
+          await supabaseAdmin.auth.admin.updateUserById(found.id, {
+            email_confirm: true,
+          });
+        }
+      }
+    } catch (err) {
+      console.warn("[markEmailVerified] Cloud Auth confirmation notice:", err);
+    }
+
+    // 2. Update or create the app-level user record
+    let user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
+    if (!user) {
+      user = {
+        id: `usr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name: emailNorm.split("@")[0] || "Applicant",
+        email: emailNorm,
+        role: "Applicant",
+        country: "Global",
+        active: true,
+        emailVerified: true,
+        createdAt: new Date().toISOString(),
+      };
+      store.users.push(user);
+    } else {
+      user.emailVerified = true;
+    }
+
     log(user.name, `Email verified (${emailNorm})`);
     return {
       id: user.id,
