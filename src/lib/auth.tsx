@@ -114,12 +114,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Listen for Cloud Auth session changes (e.g. sign-out from another tab)
+  // Listen for Cloud Auth session changes.
+  // CRITICAL: When a user clicks the email verification link, Cloud Auth
+  // establishes a session via the URL hash (#access_token=...&type=signup).
+  // If Cloud's redirect URL allow-list sends the user to "/" (the Site URL)
+  // instead of "/verify-email", we detect the fresh session here and
+  // redirect to /verify-email so the verification flow completes correctly.
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT") {
         setUser(null);
         localStorage.removeItem(STORAGE_KEY);
+        return;
+      }
+      // A fresh SIGNED_IN from an email link — the URL hash still contains
+      // the auth tokens. Redirect to /verify-email to finish the flow.
+      if (
+        (event === "SIGNED_IN" || event === "USER_UPDATED") &&
+        session?.user?.email_confirmed_at &&
+        typeof window !== "undefined"
+      ) {
+        const hash = window.location.hash ?? "";
+        const isFromEmailLink =
+          hash.includes("type=signup") ||
+          hash.includes("type=recovery") ||
+          hash.includes("access_token");
+        const currentPath = window.location.pathname;
+        if (isFromEmailLink && currentPath !== "/verify-email" && currentPath !== "/login") {
+          const emailParam = encodeURIComponent(session.user.email ?? "");
+          // Clear the hash so we don't re-trigger on reload, then redirect.
+          window.location.assign(`/verify-email?verified=1&email=${emailParam}`);
+        }
       }
     });
     return () => sub.subscription.unsubscribe();
