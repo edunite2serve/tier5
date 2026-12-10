@@ -290,17 +290,24 @@ function RegisterPage() {
 
     setSubmitting(true);
     try {
-      // 1. Create the app-level user record (role, country, org metadata)
-      await registerFn({
-        data: {
-          name: fullName.trim(),
-          email: email.trim(),
-          country,
-          organization: organization.trim(),
-        },
-      });
+      // 1. Create/refresh the app-level user record (role, country, org metadata).
+      //    Wrapped so it never blocks the Cloud Auth account creation below.
+      try {
+        await registerFn({
+          data: {
+            name: fullName.trim(),
+            email: email.trim(),
+            country,
+            organization: organization.trim(),
+          },
+        });
+      } catch {
+        // App-store write is best-effort; Cloud Auth is the source of truth.
+      }
 
       // 2. Create the Cloud Auth account — this sends a verification email
+      //    with a clickable confirmation link. If the account already exists,
+      //    signUp() resends the verification link instead of failing.
       await signUp({
         email: email.trim(),
         password,
@@ -311,7 +318,7 @@ function RegisterPage() {
 
       toast.success(
         t("auth.registerSuccess") ||
-          "Account created! A verification email has been sent to your inbox.",
+          "Account created! A verification link has been sent to your inbox. Click it to verify your email, then sign in.",
       );
       navigate({
         to: "/verify-email",

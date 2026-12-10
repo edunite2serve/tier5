@@ -260,9 +260,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
     });
     if (error) {
-      // If user already exists, throw a clear message
-      if (error.message.toLowerCase().includes("already")) {
-        throw new Error("An account with this email address already exists. Please log in.");
+      const msg = error.message.toLowerCase();
+      // If the account already exists, resend the verification link so the
+      // user can still complete verification (handles retry / re-registration).
+      if (
+        msg.includes("already") ||
+        msg.includes("registered") ||
+        msg.includes("been registered")
+      ) {
+        const { error: resendError } = await supabase.auth.resend({
+          type: "signup",
+          email: emailNorm,
+          options: { emailRedirectTo },
+        });
+        if (resendError) {
+          throw new Error(
+            "An account with this email already exists. Please check your inbox for the verification link, or try signing in.",
+          );
+        }
+        return; // verification email resent successfully
       }
       throw new Error(error.message);
     }

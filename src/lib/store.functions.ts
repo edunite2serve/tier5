@@ -166,16 +166,30 @@ export const ensureSuperadminAccount = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-// Creates the app-level user record only. The Cloud Auth account (email +
-// password + verification email) is created by the browser client via
-// supabase.auth.signUp, which sends the confirmation email automatically.
+// Creates (or refreshes) the app-level user record. Idempotent so a retry
+// after a failed Cloud signUp does not block re-registration. The Cloud Auth
+// account (email + password + verification email) is created by the browser
+// client via supabase.auth.signUp, which sends the confirmation email.
 export const registerApplicant = createServerFn({ method: "POST" })
   .validator((d: { name: string; email: string; country: string; organization: string }) => d)
   .handler(async ({ data }) => {
     const emailNorm = data.email.trim().toLowerCase();
     const existing = store.users.find((u) => u.email.toLowerCase() === emailNorm);
     if (existing) {
-      throw new Error("An account with this email address already exists. Please log in.");
+      // Refresh metadata for an existing applicant record (idempotent retry).
+      existing.name = data.name.trim() || existing.name;
+      existing.country = data.country || existing.country;
+      existing.organization = data.organization?.trim() || existing.organization;
+      existing.active = true;
+      return {
+        id: existing.id,
+        name: existing.name,
+        email: existing.email,
+        role: existing.role,
+        country: existing.country,
+        organization: existing.organization,
+        emailVerified: existing.emailVerified ?? false,
+      };
     }
     const newUser: User = {
       id: `usr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
