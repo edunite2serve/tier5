@@ -279,8 +279,8 @@ function RegisterPage() {
       toast.error(t("auth.fillAllFields") || "Please complete all required fields.");
       return;
     }
-    if (password.length < 12) {
-      toast.error(t("auth.passwordTooShort") || "Password must be at least 12 characters long.");
+    if (password.length < 8) {
+      toast.error(t("auth.passwordTooShort") || "Password must be at least 8 characters long.");
       return;
     }
     if (password !== confirmPassword) {
