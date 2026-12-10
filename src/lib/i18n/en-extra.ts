@@ -142,4 +142,33 @@ export const enExtra: Dict = {
   "wizard.s3.annualBudgetPh": "Enter required amount (e.g. 50000)",
   "wizard.budget.requiredAmount":
     "Please enter your annual programme budget (must be greater than 0).",
+
+  // Email service settings
+  "settings.emailService": "Email Service",
+  "settings.emailServiceDesc":
+    "Configure transactional email delivery for verification links, notifications, and programme communications.",
+  "settings.emailConfigured": "Configured",
+  "settings.emailNotConfigured": "Not Configured",
+  "settings.emailApiKey": "Resend API Key",
+  "settings.emailApiKeyDesc":
+    "The API key is stored securely as a server secret. It is never exposed in the browser or frontend code.",
+  "settings.emailFromName": "Sender Name",
+  "settings.emailFromEmail": "Sender Email Address",
+  "settings.emailTestRecipient": "Test Email Recipient",
+  "settings.emailTestRecipientPlaceholder": "name@example.com",
+  "settings.sendTestEmail": "Send Test Email",
+  "settings.emailTestSending": "Sending...",
+  "settings.emailTestSuccess": "Test email sent successfully! Check your inbox.",
+  "settings.emailTestFail": "Failed to send test email.",
+  "settings.emailStatus": "Service Status",
+  "settings.emailActive": "Active — emails will be delivered via Resend.",
+  "settings.emailInactive": "Inactive — add the RESEND_API_KEY secret to enable email delivery.",
+  "settings.emailManageKey": "Manage API Key in Secrets",
+  "settings.emailHelpTitle": "How to configure",
+  "settings.emailHelp1": "1. Create an account at resend.com and generate an API key.",
+  "settings.emailHelp2":
+    "2. Add the key as a secret named RESEND_API_KEY in the platform secrets manager.",
+  "settings.emailHelp3":
+    "3. Verify your sending domain in Resend, or use the default onboarding sender.",
+  "settings.emailHelp4": "4. Send a test email to confirm delivery is working.",
 };
