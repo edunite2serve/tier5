@@ -42,7 +42,6 @@ function VerifyEmailPage() {
 
   const [email, setEmail] = useState(search.email || "");
   const [resending, setResending] = useState(false);
-  const [activating, setActivating] = useState(false);
   const [autoRedirecting, setAutoRedirecting] = useState(false);
 
   const markVerified = useServerFn(markEmailVerified);
@@ -53,26 +52,34 @@ function VerifyEmailPage() {
 
   const handleConfirmVerified = async (targetEmail?: string) => {
     const e = (targetEmail || email).trim().toLowerCase();
-    if (e) {
-      try {
-        const verified = await markVerified({ data: { email: e } });
-        updateUserSession({
-          id: verified.id,
-          name: verified.name,
-          email: verified.email,
-          role: verified.role,
-          country: verified.country,
-          organization: verified.organization,
-          emailVerified: true,
-        });
-      } catch {
-        // App user record may not exist yet — that's OK
-      }
+    if (!e) {
+      toast.error("Please enter your registered email address.");
+      return;
+    }
+    try {
+      const verified = await markVerified({ data: { email: e } });
+      updateUserSession({
+        id: verified.id,
+        name: verified.name,
+        email: verified.email,
+        role: verified.role,
+        country: verified.country,
+        organization: verified.organization,
+        emailVerified: true,
+      });
+    } catch (err) {
+      setAutoRedirecting(false);
+      toast.error(
+        err instanceof Error
+          ? err.message
+          : "This email address has not been verified yet. Open the verification link sent to your inbox.",
+      );
+      return;
     }
     toast.success(
       t("auth.emailVerifiedSuccess") || "Email verified successfully! You can now sign in.",
     );
-    navigate({ to: "/login", search: { email: e || undefined } });
+    navigate({ to: "/login", search: { email: e } });
   };
 
   // Detect email link confirmation either via search query or hash fragment
@@ -105,26 +112,6 @@ function VerifyEmailPage() {
     });
     return () => sub.subscription.unsubscribe();
   }, [justVerified, autoRedirecting]);
-
-  const handleDirectActivate = async () => {
-    const targetEmail = email.trim().toLowerCase();
-    if (!targetEmail) {
-      toast.error("Please enter your registered email address.");
-      return;
-    }
-    setActivating(true);
-    try {
-      await markVerified({ data: { email: targetEmail } });
-      toast.success(
-        t("auth.emailVerifiedSuccess") || "Account activated successfully! You can now sign in.",
-      );
-      navigate({ to: "/login", search: { email: targetEmail } });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to activate account.");
-    } finally {
-      setActivating(false);
-    }
-  };
 
   const handleResend = async () => {
     if (!email.trim()) {
@@ -249,15 +236,10 @@ function VerifyEmailPage() {
                 </div>
 
                 <Button
-                  onClick={handleDirectActivate}
-                  disabled={activating}
-                  className="w-full font-bold gap-2 py-5 text-sm"
+                  onClick={openMail}
+                  variant="outline"
+                  className="w-full gap-2 py-3 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  {activating ? "Activating Account..." : t("auth.activateAccount") || "Activate Account & Sign In"}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-
-                <Button onClick={openMail} variant="outline" className="w-full gap-2 py-3 text-xs text-muted-foreground hover:text-foreground">
                   {t("auth.openEmailApp") || "Open Email App"}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>

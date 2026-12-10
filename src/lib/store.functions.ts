@@ -215,31 +215,29 @@ export const registerApplicant = createServerFn({ method: "POST" })
     };
   });
 
-// Marks the user as email-verified in Cloud Auth and the app store.
-// Uses supabaseAdmin to set email_confirm: true in Cloud Auth so signInWithPassword
-// succeeds without throwing "Email not confirmed".
+// Records email verification for the app-level user. It only succeeds when Cloud
+// Auth reports the address as confirmed, meaning the applicant clicked the link
+// in their verification email. It never confirms an address on its own.
 export const markEmailVerified = createServerFn({ method: "POST" })
   .validator((d: { email: string }) => d)
   .handler(async ({ data }) => {
     const emailNorm = data.email.trim().toLowerCase();
 
-    // 1. Confirm the user in Cloud Auth using supabaseAdmin
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const { data: users, error: listErr } = await supabaseAdmin.auth.admin.listUsers();
-      if (!listErr && users?.users) {
-        const found = users.users.find((u) => u.email?.toLowerCase() === emailNorm);
-        if (found) {
-          await supabaseAdmin.auth.admin.updateUserById(found.id, {
-            email_confirm: true,
-          });
-        }
-      }
-    } catch (err) {
-      console.warn("[markEmailVerified] Cloud Auth confirmation notice:", err);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: list, error: listErr } = await supabaseAdmin.auth.admin.listUsers({
+      page: 1,
+      perPage: 1000,
+    });
+    if (listErr) {
+      throw new Error("Verification could not be checked. Please try again.");
+    }
+    const found = list?.users?.find((u) => u.email?.toLowerCase() === emailNorm);
+    if (!found || !found.email_confirmed_at) {
+      throw new Error(
+        "This email address has not been verified yet. Open the verification link sent to your inbox.",
+      );
     }
 
-    // 2. Update or create the app-level user record
     let user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
     if (!user) {
       user = {
