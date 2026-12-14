@@ -81,7 +81,12 @@ function LoginPage() {
         });
         navigate({
           to: "/verify-email",
-          search: { email: email.trim().toLowerCase(), verified: "" },
+          search: {
+            email: email.trim().toLowerCase(),
+            verified: "",
+            token_hash: "",
+            type: "",
+          },
         });
       } else {
         toast.error(t("auth.signInFailed") || "Sign in failed", {

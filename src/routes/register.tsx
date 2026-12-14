@@ -341,7 +341,12 @@ function RegisterPage() {
 
       navigate({
         to: "/verify-email",
-        search: { email: email.trim().toLowerCase(), verified: "" },
+        search: {
+          email: email.trim().toLowerCase(),
+          verified: "",
+          token_hash: "",
+          type: "",
+        },
       });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Registration failed.");

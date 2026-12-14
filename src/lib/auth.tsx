@@ -74,9 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           if (fromEmailLink && window.location.pathname !== "/verify-email") {
             const { data: s } = await supabase.auth.getSession();
             const em = s.session?.user?.email ?? "";
-            window.location.replace(
-              `/verify-email?verified=1&email=${encodeURIComponent(em)}`,
-            );
+            window.location.replace(`/verify-email?verified=1&email=${encodeURIComponent(em)}`);
             return;
           }
         }

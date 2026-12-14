@@ -2,23 +2,18 @@
  * Server-only helpers for applicant account creation and email verification
  * delivery.
  *
- * Delivery strategy:
- *   - Preferred: ask Cloud Auth for a confirmation token (`admin.generateLink`)
- *     and email our own link pointing at `/verify-email?token_hash=…`. The
- *     applicant verifies on our own domain, so delivery never depends on
- *     Cloud's redirect allow-list. Requires a live Resend key.
- *   - Fallback: ask Cloud Auth to send its own confirmation email
- *     (`auth.resend`). Cloud throttles a repeat send to the same address for
- *     60 seconds, so we surface that as a retry hint instead of a raw error.
+ * Delivery uses Cloud's managed authentication email service exclusively — no
+ * third-party mail provider, API key or SMTP configuration is involved. Cloud
+ * sends the confirmation link itself, so the message always comes from the
+ * sender identity Cloud manages for this project.
  *
- * The caller always learns which channel actually delivered the message, so the
- * UI never claims success when nothing was sent.
+ * The caller always learns whether a message was actually handed to the mail
+ * service, so the UI never claims success when nothing was sent.
  */
 
 import { getRequest } from "@tanstack/react-start/server";
-import { sendEmail, buildVerificationEmail, isResendUsable } from "./email.server";
 
-export type DeliveryChannel = "resend" | "cloud" | "none";
+export type DeliveryChannel = "cloud" | "none";
 
 export interface DeliveryResult {
   ok: boolean;
@@ -112,7 +107,6 @@ async function cloudResend(email: string, redirectTo: string): Promise<DeliveryR
 export async function sendVerificationFor(
   emailRaw: string,
   origin: string,
-  password?: string,
 ): Promise<DeliveryResult> {
   const email = emailRaw.trim().toLowerCase();
   if (!email.includes("@")) {
@@ -133,57 +127,13 @@ export async function sendVerificationFor(
   }
 
   const redirectTo = `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`;
-
-  // 1. Preferred: branded email through Resend carrying a token that verifies
-  //    on our own domain. Only possible when we hold the password for this
-  //    account AND the Resend key is live — otherwise we would burn Cloud's
-  //    60s send budget for nothing.
-  if (password && (await isResendUsable())) {
-    let tokenHash: string | null = null;
-    try {
-      const supabaseAdmin = await adminClient();
-      const { data, error } = await supabaseAdmin.auth.admin.generateLink({
-        type: "signup",
-        email,
-        password,
-        options: { redirectTo },
-      });
-      if (!error) tokenHash = data?.properties?.hashed_token ?? null;
-    } catch {
-      /* fall through to Cloud delivery */
-    }
-
-    if (tokenHash) {
-      const verifyUrl = `${origin}/verify-email?token_hash=${encodeURIComponent(
-        tokenHash,
-      )}&type=signup&email=${encodeURIComponent(email)}`;
-      const name =
-        (user.user_metadata?.["name"] as string | undefined) || email.split("@")[0] || "Applicant";
-      const { subject, html } = buildVerificationEmail(name, verifyUrl);
-      const sent = await sendEmail({ to: email, subject, html });
-      if (sent.ok) return { ok: true, channel: "resend" };
-      // Resend rejected the message (invalid key / unverified domain) — use Cloud.
-      const fallback = await cloudResend(email, redirectTo);
-      if (fallback.ok) return fallback;
-      return {
-        ok: false,
-        channel: "none",
-        retryAfterSeconds: fallback.retryAfterSeconds,
-        error:
-          [sent.error, fallback.error].filter(Boolean).join(" | ") ||
-          "The verification email could not be sent.",
-      };
-    }
-  }
-
-  // 2. Fallback / resend path: Cloud Auth's own confirmation email.
   return cloudResend(email, redirectTo);
 }
 
 /**
- * Creates an unconfirmed Cloud Auth account (no email is sent by Cloud) and
- * then delivers a verification link. Re-registering an unconfirmed address
- * refreshes its password and resends the link instead of failing.
+ * Creates an unconfirmed Cloud Auth account and asks Cloud to deliver the
+ * verification link. Re-registering an unconfirmed address refreshes its
+ * password and resends the link instead of failing.
  */
 export async function createUnverifiedAccount(
   input: CreateAccountInput,
@@ -208,7 +158,7 @@ export async function createUnverifiedAccount(
       user_metadata: metadata,
     });
     if (updateErr) throw new Error(updateErr.message);
-    const delivery = await sendVerificationFor(email, origin, input.password);
+    const delivery = await sendVerificationFor(email, origin);
     return { created: false, alreadyVerified: false, delivery };
   }
 
@@ -220,6 +170,6 @@ export async function createUnverifiedAccount(
   });
   if (error) throw new Error(error.message);
 
-  const delivery = await sendVerificationFor(email, origin, input.password);
+  const delivery = await sendVerificationFor(email, origin);
   return { created: true, alreadyVerified: false, delivery };
 }

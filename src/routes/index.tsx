@@ -46,7 +46,10 @@ function LandingPage() {
       return;
     }
     if (!user.emailVerified) {
-      navigate({ to: "/verify-email", search: { email: user.email, verified: "" } });
+      navigate({
+        to: "/verify-email",
+        search: { email: user.email, verified: "", token_hash: "", type: "" },
+      });
       return;
     }
     setShowApplicationForm(true);
