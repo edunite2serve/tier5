@@ -3,12 +3,13 @@
  * delivery.
  *
  * Delivery strategy:
- *   - At registration we hold the plaintext password, so we can ask Cloud Auth
- *     for a real confirmation link (`admin.generateLink`) and deliver it
- *     ourselves through Resend with FARM STEW branding.
- *   - When no password is available (a plain "resend"), or when Resend is
- *     unavailable or rejects the message, we ask Cloud Auth to send its own
- *     confirmation email (`auth.resend`).
+ *   - Preferred: ask Cloud Auth for a confirmation token (`admin.generateLink`)
+ *     and email our own link pointing at `/verify-email?token_hash=…`. The
+ *     applicant verifies on our own domain, so delivery never depends on
+ *     Cloud's redirect allow-list. Requires a live Resend key.
+ *   - Fallback: ask Cloud Auth to send its own confirmation email
+ *     (`auth.resend`). Cloud throttles a repeat send to the same address for
+ *     60 seconds, so we surface that as a retry hint instead of a raw error.
  *
  * The caller always learns which channel actually delivered the message, so the
  * UI never claims success when nothing was sent.
@@ -25,6 +26,8 @@ export interface DeliveryResult {
   error?: string | undefined;
   alreadyVerified?: boolean | undefined;
   notFound?: boolean | undefined;
+  /** Seconds the caller must wait before a retry can succeed (Cloud throttle). */
+  retryAfterSeconds?: number | undefined;
 }
 
 export interface CreateAccountInput {
@@ -65,6 +68,24 @@ async function findUserByEmail(email: string) {
   return data?.users?.find((u) => u.email?.toLowerCase() === email) ?? null;
 }
 
+/**
+ * Cloud Auth throttles repeat confirmation sends per address. Turn its raw
+ * message into a friendly one plus the number of seconds to wait.
+ */
+function normaliseCloudError(message: string): DeliveryResult {
+  const waitMatch = message.match(/after (\d+) seconds/i);
+  if (waitMatch) {
+    const seconds = Number(waitMatch[1]);
+    return {
+      ok: false,
+      channel: "none",
+      retryAfterSeconds: seconds,
+      error: `A verification email was sent moments ago. Please wait ${seconds} seconds before requesting another one, and check your inbox and spam folder.`,
+    };
+  }
+  return { ok: false, channel: "none", error: message };
+}
+
 async function cloudResend(email: string, redirectTo: string): Promise<DeliveryResult> {
   try {
     const supabaseAdmin = await adminClient();
@@ -73,7 +94,7 @@ async function cloudResend(email: string, redirectTo: string): Promise<DeliveryR
       email,
       options: { emailRedirectTo: redirectTo },
     });
-    if (error) return { ok: false, channel: "none", error: error.message };
+    if (error) return normaliseCloudError(error.message);
     return { ok: true, channel: "cloud" };
   } catch (err) {
     return {
@@ -113,11 +134,12 @@ export async function sendVerificationFor(
 
   const redirectTo = `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`;
 
-  // 1. Preferred: branded email through Resend carrying Cloud's real link.
-  //    Only possible when we hold the password for this account AND the Resend
-  //    key is live — otherwise we would burn Cloud's 60s send budget for nothing.
+  // 1. Preferred: branded email through Resend carrying a token that verifies
+  //    on our own domain. Only possible when we hold the password for this
+  //    account AND the Resend key is live — otherwise we would burn Cloud's
+  //    60s send budget for nothing.
   if (password && (await isResendUsable())) {
-    let actionLink: string | null = null;
+    let tokenHash: string | null = null;
     try {
       const supabaseAdmin = await adminClient();
       const { data, error } = await supabaseAdmin.auth.admin.generateLink({
@@ -126,15 +148,18 @@ export async function sendVerificationFor(
         password,
         options: { redirectTo },
       });
-      if (!error) actionLink = data?.properties?.action_link ?? null;
+      if (!error) tokenHash = data?.properties?.hashed_token ?? null;
     } catch {
       /* fall through to Cloud delivery */
     }
 
-    if (actionLink) {
+    if (tokenHash) {
+      const verifyUrl = `${origin}/verify-email?token_hash=${encodeURIComponent(
+        tokenHash,
+      )}&type=signup&email=${encodeURIComponent(email)}`;
       const name =
         (user.user_metadata?.["name"] as string | undefined) || email.split("@")[0] || "Applicant";
-      const { subject, html } = buildVerificationEmail(name, actionLink);
+      const { subject, html } = buildVerificationEmail(name, verifyUrl);
       const sent = await sendEmail({ to: email, subject, html });
       if (sent.ok) return { ok: true, channel: "resend" };
       // Resend rejected the message (invalid key / unverified domain) — use Cloud.
@@ -143,6 +168,7 @@ export async function sendVerificationFor(
       return {
         ok: false,
         channel: "none",
+        retryAfterSeconds: fallback.retryAfterSeconds,
         error:
           [sent.error, fallback.error].filter(Boolean).join(" | ") ||
           "The verification email could not be sent.",

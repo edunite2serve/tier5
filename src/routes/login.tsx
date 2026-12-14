@@ -236,7 +236,8 @@ function LoginPage() {
               {/* FOOTNOTES & LINKS */}
               <div className="pt-2 text-center space-y-1.5">
                 <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                  Authorized domain: @farmstew.org (invitation only)
+                  {t("auth.loginFootnote") ||
+                    "Applicants and FARM STEW staff sign in with their registered email address."}
                 </p>
 
                 {resetMode ? (

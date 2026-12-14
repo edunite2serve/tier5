@@ -24,6 +24,7 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SurveysRouteImport } from './routes/surveys'
 import { Route as UsersRouteImport } from './routes/users'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
+import { Route as ApiFlowTestRouteImport } from './routes/api/flow-test'
 import { Route as ProposalsIndexRouteImport } from './routes/proposals.index'
 import { Route as ProposalsIdRouteImport } from './routes/proposals.$id'
 import { Route as ProposalsNewRouteImport } from './routes/proposals.new'
@@ -103,6 +104,11 @@ const VerifyEmailRoute = VerifyEmailRouteImport.update({
   path: '/verify-email',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFlowTestRoute = ApiFlowTestRouteImport.update({
+  id: '/api/flow-test',
+  path: '/api/flow-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProposalsIndexRoute = ProposalsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/flow-test': typeof ApiFlowTestRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
   '/proposals/': typeof ProposalsIndexRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/flow-test': typeof ApiFlowTestRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
   '/proposals': typeof ProposalsIndexRoute
@@ -175,6 +183,7 @@ export interface FileRoutesById {
   '/surveys': typeof SurveysRoute
   '/users': typeof UsersRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/api/flow-test': typeof ApiFlowTestRoute
   '/proposals/$id': typeof ProposalsIdRoute
   '/proposals/new': typeof ProposalsNewRoute
   '/proposals/': typeof ProposalsIndexRoute
@@ -197,6 +206,7 @@ export interface FileRouteTypes {
     | '/surveys'
     | '/users'
     | '/verify-email'
+    | '/api/flow-test'
     | '/proposals/$id'
     | '/proposals/new'
     | '/proposals/'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
     | '/surveys'
     | '/users'
     | '/verify-email'
+    | '/api/flow-test'
     | '/proposals/$id'
     | '/proposals/new'
     | '/proposals'
@@ -236,6 +247,7 @@ export interface FileRouteTypes {
     | '/surveys'
     | '/users'
     | '/verify-email'
+    | '/api/flow-test'
     | '/proposals/$id'
     | '/proposals/new'
     | '/proposals/'
@@ -257,6 +269,7 @@ export interface RootRouteChildren {
   SurveysRoute: typeof SurveysRoute
   UsersRoute: typeof UsersRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  ApiFlowTestRoute: typeof ApiFlowTestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -366,6 +379,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/flow-test': {
+      id: '/api/flow-test'
+      path: '/api/flow-test'
+      fullPath: '/api/flow-test'
+      preLoaderRoute: typeof ApiFlowTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proposals/': {
       id: '/proposals/'
       path: '/'
@@ -422,6 +442,7 @@ const rootRouteChildren: RootRouteChildren = {
   SurveysRoute: SurveysRoute,
   UsersRoute: UsersRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  ApiFlowTestRoute: ApiFlowTestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

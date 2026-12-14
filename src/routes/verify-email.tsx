@@ -32,6 +32,8 @@ export const Route = createFileRoute("/verify-email")({
   validateSearch: (search: Record<string, unknown>) => ({
     email: (search["email"] as string) || "",
     verified: (search["verified"] as string) || "",
+    token_hash: (search["token_hash"] as string) || "",
+    type: (search["type"] as string) || "",
   }),
   head: () => ({
     meta: [
@@ -68,6 +70,20 @@ function VerifyEmailPage() {
   // the session is now established and email_confirmed_at is set.
   const justVerified = search.verified === "1";
 
+  // Our own branded verification link carries a token hash that is exchanged
+  // here, on our own domain — no dependency on Cloud's redirect allow-list.
+  const tokenHash = search.token_hash;
+  const otpType = search.type || "signup";
+  const [verifyingToken, setVerifyingToken] = useState(!!tokenHash);
+  const [cooldown, setCooldown] = useState(0);
+
+  // Countdown for the Cloud "please wait N seconds" throttle on resend.
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const id = window.setInterval(() => setCooldown((c) => (c <= 1 ? 0 : c - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [cooldown]);
+
   const handleConfirmVerified = async (targetEmail?: string) => {
     const e = (targetEmail || email).trim().toLowerCase();
     if (!e) {
@@ -99,6 +115,41 @@ function VerifyEmailPage() {
     );
     navigate({ to: "/login", search: { email: e } });
   };
+
+  // Exchange our own branded verification token (token_hash) for a session.
+  // This runs entirely on our domain, so it does not depend on Cloud's
+  // redirect allow-list configuration.
+  useEffect(() => {
+    if (!tokenHash) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data, error } = await supabase.auth.verifyOtp({
+          type: otpType as "signup" | "recovery" | "email_change" | "magiclink" | "invite",
+          token_hash: tokenHash,
+        });
+        if (cancelled) return;
+        if (error) {
+          setHashError(error.message);
+          setVerifyingToken(false);
+          return;
+        }
+        const confirmedEmail = data.user?.email ?? email;
+        if (confirmedEmail) setEmail(confirmedEmail);
+        setVerifyingToken(false);
+        await handleConfirmVerified(confirmedEmail);
+      } catch (err) {
+        if (!cancelled) {
+          setHashError(err instanceof Error ? err.message : "Verification failed.");
+          setVerifyingToken(false);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tokenHash, otpType]);
 
   // Detect email link confirmation via search query, hash fragment, or session
   useEffect(() => {
@@ -176,17 +227,23 @@ function VerifyEmailPage() {
       toast.error("Please provide your registered email address.");
       return;
     }
+    if (cooldown > 0) return;
     setResending(true);
     setHashError(null);
     try {
       const result = await resendLink({ data: { email: targetEmail } });
       if (!result.ok) {
+        if (result.retryAfterSeconds && result.retryAfterSeconds > 0) {
+          setCooldown(result.retryAfterSeconds);
+        }
         throw new Error(result.error || "Failed to resend verification email.");
       }
 
       toast.success(
         t("auth.verificationResent") || "A new verification link has been sent to your email!",
       );
+      // Cloud throttles repeat sends per address; hold the button briefly.
+      setCooldown(60);
       // Refresh status after resending
       try {
         const res = await checkStatus({ data: { email: targetEmail } });
@@ -262,7 +319,17 @@ function VerifyEmailPage() {
               </div>
             )}
 
-            {justVerified ? (
+            {verifyingToken ? (
+              <div className="rounded-xl border border-border bg-muted/40 px-4 py-6 text-center space-y-2">
+                <RefreshCw className="h-5 w-5 animate-spin text-primary mx-auto" />
+                <p className="text-sm font-semibold text-foreground">
+                  Verifying your email address…
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  Please wait while we confirm your verification link.
+                </p>
+              </div>
+            ) : justVerified ? (
               <div className="space-y-4">
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-center">
                   <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
@@ -372,11 +439,15 @@ function VerifyEmailPage() {
                   <button
                     type="button"
                     onClick={handleResend}
-                    disabled={resending}
-                    className="font-bold text-primary hover:underline inline-flex items-center gap-1"
+                    disabled={resending || cooldown > 0}
+                    className="font-bold text-primary hover:underline inline-flex items-center gap-1 disabled:opacity-50 disabled:no-underline"
                   >
                     <RefreshCw className={`h-3 w-3 ${resending ? "animate-spin" : ""}`} />
-                    {resending ? "Sending..." : t("auth.resendCode") || "Resend Verification Link"}
+                    {resending
+                      ? "Sending..."
+                      : cooldown > 0
+                        ? `Resend available in ${cooldown}s`
+                        : t("auth.resendCode") || "Resend Verification Link"}
                   </button>
                 </div>
 
