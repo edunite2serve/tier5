@@ -3,9 +3,11 @@ import { z } from "zod";
 import {
   sendEmail,
   getEmailConfigStatus,
+  getResendDiagnostics,
   buildTestEmail,
   buildVerificationEmail,
   type EmailConfigStatus,
+  type ResendDiagnostics,
 } from "./email.server";
 
 /**
@@ -16,6 +18,16 @@ import {
 export const getEmailConfig = createServerFn({ method: "GET" }).handler(
   async (): Promise<EmailConfigStatus> => {
     return getEmailConfigStatus();
+  },
+);
+
+/**
+ * Reports the live Resend account state (verified sending domains) so the
+ * settings screen can show whether outbound mail will actually be delivered.
+ */
+export const getEmailDiagnostics = createServerFn({ method: "GET" }).handler(
+  async (): Promise<ResendDiagnostics> => {
+    return getResendDiagnostics();
   },
 );
 

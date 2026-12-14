@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { registerApplicant } from "@/lib/store.functions";
-import { useAuth } from "@/lib/auth";
+import { createApplicantAccount } from "@/lib/verification.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -243,9 +243,9 @@ const COUNTRIES = [
 function RegisterPage() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
-  const { signUp } = useAuth();
   const navigate = useNavigate();
   const registerFn = useServerFn(registerApplicant);
+  const createAccountFn = useServerFn(createApplicantAccount);
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -305,21 +305,40 @@ function RegisterPage() {
         // App-store write is best-effort; Cloud Auth is the source of truth.
       }
 
-      // 2. Create the Cloud Auth account — this sends a verification email
-      //    with a clickable confirmation link. If the account already exists,
-      //    signUp() resends the verification link instead of failing.
-      await signUp({
-        email: email.trim(),
-        password,
-        name: fullName.trim(),
-        country,
-        organization: organization.trim(),
+      // 2. Create the Cloud Auth account (unconfirmed) and deliver a
+      //    verification link. The server reports which channel actually sent
+      //    the message, so we never claim success when nothing was delivered.
+      const result = await createAccountFn({
+        data: {
+          email: email.trim().toLowerCase(),
+          password,
+          name: fullName.trim(),
+          country,
+          organization: organization.trim(),
+        },
       });
 
-      toast.success(
-        t("auth.registerSuccess") ||
-          "Account created! A verification link has been sent to your inbox. Click it to verify your email, then sign in.",
-      );
+      if (result.alreadyVerified) {
+        toast.success(
+          "This email address is already registered and verified. Please sign in to continue.",
+        );
+        navigate({ to: "/login", search: { email: email.trim().toLowerCase() } });
+        return;
+      }
+
+      if (!result.delivery.ok) {
+        toast.error(
+          result.delivery.error ||
+            "Your account was created, but the verification email could not be sent. Use “Resend Verification Link” on the next screen.",
+          { duration: 9000 },
+        );
+      } else {
+        toast.success(
+          t("auth.registerSuccess") ||
+            "Account created! A verification link has been sent to your inbox. Click it to verify your email, then sign in.",
+        );
+      }
+
       navigate({
         to: "/verify-email",
         search: { email: email.trim().toLowerCase(), verified: "" },

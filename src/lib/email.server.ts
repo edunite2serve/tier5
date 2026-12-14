@@ -34,6 +34,92 @@ export function getEmailConfigStatus(): EmailConfigStatus {
   };
 }
 
+let resendUsableCache: { at: number; usable: boolean } | null = null;
+
+/**
+ * Cheap liveness probe for the Resend API key.
+ *
+ * Cloud Auth throttles a second confirmation email to the same address for 60
+ * seconds, so we must never spend that budget on a send we know will fail. This
+ * probe is cached briefly to avoid an extra round-trip on every request.
+ */
+export async function isResendUsable(): Promise<boolean> {
+  const apiKey = process.env["RESEND_API_KEY"];
+  if (!apiKey) return false;
+
+  const now = Date.now();
+  if (resendUsableCache && now - resendUsableCache.at < 5 * 60 * 1000) {
+    return resendUsableCache.usable;
+  }
+
+  let usable = false;
+  try {
+    const res = await fetch("https://api.resend.com/domains", {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    usable = res.ok;
+  } catch {
+    usable = false;
+  }
+  resendUsableCache = { at: now, usable };
+  return usable;
+}
+
+export interface ResendDomainInfo {
+  id: string;
+  name: string;
+  status: string;
+}
+
+export interface ResendDiagnostics {
+  configured: boolean;
+  fromEmail: string;
+  domains: ResendDomainInfo[];
+  error?: string;
+}
+
+/**
+ * Reports the real Resend account state so the app can tell whether outbound
+ * mail will actually be accepted (a domain must be verified before Resend
+ * will deliver to arbitrary recipients).
+ */
+export async function getResendDiagnostics(): Promise<ResendDiagnostics> {
+  const apiKey = process.env["RESEND_API_KEY"];
+  const fromEmail = process.env["RESEND_FROM_EMAIL"] || DEFAULT_FROM_EMAIL;
+  if (!apiKey) {
+    return { configured: false, fromEmail, domains: [], error: "RESEND_API_KEY is not set." };
+  }
+  try {
+    const res = await fetch("https://api.resend.com/domains", {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    if (!res.ok) {
+      const text = await res.text();
+      return {
+        configured: true,
+        fromEmail,
+        domains: [],
+        error: `Resend domains API returned ${res.status}: ${text.slice(0, 300)}`,
+      };
+    }
+    const json = (await res.json()) as {
+      data?: { id: string; name: string; status: string }[];
+    };
+    return {
+      configured: true,
+      fromEmail,
+      domains: (json.data ?? []).map((d) => ({ id: d.id, name: d.name, status: d.status })),
+    };
+  } catch (err) {
+    return {
+      configured: true,
+      fromEmail,
+      domains: [],
+      error: err instanceof Error ? err.message : "Failed to reach Resend.",
+    };
+  }
+}
+
 /**
  * Sends an email via the Resend API.
  * Returns { ok: true, id } on success or { ok: false, error } on failure.

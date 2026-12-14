@@ -59,6 +59,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     async function restore() {
       try {
+        // If we arrived from an email verification link, Cloud Auth may have
+        // redirected to the Site URL ("/") instead of /verify-email (its
+        // redirect allow-list can strip the path). The auth tokens are in the
+        // URL hash, so detect them here and finish the flow on the verify page.
+        if (typeof window !== "undefined") {
+          const hash = window.location.hash ?? "";
+          const fromEmailLink =
+            hash.includes("access_token") &&
+            (hash.includes("type=signup") ||
+              hash.includes("type=recovery") ||
+              hash.includes("type=magiclink") ||
+              hash.includes("type=email_change"));
+          if (fromEmailLink && window.location.pathname !== "/verify-email") {
+            const { data: s } = await supabase.auth.getSession();
+            const em = s.session?.user?.email ?? "";
+            window.location.replace(
+              `/verify-email?verified=1&email=${encodeURIComponent(em)}`,
+            );
+            return;
+          }
+        }
         // Check for existing Cloud Auth session
         const { data } = await supabase.auth.getUser();
         if (data.user && !cancelled) {

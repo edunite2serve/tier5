@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { markEmailVerified } from "@/lib/store.functions";
 import { checkEmailStatus, type EmailStatusResult } from "@/lib/auth-status.functions";
+import { sendVerificationLink } from "@/lib/verification.functions";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,7 @@ function VerifyEmailPage() {
 
   const markVerified = useServerFn(markEmailVerified);
   const checkStatus = useServerFn(checkEmailStatus);
+  const resendLink = useServerFn(sendVerificationLink);
 
   // If Cloud Auth redirected back here with a verified token (email link click),
   // the session is now established and email_confirmed_at is set.
@@ -177,20 +179,9 @@ function VerifyEmailPage() {
     setResending(true);
     setHashError(null);
     try {
-      const redirectUrl =
-        typeof window !== "undefined"
-          ? `${window.location.origin}/verify-email?verified=1&email=${encodeURIComponent(
-              targetEmail,
-            )}`
-          : `/verify-email?verified=1&email=${encodeURIComponent(targetEmail)}`;
-      const { error } = await supabase.auth.resend({
-        type: "signup",
-        email: targetEmail,
-        options: { emailRedirectTo: redirectUrl },
-      });
-
-      if (error) {
-        throw error;
+      const result = await resendLink({ data: { email: targetEmail } });
+      if (!result.ok) {
+        throw new Error(result.error || "Failed to resend verification email.");
       }
 
       toast.success(
@@ -205,7 +196,7 @@ function VerifyEmailPage() {
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Failed to resend verification email.";
-      toast.error(msg);
+      toast.error(msg, { duration: 9000 });
     } finally {
       setResending(false);
     }
