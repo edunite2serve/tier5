@@ -206,8 +206,8 @@ export async function sendVerificationFor(
 
 /**
  * Creates an unconfirmed Cloud Auth account and delivers the activation link.
- * Re-registering an unconfirmed address refreshes its password and resends the
- * link instead of failing.
+ * Re-registering an unconfirmed address resends the activation link without
+ * changing credentials or user metadata.
  */
 export async function createUnverifiedAccount(
   input: CreateAccountInput,
@@ -226,13 +226,10 @@ export async function createUnverifiedAccount(
     if (existing.email_confirmed_at) {
       return { created: false, alreadyVerified: true, delivery: { ok: true, channel: "none" } };
     }
-    // Keep the password in sync so the applicant can sign in after verifying.
-    const { error: updateErr } = await supabaseAdmin.auth.admin.updateUserById(existing.id, {
-      password: input.password,
-      user_metadata: metadata,
-    });
-    if (updateErr) throw new Error(updateErr.message);
-    const delivery = await deliverActivation(email, origin, metadata.name);
+    // Never allow an anonymous request to change another applicant's password.
+    // An existing account can only receive another verification email.
+    const existingName = (existing.user_metadata?.["name"] as string | undefined) ?? "Applicant";
+    const delivery = await deliverActivation(email, origin, existingName);
     return { created: false, alreadyVerified: false, delivery };
   }
 
