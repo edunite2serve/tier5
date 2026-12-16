@@ -31,6 +31,8 @@ export interface EmailStatus {
   configured: boolean;
   provider: EmailProvider | null;
   from: string;
+  /** Whether a provider key exists in the environment at all. */
+  keyPresent?: boolean;
   reason?: string;
 }
 
@@ -85,65 +87,96 @@ function detectProvider(key: string): EmailProvider | null {
   return null;
 }
 
+interface KeyCheck {
+  provider: EmailProvider | null;
+  error?: string;
+}
+
+let probeCache: { key: string; provider: EmailProvider | null; error?: string; at: number } | null =
+  null;
+
+const PROBE_ORDER: EmailProvider[] = ["resend", "sendgrid", "brevo", "mailgun", "postmark"];
+
 /**
- * Probes each supported provider with a harmless read-only call and returns the
- * one that accepts the key. Used when the key format is not recognisable, so a
- * valid key from any supported service still works without extra setup.
+ * One harmless read-only call per provider. Returns the provider's own error
+ * message so the admin panel can explain exactly why a key was rejected.
  */
-async function probeProvider(key: string): Promise<EmailProvider | null> {
-  const probes: { provider: EmailProvider; url: string; headers: Record<string, string> }[] = [
-    {
-      provider: "resend",
-      url: "https://api.resend.com/domains",
-      headers: { Authorization: `Bearer ${key}` },
-    },
-    {
-      provider: "sendgrid",
+async function probeOne(
+  provider: EmailProvider,
+  key: string,
+): Promise<{ ok: boolean; error?: string }> {
+  const targets: Record<string, { url: string; headers: Record<string, string> }> = {
+    resend: { url: "https://api.resend.com/domains", headers: { Authorization: `Bearer ${key}` } },
+    sendgrid: {
       url: "https://api.sendgrid.com/v3/scopes",
       headers: { Authorization: `Bearer ${key}` },
     },
-    {
-      provider: "brevo",
+    brevo: {
       url: "https://api.brevo.com/v3/account",
       headers: { "api-key": key, Accept: "application/json" },
     },
-    {
-      provider: "mailgun",
+    mailgun: {
       url: "https://api.mailgun.net/v3/domains",
       headers: { Authorization: `Basic ${btoa(`api:${key}`)}` },
     },
-    {
-      provider: "postmark",
+    postmark: {
       url: "https://api.postmarkapp.com/server",
       headers: { "X-Postmark-Server-Token": key, Accept: "application/json" },
     },
-  ];
-
-  const results = await Promise.all(
-    probes.map(async (p) => {
-      try {
-        const res = await fetch(p.url, { headers: p.headers });
-        return res.ok ? p.provider : null;
-      } catch {
-        return null;
-      }
-    }),
-  );
-  return results.find((r): r is EmailProvider => r !== null) ?? null;
+  };
+  const target = targets[provider];
+  if (!target) return { ok: false, error: "Unsupported email provider." };
+  try {
+    const res = await fetch(target.url, { headers: target.headers });
+    if (res.ok) return { ok: true };
+    const text = await res.text().catch(() => "");
+    let msg = text.slice(0, 200);
+    try {
+      const json = JSON.parse(text) as Record<string, unknown>;
+      msg = (json["message"] as string) ?? (json["error"] as string) ?? msg;
+    } catch {
+      /* not JSON */
+    }
+    return { ok: false, error: msg || `HTTP ${res.status}` };
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : "Network error." };
+  }
 }
 
-let probeCache: { key: string; provider: EmailProvider | null; at: number } | null = null;
+/**
+ * A key is only trusted once a provider has actually accepted it. A recognised
+ * prefix is not proof of a working key — an expired or revoked key still starts
+ * with `re_`, and treating it as configured made every send fail silently.
+ */
+async function validateKey(key: string): Promise<KeyCheck> {
+  const now = Date.now();
+  if (probeCache && probeCache.key === key && now - probeCache.at < 5 * 60 * 1000) {
+    return {
+      provider: probeCache.provider,
+      ...(probeCache.error ? { error: probeCache.error } : {}),
+    };
+  }
+  const hinted = detectProvider(key);
+  const order: EmailProvider[] = hinted ? [hinted] : [];
+  for (const p of PROBE_ORDER) if (!order.includes(p)) order.push(p);
+
+  let hintError: string | undefined;
+  for (const provider of order) {
+    const res = await probeOne(provider, key);
+    if (res.ok) {
+      probeCache = { key, provider, at: now };
+      return { provider };
+    }
+    if (provider === hinted) hintError = res.error;
+  }
+  const error = hintError ?? "The key was rejected by every supported email service.";
+  probeCache = { key, provider: null, error, at: now };
+  return { provider: null, error };
+}
 
 async function resolveProvider(key: string): Promise<EmailProvider | null> {
-  const fromFormat = detectProvider(key);
-  if (fromFormat) return fromFormat;
-  const now = Date.now();
-  if (probeCache && probeCache.key === key && now - probeCache.at < 10 * 60 * 1000) {
-    return probeCache.provider;
-  }
-  const provider = await probeProvider(key);
-  probeCache = { key, provider, at: now };
-  return provider;
+  const check = await validateKey(key);
+  return check.provider;
 }
 
 /** Splits `"Name <email@x.org>"` into its parts. */
@@ -164,21 +197,24 @@ export async function getEmailStatus(): Promise<EmailStatus> {
       configured: false,
       provider: null,
       from,
+      keyPresent: false,
       reason:
-        "No email provider key is configured, so activation links cannot be delivered to applicant inboxes.",
+        "No email provider key is configured. Verification links are delivered by the managed authentication service instead.",
     };
   }
-  const provider = await resolveProvider(key);
-  if (!provider) {
+  const check = await validateKey(key);
+  if (!check.provider) {
     return {
       configured: false,
       provider: null,
       from,
-      reason:
-        "The email provider key was rejected by every supported service. Check the key, or set EMAIL_PROVIDER to resend, sendgrid, brevo, mailgun or postmark.",
+      keyPresent: true,
+      reason: `The configured email provider key was rejected: ${
+        check.error ?? "unknown error"
+      }. Verification links are delivered by the managed authentication service instead.`,
     };
   }
-  return { configured: true, provider, from };
+  return { configured: true, provider: check.provider, from, keyPresent: true };
 }
 
 async function readError(res: Response): Promise<string> {

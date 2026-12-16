@@ -15,26 +15,27 @@ import { tl } from "./tl";
 import { tpi } from "./tpi";
 import { bn } from "./bn";
 import { rn } from "./rn";
+import { settingsKeysEn, settingsKeysFr, settingsKeysRn, settingsKeysMg } from "./settings-keys";
 
 export * from "./types";
 
 // Base English includes the extra portal keys merged on top.
-const enFull: Dict = { ...en, ...enExtra };
+const enFull: Dict = { ...en, ...enExtra, ...settingsKeysEn };
 
 // Raw dictionaries mapped to each supported locale.
 // enExtra keys fall back to English for every locale (they are UI chrome),
 // so we spread enFull as the base for every non-English locale.
 const rawDictionaries: Record<Locale, Dict> = {
   en: enFull,
-  rn_fr: { ...enFull, ...rn, ...fr },
-  mg: { ...enFull, ...mg, ...overridesMg },
+  rn_fr: { ...enFull, ...rn, ...fr, ...settingsKeysRn },
+  mg: { ...enFull, ...mg, ...overridesMg, ...settingsKeysMg },
   tpi: enFull, // Oceania uses official English per specification
   om: { ...enFull, ...om },
   ar_ss: { ...enFull, ...ar },
   sw: { ...enFull, ...sw },
   tl: { ...enFull, ...tl },
   es: { ...enFull, ...es },
-  fr: { ...enFull, ...fr },
+  fr: { ...enFull, ...fr, ...settingsKeysFr },
   pt: { ...enFull, ...pt },
   ar: { ...enFull, ...ar },
   bn: { ...enFull, ...bn },

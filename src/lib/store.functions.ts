@@ -268,6 +268,15 @@ export const saveProposal = createServerFn({ method: "POST" })
       store.proposals.unshift({ ...data, updatedAt: new Date().toISOString() });
       log(data.createdBy, `Created proposal ${data.reference}`);
     }
+    // Every official submission raises a review notification for the team.
+    if (data.status === "Submitted for review") {
+      notify({
+        title: "Proposal submitted for review",
+        body: `${data.title} (${data.reference}) was submitted by ${data.createdBy}.`,
+        type: "proposal",
+        link: `/proposals/${data.id}`,
+      });
+    }
     return store.proposals.find((p) => p.id === data.id)!;
   });
 
@@ -491,13 +500,30 @@ export const saveSettings = createServerFn({ method: "POST" })
         tagline: z.string(),
         currencies: z.array(z.string()),
         countries: z.array(z.string()),
+        notifications: z
+          .object({
+            emailEnabled: z.boolean(),
+            proposalSubmitted: z.boolean(),
+            proposalDecision: z.boolean(),
+            activityDue: z.boolean(),
+            reportSubmitted: z.boolean(),
+            certificationCompleted: z.boolean(),
+          })
+          .optional(),
       })
       .parse(d),
   )
   .handler(async ({ data }) => {
-    store.settings = data;
+    const nextNotifications = data.notifications ?? store.settings.notifications;
+    store.settings = {
+      organisation: data.organisation,
+      tagline: data.tagline,
+      currencies: data.currencies,
+      countries: data.countries,
+      ...(nextNotifications ? { notifications: nextNotifications } : {}),
+    };
     log("System", "Updated system settings");
-    return data;
+    return store.settings;
   });
 
 // Role helper for client gating (display only; server enforces real checks)

@@ -5,9 +5,9 @@ import { getAppData } from "@/lib/store.functions";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Settings, Mail, CheckCircle2, Info } from "lucide-react";
+import { Settings } from "lucide-react";
 import { useTranslation } from "@/lib/i18n-provider";
+import { EmailSettingsCard } from "@/components/email-settings-card";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -84,62 +84,8 @@ function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Email Delivery (managed by Cloud authentication) */}
-      <Card className="card-elevated">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Mail className="h-5 w-5 text-primary" />
-            {t("settings.emailService") || "Email Delivery"}
-          </CardTitle>
-          <CardDescription>
-            {t("settings.emailServiceDesc") ||
-              "Verification links and password reset messages are delivered by the managed authentication service."}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5 max-w-2xl">
-          {/* Delivery status */}
-          <div className="flex items-center justify-between rounded-lg border border-border bg-muted/30 px-4 py-3">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-emerald-500" />
-              <span className="text-sm font-medium">
-                {t("settings.emailStatus") || "Delivery status"}
-              </span>
-            </div>
-            <Badge variant="default">{t("settings.emailActive") || "Active"}</Badge>
-          </div>
-
-          <p className="text-sm text-muted-foreground">
-            {t("settings.emailCloudDesc") ||
-              "Account verification, password resets and account notices are sent by the platform's managed authentication service. No external mail provider, API key or SMTP configuration is required."}
-          </p>
-
-          {/* How delivery works */}
-          <div className="rounded-lg border border-border bg-muted/20 p-4 space-y-2">
-            <div className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-              <Info className="h-4 w-4 text-primary" />
-              {t("settings.emailHelpTitle") || "How delivery works"}
-            </div>
-            <ul className="text-xs text-muted-foreground space-y-1 pl-2">
-              <li>
-                {t("settings.emailHelp1") ||
-                  "Applicants receive a verification link after creating an account."}
-              </li>
-              <li>
-                {t("settings.emailHelp2") ||
-                  "The link returns to the verification page and confirms the email address."}
-              </li>
-              <li>
-                {t("settings.emailHelp3") ||
-                  "Password reset messages are delivered through the same channel."}
-              </li>
-              <li>
-                {t("settings.emailHelp4") ||
-                  "Repeat sends to the same address are rate-limited for 60 seconds."}
-              </li>
-            </ul>
-          </div>
-        </CardContent>
-      </Card>
+      {/* Email delivery, test sends and notification preferences */}
+      <EmailSettingsCard />
     </div>
   );
 }

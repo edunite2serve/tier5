@@ -1,10 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import {
-  authenticate,
-  requestPasswordReset,
-  getAppUserByEmail,
-} from "./store.functions";
+import { authenticate, requestPasswordReset, getAppUserByEmail } from "./store.functions";
 import { supabase } from "@/integrations/supabase/client";
 import type { Role } from "./types";
 

@@ -322,11 +322,22 @@ export interface AuditLog {
   timestamp?: string;
 }
 
+export interface NotificationSettings {
+  /** Master switch for outbound notification email. */
+  emailEnabled: boolean;
+  proposalSubmitted: boolean;
+  proposalDecision: boolean;
+  activityDue: boolean;
+  reportSubmitted: boolean;
+  certificationCompleted: boolean;
+}
+
 export interface SystemSettings {
   organisation: string;
   tagline: string;
   currencies: string[];
   countries: string[];
+  notifications?: NotificationSettings;
 }
 
 // ---------- KoboToolbox / ODK survey sync ----------
