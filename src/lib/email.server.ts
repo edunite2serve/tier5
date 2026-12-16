@@ -16,7 +16,16 @@
  * set, so any of the supported services works without extra configuration.
  */
 
-export type EmailProvider = "resend" | "sendgrid" | "brevo" | "mailgun" | "postmark";
+export type EmailProvider =
+  | "resend"
+  | "sendgrid"
+  | "brevo"
+  | "mailgun"
+  | "postmark"
+  | "zeptomail"
+  | "elasticemail"
+  | "mailersend"
+  | "smtp2go";
 
 export interface EmailStatus {
   configured: boolean;
@@ -51,14 +60,28 @@ function fromAddress(): string {
 
 function detectProvider(key: string): EmailProvider | null {
   const explicit = (process.env["EMAIL_PROVIDER"] ?? "").toLowerCase().trim();
-  const known: EmailProvider[] = ["resend", "sendgrid", "brevo", "mailgun", "postmark"];
+  const known: EmailProvider[] = [
+    "resend",
+    "sendgrid",
+    "brevo",
+    "mailgun",
+    "postmark",
+    "zeptomail",
+    "elasticemail",
+    "mailersend",
+    "smtp2go",
+  ];
   if (known.includes(explicit as EmailProvider)) return explicit as EmailProvider;
 
   if (key.startsWith("re_")) return "resend";
   if (key.startsWith("SG.")) return "sendgrid";
   if (key.startsWith("xkeysib-")) return "brevo";
   if (key.startsWith("key-")) return "mailgun";
-  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key)) return "postmark";
+  if (key.startsWith("Zoho-")) return "zeptomail";
+  if (key.startsWith("mlsn.")) return "mailersend";
+  if (key.startsWith("api-")) return "smtp2go";
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key))
+    return "postmark";
   return null;
 }
 
@@ -166,7 +189,8 @@ async function readError(res: Response): Promise<string> {
     const msg =
       (json["message"] as string | undefined) ??
       (json["error"] as string | undefined) ??
-      ((json["errors"] as { message?: string }[] | undefined)?.[0]?.message ?? undefined);
+      (json["errors"] as { message?: string }[] | undefined)?.[0]?.message ??
+      undefined;
     if (msg) return msg;
   } catch {
     /* not JSON */
@@ -239,6 +263,54 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
           "Content-Type": "application/x-www-form-urlencoded",
         },
         body: form.toString(),
+      });
+    } else if (provider === "zeptomail") {
+      res = await fetch("https://api.zeptomail.com/v1.1/email", {
+        method: "POST",
+        headers: { Authorization: key, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: { address: from.email, name: from.name },
+          to: [{ email_address: { address: input.to } }],
+          subject: input.subject,
+          htmlbody: input.html,
+        }),
+      });
+    } else if (provider === "elasticemail") {
+      res = await fetch("https://api.elasticemail.com/v4/emails/transactional", {
+        method: "POST",
+        headers: { "X-ElasticEmail-ApiKey": key, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          Recipients: [{ Email: input.to }],
+          Content: {
+            From: from.email,
+            FromName: from.name,
+            Subject: input.subject,
+            Body: [{ ContentType: "HTML", Content: input.html }],
+          },
+        }),
+      });
+    } else if (provider === "mailersend") {
+      res = await fetch("https://api.mailersend.com/v1/email", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: { email: from.email, name: from.name },
+          to: [{ email: input.to }],
+          subject: input.subject,
+          html: input.html,
+        }),
+      });
+    } else if (provider === "smtp2go") {
+      res = await fetch("https://api.smtp2go.com/v3/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          api_key: key,
+          sender: status.from,
+          to: [input.to],
+          subject: input.subject,
+          html_body: input.html,
+        }),
       });
     } else {
       res = await fetch("https://api.postmarkapp.com/email", {
@@ -338,7 +410,10 @@ export function buildVerificationEmail(
     <p style="font-size:13px;color:#64748b;line-height:1.5;">
       If you did not create an account, you can safely ignore this email.
     </p>`;
-  return { subject: "Verify Your Email — FARM STEW Tier 5", html: brandedEmailWrapper("Verify Your Email Address", body) };
+  return {
+    subject: "Verify Your Email — FARM STEW Tier 5",
+    html: brandedEmailWrapper("Verify Your Email Address", body),
+  };
 }
 
 /** Simple delivery test email. */
@@ -348,5 +423,8 @@ export function buildTestEmail(): { subject: string; html: string } {
       This is a delivery test from FARM STEW Tier 5. If you received this message,
       applicant activation links will reach inboxes correctly.
     </p>`;
-  return { subject: "FARM STEW Tier 5 — Email Delivery Test", html: brandedEmailWrapper("Email delivery is working", body) };
+  return {
+    subject: "FARM STEW Tier 5 — Email Delivery Test",
+    html: brandedEmailWrapper("Email delivery is working", body),
+  };
 }

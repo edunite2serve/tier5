@@ -92,15 +92,17 @@ async function generateActivationLink(email: string, origin: string): Promise<st
   try {
     const supabaseAdmin = await adminClient();
     const redirectTo = `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`;
+    // "magiclink" is the only link type that confirms an unconfirmed address
+    // without needing the account password ("signup" would require it here).
     const { data, error } = await supabaseAdmin.auth.admin.generateLink({
-      type: "signup",
+      type: "magiclink",
       email,
       options: { redirectTo },
     });
     if (error) return null;
     const tokenHash = data?.properties?.hashed_token;
     if (!tokenHash) return null;
-    return `${origin}/verify-email?token_hash=${encodeURIComponent(tokenHash)}&type=signup&email=${encodeURIComponent(email)}`;
+    return `${origin}/verify-email?token_hash=${encodeURIComponent(tokenHash)}&type=magiclink&email=${encodeURIComponent(email)}`;
   } catch {
     return null;
   }
