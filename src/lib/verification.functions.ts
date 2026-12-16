@@ -4,6 +4,7 @@ import {
   createUnverifiedAccount,
   sendVerificationFor,
   resolveOrigin,
+  verifyActivation,
   type CreateAccountResult,
   type DeliveryResult,
 } from "./verification.server";
@@ -38,3 +39,20 @@ export const sendVerificationLink = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<DeliveryResult> => {
     return sendVerificationFor(data.email, resolveOrigin());
   });
+
+export const verifyApplicantEmail = createServerFn({ method: "POST" })
+  .validator((d) =>
+    z
+      .union([
+        z.object({
+          email: emailSchema,
+          code: z
+            .string()
+            .trim()
+            .regex(/^\d{6,10}$/),
+        }),
+        z.object({ tokenHash: z.string().trim().min(16).max(512) }),
+      ])
+      .parse(d),
+  )
+  .handler(async ({ data }) => verifyActivation(data));

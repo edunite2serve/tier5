@@ -1,9 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { registerApplicant } from "@/lib/store.functions";
 import { createApplicantAccount } from "@/lib/verification.functions";
-import { getEmailConfig } from "@/lib/email.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -245,11 +243,8 @@ function RegisterPage() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
-  const registerFn = useServerFn(registerApplicant);
   const createAccountFn = useServerFn(createApplicantAccount);
-  const emailConfigFn = useServerFn(getEmailConfig);
 
-  const [emailDeliveryReady, setEmailDeliveryReady] = useState<boolean | null>(null);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [country, setCountry] = useState("Malawi");
@@ -276,21 +271,6 @@ function RegisterPage() {
 
   const strength = getPasswordStrength(password);
 
-  // Surface honestly whether activation emails can actually be delivered.
-  useEffect(() => {
-    let cancelled = false;
-    emailConfigFn()
-      .then((status) => {
-        if (!cancelled) setEmailDeliveryReady(status.configured);
-      })
-      .catch(() => {
-        if (!cancelled) setEmailDeliveryReady(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !organization.trim() || !password) {
@@ -308,24 +288,7 @@ function RegisterPage() {
 
     setSubmitting(true);
     try {
-      // 1. Create/refresh the app-level user record (role, country, org metadata).
-      //    Wrapped so it never blocks the Cloud Auth account creation below.
-      try {
-        await registerFn({
-          data: {
-            name: fullName.trim(),
-            email: email.trim(),
-            country,
-            organization: organization.trim(),
-          },
-        });
-      } catch {
-        // App-store write is best-effort; Cloud Auth is the source of truth.
-      }
-
-      // 2. Create the Cloud Auth account (unconfirmed) and deliver a
-      //    verification link. The server reports which channel actually sent
-      //    the message, so we never claim success when nothing was delivered.
+      // The applicant profile is created only after a verified password sign-in.
       const result = await createAccountFn({
         data: {
           email: email.trim().toLowerCase(),
@@ -356,7 +319,6 @@ function RegisterPage() {
             "Account created! A verification link has been sent to your inbox. Click it to verify your email, then sign in.",
         );
       }
-      setEmailDeliveryReady(result.delivery.ok);
 
       navigate({
         to: "/verify-email",
@@ -416,16 +378,6 @@ function RegisterPage() {
           </CardHeader>
 
           <CardContent>
-            {emailDeliveryReady === false && (
-              <div className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
-                <p className="font-bold">Activation emails are not being delivered</p>
-                <p className="mt-1 leading-relaxed">
-                  No email provider is configured on this system, so the verification link cannot
-                  reach your inbox. Your account will still be created — contact the programme
-                  administrator to have it activated.
-                </p>
-              </div>
-            )}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="fullName" className="text-xs font-semibold text-foreground">

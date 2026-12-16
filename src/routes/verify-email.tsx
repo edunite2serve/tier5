@@ -1,11 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { markEmailVerified } from "@/lib/store.functions";
 import { checkEmailStatus, type EmailStatusResult } from "@/lib/auth-status.functions";
-import { sendVerificationLink } from "@/lib/verification.functions";
-import { getEmailConfig } from "@/lib/email.functions";
-import { useAuth } from "@/lib/auth";
+import { sendVerificationLink, verifyApplicantEmail } from "@/lib/verification.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,46 +49,22 @@ export const Route = createFileRoute("/verify-email")({
 function VerifyEmailPage() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
-  const { updateUserSession } = useAuth();
   const search = Route.useSearch();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState(search.email || "");
   const [resending, setResending] = useState(false);
-  const [autoRedirecting, setAutoRedirecting] = useState(false);
+  const [code, setCode] = useState("");
   const [emailStatus, setEmailStatus] = useState<EmailStatusResult | null>(null);
   const [checkingStatus, setCheckingStatus] = useState(false);
   const [hashError, setHashError] = useState<string | null>(null);
 
-  const markVerified = useServerFn(markEmailVerified);
+  const verify = useServerFn(verifyApplicantEmail);
   const checkStatus = useServerFn(checkEmailStatus);
   const resendLink = useServerFn(sendVerificationLink);
-  const emailConfigFn = useServerFn(getEmailConfig);
-  const [deliveryReady, setDeliveryReady] = useState<boolean | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    emailConfigFn()
-      .then((s) => {
-        if (!cancelled) setDeliveryReady(s.configured);
-      })
-      .catch(() => {
-        if (!cancelled) setDeliveryReady(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  // If Cloud Auth redirected back here with a verified token (email link click),
-  // the session is now established and email_confirmed_at is set.
-  const justVerified = search.verified === "1";
-
-  // Our own branded verification link carries a token hash that is exchanged
-  // here, on our own domain — no dependency on Cloud's redirect allow-list.
   const tokenHash = search.token_hash;
-  const otpType = search.type || "signup";
   const [verifyingToken, setVerifyingToken] = useState(!!tokenHash);
+  const handledToken = useRef("");
   const [cooldown, setCooldown] = useState(0);
 
   // Countdown for the Cloud "please wait N seconds" throttle on resend.
@@ -101,116 +74,63 @@ function VerifyEmailPage() {
     return () => window.clearInterval(id);
   }, [cooldown]);
 
-  const handleConfirmVerified = async (targetEmail?: string) => {
-    const e = (targetEmail || email).trim().toLowerCase();
-    if (!e) {
-      toast.error("Please enter your registered email address.");
-      return;
-    }
-    try {
-      const verified = await markVerified({ data: { email: e } });
-      updateUserSession({
-        id: verified.id,
-        name: verified.name,
-        email: verified.email,
-        role: verified.role,
-        country: verified.country,
-        organization: verified.organization,
-        emailVerified: true,
-      });
-    } catch (err) {
-      setAutoRedirecting(false);
-      toast.error(
-        err instanceof Error
-          ? err.message
-          : "This email address has not been verified yet. Open the verification link sent to your inbox.",
-      );
-      return;
-    }
-    toast.success(
-      t("auth.emailVerifiedSuccess") || "Email verified successfully! You can now sign in.",
-    );
-    navigate({ to: "/login", search: { email: e } });
+  const signedOutLogin = (address: string) => {
+    toast.success(t("auth.emailVerifiedSuccess") || "Email verified. Please sign in.");
+    void navigate({ to: "/login", search: { email: address }, replace: true });
   };
 
-  // Exchange our own branded verification token (token_hash) for a session.
-  // This runs entirely on our domain, so it does not depend on Cloud's
-  // redirect allow-list configuration.
+  async function submitCode(event: React.FormEvent) {
+    event.preventDefault();
+    if (verifyingToken) return;
+    setVerifyingToken(true);
+    setHashError(null);
+    try {
+      const result = await verify({ data: { email: email.trim(), code: code.trim() } });
+      if (result) signedOutLogin(result.email);
+      else setHashError("This verification code is invalid or expired. Use the latest email.");
+    } catch {
+      setHashError("Could not verify this code. Please try again.");
+    } finally {
+      setCode("");
+      setVerifyingToken(false);
+    }
+  }
+
   useEffect(() => {
-    if (!tokenHash) return;
-    let cancelled = false;
-    (async () => {
+    // A query flag alone is never proof of verification. Only Cloud Auth can
+    // confirm a code or link. Do not construct a user session from an email.
+    if (!tokenHash && search.verified !== "1") return;
+    const attempt = tokenHash || "cloud-redirect";
+    if (handledToken.current === attempt) return;
+    handledToken.current = attempt;
+    setVerifyingToken(true);
+    void (async () => {
       try {
-        const { data, error } = await supabase.auth.verifyOtp({
-          type: otpType as "signup" | "recovery" | "email_change" | "magiclink" | "invite",
-          token_hash: tokenHash,
-        });
-        if (cancelled) return;
-        if (error) {
-          setHashError(error.message);
-          setVerifyingToken(false);
-          return;
+        if (tokenHash) {
+          const result = await verify({ data: { tokenHash } });
+          if (result) return signedOutLogin(result.email);
+        } else {
+          const {
+            data: { user },
+          } = await supabase.auth.getUser();
+          if (
+            user?.email_confirmed_at &&
+            user.email &&
+            (!search.email || user.email.toLowerCase() === search.email.toLowerCase())
+          ) {
+            await supabase.auth.signOut({ scope: "local" });
+            return signedOutLogin(user.email);
+          }
         }
-        const confirmedEmail = data.user?.email ?? email;
-        if (confirmedEmail) setEmail(confirmedEmail);
+        setHashError("This link is invalid or expired. Request a new verification email.");
+      } catch {
+        setHashError("Could not verify the link. Please try again.");
+      } finally {
         setVerifyingToken(false);
-        await handleConfirmVerified(confirmedEmail);
-      } catch (err) {
-        if (!cancelled) {
-          setHashError(err instanceof Error ? err.message : "Verification failed.");
-          setVerifyingToken(false);
-        }
       }
     })();
-    return () => {
-      cancelled = true;
-    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tokenHash, otpType]);
-
-  // Detect email link confirmation via search query, hash fragment, or session
-  useEffect(() => {
-    // Check URL hash for Supabase auth redirect errors
-    if (typeof window !== "undefined" && window.location.hash) {
-      try {
-        const hashParams = new URLSearchParams(window.location.hash.substring(1));
-        const errDesc = hashParams.get("error_description");
-        if (errDesc) {
-          setHashError(decodeURIComponent(errDesc.replace(/\+/g, " ")));
-        }
-      } catch {
-        /* ignore */
-      }
-    }
-
-    // 1. Check if Supabase session is established from link click
-    supabase.auth.getUser().then(({ data }) => {
-      if (data?.user?.email) {
-        if (!email) setEmail(data.user.email);
-        if (data.user.email_confirmed_at && !autoRedirecting) {
-          setAutoRedirecting(true);
-          void handleConfirmVerified(data.user.email);
-        }
-      }
-    });
-
-    // 2. Check search param ?verified=1
-    if (justVerified && !autoRedirecting) {
-      setAutoRedirecting(true);
-      void handleConfirmVerified();
-    }
-
-    // 3. Listen for auth state change (e.g. token hash parsed)
-    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if ((event === "SIGNED_IN" || event === "USER_UPDATED") && session?.user?.email) {
-        if (!autoRedirecting) {
-          setAutoRedirecting(true);
-          void handleConfirmVerified(session.user.email);
-        }
-      }
-    });
-    return () => sub.subscription.unsubscribe();
-  }, [justVerified, autoRedirecting]);
+  }, [tokenHash, search.verified, search.email]);
 
   // Check Cloud Auth status for the current email (confirm state, typo check)
   useEffect(() => {
@@ -236,7 +156,7 @@ function VerifyEmailPage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [email]);
+  }, [email, checkStatus]);
 
   const handleResend = async () => {
     const targetEmail = email.trim().toLowerCase();
@@ -256,10 +176,14 @@ function VerifyEmailPage() {
         throw new Error(result.error || "Failed to resend verification email.");
       }
 
+      if (result.alreadyVerified) {
+        signedOutLogin(targetEmail);
+        return;
+      }
       toast.success(
         t("auth.verificationResent") || "A new verification link has been sent to your email!",
       );
-      setDeliveryReady(true);
+      setCode("");
       // Cloud throttles repeat sends per address; hold the button briefly.
       setCooldown(60);
       // Refresh status after resending
@@ -324,25 +248,15 @@ function VerifyEmailPage() {
           </CardHeader>
 
           <CardContent className="space-y-4">
-            {deliveryReady === false && (
-              <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
-                <p className="font-bold">Activation emails cannot be delivered yet</p>
-                <p className="mt-1 leading-relaxed">
-                  This system has no email provider configured, so the verification link will not
-                  arrive in your inbox. Ask the programme administrator to activate your account, or
-                  to configure email delivery.
-                </p>
-              </div>
-            )}
             {hashError && (
               <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-red-700 dark:text-red-300">
                   <AlertTriangle className="h-4 w-4 shrink-0" />
-                  <span>Verification Link Notice</span>
+                  <span>Verification notice</span>
                 </div>
                 <p className="text-red-600 dark:text-red-400 leading-relaxed">{hashError}</p>
                 <p className="text-[11px] text-muted-foreground pt-1">
-                  Click "Resend Verification Link" below to receive a fresh link.
+                  Use the resend button below to request a fresh email.
                 </p>
               </div>
             )}
@@ -354,24 +268,8 @@ function VerifyEmailPage() {
                   Verifying your email address…
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Please wait while we confirm your verification link.
+                  Please wait while we check the verification details.
                 </p>
-              </div>
-            ) : justVerified ? (
-              <div className="space-y-4">
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-center">
-                  <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-                    {t("auth.emailVerifiedSuccess") ||
-                      "Email verified successfully! You can now sign in."}
-                  </p>
-                </div>
-                <Button
-                  onClick={() => void handleConfirmVerified()}
-                  className="w-full font-bold gap-2 py-5 text-sm"
-                >
-                  {t("auth.verifyAndProceed") || "I've Verified My Email — Sign In"}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
               </div>
             ) : (
               <div className="space-y-4">
@@ -388,6 +286,30 @@ function VerifyEmailPage() {
                     required
                   />
                 </div>
+
+                {!emailStatus?.emailConfirmed && (
+                  <form onSubmit={submitCode} className="space-y-2">
+                    <Label htmlFor="activation-code">{t("auth.activationCode")}</Label>
+                    <Input
+                      id="activation-code"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="one-time-code"
+                      required
+                      pattern="[0-9]{6,10}"
+                      maxLength={10}
+                      value={code}
+                      onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
+                    />
+                    <Button
+                      type="submit"
+                      disabled={!email.trim() || code.length < 6 || resending}
+                      className="w-full"
+                    >
+                      {t("auth.verifyActivation")}
+                    </Button>
+                  </form>
+                )}
 
                 {emailStatus?.typoWarning && (
                   <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 space-y-1.5 text-xs">
@@ -433,14 +355,10 @@ function VerifyEmailPage() {
                   <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3 space-y-1 text-xs text-blue-900 dark:text-blue-200">
                     <div className="flex items-center gap-1.5 font-bold">
                       <Clock className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
-                      <span>Awaiting Confirmation Click</span>
+                      <span>Awaiting email verification</span>
                     </div>
                     <p className="text-[11px] leading-relaxed opacity-90">
-                      Verification link was sent
-                      {emailStatus.confirmationSentAt
-                        ? ` on ${new Date(emailStatus.confirmationSentAt).toLocaleTimeString()}`
-                        : ""}
-                      . Please check your inbox and spam folder.
+                      Use the latest verification email. Check your inbox and spam folder.
                     </p>
                   </div>
                 )}

@@ -1,20 +1,6 @@
-/**
- * Server-only helpers for applicant account creation and email verification
- * delivery.
- *
- * Delivery strategy (first that works wins):
- *   1. A real email provider (EMAIL_API_KEY) — the activation link is generated
- *      with Cloud's Admin API and emailed by us, so it always reaches the
- *      applicant's inbox and always points at our own domain.
- *   2. Cloud's built-in auth mailer — used only as a fallback, because it
- *      accepts the request but does not deliver to arbitrary external inboxes.
- *
- * The caller always learns which channel actually sent the message, so the UI
- * never claims success when nothing was delivered.
- */
-
-import { getRequest } from "@tanstack/react-start/server";
-import { getEmailStatus, sendEmail, buildVerificationEmail } from "./email.server";
+/** Server-only applicant registration and verification. */
+import { createClient } from "@supabase/supabase-js";
+import { getEmailStatus, sendEmail, buildVerificationEmail } from "./email.server.ts";
 
 export type DeliveryChannel = "provider" | "cloud" | "none";
 
@@ -42,16 +28,35 @@ export interface CreateAccountResult {
   delivery: DeliveryResult;
 }
 
-/** Resolves the public origin of the current request, with a safe fallback. */
+/** Never derive activation links from an incoming Host header. */
 export function resolveOrigin(): string {
-  try {
-    const request = getRequest();
-    const url = new URL(request.url);
-    if (url.origin && url.origin !== "null") return url.origin;
-  } catch {
-    /* not in a request context */
+  const url = new URL(process.env["APP_URL"]?.trim() || "https://tier5.fsvlc.org");
+  if (url.protocol !== "https:" || url.username || url.password) {
+    throw new Error("Configure a trusted HTTPS application URL.");
   }
-  return process.env["APP_URL"] || "https://tier5.fsvlc.org";
+  return url.origin;
+}
+
+/** A successful verification may mint a session. Keep it off the browser and
+ * out of the shared admin client. The applicant then signs in with a password.
+ */
+export async function verifyActivation(
+  input: { email: string; code: string } | { tokenHash: string },
+): Promise<{ email: string } | null> {
+  const url = process.env["SUPABASE_URL"];
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  if (!url || !key) throw new Error("Cloud Auth is unavailable.");
+  const client = createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  const { data, error } = await client.auth.verifyOtp(
+    "code" in input
+      ? { email: input.email, token: input.code, type: "email" }
+      : { token_hash: input.tokenHash, type: "email" },
+  );
+  if (data.session) await client.auth.signOut({ scope: "local" });
+  if (error || !data.user?.email_confirmed_at || !data.user.email) return null;
+  return { email: data.user.email };
 }
 
 async function adminClient() {
@@ -88,7 +93,7 @@ function normaliseCloudError(message: string): DeliveryResult {
  * Builds an activation link on our own domain using Cloud's Admin API.
  * Returns null when Cloud cannot mint a token for this address.
  */
-async function generateActivationLink(email: string, origin: string): Promise<string | null> {
+async function generateActivationLink(email: string, origin: string) {
   try {
     const supabaseAdmin = await adminClient();
     const redirectTo = `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`;
@@ -102,7 +107,10 @@ async function generateActivationLink(email: string, origin: string): Promise<st
     if (error) return null;
     const tokenHash = data?.properties?.hashed_token;
     if (!tokenHash) return null;
-    return `${origin}/verify-email?token_hash=${encodeURIComponent(tokenHash)}&type=magiclink&email=${encodeURIComponent(email)}`;
+    return {
+      link: `${origin}/verify-email?token_hash=${encodeURIComponent(tokenHash)}&type=magiclink`,
+      code: data.properties.email_otp,
+    };
   } catch {
     return null;
   }
@@ -138,41 +146,49 @@ async function deliverActivation(
 ): Promise<DeliveryResult> {
   const emailStatus = await getEmailStatus();
 
-  if (emailStatus.configured) {
-    const link = await generateActivationLink(email, origin);
-    if (link) {
-      const { subject, html } = buildVerificationEmail(applicantName, link);
-      const sent = await sendEmail({ to: email, subject, html });
-      if (sent.ok) return { ok: true, channel: "provider" };
-      // Provider rejected the message — fall back to Cloud so the applicant
-      // still has a chance of receiving a link.
-      const fallback = await cloudResend(
-        email,
-        `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`,
-      );
-      if (fallback.ok) return fallback;
+  if (!emailStatus.configured) {
+    if (emailStatus.keyPresent || process.env["EMAIL_PROVIDER"]?.trim()) {
       return {
         ok: false,
         channel: "none",
-        error: `The email provider rejected the message: ${sent.error ?? "unknown error"}.`,
+        error: "Email delivery needs administrator attention. Please try again later.",
       };
     }
+    return cloudResend(
+      email,
+      `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`,
+    );
   }
 
-  const cloud = await cloudResend(
-    email,
-    `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`,
-  );
-  if (cloud.ok) return cloud;
-  if (!emailStatus.configured) {
+  const activation = await generateActivationLink(email, origin);
+  if (!activation)
     return {
       ok: false,
       channel: "none",
-      error:
-        "Activation emails are not being delivered because no email provider is configured. Please contact the programme administrator.",
+      error: "Could not create a verification request. Please try again later.",
     };
-  }
-  return cloud;
+  const message = buildVerificationEmail(applicantName, activation.link, activation.code);
+  const sent = await sendEmail({ to: email, ...message });
+  if (sent.ok) return { ok: true, channel: "provider" };
+  // A second delivery attempt could invalidate the first link or mask a rejected send.
+  return {
+    ok: false,
+    channel: "none",
+    error:
+      "Could not send the verification email. Please retry or contact the programme administrator.",
+  };
+}
+
+function recentRequest(sentAt?: string | null): DeliveryResult | null {
+  if (!sentAt) return null;
+  const wait = Math.ceil((Date.parse(sentAt) + 60_000 - Date.now()) / 1000);
+  if (!(wait > 0)) return null;
+  return {
+    ok: false,
+    channel: "none",
+    retryAfterSeconds: wait,
+    error: `Please wait ${wait} seconds before requesting another verification email.`,
+  };
 }
 
 /**
@@ -201,7 +217,7 @@ export async function sendVerificationFor(
   }
 
   const name = (user.user_metadata?.["name"] as string | undefined) ?? "Applicant";
-  return deliverActivation(email, origin, name);
+  return recentRequest(user.confirmation_sent_at) ?? deliverActivation(email, origin, name);
 }
 
 /**
@@ -229,7 +245,9 @@ export async function createUnverifiedAccount(
     // Never allow an anonymous request to change another applicant's password.
     // An existing account can only receive another verification email.
     const existingName = (existing.user_metadata?.["name"] as string | undefined) ?? "Applicant";
-    const delivery = await deliverActivation(email, origin, existingName);
+    const delivery =
+      recentRequest(existing.confirmation_sent_at) ??
+      (await deliverActivation(email, origin, existingName));
     return { created: false, alreadyVerified: false, delivery };
   }
 

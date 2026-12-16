@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { authenticate, requestPasswordReset, getAppUserByEmail } from "./store.functions";
+import { authenticate, requestPasswordReset, getCurrentAppUser } from "./store.functions";
 import { supabase } from "@/integrations/supabase/client";
 import type { Role } from "./types";
 
@@ -28,7 +28,6 @@ interface AuthContextValue {
   }) => Promise<void>;
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
-  updateUserSession: (u: SessionUser) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -44,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const authFn = useServerFn(authenticate);
   const reset = useServerFn(requestPasswordReset);
-  const getAppUser = useServerFn(getAppUserByEmail);
+  const getAppUser = useServerFn(getCurrentAppUser);
 
   // On initial load, restore a Cloud Auth session if one exists.
   useEffect(() => {
@@ -72,35 +71,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         // Check for existing Cloud Auth session
         const { data } = await supabase.auth.getUser();
-        if (data.user && !cancelled) {
-          const isEmailConfirmed = !!data.user.email_confirmed_at;
-          // Restore app-level user metadata from the server store
-          try {
-            const appUser = await getAppUser({ data: { email: data.user.email ?? "" } });
-            if (!cancelled && appUser) {
-              const resolved: SessionUser = {
-                ...appUser,
-                emailVerified: isEmailConfirmed,
-              };
-              setUser(resolved);
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(resolved));
-            }
-          } catch {
-            // Cloud session exists but no app-level user — use fallback
-            if (!cancelled) {
-              const meta = data.user.user_metadata ?? {};
-              const fallback: SessionUser = {
-                id: data.user.id,
-                name: (meta["name"] as string) ?? data.user.email ?? "User",
-                email: data.user.email ?? "",
-                role: "Applicant",
-                country: (meta["country"] as string) ?? "Global",
-                organization: meta["organization"] as string | undefined,
-                emailVerified: isEmailConfirmed,
-              };
-              setUser(fallback);
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
-            }
+        if (data.user?.email_confirmed_at && !cancelled) {
+          const resolved = await getAppUser();
+          if (!cancelled) {
+            setUser(resolved);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(resolved));
           }
         } else {
           // No Cloud session — clear any stale localStorage ghost so the user
@@ -123,7 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [getAppUser]);
 
   // Listen for Cloud Auth session changes.
   // CRITICAL: When a user clicks the email verification link, Cloud Auth
@@ -245,27 +220,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error("EMAIL_NOT_VERIFIED");
     }
 
-    // 3. Get or create the app-level user record (role, country, org)
-    const meta2 = authData.user.user_metadata ?? {};
+    // The server checks the authenticated account and resolves its profile.
     let appUser: SessionUser;
     try {
-      appUser = await authFn({ data: { email: authData.user.email ?? email } });
-      appUser = {
-        ...appUser,
-        emailVerified: true,
-      };
+      appUser = await authFn();
     } catch {
-      // If the app store doesn't have this user, create a fallback Applicant
-      appUser = {
-        id: authData.user.id,
-        name: (meta2["name"] as string) ?? authData.user.email ?? "User",
-        email: authData.user.email ?? email,
-        role: "Applicant",
-        country: (meta2["country"] as string) ?? "Global",
-        organization: meta2["organization"] as string | undefined,
-        emailVerified: true,
-        avatarColor: "#0f1b3d",
-      };
+      await supabase.auth.signOut({ scope: "local" });
+      throw new Error(
+        "Could not load your account. Please try again or contact the programme administrator.",
+      );
     }
 
     setUser(appUser);
@@ -339,15 +302,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await reset({ data: { email } });
   };
 
-  const updateUserSession = (updated: SessionUser) => {
-    setUser(updated);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-  };
-
   return (
-    <AuthContext.Provider
-      value={{ user, loading, signIn, signUp, signOut, resetPassword, updateUserSession }}
-    >
+    <AuthContext.Provider value={{ user, loading, signIn, signUp, signOut, resetPassword }}>
       {children}
     </AuthContext.Provider>
   );

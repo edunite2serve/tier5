@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useAuth } from "@/lib/auth";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -89,7 +90,7 @@ export function EmailSettingsCard() {
 
   const prefs: NotificationSettings = appData?.settings?.notifications ?? DEFAULT_PREFS;
 
-  const [testTo, setTestTo] = useState("");
+  const { user } = useAuth();
   const [sendingTest, setSendingTest] = useState(false);
   const [resendTo, setResendTo] = useState("");
   const [resending, setResending] = useState(false);
@@ -99,15 +100,15 @@ export function EmailSettingsCard() {
   const activePrefs = draft ?? prefs;
 
   const handleTest = async () => {
-    const to = testTo.trim();
+    const to = user?.email ?? "";
     if (!to.includes("@")) {
       toast.error("Enter a valid email address to receive the test message.");
       return;
     }
     setSendingTest(true);
     try {
-      await sendTestFn({ data: { to } });
-      toast.success(`Test email sent to ${to}. Check the inbox and spam folder.`);
+      await sendTestFn();
+      toast.success(`Test email accepted for delivery to ${to}. Check the inbox and spam folder.`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "The test email could not be sent.", {
         duration: 10000,
@@ -214,12 +215,12 @@ export function EmailSettingsCard() {
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant={status?.configured ? "default" : "secondary"}>
             {status?.configured
-              ? t("settings.emailProviderActive") || "Provider key verified"
+              ? t("settings.emailProviderActive") || "Provider configured"
               : t("settings.emailCloudActive") || "Managed delivery active"}
           </Badge>
           {status?.keyPresent && !status?.configured && (
             <Badge variant="outline" className="border-amber-500/50 text-amber-700">
-              {t("settings.emailKeyRejected") || "Provider key rejected"}
+              {t("settings.emailKeyRejected") || "Check provider configuration"}
             </Badge>
           )}
           <Button
@@ -257,12 +258,16 @@ export function EmailSettingsCard() {
           <div className="flex flex-col sm:flex-row gap-2">
             <Input
               type="email"
-              value={testTo}
-              onChange={(e) => setTestTo(e.target.value)}
+              value={user?.email ?? ""}
+              readOnly
               placeholder="name@organisation.org"
               aria-label="Test email recipient"
             />
-            <Button onClick={() => void handleTest()} disabled={sendingTest} className="gap-2">
+            <Button
+              onClick={() => void handleTest()}
+              disabled={sendingTest || !status?.configured || !user?.email}
+              className="gap-2"
+            >
               {sendingTest ? (
                 <RefreshCw className="h-4 w-4 animate-spin" />
               ) : (

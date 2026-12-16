@@ -1,3 +1,4 @@
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import type {
@@ -34,7 +35,7 @@ import {
 
 // In-memory store (single module instance for the server runtime).
 // This is a demo backing store; real persistence comes with Cloud.
-let store: AppData = createSeedData();
+const store: AppData = createSeedData();
 
 function log(user: string, action: string) {
   store.auditLogs.unshift({
@@ -55,50 +56,59 @@ function notify(n: Omit<Notification, "id" | "at" | "read">) {
   });
 }
 
-// Returns app-level user metadata (role, country, organization) by email.
-// Password validation is handled by Cloud Auth (signInWithPassword) on the
-// client — this server fn only looks up the in-app user record for session
-// hydration. It never validates or stores passwords.
-export const authenticate = createServerFn({ method: "POST" })
-  .validator((d) => z.object({ email: z.string().email() }).parse(d))
-  .handler(async ({ data }) => {
-    const user = store.users.find((u) => u.email.toLowerCase() === data.email.toLowerCase());
-    if (!user || !user.active) {
-      throw new Error("Account not found or inactive.");
-    }
+// Resolve only the verified Cloud account attached to this request. A public
+// registration retry cannot change the name, organisation or role of an account.
+async function currentProfile(userId: string, signedIn: boolean) {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const {
+    data: { user: account },
+    error,
+  } = await supabaseAdmin.auth.admin.getUserById(userId);
+  if (error || !account?.email || !account.email_confirmed_at) {
+    throw new Error("Please sign in with a verified email address.");
+  }
+  const email = account.email.toLowerCase();
+  let user = store.users.find((u) => u.email.toLowerCase() === email);
+  if (!user) {
+    const meta = account.user_metadata;
+    user = {
+      id: account.id,
+      name: typeof meta?.["name"] === "string" ? meta["name"] : email,
+      email,
+      role: "Applicant",
+      country: typeof meta?.["country"] === "string" ? meta["country"] : "Global",
+      organization: typeof meta?.["organization"] === "string" ? meta["organization"] : undefined,
+      active: true,
+      emailVerified: true,
+      createdAt: account.created_at,
+    };
+    store.users.push(user);
+  }
+  if (!user.active) throw new Error("Account is inactive.");
+  user.emailVerified = true;
+  if (signedIn) {
     user.lastLogin = new Date().toISOString();
     log(user.name, "Signed in");
-    return {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      country: user.country,
-      organization: user.organization,
-      emailVerified: user.emailVerified ?? true,
-      avatarColor: user.avatarColor,
-    };
-  });
+  }
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    country: user.country,
+    organization: user.organization,
+    emailVerified: true,
+    avatarColor: user.avatarColor,
+  };
+}
 
-// Look up an app-level user by email (for session restoration from Cloud Auth).
-export const getAppUserByEmail = createServerFn({ method: "GET" })
-  .validator((d) => z.object({ email: z.string().email() }).parse(d))
-  .handler(async ({ data }) => {
-    const user = store.users.find((u) => u.email.toLowerCase() === data.email.toLowerCase());
-    if (!user) {
-      throw new Error("App user not found.");
-    }
-    return {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      country: user.country,
-      organization: user.organization,
-      emailVerified: user.emailVerified ?? true,
-      avatarColor: user.avatarColor,
-    };
-  });
+export const authenticate = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => currentProfile(context.userId, true));
+
+export const getCurrentAppUser = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => currentProfile(context.userId, false));
 
 export const requestPasswordReset = createServerFn({ method: "POST" })
   .validator((d) => z.object({ email: z.string().email() }).parse(d))
@@ -117,107 +127,6 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
       }
     }
     return { ok: true };
-  });
-
-// Creates (or refreshes) the app-level user record. Idempotent so a retry
-// after a failed Cloud signUp does not block re-registration. The Cloud Auth
-// account (email + password + verification email) is created by the browser
-// client via supabase.auth.signUp, which sends the confirmation email.
-export const registerApplicant = createServerFn({ method: "POST" })
-  .validator((d: { name: string; email: string; country: string; organization: string }) => d)
-  .handler(async ({ data }) => {
-    const emailNorm = data.email.trim().toLowerCase();
-    const existing = store.users.find((u) => u.email.toLowerCase() === emailNorm);
-    if (existing) {
-      // Refresh metadata for an existing applicant record (idempotent retry).
-      existing.name = data.name.trim() || existing.name;
-      existing.country = data.country || existing.country;
-      existing.organization = data.organization?.trim() || existing.organization;
-      existing.active = true;
-      return {
-        id: existing.id,
-        name: existing.name,
-        email: existing.email,
-        role: existing.role,
-        country: existing.country,
-        organization: existing.organization,
-        emailVerified: existing.emailVerified ?? false,
-      };
-    }
-    const newUser: User = {
-      id: `usr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-      name: data.name.trim(),
-      email: emailNorm,
-      role: "Applicant",
-      country: data.country || "Global",
-      organization: data.organization?.trim(),
-      active: true,
-      emailVerified: false,
-      createdAt: new Date().toISOString(),
-    };
-    store.users.push(newUser);
-    log(newUser.name, `Applicant account registered (${emailNorm})`);
-    return {
-      id: newUser.id,
-      name: newUser.name,
-      email: newUser.email,
-      role: newUser.role,
-      country: newUser.country,
-      organization: newUser.organization,
-      emailVerified: false,
-    };
-  });
-
-// Records email verification for the app-level user. It only succeeds when Cloud
-// Auth reports the address as confirmed, meaning the applicant clicked the link
-// in their verification email. It never confirms an address on its own.
-export const markEmailVerified = createServerFn({ method: "POST" })
-  .validator((d: { email: string }) => d)
-  .handler(async ({ data }) => {
-    const emailNorm = data.email.trim().toLowerCase();
-
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: list, error: listErr } = await supabaseAdmin.auth.admin.listUsers({
-      page: 1,
-      perPage: 1000,
-    });
-    if (listErr) {
-      throw new Error("Verification could not be checked. Please try again.");
-    }
-    const found = list?.users?.find((u) => u.email?.toLowerCase() === emailNorm);
-    if (!found || !found.email_confirmed_at) {
-      throw new Error(
-        "This email address has not been verified yet. Open the verification link sent to your inbox.",
-      );
-    }
-
-    let user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
-    if (!user) {
-      user = {
-        id: `usr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        name: emailNorm.split("@")[0] || "Applicant",
-        email: emailNorm,
-        role: "Applicant",
-        country: "Global",
-        active: true,
-        emailVerified: true,
-        createdAt: new Date().toISOString(),
-      };
-      store.users.push(user);
-    } else {
-      user.emailVerified = true;
-    }
-
-    log(user.name, `Email verified (${emailNorm})`);
-    return {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-      country: user.country,
-      organization: user.organization,
-      emailVerified: true,
-    };
   });
 
 // ---------- Data reads ----------
