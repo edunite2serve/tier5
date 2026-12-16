@@ -1,3 +1,4 @@
+import { ProposalAcknowledgement } from "./proposal-acknowledgement";
 import React from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -53,10 +54,15 @@ export function StepFunding({
         <CardDescription>{t("wizard.s3.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-5">
+        <ProposalAcknowledgement step={3} form={form} setForm={setForm} />
         {/* Currency selection */}
         <div>
-          <label className="text-xs font-bold">{t("wizard.s3.currency")} *</label>
+          <label htmlFor="currency" className="text-xs font-bold">
+            {t("wizard.s3.currency")} *
+          </label>
           <Input
+            id="currency"
+            required
             value={form.currency}
             onChange={(e) => setForm((p) => ({ ...p, currency: e.target.value }))}
           />
@@ -64,10 +70,14 @@ export function StepFunding({
 
         {/* Annual Programme Budget — single one-year value */}
         <div>
-          <label className="text-xs font-bold">{t("wizard.s3.annualBudget")} *</label>
+          <label htmlFor="annualBudget" className="text-xs font-bold">
+            {t("wizard.s3.annualBudget")} *
+          </label>
           <Input
+            id="annualBudget"
             type="number"
-            min={1}
+            step="any"
+            min={0}
             required
             placeholder={t("wizard.s3.annualBudgetPh") || "e.g. 50000"}
             value={form.annualBudget === 0 ? "" : form.annualBudget}
@@ -88,17 +98,22 @@ export function StepFunding({
 
         {/* Budget Implementation Plan — mandatory document upload */}
         <div className="space-y-2">
-          <label className="text-xs font-bold">{t("wizard.s3.budgetPlan")} *</label>
+          <label htmlFor="budgetPlan" className="text-xs font-bold">
+            {t("wizard.s3.budgetPlan")} *
+          </label>
 
-          {!form.budgetPlanFileName ? (
-            <div
+          {!form.budgetPlanFileName || !form.budgetPlanFileUrl ? (
+            <button
+              id="budgetPlan"
+              type="button"
+              disabled={uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-border rounded-xl p-6 text-center cursor-pointer hover:border-primary/50 hover:bg-primary/5 transition-colors"
+              className="w-full border-2 border-dashed border-border rounded-xl p-6 text-center cursor-pointer hover:border-primary/50 hover:bg-primary/5 transition-colors"
             >
               <Upload className="h-8 w-8 mx-auto text-muted-foreground mb-2" />
               <p className="text-sm font-medium text-foreground">{t("wizard.budget.dragDrop")}</p>
               <p className="text-[11px] text-muted-foreground mt-1">{t("wizard.budget.formats")}</p>
-            </div>
+            </button>
           ) : (
             <div className="border border-primary/30 rounded-xl p-4 flex items-center justify-between gap-3 bg-primary/5">
               <div className="flex items-center gap-3 min-w-0">
@@ -139,11 +154,15 @@ export function StepFunding({
           )}
         </div>
 
-        <div className="flex justify-between pt-4">
+        <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:justify-between">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
             <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
-          <Button type="button" onClick={onNext} className="gap-2">
+          <Button
+            type="button"
+            onClick={onNext}
+            className="h-auto min-h-10 gap-2 whitespace-normal py-2"
+          >
             {t("wizard.next")}: {t("wizard.s4.title")} <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
@@ -234,11 +253,18 @@ export function StepLocations({
           </CardTitle>
           <CardDescription>{t("wizard.s4.desc")}</CardDescription>
         </div>
-        <Button type="button" size="sm" onClick={addLocation} className="gap-1.5 font-bold">
+        <Button
+          id="addLocation"
+          type="button"
+          size="sm"
+          onClick={addLocation}
+          className="gap-1.5 font-bold"
+        >
           <Plus className="h-4 w-4" /> {t("wizard.s4.addLocation")}
         </Button>
       </CardHeader>
       <CardContent className="p-6 space-y-6">
+        <ProposalAcknowledgement step={4} form={form} setForm={setForm} />
         {form.locations.map((loc, idx) => (
           <div key={loc.id} className="p-4 rounded-xl border border-border bg-muted/10 space-y-4">
             <div className="flex items-center justify-between">
@@ -281,11 +307,16 @@ export function StepLocations({
 
             <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
               <div>
-                <label className="text-[11px] font-bold text-muted-foreground">
-                  {t("wizard.s4.country")}
+                <label
+                  htmlFor={`country-${idx}`}
+                  className="text-[11px] font-bold text-muted-foreground"
+                >
+                  {t("wizard.s4.country")} *
                 </label>
                 <Input
                   placeholder="e.g. Malawi"
+                  required
+                  id={`country-${idx}`}
                   value={loc.country}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -299,11 +330,16 @@ export function StepLocations({
                 />
               </div>
               <div>
-                <label className="text-[11px] font-bold text-muted-foreground">
-                  {t("wizard.s4.district")}
+                <label
+                  htmlFor={`district-${idx}`}
+                  className="text-[11px] font-bold text-muted-foreground"
+                >
+                  {t("wizard.s4.district")} *
                 </label>
                 <Input
                   placeholder="e.g. Machinga"
+                  required
+                  id={`district-${idx}`}
                   value={loc.district}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -335,11 +371,16 @@ export function StepLocations({
                 />
               </div>
               <div>
-                <label className="text-[11px] font-bold text-muted-foreground">
-                  {t("wizard.s4.community")}
+                <label
+                  htmlFor={`community-${idx}`}
+                  className="text-[11px] font-bold text-muted-foreground"
+                >
+                  {t("wizard.s4.community")} *
                 </label>
                 <Input
                   placeholder="e.g. Mthawira"
+                  required
+                  id={`community-${idx}`}
                   value={loc.community}
                   onChange={(e) => {
                     const val = e.target.value;
@@ -467,11 +508,15 @@ export function StepLocations({
           </div>
         ))}
 
-        <div className="flex justify-between pt-4">
+        <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:justify-between">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
             <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
-          <Button type="button" onClick={onNext} className="gap-2">
+          <Button
+            type="button"
+            onClick={onNext}
+            className="h-auto min-h-10 gap-2 whitespace-normal py-2"
+          >
             {t("wizard.next")}: {t("wizard.s5.title")} <ArrowRight className="h-4 w-4" />
           </Button>
         </div>

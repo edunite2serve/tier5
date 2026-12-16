@@ -1,37 +1,31 @@
+import { ProposalAcknowledgement } from "./proposal-acknowledgement";
 import React from "react";
 import { Link } from "@tanstack/react-router";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import {
-  Target,
-  CheckCircle2,
-  FileText,
-  Download,
-  Save,
-  ArrowLeft,
-  ArrowRight,
-} from "lucide-react";
+import { Target, CheckCircle2, FileText, Download, ArrowLeft, ArrowRight } from "lucide-react";
 import { exportProposalToPdf, exportProposalToWord } from "@/lib/export-document";
-import { buildProposalFromState, type ProposalFormState } from "@/lib/proposal-form-helpers";
+import {
+  CHAR_LIMITS,
+  buildProposalFromState,
+  type ProposalFormState,
+} from "@/lib/proposal-form-helpers";
 import type { Proposal } from "@/lib/types";
 import { useTranslation } from "@/lib/i18n-provider";
 
 export function StepTargets({
   form,
   setForm,
-  saving,
   onPrev,
   onNext,
 }: {
   form: ProposalFormState;
   setForm: React.Dispatch<React.SetStateAction<ProposalFormState>>;
-  saving: boolean;
   onPrev: () => void;
-  onNext?: () => void;
+  onNext: () => void;
 }) {
   const { t } = useTranslation();
-  // onNext used by parent wizard to advance to the next step
 
   return (
     <Card className="card-elevated">
@@ -42,32 +36,46 @@ export function StepTargets({
         <CardDescription>{t("wizard.s5.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-4">
+        <ProposalAcknowledgement step={5} form={form} setForm={setForm} />
         <div>
-          <label className="text-xs font-bold">{t("wizard.s5.objective")}</label>
+          <label htmlFor="generalObjective" className="text-xs font-bold">
+            {t("wizard.s5.objective")} *
+          </label>
           <Textarea
             rows={3}
             placeholder="State the overall high-level programme purpose..."
+            required
+            id="generalObjective"
+            maxLength={CHAR_LIMITS.shortDescription}
             value={form.generalObjective}
             onChange={(e) => setForm((p) => ({ ...p, generalObjective: e.target.value }))}
           />
         </div>
         <div>
-          <label className="text-xs font-bold">{t("wizard.s5.population")}</label>
+          <label htmlFor="targetPopulation" className="text-xs font-bold">
+            {t("wizard.s5.population")} *
+          </label>
           <Textarea
             rows={3}
             placeholder="Describe beneficiary demographics, smallholder farming families, women and youth..."
+            required
+            id="targetPopulation"
+            maxLength={CHAR_LIMITS.programmeDescription}
             value={form.targetPopulation}
             onChange={(e) => setForm((p) => ({ ...p, targetPopulation: e.target.value }))}
           />
         </div>
 
-        <div className="flex justify-between pt-4">
+        <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:justify-between">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
             <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
-          <Button type="submit" disabled={saving} size="lg" className="gap-2 font-bold px-8">
-            <Save className="h-5 w-5" />
-            {saving ? t("wizard.submitting") : t("wizard.submitProposal")}
+          <Button
+            type="button"
+            onClick={onNext}
+            className="h-auto min-h-10 gap-2 whitespace-normal py-2"
+          >
+            {t("wizard.next")}: {t("wizard.s6a.title")} <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
       </CardContent>
