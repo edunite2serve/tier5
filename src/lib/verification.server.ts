@@ -134,7 +134,7 @@ async function deliverActivation(
   origin: string,
   applicantName: string,
 ): Promise<DeliveryResult> {
-  const emailStatus = getEmailStatus();
+  const emailStatus = await getEmailStatus();
 
   if (emailStatus.configured) {
     const link = await generateActivationLink(email, origin);

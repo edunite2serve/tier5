@@ -62,6 +62,67 @@ function detectProvider(key: string): EmailProvider | null {
   return null;
 }
 
+/**
+ * Probes each supported provider with a harmless read-only call and returns the
+ * one that accepts the key. Used when the key format is not recognisable, so a
+ * valid key from any supported service still works without extra setup.
+ */
+async function probeProvider(key: string): Promise<EmailProvider | null> {
+  const probes: { provider: EmailProvider; url: string; headers: Record<string, string> }[] = [
+    {
+      provider: "resend",
+      url: "https://api.resend.com/domains",
+      headers: { Authorization: `Bearer ${key}` },
+    },
+    {
+      provider: "sendgrid",
+      url: "https://api.sendgrid.com/v3/scopes",
+      headers: { Authorization: `Bearer ${key}` },
+    },
+    {
+      provider: "brevo",
+      url: "https://api.brevo.com/v3/account",
+      headers: { "api-key": key, Accept: "application/json" },
+    },
+    {
+      provider: "mailgun",
+      url: "https://api.mailgun.net/v3/domains",
+      headers: { Authorization: `Basic ${btoa(`api:${key}`)}` },
+    },
+    {
+      provider: "postmark",
+      url: "https://api.postmarkapp.com/server",
+      headers: { "X-Postmark-Server-Token": key, Accept: "application/json" },
+    },
+  ];
+
+  const results = await Promise.all(
+    probes.map(async (p) => {
+      try {
+        const res = await fetch(p.url, { headers: p.headers });
+        return res.ok ? p.provider : null;
+      } catch {
+        return null;
+      }
+    }),
+  );
+  return results.find((r): r is EmailProvider => r !== null) ?? null;
+}
+
+let probeCache: { key: string; provider: EmailProvider | null; at: number } | null = null;
+
+async function resolveProvider(key: string): Promise<EmailProvider | null> {
+  const fromFormat = detectProvider(key);
+  if (fromFormat) return fromFormat;
+  const now = Date.now();
+  if (probeCache && probeCache.key === key && now - probeCache.at < 10 * 60 * 1000) {
+    return probeCache.provider;
+  }
+  const provider = await probeProvider(key);
+  probeCache = { key, provider, at: now };
+  return provider;
+}
+
 /** Splits `"Name <email@x.org>"` into its parts. */
 function parseFrom(from: string): { name: string; email: string } {
   const match = from.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
@@ -72,7 +133,7 @@ function parseFrom(from: string): { name: string; email: string } {
 }
 
 /** Reports whether outbound email is configured. Never exposes the key. */
-export function getEmailStatus(): EmailStatus {
+export async function getEmailStatus(): Promise<EmailStatus> {
   const key = apiKey();
   const from = fromAddress();
   if (!key) {
@@ -84,14 +145,14 @@ export function getEmailStatus(): EmailStatus {
         "No email provider key is configured, so activation links cannot be delivered to applicant inboxes.",
     };
   }
-  const provider = detectProvider(key);
+  const provider = await resolveProvider(key);
   if (!provider) {
     return {
       configured: false,
       provider: null,
       from,
       reason:
-        "The email provider key was not recognised. Set EMAIL_PROVIDER to resend, sendgrid, brevo, mailgun or postmark.",
+        "The email provider key was rejected by every supported service. Check the key, or set EMAIL_PROVIDER to resend, sendgrid, brevo, mailgun or postmark.",
     };
   }
   return { configured: true, provider, from };
@@ -118,7 +179,7 @@ async function readError(res: Response): Promise<string> {
  * Returns a typed result instead of throwing so callers can fall back.
  */
 export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult> {
-  const status = getEmailStatus();
+  const status = await getEmailStatus();
   if (!status.configured || !status.provider) {
     return { ok: false, error: status.reason ?? "Email delivery is not configured." };
   }

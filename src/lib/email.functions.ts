@@ -4,7 +4,7 @@ import { getEmailStatus, sendEmail, buildTestEmail, type EmailStatus } from "./e
 
 /** Reports whether outbound email delivery is configured (never exposes the key). */
 export const getEmailConfig = createServerFn({ method: "GET" }).handler(
-  async (): Promise<EmailStatus> => getEmailStatus(),
+  async (): Promise<EmailStatus> => await getEmailStatus(),
 );
 
 /** Sends a delivery test to the given address. */
