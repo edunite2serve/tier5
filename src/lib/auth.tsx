@@ -276,7 +276,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const meta2 = authUser.user_metadata ?? {};
     let appUser: SessionUser;
     try {
-      appUser = await authFn({ data: { email: authData.user.email ?? email } });
+      appUser = await authFn({ data: { email: authUser.email ?? email } });
       appUser = {
         ...appUser,
         emailVerified: true,
@@ -284,9 +284,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       // If the app store doesn't have this user, create a fallback Applicant
       appUser = {
-        id: authData.user.id,
-        name: (meta2["name"] as string) ?? authData.user.email ?? "User",
-        email: authData.user.email ?? email,
+        id: authUser.id,
+        name: (meta2["name"] as string) ?? authUser.email ?? "User",
+        email: authUser.email ?? email,
         role: "Applicant",
         country: (meta2["country"] as string) ?? "Global",
         organization: meta2["organization"] as string | undefined,

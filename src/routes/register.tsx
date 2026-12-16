@@ -381,16 +381,6 @@ function RegisterPage() {
           </CardHeader>
 
           <CardContent>
-            {emailDeliveryReady === false && (
-              <div className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
-                <p className="font-bold">Activation emails are not being delivered</p>
-                <p className="mt-1 leading-relaxed">
-                  No email provider is configured on this system, so the verification link cannot
-                  reach your inbox. Your account will still be created — contact the programme
-                  administrator to have it activated.
-                </p>
-              </div>
-            )}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="fullName" className="text-xs font-semibold text-foreground">
