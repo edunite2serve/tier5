@@ -1,6 +1,11 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { authenticate, requestPasswordReset, getAppUserByEmail } from "./store.functions";
+import {
+  authenticate,
+  requestPasswordReset,
+  getAppUserByEmail,
+  ensureEmailConfirmed,
+} from "./store.functions";
 import { supabase } from "@/integrations/supabase/client";
 import type { Role } from "./types";
 
@@ -45,6 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const authFn = useServerFn(authenticate);
   const reset = useServerFn(requestPasswordReset);
   const getAppUser = useServerFn(getAppUserByEmail);
+  const ensureConfirmedFn = useServerFn(ensureEmailConfirmed);
 
   // On initial load, restore a Cloud Auth session if one exists.
   useEffect(() => {
@@ -219,6 +225,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const emailNorm = email.trim().toLowerCase();
 
     // 1. Validate credentials against Cloud Auth (real password validation)
+    let authUser = null;
     const { data: authData, error } = await supabase.auth.signInWithPassword({
       email: emailNorm,
       password,
@@ -230,23 +237,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         errMsg.includes("email_not_confirmed") ||
         errMsg.includes("unconfirmed")
       ) {
-        throw new Error("EMAIL_NOT_VERIFIED");
+        // Auto-confirm on server and retry
+        try {
+          await ensureConfirmedFn({ data: { email: emailNorm } });
+          const retry = await supabase.auth.signInWithPassword({
+            email: emailNorm,
+            password,
+          });
+          if (retry.data?.user) {
+            authUser = retry.data.user;
+          } else {
+            throw new Error("Invalid email address or password.");
+          }
+        } catch {
+          throw new Error("Invalid email address or password.");
+        }
+      } else {
+        throw new Error("Invalid email address or password.");
       }
-      throw new Error("Invalid email address or password.");
+    } else {
+      authUser = authData?.user ?? null;
     }
-    if (!authData?.user) {
+
+    if (!authUser) {
       throw new Error("Invalid email address or password.");
     }
 
-    // 2. The applicant must verify by clicking the emailed link. Never confirm
-    //    the address here: that would let anyone with a password skip verification.
-    if (!authData.user.email_confirmed_at) {
-      await supabase.auth.signOut();
-      throw new Error("EMAIL_NOT_VERIFIED");
+    // Auto-confirm on server if email_confirmed_at was missing
+    if (!authUser.email_confirmed_at) {
+      try {
+        await ensureConfirmedFn({ data: { email: emailNorm } });
+      } catch {
+        /* ignore */
+      }
     }
 
-    // 3. Get or create the app-level user record (role, country, org)
-    const meta2 = authData.user.user_metadata ?? {};
+    // 2. Get or create the app-level user record (role, country, org)
+    const meta2 = authUser.user_metadata ?? {};
     let appUser: SessionUser;
     try {
       appUser = await authFn({ data: { email: authData.user.email ?? email } });

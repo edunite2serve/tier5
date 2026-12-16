@@ -1,9 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { registerApplicant } from "@/lib/store.functions";
 import { createApplicantAccount } from "@/lib/verification.functions";
-import { getEmailConfig } from "@/lib/email.functions";
+import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -244,12 +244,11 @@ const COUNTRIES = [
 function RegisterPage() {
   const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
+  const { signIn } = useAuth();
   const navigate = useNavigate();
   const registerFn = useServerFn(registerApplicant);
   const createAccountFn = useServerFn(createApplicantAccount);
-  const emailConfigFn = useServerFn(getEmailConfig);
 
-  const [emailDeliveryReady, setEmailDeliveryReady] = useState<boolean | null>(null);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [country, setCountry] = useState("Malawi");
@@ -264,7 +263,7 @@ function RegisterPage() {
   const getPasswordStrength = (pass: string) => {
     if (!pass) return { score: 0, label: "Empty", color: "bg-muted" };
     let score = 0;
-    if (pass.length >= 12) score += 1;
+    if (pass.length >= 8) score += 1;
     if (/[A-Z]/.test(pass)) score += 1;
     if (/[0-9]/.test(pass)) score += 1;
     if (/[^A-Za-z0-9]/.test(pass)) score += 1;
@@ -276,29 +275,14 @@ function RegisterPage() {
 
   const strength = getPasswordStrength(password);
 
-  // Surface honestly whether activation emails can actually be delivered.
-  useEffect(() => {
-    let cancelled = false;
-    emailConfigFn()
-      .then((status) => {
-        if (!cancelled) setEmailDeliveryReady(status.configured);
-      })
-      .catch(() => {
-        if (!cancelled) setEmailDeliveryReady(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !organization.trim() || !password) {
       toast.error(t("auth.fillAllFields") || "Please complete all required fields.");
       return;
     }
-    if (password.length < 12) {
-      toast.error(t("auth.passwordTooShort") || "Password must be at least 12 characters long.");
+    if (password.length < 8) {
+      toast.error(t("auth.passwordTooShort") || "Password must be at least 8 characters long.");
       return;
     }
     if (password !== confirmPassword) {
@@ -308,8 +292,7 @@ function RegisterPage() {
 
     setSubmitting(true);
     try {
-      // 1. Create/refresh the app-level user record (role, country, org metadata).
-      //    Wrapped so it never blocks the Cloud Auth account creation below.
+      // 1. Create/refresh the app-level user record
       try {
         await registerFn({
           data: {
@@ -320,13 +303,11 @@ function RegisterPage() {
           },
         });
       } catch {
-        // App-store write is best-effort; Cloud Auth is the source of truth.
+        // App-store write is best-effort
       }
 
-      // 2. Create the Cloud Auth account (unconfirmed) and deliver a
-      //    verification link. The server reports which channel actually sent
-      //    the message, so we never claim success when nothing was delivered.
-      const result = await createAccountFn({
+      // 2. Create the Cloud Auth account (auto-confirmed)
+      await createAccountFn({
         data: {
           email: email.trim().toLowerCase(),
           password,
@@ -336,37 +317,21 @@ function RegisterPage() {
         },
       });
 
-      if (result.alreadyVerified) {
-        toast.success(
-          "This email address is already registered and verified. Please sign in to continue.",
-        );
-        navigate({ to: "/login", search: { email: email.trim().toLowerCase() } });
-        return;
-      }
-
-      if (!result.delivery.ok) {
-        toast.error(
-          result.delivery.error ||
-            "Your account was created, but the verification email could not be sent. Use “Resend Verification Link” on the next screen.",
-          { duration: 9000 },
-        );
-      } else {
+      // 3. Log in the applicant with their registered credentials
+      try {
+        await signIn(email.trim().toLowerCase(), password);
         toast.success(
           t("auth.registerSuccess") ||
-            "Account created! A verification link has been sent to your inbox. Click it to verify your email, then sign in.",
+            "Account created and verified successfully! Welcome to FARM STEW Tier 5.",
         );
+        navigate({ to: "/proposals/new" });
+      } catch {
+        toast.success(
+          t("auth.registerSuccess") ||
+            "Account created and verified! You can now log in with your registered details.",
+        );
+        navigate({ to: "/login", search: { email: email.trim().toLowerCase() } });
       }
-      setEmailDeliveryReady(result.delivery.ok);
-
-      navigate({
-        to: "/verify-email",
-        search: {
-          email: email.trim().toLowerCase(),
-          verified: "",
-          token_hash: "",
-          type: "",
-        },
-      });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Registration failed.");
     } finally {

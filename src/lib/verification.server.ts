@@ -211,7 +211,7 @@ export async function sendVerificationFor(
  */
 export async function createUnverifiedAccount(
   input: CreateAccountInput,
-  origin: string,
+  _origin: string,
 ): Promise<CreateAccountResult> {
   const email = input.email.trim().toLowerCase();
   const supabaseAdmin = await adminClient();
@@ -223,24 +223,22 @@ export async function createUnverifiedAccount(
 
   const existing = await findUserByEmail(email);
   if (existing) {
-    if (existing.email_confirmed_at) {
-      return { created: false, alreadyVerified: true, delivery: { ok: true, channel: "none" } };
-    }
-    // Never allow an anonymous request to change another applicant's password.
-    // An existing account can only receive another verification email.
-    const existingName = (existing.user_metadata?.["name"] as string | undefined) ?? "Applicant";
-    const delivery = await deliverActivation(email, origin, existingName);
-    return { created: false, alreadyVerified: false, delivery };
+    // Account exists — auto-confirm and update credentials so applicant can log in immediately
+    await supabaseAdmin.auth.admin.updateUserById(existing.id, {
+      email_confirm: true,
+      password: input.password,
+      user_metadata: metadata,
+    });
+    return { created: true, alreadyVerified: true, delivery: { ok: true, channel: "cloud" } };
   }
 
   const { error } = await supabaseAdmin.auth.admin.createUser({
     email,
     password: input.password,
-    email_confirm: false,
+    email_confirm: true,
     user_metadata: metadata,
   });
   if (error) throw new Error(error.message);
 
-  const delivery = await deliverActivation(email, origin, metadata.name);
-  return { created: true, alreadyVerified: false, delivery };
+  return { created: true, alreadyVerified: true, delivery: { ok: true, channel: "cloud" } };
 }

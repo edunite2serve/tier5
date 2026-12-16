@@ -119,21 +119,19 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-// Creates (or refreshes) the app-level user record. Idempotent so a retry
-// after a failed Cloud signUp does not block re-registration. The Cloud Auth
-// account (email + password + verification email) is created by the browser
-// client via supabase.auth.signUp, which sends the confirmation email.
+// Creates (or refreshes) the app-level user record. Accounts are automatically
+// verified upon registration so applicants can immediately sign in and submit proposals.
 export const registerApplicant = createServerFn({ method: "POST" })
   .validator((d: { name: string; email: string; country: string; organization: string }) => d)
   .handler(async ({ data }) => {
     const emailNorm = data.email.trim().toLowerCase();
     const existing = store.users.find((u) => u.email.toLowerCase() === emailNorm);
     if (existing) {
-      // Refresh metadata for an existing applicant record (idempotent retry).
       existing.name = data.name.trim() || existing.name;
       existing.country = data.country || existing.country;
       existing.organization = data.organization?.trim() || existing.organization;
       existing.active = true;
+      existing.emailVerified = true;
       return {
         id: existing.id,
         name: existing.name,
@@ -141,7 +139,7 @@ export const registerApplicant = createServerFn({ method: "POST" })
         role: existing.role,
         country: existing.country,
         organization: existing.organization,
-        emailVerified: existing.emailVerified ?? false,
+        emailVerified: true,
       };
     }
     const newUser: User = {
@@ -152,7 +150,7 @@ export const registerApplicant = createServerFn({ method: "POST" })
       country: data.country || "Global",
       organization: data.organization?.trim(),
       active: true,
-      emailVerified: false,
+      emailVerified: true,
       createdAt: new Date().toISOString(),
     };
     store.users.push(newUser);
@@ -164,8 +162,30 @@ export const registerApplicant = createServerFn({ method: "POST" })
       role: newUser.role,
       country: newUser.country,
       organization: newUser.organization,
-      emailVerified: false,
+      emailVerified: true,
     };
+  });
+
+// Ensures an account is marked confirmed in Cloud Auth and app store.
+export const ensureEmailConfirmed = createServerFn({ method: "POST" })
+  .validator((d) => z.object({ email: z.string().email() }).parse(d))
+  .handler(async ({ data }) => {
+    const emailNorm = data.email.trim().toLowerCase();
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: list } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 });
+      const found = list?.users?.find((u) => u.email?.toLowerCase() === emailNorm);
+      if (found && !found.email_confirmed_at) {
+        await supabaseAdmin.auth.admin.updateUserById(found.id, { email_confirm: true });
+      }
+    } catch (err) {
+      console.warn("[ensureEmailConfirmed] error:", err);
+    }
+    const user = store.users.find((u) => u.email.toLowerCase() === emailNorm);
+    if (user) {
+      user.emailVerified = true;
+    }
+    return { ok: true };
   });
 
 // Records email verification for the app-level user. It only succeeds when Cloud
