@@ -19,7 +19,7 @@ export const createApplicantAccount = createServerFn({ method: "POST" })
     z
       .object({
         email: emailSchema,
-        password: z.string().min(8).max(200),
+        password: z.string().min(12).max(200),
         name: z.string().trim().min(1).max(150),
         country: z.string().trim().min(1).max(100),
         organization: z.string().trim().min(1).max(200),

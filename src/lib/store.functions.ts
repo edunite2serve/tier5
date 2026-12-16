@@ -66,10 +66,6 @@ export const authenticate = createServerFn({ method: "POST" })
     if (!user || !user.active) {
       throw new Error("Account not found or inactive.");
     }
-    const isSuperadmin = data.email.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase();
-    if (isSuperadmin && user.role !== "Superadmin") {
-      user.role = "Superadmin";
-    }
     user.lastLogin = new Date().toISOString();
     log(user.name, "Signed in");
     return {
@@ -118,49 +114,6 @@ export const requestPasswordReset = createServerFn({ method: "POST" })
         });
       } catch (err) {
         console.error("[password-reset] Cloud SMTP send failed:", err);
-      }
-    }
-    return { ok: true };
-  });
-
-// Ensure the provisioned Superadmin has a Cloud Auth account with the
-// bootstrap password. Called on login attempt for the superadmin email.
-export const ensureSuperadminAccount = createServerFn({ method: "POST" })
-  .validator((d) => z.object({ email: z.string().email() }).parse(d))
-  .handler(async ({ data }) => {
-    if (data.email.toLowerCase() !== SUPERADMIN_EMAIL.toLowerCase()) {
-      throw new Error("Not authorized.");
-    }
-    try {
-      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      // Try to create the admin user with the bootstrap password.
-      // If the user already exists, this will error — that's expected.
-      await supabaseAdmin.auth.admin.createUser({
-        email: SUPERADMIN_EMAIL,
-        password: "Mw@1p0p0",
-        email_confirm: true,
-        user_metadata: {
-          name: "Yohane Chepe",
-          role: "Superadmin",
-          country: "Malawi",
-        },
-      });
-    } catch (err) {
-      // User may already exist — update the password instead
-      try {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data: users } = await supabaseAdmin.auth.admin.listUsers();
-        const found = users?.users?.find(
-          (u) => u.email?.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase(),
-        );
-        if (found) {
-          await supabaseAdmin.auth.admin.updateUserById(found.id, {
-            password: "Mw@1p0p0",
-            email_confirm: true,
-          });
-        }
-      } catch {
-        // Best-effort — if Cloud is unreachable, fall back to app store
       }
     }
     return { ok: true };
