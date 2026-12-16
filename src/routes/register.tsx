@@ -264,7 +264,7 @@ function RegisterPage() {
   const getPasswordStrength = (pass: string) => {
     if (!pass) return { score: 0, label: "Empty", color: "bg-muted" };
     let score = 0;
-    if (pass.length >= 8) score += 1;
+    if (pass.length >= 12) score += 1;
     if (/[A-Z]/.test(pass)) score += 1;
     if (/[0-9]/.test(pass)) score += 1;
     if (/[^A-Za-z0-9]/.test(pass)) score += 1;
@@ -297,8 +297,8 @@ function RegisterPage() {
       toast.error(t("auth.fillAllFields") || "Please complete all required fields.");
       return;
     }
-    if (password.length < 8) {
-      toast.error(t("auth.passwordTooShort") || "Password must be at least 8 characters long.");
+    if (password.length < 12) {
+      toast.error(t("auth.passwordTooShort") || "Password must be at least 12 characters long.");
       return;
     }
     if (password !== confirmPassword) {
