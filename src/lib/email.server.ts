@@ -1,22 +1,9 @@
 /**
- * Transactional email delivery — server only.
- *
- * Cloud's built-in auth mailer accepts a send request (it stamps
- * `confirmation_sent_at`) but does not deliver to arbitrary external inboxes,
- * which is why applicants never received their activation links. This module
- * sends the message through a real email provider instead.
- *
- * Configure with secrets (read at call time, never at module scope):
- *   EMAIL_API_KEY   — provider API key (required to enable delivery)
- *   EMAIL_FROM      — e.g. "FARM STEW Tier 5 <noreply@yourdomain.org>"
- *   EMAIL_PROVIDER  — optional: resend | sendgrid | brevo | mailgun | postmark
- *   EMAIL_DOMAIN    — optional: Mailgun sending domain
- *
- * The provider is auto-detected from the key prefix when EMAIL_PROVIDER is not
- * set, so any of the supported services works without extra configuration.
+ * Server-side delivery. A Hostinger Mail API token is scoped to its own HTTPS
+ * API. Never forward an unknown key to other services to guess its issuer.
  */
-
 export type EmailProvider =
+  | "hostinger"
   | "resend"
   | "sendgrid"
   | "brevo"
@@ -51,6 +38,9 @@ export interface SendEmailResult {
 const DEFAULT_FROM = "FARM STEW Tier 5 <noreply@fsvlc.org>";
 
 function apiKey(): string | undefined {
+  const provider = process.env["EMAIL_PROVIDER"]?.trim().toLowerCase();
+  const token = process.env["HOSTINGER_MAIL_API_TOKEN"]?.trim();
+  if (provider === "hostinger" || (!provider && token)) return token;
   const key = process.env["EMAIL_API_KEY"];
   return key && key.trim().length > 0 ? key.trim() : undefined;
 }
@@ -62,7 +52,9 @@ function fromAddress(): string {
 
 function detectProvider(key: string): EmailProvider | null {
   const explicit = (process.env["EMAIL_PROVIDER"] ?? "").toLowerCase().trim();
+  if (!explicit && process.env["HOSTINGER_MAIL_API_TOKEN"]?.trim()) return "hostinger";
   const known: EmailProvider[] = [
+    "hostinger",
     "resend",
     "sendgrid",
     "brevo",
@@ -73,7 +65,8 @@ function detectProvider(key: string): EmailProvider | null {
     "mailersend",
     "smtp2go",
   ];
-  if (known.includes(explicit as EmailProvider)) return explicit as EmailProvider;
+  if (explicit)
+    return known.includes(explicit as EmailProvider) ? (explicit as EmailProvider) : null;
 
   if (key.startsWith("re_")) return "resend";
   if (key.startsWith("SG.")) return "sendgrid";
@@ -81,102 +74,8 @@ function detectProvider(key: string): EmailProvider | null {
   if (key.startsWith("key-")) return "mailgun";
   if (key.startsWith("Zoho-")) return "zeptomail";
   if (key.startsWith("mlsn.")) return "mailersend";
-  if (key.startsWith("api-")) return "smtp2go";
-  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key))
-    return "postmark";
+  // UUIDs, hexadecimal tokens and generic prefixes are ambiguous.
   return null;
-}
-
-interface KeyCheck {
-  provider: EmailProvider | null;
-  error?: string;
-}
-
-let probeCache: { key: string; provider: EmailProvider | null; error?: string; at: number } | null =
-  null;
-
-const PROBE_ORDER: EmailProvider[] = ["resend", "sendgrid", "brevo", "mailgun", "postmark"];
-
-/**
- * One harmless read-only call per provider. Returns the provider's own error
- * message so the admin panel can explain exactly why a key was rejected.
- */
-async function probeOne(
-  provider: EmailProvider,
-  key: string,
-): Promise<{ ok: boolean; error?: string }> {
-  const targets: Record<string, { url: string; headers: Record<string, string> }> = {
-    resend: { url: "https://api.resend.com/domains", headers: { Authorization: `Bearer ${key}` } },
-    sendgrid: {
-      url: "https://api.sendgrid.com/v3/scopes",
-      headers: { Authorization: `Bearer ${key}` },
-    },
-    brevo: {
-      url: "https://api.brevo.com/v3/account",
-      headers: { "api-key": key, Accept: "application/json" },
-    },
-    mailgun: {
-      url: "https://api.mailgun.net/v3/domains",
-      headers: { Authorization: `Basic ${btoa(`api:${key}`)}` },
-    },
-    postmark: {
-      url: "https://api.postmarkapp.com/server",
-      headers: { "X-Postmark-Server-Token": key, Accept: "application/json" },
-    },
-  };
-  const target = targets[provider];
-  if (!target) return { ok: false, error: "Unsupported email provider." };
-  try {
-    const res = await fetch(target.url, { headers: target.headers });
-    if (res.ok) return { ok: true };
-    const text = await res.text().catch(() => "");
-    let msg = text.slice(0, 200);
-    try {
-      const json = JSON.parse(text) as Record<string, unknown>;
-      msg = (json["message"] as string) ?? (json["error"] as string) ?? msg;
-    } catch {
-      /* not JSON */
-    }
-    return { ok: false, error: msg || `HTTP ${res.status}` };
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : "Network error." };
-  }
-}
-
-/**
- * A key is only trusted once a provider has actually accepted it. A recognised
- * prefix is not proof of a working key — an expired or revoked key still starts
- * with `re_`, and treating it as configured made every send fail silently.
- */
-async function validateKey(key: string): Promise<KeyCheck> {
-  const now = Date.now();
-  if (probeCache && probeCache.key === key && now - probeCache.at < 5 * 60 * 1000) {
-    return {
-      provider: probeCache.provider,
-      ...(probeCache.error ? { error: probeCache.error } : {}),
-    };
-  }
-  const hinted = detectProvider(key);
-  const order: EmailProvider[] = hinted ? [hinted] : [];
-  for (const p of PROBE_ORDER) if (!order.includes(p)) order.push(p);
-
-  let hintError: string | undefined;
-  for (const provider of order) {
-    const res = await probeOne(provider, key);
-    if (res.ok) {
-      probeCache = { key, provider, at: now };
-      return { provider };
-    }
-    if (provider === hinted) hintError = res.error;
-  }
-  const error = hintError ?? "The key was rejected by every supported email service.";
-  probeCache = { key, provider: null, error, at: now };
-  return { provider: null, error };
-}
-
-async function resolveProvider(key: string): Promise<EmailProvider | null> {
-  const check = await validateKey(key);
-  return check.provider;
 }
 
 /** Splits `"Name <email@x.org>"` into its parts. */
@@ -188,50 +87,67 @@ function parseFrom(from: string): { name: string; email: string } {
   return { name: "FARM STEW", email: from.trim() };
 }
 
-/** Reports whether outbound email is configured. Never exposes the key. */
+/** Local configuration check only. The provider accepts or rejects an actual send. */
 export async function getEmailStatus(): Promise<EmailStatus> {
   const key = apiKey();
+  const provider = key ? detectProvider(key) : null;
   const from = fromAddress();
-  if (!key) {
-    return {
-      configured: false,
-      provider: null,
-      from,
-      keyPresent: false,
-      reason:
-        "No email provider key is configured. Verification links are delivered by the managed authentication service instead.",
-    };
-  }
-  const check = await validateKey(key);
-  if (!check.provider) {
-    return {
-      configured: false,
-      provider: null,
-      from,
-      keyPresent: true,
-      reason: `The configured email provider key was rejected: ${
-        check.error ?? "unknown error"
-      }. Verification links are delivered by the managed authentication service instead.`,
-    };
-  }
-  return { configured: true, provider: check.provider, from, keyPresent: true };
+  if (provider) return { configured: true, provider, from, keyPresent: true };
+  const explicit = !!process.env["EMAIL_PROVIDER"]?.trim();
+  return {
+    configured: false,
+    provider: null,
+    from,
+    keyPresent: !!key,
+    reason: key
+      ? "Select a supported email provider in server settings."
+      : explicit
+        ? "The selected provider needs its own server credential."
+        : "No external mail service is configured. Cloud Auth will handle verification requests.",
+  };
 }
 
-async function readError(res: Response): Promise<string> {
-  const text = await res.text().catch(() => "");
-  if (!text) return `Email provider returned ${res.status}.`;
-  try {
-    const json = JSON.parse(text) as Record<string, unknown>;
-    const msg =
-      (json["message"] as string | undefined) ??
-      (json["error"] as string | undefined) ??
-      (json["errors"] as { message?: string }[] | undefined)?.[0]?.message ??
-      undefined;
-    if (msg) return msg;
-  } catch {
-    /* not JSON */
+const HOSTINGER_API = "https://api.mail.hostinger.com/api/v1";
+
+function mailRequest(url: string, init: RequestInit): Promise<Response> {
+  return fetch(url, { ...init, redirect: "error", signal: AbortSignal.timeout(10000) });
+}
+
+async function sendHostinger(
+  token: string,
+  from: { email: string; name: string },
+  input: SendEmailInput,
+): Promise<SendEmailResult> {
+  const headers = { Authorization: `Bearer ${token}`, Accept: "application/json" };
+  // Select by exact sender address. Never fall back to the first mailbox on the order.
+  const account = await mailRequest(`${HOSTINGER_API}/me`, { method: "GET", headers });
+  if (!account.ok)
+    return { ok: false, error: `Hostinger mailbox lookup failed (${account.status}).` };
+  const info = (await account.json()) as {
+    data?: { mailboxes?: Array<{ resourceId: string; address: string }> };
+  };
+  const mailbox = info.data?.mailboxes?.find(
+    (box) => box.address?.toLowerCase() === from.email.trim().toLowerCase(),
+  );
+  if (!mailbox?.resourceId || !/^[a-zA-Z0-9_-]+$/.test(mailbox.resourceId)) {
+    return { ok: false, error: "The Hostinger token cannot access the selected sender mailbox." };
   }
-  return text.slice(0, 300);
+  const response = await mailRequest(`${HOSTINGER_API}/mailboxes/${mailbox.resourceId}/send`, {
+    method: "POST",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      to: [input.to],
+      displayName: from.name,
+      subject: input.subject,
+      html: input.html,
+    }),
+  });
+  return response.status === 204
+    ? { ok: true }
+    : {
+        ok: false,
+        error: `Hostinger did not accept the email (${response.status}).`,
+      };
 }
 
 /**
@@ -249,10 +165,11 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
   const from = parseFrom(status.from);
 
   try {
+    if (provider === "hostinger") return await sendHostinger(key, from, input);
     let res: Response;
 
     if (provider === "resend") {
-      res = await fetch("https://api.resend.com/emails", {
+      res = await mailRequest("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -263,7 +180,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
         }),
       });
     } else if (provider === "sendgrid") {
-      res = await fetch("https://api.sendgrid.com/v3/mail/send", {
+      res = await mailRequest("https://api.sendgrid.com/v3/mail/send", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -274,7 +191,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
         }),
       });
     } else if (provider === "brevo") {
-      res = await fetch("https://api.brevo.com/v3/smtp/email", {
+      res = await mailRequest("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: { "api-key": key, "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -292,7 +209,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
       form.set("to", input.to);
       form.set("subject", input.subject);
       form.set("html", input.html);
-      res = await fetch(`https://api.mailgun.net/v3/${domain}/messages`, {
+      res = await mailRequest(`https://api.mailgun.net/v3/${domain}/messages`, {
         method: "POST",
         headers: {
           Authorization: `Basic ${btoa(`api:${key}`)}`,
@@ -301,7 +218,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
         body: form.toString(),
       });
     } else if (provider === "zeptomail") {
-      res = await fetch("https://api.zeptomail.com/v1.1/email", {
+      res = await mailRequest("https://api.zeptomail.com/v1.1/email", {
         method: "POST",
         headers: { Authorization: key, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -312,7 +229,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
         }),
       });
     } else if (provider === "elasticemail") {
-      res = await fetch("https://api.elasticemail.com/v4/emails/transactional", {
+      res = await mailRequest("https://api.elasticemail.com/v4/emails/transactional", {
         method: "POST",
         headers: { "X-ElasticEmail-ApiKey": key, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -326,7 +243,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
         }),
       });
     } else if (provider === "mailersend") {
-      res = await fetch("https://api.mailersend.com/v1/email", {
+      res = await mailRequest("https://api.mailersend.com/v1/email", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -337,7 +254,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
         }),
       });
     } else if (provider === "smtp2go") {
-      res = await fetch("https://api.smtp2go.com/v3/email/send", {
+      res = await mailRequest("https://api.smtp2go.com/v3/email/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -349,7 +266,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
         }),
       });
     } else {
-      res = await fetch("https://api.postmarkapp.com/email", {
+      res = await mailRequest("https://api.postmarkapp.com/email", {
         method: "POST",
         headers: {
           "X-Postmark-Server-Token": key,
@@ -366,7 +283,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
     }
 
     if (!res.ok) {
-      return { ok: false, error: await readError(res) };
+      return { ok: false, error: `Email provider rejected the request (${res.status}).` };
     }
 
     let id: string | undefined;
@@ -380,10 +297,10 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
       /* some providers return an empty body */
     }
     return { ok: true, ...(id ? { id } : {}) };
-  } catch (err) {
+  } catch {
     return {
       ok: false,
-      error: err instanceof Error ? err.message : "Failed to reach the email provider.",
+      error: "Failed to reach the email provider.",
     };
   }
 }
@@ -425,8 +342,13 @@ export function brandedEmailWrapper(title: string, bodyHtml: string): string {
 export function buildVerificationEmail(
   applicantName: string,
   verificationLink: string,
+  code?: string,
 ): { subject: string; html: string } {
-  const safeName = applicantName && applicantName.trim() ? applicantName.trim() : "Applicant";
+  const safeName = (applicantName?.trim() || "Applicant")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+  const link = verificationLink.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
   const body = `
     <p style="font-size:15px;color:#334155;line-height:1.6;">Hello ${safeName},</p>
     <p style="font-size:15px;color:#334155;line-height:1.6;">
@@ -434,14 +356,15 @@ export function buildVerificationEmail(
       by clicking the button below to activate your account and access the programme
       proposal application.
     </p>
+    ${code && /^\d{6,10}$/.test(code) ? `<p>Or enter this one-time code on the verification page. Do not share it with anyone.</p><p style="font-size:24px;letter-spacing:4px;font-weight:700">${code}</p>` : ""}
     <div style="text-align:center;margin:28px 0;">
-      <a href="${verificationLink}" style="display:inline-block;background-color:#4f8a3d;color:#ffffff;font-weight:700;font-size:15px;padding:14px 36px;border-radius:8px;text-decoration:none;">
+      <a href="${link}" style="display:inline-block;background-color:#4f8a3d;color:#ffffff;font-weight:700;font-size:15px;padding:14px 36px;border-radius:8px;text-decoration:none;">
         Verify My Email
       </a>
     </div>
     <p style="font-size:13px;color:#64748b;line-height:1.5;">
       If the button above doesn't work, copy and paste this link into your browser:<br>
-      <a href="${verificationLink}" style="color:#4f8a3d;word-break:break-all;">${verificationLink}</a>
+      <a href="${link}" style="color:#4f8a3d;word-break:break-all;">${link}</a>
     </p>
     <p style="font-size:13px;color:#64748b;line-height:1.5;">
       If you did not create an account, you can safely ignore this email.
@@ -456,8 +379,7 @@ export function buildVerificationEmail(
 export function buildTestEmail(): { subject: string; html: string } {
   const body = `
     <p style="font-size:15px;color:#334155;line-height:1.6;">
-      This is a delivery test from FARM STEW Tier 5. If you received this message,
-      applicant activation links will reach inboxes correctly.
+      This message tests email delivery from FARM STEW Tier 5 to your address.
     </p>`;
   return {
     subject: "FARM STEW Tier 5 — Email Delivery Test",

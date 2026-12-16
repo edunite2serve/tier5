@@ -11,6 +11,13 @@ import { useTheme } from "@/lib/theme";
 import { FARM_STEW_LOGO_URL } from "@/lib/export-document";
 
 export const Route = createFileRoute("/login")({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { email?: string; reason?: string; mode?: string } => ({
+    ...(typeof search["email"] === "string" ? { email: search["email"] } : {}),
+    ...(typeof search["reason"] === "string" ? { reason: search["reason"] } : {}),
+    ...(typeof search["mode"] === "string" ? { mode: search["mode"] } : {}),
+  }),
   beforeLoad: () => {
     // public route; no redirect
   },
@@ -40,7 +47,8 @@ function LoginPage() {
   const { theme, toggleTheme } = useTheme();
   const { signIn, resetPassword } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
+  const search = Route.useSearch();
+  const [email, setEmail] = useState(search.email || "");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [loading, setLoading] = useState(false);
