@@ -2,18 +2,21 @@
  * Server-only helpers for applicant account creation and email verification
  * delivery.
  *
- * Delivery uses Cloud's managed authentication email service exclusively — no
- * third-party mail provider, API key or SMTP configuration is involved. Cloud
- * sends the confirmation link itself, so the message always comes from the
- * sender identity Cloud manages for this project.
+ * Delivery strategy (first that works wins):
+ *   1. A real email provider (EMAIL_API_KEY) — the activation link is generated
+ *      with Cloud's Admin API and emailed by us, so it always reaches the
+ *      applicant's inbox and always points at our own domain.
+ *   2. Cloud's built-in auth mailer — used only as a fallback, because it
+ *      accepts the request but does not deliver to arbitrary external inboxes.
  *
- * The caller always learns whether a message was actually handed to the mail
- * service, so the UI never claims success when nothing was sent.
+ * The caller always learns which channel actually sent the message, so the UI
+ * never claims success when nothing was delivered.
  */
 
 import { getRequest } from "@tanstack/react-start/server";
+import { getEmailStatus, sendEmail, buildVerificationEmail } from "./email.server";
 
-export type DeliveryChannel = "cloud" | "none";
+export type DeliveryChannel = "provider" | "cloud" | "none";
 
 export interface DeliveryResult {
   ok: boolean;
@@ -81,6 +84,28 @@ function normaliseCloudError(message: string): DeliveryResult {
   return { ok: false, channel: "none", error: message };
 }
 
+/**
+ * Builds an activation link on our own domain using Cloud's Admin API.
+ * Returns null when Cloud cannot mint a token for this address.
+ */
+async function generateActivationLink(email: string, origin: string): Promise<string | null> {
+  try {
+    const supabaseAdmin = await adminClient();
+    const redirectTo = `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`;
+    const { data, error } = await supabaseAdmin.auth.admin.generateLink({
+      type: "signup",
+      email,
+      options: { redirectTo },
+    });
+    if (error) return null;
+    const tokenHash = data?.properties?.hashed_token;
+    if (!tokenHash) return null;
+    return `${origin}/verify-email?token_hash=${encodeURIComponent(tokenHash)}&type=signup&email=${encodeURIComponent(email)}`;
+  } catch {
+    return null;
+  }
+}
+
 async function cloudResend(email: string, redirectTo: string): Promise<DeliveryResult> {
   try {
     const supabaseAdmin = await adminClient();
@@ -101,8 +126,55 @@ async function cloudResend(email: string, redirectTo: string): Promise<DeliveryR
 }
 
 /**
- * Sends a verification link to an existing, unconfirmed account.
+ * Delivers an activation link for an existing, unconfirmed account.
  * Never creates accounts and never confirms an address by itself.
+ */
+async function deliverActivation(
+  email: string,
+  origin: string,
+  applicantName: string,
+): Promise<DeliveryResult> {
+  const emailStatus = getEmailStatus();
+
+  if (emailStatus.configured) {
+    const link = await generateActivationLink(email, origin);
+    if (link) {
+      const { subject, html } = buildVerificationEmail(applicantName, link);
+      const sent = await sendEmail({ to: email, subject, html });
+      if (sent.ok) return { ok: true, channel: "provider" };
+      // Provider rejected the message — fall back to Cloud so the applicant
+      // still has a chance of receiving a link.
+      const fallback = await cloudResend(
+        email,
+        `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`,
+      );
+      if (fallback.ok) return fallback;
+      return {
+        ok: false,
+        channel: "none",
+        error: `The email provider rejected the message: ${sent.error ?? "unknown error"}.`,
+      };
+    }
+  }
+
+  const cloud = await cloudResend(
+    email,
+    `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`,
+  );
+  if (cloud.ok) return cloud;
+  if (!emailStatus.configured) {
+    return {
+      ok: false,
+      channel: "none",
+      error:
+        "Activation emails are not being delivered because no email provider is configured. Please contact the programme administrator.",
+    };
+  }
+  return cloud;
+}
+
+/**
+ * Sends a verification link to an existing, unconfirmed account.
  */
 export async function sendVerificationFor(
   emailRaw: string,
@@ -126,14 +198,14 @@ export async function sendVerificationFor(
     return { ok: true, channel: "none", alreadyVerified: true };
   }
 
-  const redirectTo = `${origin}/verify-email?verified=1&email=${encodeURIComponent(email)}`;
-  return cloudResend(email, redirectTo);
+  const name = (user.user_metadata?.["name"] as string | undefined) ?? "Applicant";
+  return deliverActivation(email, origin, name);
 }
 
 /**
- * Creates an unconfirmed Cloud Auth account and asks Cloud to deliver the
- * verification link. Re-registering an unconfirmed address refreshes its
- * password and resends the link instead of failing.
+ * Creates an unconfirmed Cloud Auth account and delivers the activation link.
+ * Re-registering an unconfirmed address refreshes its password and resends the
+ * link instead of failing.
  */
 export async function createUnverifiedAccount(
   input: CreateAccountInput,
@@ -158,7 +230,7 @@ export async function createUnverifiedAccount(
       user_metadata: metadata,
     });
     if (updateErr) throw new Error(updateErr.message);
-    const delivery = await sendVerificationFor(email, origin);
+    const delivery = await deliverActivation(email, origin, metadata.name);
     return { created: false, alreadyVerified: false, delivery };
   }
 
@@ -170,6 +242,6 @@ export async function createUnverifiedAccount(
   });
   if (error) throw new Error(error.message);
 
-  const delivery = await sendVerificationFor(email, origin);
+  const delivery = await deliverActivation(email, origin, metadata.name);
   return { created: true, alreadyVerified: false, delivery };
 }

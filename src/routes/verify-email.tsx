@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { markEmailVerified } from "@/lib/store.functions";
 import { checkEmailStatus, type EmailStatusResult } from "@/lib/auth-status.functions";
 import { sendVerificationLink } from "@/lib/verification.functions";
+import { getEmailConfig } from "@/lib/email.functions";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -65,6 +66,22 @@ function VerifyEmailPage() {
   const markVerified = useServerFn(markEmailVerified);
   const checkStatus = useServerFn(checkEmailStatus);
   const resendLink = useServerFn(sendVerificationLink);
+  const emailConfigFn = useServerFn(getEmailConfig);
+  const [deliveryReady, setDeliveryReady] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    emailConfigFn()
+      .then((s) => {
+        if (!cancelled) setDeliveryReady(s.configured);
+      })
+      .catch(() => {
+        if (!cancelled) setDeliveryReady(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // If Cloud Auth redirected back here with a verified token (email link click),
   // the session is now established and email_confirmed_at is set.
@@ -242,6 +259,7 @@ function VerifyEmailPage() {
       toast.success(
         t("auth.verificationResent") || "A new verification link has been sent to your email!",
       );
+      setDeliveryReady(true);
       // Cloud throttles repeat sends per address; hold the button briefly.
       setCooldown(60);
       // Refresh status after resending
@@ -306,6 +324,16 @@ function VerifyEmailPage() {
           </CardHeader>
 
           <CardContent className="space-y-4">
+            {deliveryReady === false && (
+              <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-200">
+                <p className="font-bold">Activation emails cannot be delivered yet</p>
+                <p className="mt-1 leading-relaxed">
+                  This system has no email provider configured, so the verification link will not
+                  arrive in your inbox. Ask the programme administrator to activate your account, or
+                  to configure email delivery.
+                </p>
+              </div>
+            )}
             {hashError && (
               <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs space-y-1">
                 <div className="flex items-center gap-1.5 font-bold text-red-700 dark:text-red-300">
