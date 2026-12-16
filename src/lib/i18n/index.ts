@@ -1,4 +1,5 @@
 // FARM STEW Tier 5 — i18n index (dictionaries + helpers)
+import { wizardEn, wizardFr, wizardRn, wizardMg } from "./wizard-keys";
 import type { Dict, Locale } from "./types";
 import { en } from "./en";
 import { enExtra } from "./en-extra";
@@ -20,22 +21,22 @@ import { settingsKeysEn, settingsKeysFr, settingsKeysRn, settingsKeysMg } from "
 export * from "./types";
 
 // Base English includes the extra portal keys merged on top.
-const enFull: Dict = { ...en, ...enExtra, ...settingsKeysEn };
+const enFull: Dict = { ...en, ...enExtra, ...settingsKeysEn, ...wizardEn };
 
 // Raw dictionaries mapped to each supported locale.
 // enExtra keys fall back to English for every locale (they are UI chrome),
 // so we spread enFull as the base for every non-English locale.
 const rawDictionaries: Record<Locale, Dict> = {
   en: enFull,
-  rn_fr: { ...enFull, ...rn, ...fr, ...settingsKeysRn },
-  mg: { ...enFull, ...mg, ...overridesMg, ...settingsKeysMg },
+  rn_fr: { ...enFull, ...rn, ...fr, ...settingsKeysRn, ...wizardRn },
+  mg: { ...enFull, ...mg, ...overridesMg, ...settingsKeysMg, ...wizardMg },
   tpi: enFull, // Oceania uses official English per specification
   om: { ...enFull, ...om },
   ar_ss: { ...enFull, ...ar },
   sw: { ...enFull, ...sw },
   tl: { ...enFull, ...tl },
   es: { ...enFull, ...es },
-  fr: { ...enFull, ...fr, ...settingsKeysFr },
+  fr: { ...enFull, ...fr, ...settingsKeysFr, ...wizardFr },
   pt: { ...enFull, ...pt },
   ar: { ...enFull, ...ar },
   bn: { ...enFull, ...bn },

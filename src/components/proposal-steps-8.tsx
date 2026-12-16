@@ -1,13 +1,11 @@
 import React from "react";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Download, ArrowLeft, Send, AlertTriangle, CheckCircle2, FileText } from "lucide-react";
 import { exportProposalToPdf, exportProposalToWord } from "@/lib/export-document";
-import { buildProposalFromState, type ProposalFormState } from "@/lib/proposal-form-helpers";
+import type { ProposalFormState } from "@/lib/proposal-form-helpers";
 import type { Proposal } from "@/lib/types";
 import { useTranslation } from "@/lib/i18n-provider";
-import { AcknowledgementCheck } from "./proposal-steps-7";
 
 export function StepFinalReview({
   form,
@@ -19,14 +17,11 @@ export function StepFinalReview({
   form: ProposalFormState;
   submittedProposal: Proposal | null;
   onEdit: (step: number) => void;
-  onSubmit: (e: React.FormEvent) => void;
+  onSubmit: () => void;
   saving: boolean;
 }) {
   const { t } = useTranslation();
-  const [confirming, setConfirming] = React.useState(false);
   const [confirmed, setConfirmed] = React.useState(false);
-
-  const proposalToExport = submittedProposal ?? buildProposalFromState(form);
 
   const sections = [
     { num: 1, label: t("wizard.s1.title") || "Organisation Information" },
@@ -123,6 +118,7 @@ export function StepFinalReview({
                 type="button"
                 size="sm"
                 variant="outline"
+                disabled={saving}
                 onClick={() => onEdit(s.num)}
                 className="text-xs"
               >
@@ -171,6 +167,7 @@ export function StepFinalReview({
             <input
               type="checkbox"
               id="final-confirm"
+              disabled={saving}
               checked={confirmed}
               onChange={(e) => setConfirmed(e.target.checked)}
               className="mt-0.5"
@@ -183,16 +180,20 @@ export function StepFinalReview({
         </div>
 
         <div className="flex flex-col sm:flex-row justify-between gap-3 pt-4 border-t border-border">
-          <Button type="button" variant="outline" onClick={() => onEdit(6)} className="gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={saving}
+            onClick={() => onEdit(6)}
+            className="gap-2"
+          >
             <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
           <Button
-            type="submit"
+            type="button"
             disabled={!confirmed || saving}
-            onClick={(e) => {
-              e.preventDefault();
-              if (!confirmed) return;
-              onSubmit(e as unknown as React.FormEvent);
+            onClick={() => {
+              if (confirmed && !saving) onSubmit();
             }}
             className="gap-2 font-bold"
           >
@@ -204,6 +205,3 @@ export function StepFinalReview({
     </Card>
   );
 }
-
-// Silence unused import warning for AcknowledgementCheck (available for extension)
-void AcknowledgementCheck;

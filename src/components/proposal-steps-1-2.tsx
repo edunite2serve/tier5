@@ -1,3 +1,4 @@
+import { ProposalAcknowledgement } from "./proposal-acknowledgement";
 import React from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -5,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Building2, FileText, ArrowRight, ArrowLeft } from "lucide-react";
 import { useTranslation } from "@/lib/i18n-provider";
-import type { ProposalFormState } from "@/lib/proposal-form-helpers";
+import { CHAR_LIMITS, type ProposalFormState } from "@/lib/proposal-form-helpers";
 
 export function StepOrganisation({
   form,
@@ -27,67 +28,89 @@ export function StepOrganisation({
         <CardDescription>{t("wizard.s1.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-4">
+        <ProposalAcknowledgement step={1} form={form} setForm={setForm} />
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-bold">{t("wizard.s1.organisation")} *</label>
+            <label htmlFor="organisation" className="text-xs font-bold">
+              {t("wizard.s1.organisation")} *
+            </label>
             <Input
               required
               placeholder={t("wizard.s1.organisation.ph")}
+              id="organisation"
               value={form.organisation}
               onChange={(e) => setForm((p) => ({ ...p, organisation: e.target.value }))}
             />
           </div>
           <div>
-            <label className="text-xs font-bold">{t("wizard.s1.reference")} *</label>
+            <label htmlFor="reference" className="text-xs font-bold">
+              {t("wizard.s1.reference")} *
+            </label>
             <Input
               required
               placeholder={t("wizard.s1.reference.ph")}
+              id="reference"
               value={form.reference}
               onChange={(e) => setForm((p) => ({ ...p, reference: e.target.value }))}
             />
           </div>
           <div>
-            <label className="text-xs font-bold">{t("wizard.s1.contactPerson")} *</label>
+            <label htmlFor="contactPerson" className="text-xs font-bold">
+              {t("wizard.s1.contactPerson")} *
+            </label>
             <Input
               required
               placeholder={t("wizard.s1.contactPerson.ph")}
+              id="contactPerson"
               value={form.contactPerson}
               onChange={(e) => setForm((p) => ({ ...p, contactPerson: e.target.value }))}
             />
           </div>
           <div>
-            <label className="text-xs font-bold">{t("wizard.s1.position")} *</label>
+            <label htmlFor="contactPosition" className="text-xs font-bold">
+              {t("wizard.s1.position")} *
+            </label>
             <Input
               required
               placeholder={t("wizard.s1.position.ph")}
+              id="contactPosition"
               value={form.contactPosition}
               onChange={(e) => setForm((p) => ({ ...p, contactPosition: e.target.value }))}
             />
           </div>
           <div>
-            <label className="text-xs font-bold">{t("wizard.s1.phone")} *</label>
+            <label htmlFor="contactPhone" className="text-xs font-bold">
+              {t("wizard.s1.phone")} *
+            </label>
             <Input
               required
               type="tel"
-              pattern="^[+]?[\d\s\-()]{5,30}$"
               placeholder={t("wizard.s1.phone.ph")}
+              id="contactPhone"
               value={form.contactPhone}
               onChange={(e) => setForm((p) => ({ ...p, contactPhone: e.target.value }))}
             />
           </div>
           <div>
-            <label className="text-xs font-bold">{t("wizard.s1.email")} *</label>
+            <label htmlFor="contactEmail" className="text-xs font-bold">
+              {t("wizard.s1.email")} *
+            </label>
             <Input
               required
               type="email"
               placeholder={t("wizard.s1.email.ph")}
+              id="contactEmail"
               value={form.contactEmail}
               onChange={(e) => setForm((p) => ({ ...p, contactEmail: e.target.value }))}
             />
           </div>
         </div>
         <div className="flex justify-end pt-4">
-          <Button type="button" onClick={onNext} className="gap-2">
+          <Button
+            type="button"
+            onClick={onNext}
+            className="h-auto min-h-10 gap-2 whitespace-normal py-2"
+          >
             {t("wizard.next")}: {t("wizard.s2.title")} <ArrowRight className="h-4 w-4" />
           </Button>
         </div>
@@ -118,47 +141,61 @@ export function StepProjectInfo({
         <CardDescription>{t("wizard.s2.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-4">
+        <ProposalAcknowledgement step={2} form={form} setForm={setForm} />
         <div>
-          <label className="text-xs font-bold">{t("wizard.s2.projectTitle")} *</label>
+          <label htmlFor="title" className="text-xs font-bold">
+            {t("wizard.s2.projectTitle")} *
+          </label>
           <Input
             required
             placeholder={t("wizard.s2.projectTitle.ph")}
+            id="title"
+            maxLength={CHAR_LIMITS.names}
             value={form.title}
             onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
           />
         </div>
         <div>
-          <label className="text-xs font-bold">{t("wizard.s2.description")} *</label>
+          <label htmlFor="description" className="text-xs font-bold">
+            {t("wizard.s2.description")} *
+          </label>
           <Textarea
             required
             rows={3}
             placeholder={t("wizard.s2.description.ph")}
+            id="description"
+            maxLength={CHAR_LIMITS.programmeDescription}
             value={form.description}
             onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
           />
         </div>
         <div>
-          <label className="text-xs font-bold">{t("wizard.s2.objectives")} *</label>
+          <label htmlFor="objectives" className="text-xs font-bold">
+            {t("wizard.s2.objectives")} *
+          </label>
           <Textarea
             required
             rows={3}
             placeholder={t("wizard.s2.objectives.ph")}
+            id="objectives"
+            maxLength={CHAR_LIMITS.programmeDescription}
             value={form.objectives}
             onChange={(e) => setForm((p) => ({ ...p, objectives: e.target.value }))}
           />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-xs font-bold">
+            <label htmlFor="startDate" className="text-xs font-bold">
               {t("wizard.s2.startDate") || "Start Date (Day, Month & Year)"} *
             </label>
             <Input
               type="date"
               required
-              value={form.startDate || (form.startYear ? `${form.startYear}-01-01` : "")}
+              id="startDate"
+              value={form.startDate}
               onChange={(e) => {
                 const val = e.target.value;
-                const parsedYear = val ? new Date(val).getFullYear() : form.startYear;
+                const parsedYear = val ? new Date(val).getUTCFullYear() : form.startYear;
                 setForm((p) => ({
                   ...p,
                   startDate: val,
@@ -172,16 +209,17 @@ export function StepProjectInfo({
             </p>
           </div>
           <div>
-            <label className="text-xs font-bold">
+            <label htmlFor="endDate" className="text-xs font-bold">
               {t("wizard.s2.endDate") || "End Date (Day, Month & Year)"} *
             </label>
             <Input
               type="date"
               required
-              value={form.endDate || (form.endYear ? `${form.endYear}-12-31` : "")}
+              id="endDate"
+              value={form.endDate}
               onChange={(e) => {
                 const val = e.target.value;
-                const parsedYear = val ? new Date(val).getFullYear() : form.endYear;
+                const parsedYear = val ? new Date(val).getUTCFullYear() : form.endYear;
                 setForm((p) => ({
                   ...p,
                   endDate: val,
@@ -195,11 +233,15 @@ export function StepProjectInfo({
             </p>
           </div>
         </div>
-        <div className="flex justify-between pt-4">
+        <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:justify-between">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
             <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
-          <Button type="button" onClick={onNext} className="gap-2">
+          <Button
+            type="button"
+            onClick={onNext}
+            className="h-auto min-h-10 gap-2 whitespace-normal py-2"
+          >
             {t("wizard.next")}: {t("wizard.s3.title")} <ArrowRight className="h-4 w-4" />
           </Button>
         </div>

@@ -1,16 +1,11 @@
+import { ProposalAcknowledgement } from "./proposal-acknowledgement";
 import React from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ClipboardList, ArrowRight, ArrowLeft, AlertTriangle } from "lucide-react";
 import { useTranslation } from "@/lib/i18n-provider";
-import {
-  CHAR_LIMITS,
-  charCount,
-  withinLimit,
-  type ProposalFormState,
-} from "@/lib/proposal-form-helpers";
+import { CHAR_LIMITS, charCount, type ProposalFormState } from "@/lib/proposal-form-helpers";
 
 export function StepCommunityAssessment({
   form,
@@ -37,30 +32,6 @@ export function StepCommunityAssessment({
   const communities = form.locations ?? [];
   const assessments = form.communityAssessments ?? [];
 
-  // Ensure each location has an assessment entry
-  React.useEffect(() => {
-    const missing = communities.some((loc) => !assessments.find((a) => a.locationId === loc.id));
-    if (missing && communities.length > 0) {
-      setForm((p) => {
-        const existing = p.communityAssessments ?? [];
-        const synced = p.locations.map((loc) => {
-          const found = existing.find((a) => a.locationId === loc.id);
-          return (
-            found ?? {
-              locationId: loc.id,
-              povertySituation: "",
-              keyChallenges: "",
-              selectionJustification: "",
-              interventionJustification: "",
-              expectedBenefits: "",
-            }
-          );
-        });
-        return { ...p, communityAssessments: synced };
-      });
-    }
-  }, [communities.length]);
-
   return (
     <Card className="card-elevated">
       <CardHeader className="border-b border-border bg-muted/20">
@@ -75,6 +46,7 @@ export function StepCommunityAssessment({
         </CardDescription>
       </CardHeader>
       <CardContent className="p-6 space-y-6">
+        <ProposalAcknowledgement step={6} form={form} setForm={setForm} />
         <div className="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 p-3 flex gap-2">
           <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
           <p className="text-xs text-amber-700 dark:text-amber-400">
@@ -96,6 +68,8 @@ export function StepCommunityAssessment({
               </h4>
 
               <CharTextarea
+                id={`povertySituation-${idx}`}
+                required
                 label={t("wizard.s6a.poverty") || "Community Poverty Situation"}
                 placeholder={
                   t("wizard.s6a.poverty.ph") ||
@@ -107,6 +81,8 @@ export function StepCommunityAssessment({
               />
 
               <CharTextarea
+                id={`keyChallenges-${idx}`}
+                required
                 label={t("wizard.s6a.challenges") || "Key Community Challenges"}
                 placeholder={
                   t("wizard.s6a.challenges.ph") ||
@@ -118,6 +94,8 @@ export function StepCommunityAssessment({
               />
 
               <CharTextarea
+                id={`selectionJustification-${idx}`}
+                required
                 label={t("wizard.s6a.selection") || "Justification for Community Selection"}
                 placeholder={
                   t("wizard.s6a.selection.ph") ||
@@ -129,6 +107,8 @@ export function StepCommunityAssessment({
               />
 
               <CharTextarea
+                id={`interventionJustification-${idx}`}
+                required
                 label={t("wizard.s6a.intervention") || "Justification for Financial Intervention"}
                 placeholder={
                   t("wizard.s6a.intervention.ph") ||
@@ -142,6 +122,8 @@ export function StepCommunityAssessment({
               />
 
               <CharTextarea
+                id={`expectedBenefits-${idx}`}
+                required
                 label={t("wizard.s6a.benefits") || "Expected Benefits"}
                 placeholder={
                   t("wizard.s6a.benefits.ph") ||
@@ -155,22 +137,15 @@ export function StepCommunityAssessment({
           );
         })}
 
-        {/* Section acknowledgement */}
-        <AcknowledgementCheck
-          step={6}
-          form={form}
-          setForm={setForm}
-          label={
-            t("wizard.ack") ||
-            "I have read and understood the information and requirements provided in this section."
-          }
-        />
-
-        <div className="flex justify-between pt-4">
+        <div className="flex flex-col-reverse gap-3 pt-4 sm:flex-row sm:justify-between">
           <Button type="button" variant="outline" onClick={onPrev} className="gap-2">
             <ArrowLeft className="h-4 w-4" /> {t("wizard.previous")}
           </Button>
-          <Button type="button" onClick={onNext} className="gap-2">
+          <Button
+            type="button"
+            onClick={onNext}
+            className="h-auto min-h-10 gap-2 whitespace-normal py-2"
+          >
             {t("wizard.next")}: {t("wizard.s7.title") || "Review & Submit"}{" "}
             <ArrowRight className="h-4 w-4" />
           </Button>
@@ -182,6 +157,7 @@ export function StepCommunityAssessment({
 
 // Reusable character-limited textarea with live counter
 export function CharTextarea({
+  id,
   label,
   placeholder,
   value,
@@ -189,6 +165,7 @@ export function CharTextarea({
   limit,
   required,
 }: {
+  id: string;
   label: string;
   placeholder?: string;
   value: string;
@@ -201,7 +178,7 @@ export function CharTextarea({
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between">
-        <label className="text-xs font-bold">
+        <label htmlFor={id} className="text-xs font-bold">
           {label} {required && "*"}
         </label>
         <span
@@ -211,6 +188,8 @@ export function CharTextarea({
         </span>
       </div>
       <Textarea
+        id={id}
+        required={required}
         rows={3}
         placeholder={placeholder}
         value={value}
@@ -221,39 +200,3 @@ export function CharTextarea({
     </div>
   );
 }
-
-// Mandatory section acknowledgement checkbox
-export function AcknowledgementCheck({
-  step,
-  form,
-  setForm,
-  label,
-}: {
-  step: number;
-  form: ProposalFormState;
-  setForm: React.Dispatch<React.SetStateAction<ProposalFormState>>;
-  label: string;
-}) {
-  return (
-    <div className="flex items-start gap-2 rounded-lg border border-border bg-muted/20 p-3">
-      <Checkbox
-        id={`ack-${step}`}
-        checked={!!form.acknowledgements[step]}
-        onCheckedChange={(checked) => {
-          setForm((p) => ({
-            ...p,
-            acknowledgements: { ...p.acknowledgements, [step]: checked === true },
-          }));
-        }}
-      />
-      <label
-        htmlFor={`ack-${step}`}
-        className="text-xs text-muted-foreground leading-relaxed cursor-pointer"
-      >
-        {label}
-      </label>
-    </div>
-  );
-}
-
-export { withinLimit };
