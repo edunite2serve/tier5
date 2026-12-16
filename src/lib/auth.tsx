@@ -84,7 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             if (!cancelled && appUser) {
               const resolved: SessionUser = {
                 ...appUser,
-                emailVerified: isEmailConfirmed || (appUser.emailVerified ?? true),
+                emailVerified: isEmailConfirmed,
               };
               setUser(resolved);
               localStorage.setItem(STORAGE_KEY, JSON.stringify(resolved));
