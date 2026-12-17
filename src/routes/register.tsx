@@ -333,7 +333,22 @@ function RegisterPage() {
         navigate({ to: "/login", search: { email: email.trim().toLowerCase() } });
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Registration failed.");
+      let msg = err instanceof Error ? err.message : "Registration failed.";
+      try {
+        const parsed = JSON.parse(msg);
+        if (Array.isArray(parsed) && parsed[0]?.message) {
+          msg = parsed[0].message;
+        } else if (
+          parsed &&
+          typeof parsed === "object" &&
+          (parsed as { message?: string }).message
+        ) {
+          msg = (parsed as { message: string }).message;
+        }
+      } catch {
+        /* ignore JSON parse failure and keep raw string */
+      }
+      toast.error(msg);
     } finally {
       setSubmitting(false);
     }
